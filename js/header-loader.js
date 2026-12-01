@@ -9,6 +9,7 @@
    4. Excludes /admin-comments.html from comments
    5. Loads /js/branding.js with cache-busting version
    6. Preserves scroll restoration
+   7. Global ads auto loader (/js/ads.js)
 
    NOTE: Footer loading is NOT handled here. It is managed elsewhere
    (main.js / HTML). Do not add footer logic to this file.
@@ -16,7 +17,7 @@
 
 (function () {
   "use strict";
-  
+
   /* -------------------- HEADER CONTAINER -------------------- */
 
   var container = document.getElementById("header-container");
@@ -53,7 +54,7 @@
     script.dataset.itiBranding = "true";
 
     script.onload = function () {
-      console.log("ITI Study Centre branding loaded (v=18).");
+      console.log("ITI Study Centre branding loaded (v=23).");
     };
 
     script.onerror = function () {
@@ -170,12 +171,27 @@
     document.body.appendChild(script);
   }
 
+  /* -------------------- GLOBAL ADS AUTO LOADER -------------------- */
+
+  function loadAdsScript() {
+    if (document.getElementById("global-ads-script")) return;
+    if (document.querySelector('script[src*="/js/ads.js"]')) return;
+
+    var adScript = document.createElement("script");
+    adScript.id = "global-ads-script";
+    /* bump ?v= whenever ads.js changes */
+    adScript.src = "/js/ads.js?v=2";
+    adScript.async = true;
+    document.body.appendChild(adScript);
+  }
+
   /* -------------------- INITIALIZATION -------------------- */
 
   function initHeaderLoader() {
     loadBranding();
     loadHeader();
     loadCommentsSystem();
+    loadAdsScript();
   }
 
   if (document.readyState === "loading") {
@@ -194,26 +210,4 @@
     history.scrollRestoration = "auto";
   }
 
-})();
-// --- Global Ads Auto Loader ---
-(function() {
-    // चेक करें कि ऐड स्क्रिप्ट पहले से लोड तो नहीं है
-    if (!document.getElementById('global-ads-script')) {
-        var adScript = document.createElement('script');
-        adScript.id = 'global-ads-script';
-        // पाथ चेक करें: अगर आपकी सभी फाइलें रूट में हैं तो '/js/ads.js' सही है
-        adScript.src = '/js/ads.js'; 
-        adScript.async = true;
-        document.body.appendChild(adScript);
-    }
-})();
-// --- Global Ads Auto Loader ---
-(function() {
-    if (!document.getElementById('global-ads-script')) {
-        var adScript = document.createElement('script');
-        adScript.id = 'global-ads-script';
-        adScript.src = '/js/ads.js'; 
-        adScript.async = true;
-        document.body.appendChild(adScript);
-    }
 })();
