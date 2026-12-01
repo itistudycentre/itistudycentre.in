@@ -207,3 +207,13 @@
         document.body.appendChild(adScript);
     }
 })();
+// --- Global Ads Auto Loader ---
+(function() {
+    if (!document.getElementById('global-ads-script')) {
+        var adScript = document.createElement('script');
+        adScript.id = 'global-ads-script';
+        adScript.src = '/js/ads.js'; 
+        adScript.async = true;
+        document.body.appendChild(adScript);
+    }
+})();
