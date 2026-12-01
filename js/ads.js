@@ -1,4 +1,4 @@
-// ads.js - ITI Study Centre (Global Ad Injector)
+// ads.js - ITI Study Centre (Increased Ad Frequency)
 
 (function() {
     function loadAds() {
@@ -6,9 +6,9 @@
         // --- 1. Adsterra Native Banner Code ---
         function createNativeAd() {
             const adDiv = document.createElement("div");
-            adDiv.style.margin = "25px auto";
+            adDiv.style.margin = "20px auto";
             adDiv.style.textAlign = "center";
-            adDiv.style.overflow = "hidden"; // ताकि मोबाइल पर बाहर न निकले
+            adDiv.style.overflow = "hidden"; 
 
             const innerDiv = document.createElement("div");
             innerDiv.id = "container-e8f0c51200fde95d17b1dd0e15b49280";
@@ -27,10 +27,10 @@
         // --- 2. Adsterra Static Banner 300x250 Code ---
         function createStaticAd() {
             const adDiv = document.createElement("div");
-            adDiv.style.margin = "25px auto";
+            adDiv.style.margin = "20px auto";
             adDiv.style.textAlign = "center";
             adDiv.style.minHeight = "250px";
-            adDiv.style.overflow = "hidden"; // ताकि मोबाइल पर बाहर न निकले
+            adDiv.style.overflow = "hidden"; 
 
             const scriptConfig = document.createElement("script");
             scriptConfig.type = "text/javascript";
@@ -54,41 +54,46 @@
             return adDiv;
         }
 
-        // --- 3. ऐड लगाने का लॉजिक (कहाँ लगाना है) ---
-        // यह उस जगह को ढूंढता है जहाँ आपका मुख्य टेक्स्ट है
+        // --- 3. ऐड लगाने का नया लॉजिक ---
         const contentArea = document.querySelector("main") || document.querySelector("article") || document.querySelector(".content") || document.body;
-        
-        // सभी पैराग्राफ और हेडिंग्स ढूंढें
         const elements = contentArea.querySelectorAll("p, h2, h3, ul, table");
 
-        // अगर पेज छोटा है (जैसे होम पेज या रिजल्ट पेज) - सिर्फ 1 ऐड नीचे लगाएं
+        // अगर पेज बहुत छोटा है (होम/रिजल्ट पेज)
         if (elements.length < 5) {
             contentArea.appendChild(createNativeAd());
-        } 
-        // अगर पेज बड़ा है (नोट्स पेज) - बीच-बीच में ऐड लगाएं
-        else {
-            let adCount = 0;
-            const maxAds = 3; // एक पेज पर ज्यादा से ज्यादा 3 ऐड (स्पैम से बचने के लिए)
+            return;
+        }
 
-            for (let i = 0; i < elements.length; i++) {
-                // हर 4वें पैराग्राफ के बाद ऐड लगाएं
-                if ((i + 1) % 4 === 0 && adCount < maxAds) {
-                    let adNode;
-                    // बारी-बारी से Native और Static लगाएं
-                    if (adCount % 2 === 0) {
-                        adNode = createNativeAd();
-                    } else {
-                        adNode = createStaticAd();
-                    }
-                    // पैराग्राफ के ठीक बाद ऐड डालें
-                    elements[i].parentNode.insertBefore(adNode, elements[i].nextSibling);
-                    adCount++;
+        // अगर पेज बड़ा है (नोट्स पेज)
+        
+        // 1. पेज के शुरू में ऐड (दूसरे पैराग्राफ के बाद)
+        if (elements.length > 2) {
+            let topAd = createNativeAd();
+            elements[1].parentNode.insertBefore(topAd, elements[1].nextSibling);
+        }
+
+        // 2. पेज के बीच में ऐड (हर 3 पैराग्राफ के बाद)
+        let adCount = 0;
+        const maxMidAds = 3; // बीच में ज्यादा से ज्यादा 3 ऐड
+
+        for (let i = 2; i < elements.length; i++) {
+            // हर तीसरे एलिमेंट पर ऐड
+            if ((i + 1) % 3 === 0 && adCount < maxMidAds) {
+                let adNode;
+                if (adCount % 2 === 0) {
+                    adNode = createStaticAd(); // स्टैटिक 300x250
+                } else {
+                    adNode = createNativeAd(); // नेटिव
                 }
+                elements[i].parentNode.insertBefore(adNode, elements[i].nextSibling);
+                adCount++;
             }
         }
+
+        // 3. पेज के आखिर में ऐड (सबसे नीचे)
+        contentArea.appendChild(createStaticAd());
     }
 
-    // पेज लोड होने का इंतजार करें
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', loadAds);
     } else {
