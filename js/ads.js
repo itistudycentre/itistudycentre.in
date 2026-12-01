@@ -1,13 +1,12 @@
-// ads.js - ITI Study Centre (5-Ad Final System)
+// ads.js - ITI Study Centre (Fixed Multi-Ad Setup)
 
 (function() {
     function loadAds() {
         
         // ==========================================
-        // 1. आपके सभी 5 ऐड्स के फंक्शन्स
+        // 1. ऐड्स बनाने के फंक्शन्स (अब हर ऐड अपने अलग स्कोप में है)
         // ==========================================
-        
-        // ऐड 1: Native Banner
+
         function createNativeAd() {
             const adDiv = document.createElement("div");
             adDiv.style.margin = "20px auto"; adDiv.style.textAlign = "center";
@@ -21,55 +20,68 @@
             return adDiv;
         }
 
-        // ऐड 2: Static 300x250
         function create300x250Ad() {
             const adDiv = document.createElement("div");
             adDiv.style.margin = "20px auto"; adDiv.style.textAlign = "center"; adDiv.style.minHeight = "250px";
-            const scriptConfig = document.createElement("script");
-            scriptConfig.innerHTML = `atOptions = {'key' : 'bcfe26bbe729db453c876e14b6385055','format' : 'iframe','height' : 250,'width' : 300,'params' : {}};`;
-            const scriptLoader = document.createElement("script");
-            scriptLoader.setAttribute("data-cfasync", "false");
-            scriptLoader.src = "https://bauval.org/22/bcfe26bbe729db453c876e14b6385055";
-            adDiv.appendChild(scriptConfig); adDiv.appendChild(scriptLoader);
+            
+            // 🟢 IIFE का उपयोग ताकि atOptions ग्लोबल को प्रभावित न करे
+            (function() {
+                const scriptConfig = document.createElement("script");
+                scriptConfig.innerHTML = `atOptions = {'key' : 'bcfe26bbe729db453c876e14b6385055','format' : 'iframe','height' : 250,'width' : 300,'params' : {}};`;
+                const scriptLoader = document.createElement("script");
+                scriptLoader.setAttribute("data-cfasync", "false");
+                scriptLoader.src = "https://bauval.org/22/bcfe26bbe729db453c876e14b6385055";
+                adDiv.appendChild(scriptConfig); adDiv.appendChild(scriptLoader);
+            })();
+            
             return adDiv;
         }
 
-        // ऐड 3: Mobile Banner 320x50
         function create320x50Ad() {
             const adDiv = document.createElement("div");
             adDiv.style.margin = "20px auto"; adDiv.style.textAlign = "center";
-            const scriptConfig = document.createElement("script");
-            scriptConfig.innerHTML = `atOptions = {'key' : 'b0770bb4e968a8854041c665c015cbde','format' : 'iframe','height' : 50,'width' : 320,'params' : {}};`;
-            const scriptLoader = document.createElement("script");
-            scriptLoader.setAttribute("data-cfasync", "false");
-            scriptLoader.src = "https://bauval.org/22/b0770bb4e968a8854041c665c015cbde";
-            adDiv.appendChild(scriptConfig); adDiv.appendChild(scriptLoader);
+            
+            (function() {
+                const scriptConfig = document.createElement("script");
+                scriptConfig.innerHTML = `atOptions = {'key' : 'b0770bb4e968a8854041c665c015cbde','format' : 'iframe','height' : 50,'width' : 320,'params' : {}};`;
+                const scriptLoader = document.createElement("script");
+                scriptLoader.setAttribute("data-cfasync", "false");
+                scriptLoader.src = "https://bauval.org/22/b0770bb4e968a8854041c665c015cbde";
+                adDiv.appendChild(scriptConfig); adDiv.appendChild(scriptLoader);
+            })();
+            
             return adDiv;
         }
 
-        // ऐड 4: Desktop Banner 728x90
         function create728x90Ad() {
             const adDiv = document.createElement("div");
             adDiv.style.margin = "20px auto"; adDiv.style.textAlign = "center"; adDiv.style.overflow = "hidden";
-            const scriptConfig = document.createElement("script");
-            scriptConfig.innerHTML = `atOptions = {'key' : '26854335c81b4dee2eacae4d2dbe8d74','format' : 'iframe','height' : 90,'width' : 728,'params' : {}};`;
-            const scriptLoader = document.createElement("script");
-            scriptLoader.setAttribute("data-cfasync", "false");
-            scriptLoader.src = "https://bauval.org/22/26854335c81b4dee2eacae4d2dbe8d74";
-            adDiv.appendChild(scriptConfig); adDiv.appendChild(scriptLoader);
+            
+            (function() {
+                const scriptConfig = document.createElement("script");
+                scriptConfig.innerHTML = `atOptions = {'key' : '26854335c81b4dee2eacae4d2dbe8d74','format' : 'iframe','height' : 90,'width' : 728,'params' : {}};`;
+                const scriptLoader = document.createElement("script");
+                scriptLoader.setAttribute("data-cfasync", "false");
+                scriptLoader.src = "https://bauval.org/22/26854335c81b4dee2eacae4d2dbe8d74";
+                adDiv.appendChild(scriptConfig); adDiv.appendChild(scriptLoader);
+            })();
+            
             return adDiv;
         }
 
-        // ऐड 5: New 468x60
         function create468x60Ad() {
             const adDiv = document.createElement("div");
             adDiv.style.margin = "20px auto"; adDiv.style.textAlign = "center";
-            const scriptConfig = document.createElement("script");
-            scriptConfig.innerHTML = `atOptions = {'key' : '582732cf4b48898b0b8d9f51f5acb3aa','format' : 'iframe','height' : 60,'width' : 468,'params' : {}};`;
-            const scriptLoader = document.createElement("script");
-            scriptLoader.setAttribute("data-cfasync", "false");
-            scriptLoader.src = "https://bauval.org/22/582732cf4b48898b0b8d9f51f5acb3aa";
-            adDiv.appendChild(scriptConfig); adDiv.appendChild(scriptLoader);
+            
+            (function() {
+                const scriptConfig = document.createElement("script");
+                scriptConfig.innerHTML = `atOptions = {'key' : '582732cf4b48898b0b8d9f51f5acb3aa','format' : 'iframe','height' : 60,'width' : 468,'params' : {}};`;
+                const scriptLoader = document.createElement("script");
+                scriptLoader.setAttribute("data-cfasync", "false");
+                scriptLoader.src = "https://bauval.org/22/582732cf4b48898b0b8d9f51f5acb3aa";
+                adDiv.appendChild(scriptConfig); adDiv.appendChild(scriptLoader);
+            })();
+            
             return adDiv;
         }
 
@@ -79,7 +91,6 @@
         const contentArea = document.querySelector("main") || document.querySelector("article") || document.querySelector(".content") || document.body;
         const elements = contentArea.querySelectorAll("p, h2, h3, ul, table");
 
-        // अगर पेज बहुत छोटा है (होम या रिजल्ट पेज)
         if (elements.length < 5) {
             contentArea.appendChild(createNativeAd());
             return;
