@@ -1,106 +1,88 @@
 
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="noindex, nofollow" name="robots"/>
-<title>Advertisement</title>
-<style>
-        * {
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Advertisement</title>
 
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: transparent;
-        }
-
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-    </style>
-</head>
-<body>
-<div id="header-container"></div>
-<script defer="" src="/js/header-loader.js"></script>
-
-
-
-<script>
-(function () {
-    "use strict";
-
-    var params = new URLSearchParams(window.location.search);
-
-    var key = params.get("key") || "";
-    var width = parseInt(params.get("w"), 10);
-    var height = parseInt(params.get("h"), 10);
-
-    // Your four Adsterra Banner Ad Units
-    var allowedAds = {
-        "bcfe26bbe729db453c876e14b6385055": {
-            width: 300,
-            height: 250
-        },
-
-        "b0770bb4e968a8854041c665c015cbde": {
-            width: 320,
-            height: 50
-        },
-
-        "26854335c81b4dee2eacae4d2dbe8d74": {
-            width: 728,
-            height: 90
-        },
-
-        "582732cf4b48898b0b8d9f51f5acb3aa": {
-            width: 468,
-            height: 60
-        }
-    };
-
-    var ad = allowedAds[key];
-
-    // Validate Ad Unit key and dimensions.
-    if (!ad || width !== ad.width || height !== ad.height) {
-        console.error("Invalid Adsterra Ad Unit or dimensions.");
-        return;
+  <style>
+    * {
+      box-sizing: border-box;
     }
 
-    // Configure Adsterra.
-    window.atOptions = {
-        key: key,
-        format: "iframe",
-        height: height,
-        width: width,
-        params: {}
-    };
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+    }
 
-    // Load Adsterra script.
-    var script = document.createElement("script");
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
 
-    script.type = "text/javascript";
-    script.setAttribute("data-cfasync", "false");
-    script.src = "https://bauval.org/22/" + key;
+<body>
+<script>
+(function () {
+  "use strict";
 
-    script.onload = function () {
-        console.log("Adsterra script loaded:", key);
-    };
+  var params = new URLSearchParams(window.location.search);
+  var key = params.get("key") || "";
+  var width = parseInt(params.get("w"), 10);
+  var height = parseInt(params.get("h"), 10);
 
-    script.onerror = function () {
-        console.error("Adsterra script failed:", key);
-    };
+  var allowedAds = {
+    "bcfe26bbe729db453c876e14b6385055": {
+      width: 300, height: 250
+    },
+    "b0770bb4e968a8854041c665c015cbde": {
+      width: 320, height: 50
+    },
+    "26854335c81b4dee2eacae4d2dbe8d74": {
+      width: 728, height: 90
+    },
+    "582732cf4b48898b0b8d9f51f5acb3aa": {
+      width: 468, height: 60
+    }
+  };
 
-    document.body.appendChild(script);
+  var ad = allowedAds[key];
 
+  if (!ad || width !== ad.width || height !== ad.height) {
+    console.error("Invalid Adsterra configuration.");
+    return;
+  }
+
+  window.atOptions = {
+    key: key,
+    format: "iframe",
+    height: height,
+    width: width,
+    params: {}
+  };
+
+  var script = document.createElement("script");
+  script.type = "text/javascript";
+  script.setAttribute("data-cfasync", "false");
+  script.src = "https://bauval.org/22/" + key;
+
+  script.onload = function () {
+    console.log("Adsterra loaded:", key);
+  };
+
+  script.onerror = function () {
+    console.error("Adsterra failed:", key);
+  };
+
+  document.body.appendChild(script);
 })();
 </script>
 </body>
