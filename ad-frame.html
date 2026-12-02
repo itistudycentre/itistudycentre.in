@@ -1,39 +1,79 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="noindex,nofollow" name="robots"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Advertisement</title>
-<style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Advertisement</title>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
   </style>
 </head>
+
 <body>
-<div id="header-container"></div>
-<script defer="" src="/js/header-loader.js"></script>
-
-
 
 <script>
 (function () {
   "use strict";
+
   var params = new URLSearchParams(window.location.search);
+
   var key = params.get("key") || "";
   var width = parseInt(params.get("w"), 10);
   var height = parseInt(params.get("h"), 10);
 
-  // Only allow the four publisher-issued banner zone IDs already in the site.
-  var allowed = {
-    "bcfe26bbe729db453c876e14b6385055": true,
-    "b0770bb4e968a8854041c665c015cbde": true,
-    "26854335c81b4dee2eacae4d2dbe8d74": true,
-    "582732cf4b48898b0b8d9f51f5acb3aa": true
+  // Only allow your four approved Banner Ad Unit keys.
+  var allowedAds = {
+    "bcfe26bbe729db453c876e14b6385055": {
+      width: 300,
+      height: 250
+    },
+
+    "b0770bb4e968a8854041c665c015cbde": {
+      width: 320,
+      height: 50
+    },
+
+    "26854335c81b4dee2eacae4d2dbe8d74": {
+      width: 728,
+      height: 90
+    },
+
+    "582732cf4b48898b0b8d9f51f5acb3aa": {
+      width: 468,
+      height: 60
+    }
   };
 
-  if (!allowed[key] || !width || !height) return;
+  var ad = allowedAds[key];
 
+  // Stop if the requested key or dimensions are invalid.
+  if (
+    !ad ||
+    width !== ad.width ||
+    height !== ad.height
+  ) {
+    console.error("Invalid Adsterra banner configuration.");
+    return;
+  }
+
+  // Adsterra banner configuration.
   window.atOptions = {
     key: key,
     format: "iframe",
@@ -42,11 +82,21 @@
     params: {}
   };
 
-  // Keep the provider's documented parser-time loader pattern in this isolated frame.
-  document.write(
-    '<scr' + 'ipt data-cfasync="false" type="text/javascript" src="https://bauval.org/22/' +
-    key + '"></scr' + 'ipt>'
-  );})();
+  // Load the official Adsterra banner script.
+  var script = document.createElement("script");
+
+  script.type = "text/javascript";
+  script.setAttribute("data-cfasync", "false");
+  script.src = "https://bauval.org/22/" + key;
+
+  script.onerror = function () {
+    console.error("Adsterra banner script failed:", key);
+  };
+
+  document.body.appendChild(script);
+
+})();
 </script>
+
 </body>
 </html>
