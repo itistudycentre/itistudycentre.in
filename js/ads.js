@@ -1,362 +1,360 @@
 
 /* =========================================================
-   ITI STUDY CENTRE — ADSTERRA ADS
-   Notes pages: responsive ad placements
-   Other pages: existing placement pattern retained
-========================================================= */
+   ITI STUDY CENTRE - ADSTERRA ADS SYSTEM
+   File: /js/ads.js
+   ========================================================= */
 
 (function () {
   "use strict";
 
-  if (window.__itiAdsLoaded) return;
-  window.__itiAdsLoaded = true;
+  // Prevent duplicate execution
+  if (window.__ITI_ADS_INITIALIZED__) return;
+  window.__ITI_ADS_INITIALIZED__ = true;
 
-  var NATIVE_KEY = "e8f0c51200fde95d17b1dd0e15b49280";
+  // ---------------------------------------------------------
+  // ADSTERRA KEYS
+  // ---------------------------------------------------------
 
-  var ADS = {
-    banner300: "bcfe26bbe729db453c876e14b6385055",
-    banner320: "b0770bb4e968a8854041c665c015cbde",
-    banner728: "26854335c81b4dee2eacae4d2dbe8d74",
-    banner468: "582732cf4b48898b0b8d9f51f5acb3aa"
+  const NATIVE_KEY = "e8f0c51200fde95d17b1dd0e15b49280";
+
+  const AD_UNITS = {
+    banner300: {
+      key: "bcfe26bbe729db453c876e14b6385055",
+      width: 300,
+      height: 250
+    },
+
+    banner320: {
+      key: "b0770bb4e968a8854041c665c015cbde",
+      width: 320,
+      height: 50
+    },
+
+    banner728: {
+      key: "26854335c81b4dee2eacae4d2dbe8d74",
+      width: 728,
+      height: 90
+    },
+
+    banner468: {
+      key: "582732cf4b48898b0b8d9f51f5acb3aa",
+      width: 468,
+      height: 60
+    }
   };
 
-  /* ---------- Common Ad Container ---------- */
+  const AD_FRAME_URL = "/ad-frame.html";
 
-  function createAdShell(className, width, height) {
-    var box = document.createElement("div");
+  // ---------------------------------------------------------
+  // DEVICE DETECTION
+  // ---------------------------------------------------------
 
-    box.className = "iti-ad-slot " + className;
-    box.setAttribute("aria-label", "Advertisement");
+  const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
-    box.style.cssText =
-      "display:flex;" +
-      "justify-content:center;" +
-      "align-items:center;" +
-      "width:100%;" +
-      "max-width:" + width + "px;" +
-      "min-height:" + height + "px;" +
-      "margin:24px auto;" +
-      "padding:0;" +
-      "clear:both;" +
-      "box-sizing:border-box;" +
-      "text-align:center;" +
-      "overflow:hidden;";
+  // ---------------------------------------------------------
+  // ONLY NOTES PAGES - HOMEPAGE UNCHANGED
+  // ---------------------------------------------------------
 
-    return box;
+  const currentPath = window.location.pathname.toLowerCase();
+
+  const isNotesPage =
+    currentPath.startsWith("/notes/") ||
+    document.querySelector(
+      ".toc-card, #toc, #topics, #table-of-contents, .table-of-contents"
+    );
+
+  if (!isNotesPage) {
+    console.log("ITI Ads: Not a notes page. Ads skipped.");
+    return;
   }
 
-  /* ---------- Native Ad ---------- */
+  // ---------------------------------------------------------
+  // ADD CSS
+  // ---------------------------------------------------------
 
-  function createNativeAd() {
-    var box = createAdShell("iti-native-ad", 600, 250);
+  function addAdStyles() {
+    if (document.getElementById("iti-ads-styles")) return;
 
-    var container = document.createElement("div");
+    const style = document.createElement("style");
+    style.id = "iti-ads-styles";
+
+    style.textContent = `
+      .iti-ad-slot {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 22px auto;
+        padding: 0;
+        text-align: center;
+        clear: both;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+
+      .iti-ad-slot iframe {
+        display: block;
+        border: 0;
+        margin: 0 auto;
+        padding: 0;
+        max-width: 100%;
+        background: transparent;
+      }
+
+      .iti-native-ad {
+        min-height: 100px;
+      }
+
+      .iti-banner-ad {
+        min-height: 50px;
+      }
+
+      @media (max-width: 767px) {
+        .iti-ad-slot {
+          margin: 18px auto;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  // ---------------------------------------------------------
+  // FIND TABLE OF CONTENTS
+  // ---------------------------------------------------------
+
+  function findTOC() {
+    const selectors = [
+      ".toc-card",
+      "#toc",
+      "#topics",
+      "#table-of-contents",
+      ".table-of-contents"
+    ];
+
+    for (const selector of selectors) {
+      const element = document.querySelector(selector);
+      if (element) return element;
+    }
+
+    return null;
+  }
+
+  // ---------------------------------------------------------
+  // FIND CONTENT SECTIONS
+  // ---------------------------------------------------------
+
+  function findContentSections() {
+    const selectors = [
+      "main .content-section",
+      "main .topic-section",
+      "main .theory-section",
+      "article .content-section",
+      "article section",
+      "main section",
+      ".module-content section"
+    ];
+
+    let sections = [];
+
+    for (const selector of selectors) {
+      sections = [...document.querySelectorAll(selector)].filter(
+        element =>
+          !element.closest(".iti-ad-slot") &&
+          element.offsetHeight > 0
+      );
+
+      if (sections.length >= 2) break;
+    }
+
+    // Fallback: use H2 sections if section containers are unavailable
+    if (sections.length < 2) {
+      sections = [...document.querySelectorAll("h2")].map(
+        heading => heading.parentElement
+      ).filter(
+        (element, index, array) =>
+          element &&
+          array.indexOf(element) === index &&
+          !element.closest(".iti-ad-slot")
+      );
+    }
+
+    return sections;
+  }
+
+  // ---------------------------------------------------------
+  // CREATE AD SLOT
+  // ---------------------------------------------------------
+
+  function createSlot(className) {
+    const slot = document.createElement("div");
+    slot.className = "iti-ad-slot " + className;
+    slot.setAttribute("aria-label", "Advertisement");
+    return slot;
+  }
+
+  // ---------------------------------------------------------
+  // NATIVE AD
+  // ---------------------------------------------------------
+
+  function insertNativeAd(toc) {
+    if (!toc || document.getElementById("iti-native-ad-slot")) {
+      return;
+    }
+
+    const slot = createSlot("iti-native-ad");
+    slot.id = "iti-native-ad-slot";
+
+    const container = document.createElement("div");
     container.id = "container-" + NATIVE_KEY;
-    container.style.cssText =
-      "width:100%;max-width:600px;margin:0 auto;text-align:center;";
 
-    // IMPORTANT: Container must exist before Native script is loaded.
-    box.appendChild(container);
+    slot.appendChild(container);
 
-    var script = document.createElement("script");
+    // Native ad script
+    const script = document.createElement("script");
     script.async = true;
     script.setAttribute("data-cfasync", "false");
     script.src = "https://bauval.org/21/" + NATIVE_KEY;
 
-    box.appendChild(script);
+    slot.appendChild(script);
 
-    return box;
+    // Insert immediately after TOC
+    toc.insertAdjacentElement("afterend", slot);
+
+    console.log("ITI Ads: Native ad inserted.");
   }
 
-  /* ---------- Banner Ad through ad-frame.html ---------- */
+  // ---------------------------------------------------------
+  // BANNER AD
+  // ---------------------------------------------------------
 
-  function createBannerAd(key, width, height) {
-    var box = createAdShell(
-      "iti-banner-ad iti-banner-" + width + "x" + height,
-      width,
-      height
-    );
+  function createBannerAd(unitName) {
+    const unit = AD_UNITS[unitName];
 
-    var frame = document.createElement("iframe");
+    if (!unit) {
+      console.error("ITI Ads: Invalid ad unit:", unitName);
+      return null;
+    }
 
-    frame.title = "Advertisement";
-    frame.loading = "lazy";
-    frame.scrolling = "no";
-    frame.setAttribute("frameborder", "0");
-    frame.setAttribute("aria-label", "Advertisement");
+    const slot = createSlot("iti-banner-ad");
+    slot.dataset.adUnit = unitName;
 
-    frame.style.cssText =
-      "display:block;" +
-      "border:0;" +
-      "margin:0 auto;" +
-      "padding:0;" +
-      "width:" + width + "px;" +
-      "max-width:100%;" +
-      "height:" + height + "px;" +
-      "overflow:hidden;";
+    const iframe = document.createElement("iframe");
 
-    // Let the browser load the frame document before Adsterra executes.
-    var params = new URLSearchParams({
-      key: key,
-      w: String(width),
-      h: String(height)
+    iframe.title = "Advertisement";
+    iframe.loading = "eager";
+    iframe.scrolling = "no";
+    iframe.setAttribute("frameborder", "0");
+    iframe.setAttribute("aria-label", "Advertisement");
+
+    iframe.style.width = unit.width + "px";
+    iframe.style.maxWidth = "100%";
+    iframe.style.height = unit.height + "px";
+    iframe.style.border = "0";
+    iframe.style.display = "block";
+    iframe.style.margin = "0 auto";
+    iframe.style.overflow = "hidden";
+
+    const params = new URLSearchParams({
+      key: unit.key,
+      w: String(unit.width),
+      h: String(unit.height)
     });
 
-    frame.src = "/ad-frame.html?" + params.toString();
+    iframe.src = AD_FRAME_URL + "?" + params.toString();
 
-    box.appendChild(frame);
+    slot.appendChild(iframe);
 
-    return box;
-  }
-
-  /* ---------- Insert Ad After an Element ---------- */
-
-  function insertAfter(reference, newElement) {
-    if (!reference || !reference.parentNode) return false;
-
-    reference.parentNode.insertBefore(
-      newElement,
-      reference.nextSibling
-    );
-
-    return true;
-  }
-
-  /* ---------- Find Notes Table of Contents ---------- */
-
-  function getNotesTOC() {
-    return document.querySelector(
-      ".toc-card, #toc, #topics, #table-of-contents, " +
-      ".table-of-contents, [aria-label='Table of contents']"
-    );
-  }
-
-  /* ---------- Find Notes Content Sections ---------- */
-
-  function getNotesSections() {
-    var selectors = [
-      "main.module-content > section.content-card",
-      "main.module-content > section",
-      "main article section.content-card",
-      "main section[data-content]",
-      "main .content-card",
-      ".content-section",
-      ".module-grid > .module-card",
-      ".module-grid > article",
-      ".grid > .module-card",
-      ".grid > article.module-card",
-      ".question-card"
-    ];
-
-    var result = [];
-
-    selectors.forEach(function (selector) {
-      document.querySelectorAll(selector).forEach(function (element) {
-
-        if (result.indexOf(element) !== -1) return;
-
-        // Do not place ads inside TOC, navigation or related links.
-        if (
-          element.closest(
-            ".toc-card, #toc, #topics, .table-of-contents, " +
-            ".related-content, .next-module, .module-navigation"
-          )
-        ) return;
-
-        result.push(element);
-      });
+    iframe.addEventListener("load", function () {
+      console.log("ITI Ads: Banner frame loaded:", unitName);
     });
 
-    // Keep elements in their actual document order.
-    result.sort(function (a, b) {
-      if (a === b) return 0;
-
-      var position = a.compareDocumentPosition(b);
-
-      return position & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    iframe.addEventListener("error", function () {
+      console.error("ITI Ads: Banner frame error:", unitName);
     });
 
-    return result;
+    return slot;
   }
 
-  /* ---------- Notes Page Ad Placement ---------- */
+  // ---------------------------------------------------------
+  // INSERT BANNER AFTER CONTENT SECTION
+  // ---------------------------------------------------------
 
-  function loadNotesAds() {
-    var toc = getNotesTOC();
-    var sections = getNotesSections();
+  function insertBannerAfterSection(sections, sectionNumber, unitName) {
+    const slotId = "iti-banner-" + unitName;
 
-    if (!sections.length) {
-      console.warn("ITI Ads: No suitable Notes content sections found.");
+    if (document.getElementById(slotId)) return;
+
+    const section = sections[sectionNumber];
+
+    if (!section || !section.parentNode) {
+      console.warn(
+        "ITI Ads: Section not found for",
+        unitName
+      );
       return;
     }
 
-    // First ad: Native immediately after the TOC.
-    if (toc) {
-      insertAfter(toc, createNativeAd());
-    } else {
-      // Index pages without TOC: place Native before first content card.
-      sections[0].parentNode.insertBefore(
-        createNativeAd(),
-        sections[0]
-      );
+    const slot = createBannerAd(unitName);
+
+    if (!slot) return;
+
+    slot.id = slotId;
+
+    section.insertAdjacentElement("afterend", slot);
+
+    console.log("ITI Ads: Banner inserted:", unitName);
+  }
+
+  // ---------------------------------------------------------
+  // INITIALIZE ADS
+  // ---------------------------------------------------------
+
+  function initializeAds() {
+    addAdStyles();
+
+    const toc = findTOC();
+
+    if (!toc) {
+      console.warn("ITI Ads: Table of Contents not found.");
+      return;
     }
 
-    var isMobile = window.matchMedia("(max-width: 767px)").matches;
+    // Native Ad immediately after TOC
+    insertNativeAd(toc);
+
+    const sections = findContentSections();
+
+    // First banner: 300 x 250 on both devices
+    insertBannerAfterSection(sections, 1, "banner300");
 
     if (isMobile) {
-
-      // MOBILE: Native + 300x250 + 320x50.
-      var mobileAds = [
-        {
-          key: ADS.banner300,
-          width: 300,
-          height: 250,
-          position: 0.38
-        },
-        {
-          key: ADS.banner320,
-          width: 320,
-          height: 50,
-          position: 0.72
-        }
-      ];
-
-      mobileAds.forEach(function (ad) {
-        var index = Math.min(
-          sections.length - 1,
-          Math.max(
-            0,
-            Math.floor((sections.length - 1) * ad.position)
-          )
-        );
-
-        insertAfter(
-          sections[index],
-          createBannerAd(ad.key, ad.width, ad.height)
-        );
-      });
-
+      // Mobile: 320 x 50
+      insertBannerAfterSection(sections, 3, "banner320");
     } else {
-
-      // DESKTOP: Native + all three suitable banner formats.
-      var desktopAds = [
-        {
-          key: ADS.banner300,
-          width: 300,
-          height: 250,
-          position: 0.22
-        },
-        {
-          key: ADS.banner468,
-          width: 468,
-          height: 60,
-          position: 0.48
-        },
-        {
-          key: ADS.banner728,
-          width: 728,
-          height: 90,
-          position: 0.74
-        }
-      ];
-
-      desktopAds.forEach(function (ad) {
-        var index = Math.min(
-          sections.length - 1,
-          Math.max(
-            0,
-            Math.floor((sections.length - 1) * ad.position)
-          )
-        );
-
-        insertAfter(
-          sections[index],
-          createBannerAd(ad.key, ad.width, ad.height)
-        );
-      });
+      // Desktop: 468 x 60 and 728 x 90
+      insertBannerAfterSection(sections, 3, "banner468");
+      insertBannerAfterSection(sections, 5, "banner728");
     }
 
-    console.log(
-      "ITI Notes Ads initialized:",
-      isMobile ? "Mobile layout" : "Desktop layout"
-    );
+    console.log("ITI Ads initialized.", {
+      device: isMobile ? "Mobile" : "Desktop",
+      native: 1,
+      banners: isMobile
+        ? ["300x250", "320x50"]
+        : ["300x250", "468x60", "728x90"]
+    });
   }
 
-  /* ---------- Other Pages / Existing Placement Pattern ---------- */
-
-  function loadOtherPageAds() {
-    var contentArea =
-      document.querySelector("main") ||
-      document.querySelector("article") ||
-      document.querySelector(".content") ||
-      document.body;
-
-    var elements = contentArea.querySelectorAll("p, h2, h3, ul, table");
-
-    if (elements.length < 6) {
-      var nativeAd = createNativeAd();
-
-      if (contentArea.firstChild) {
-        contentArea.insertBefore(nativeAd, contentArea.firstChild);
-      } else {
-        contentArea.appendChild(nativeAd);
-      }
-
-      return;
-    }
-
-    if (elements.length > 1) {
-      insertAfter(elements[0], createNativeAd());
-    }
-
-    if (elements.length > 5) {
-      insertAfter(
-        elements[4],
-        createBannerAd(ADS.banner300, 300, 250)
-      );
-    }
-
-    if (elements.length > 9) {
-      insertAfter(
-        elements[8],
-        createBannerAd(ADS.banner468, 468, 60)
-      );
-    }
-
-    if (elements.length > 13 && window.innerWidth <= 768) {
-      insertAfter(
-        elements[12],
-        createBannerAd(ADS.banner320, 320, 50)
-      );
-    }
-
-    if (elements.length > 17 && window.innerWidth > 768) {
-      insertAfter(
-        elements[16],
-        createBannerAd(ADS.banner728, 728, 90)
-      );
-    }
-  }
-
-  /* ---------- Start ---------- */
-
-  function runAds() {
-    var path = window.location.pathname.toLowerCase();
-
-    if (path.indexOf("/notes/") === 0) {
-      loadNotesAds();
-    } else {
-      loadOtherPageAds();
-    }
-  }
+  // ---------------------------------------------------------
+  // WAIT FOR DOM
+  // ---------------------------------------------------------
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", runAds, {
+    document.addEventListener("DOMContentLoaded", initializeAds, {
       once: true
     });
   } else {
-    runAds();
+    initializeAds();
   }
 
 })();
-
