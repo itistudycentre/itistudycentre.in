@@ -18,6 +18,9 @@
 (function () {
   "use strict";
 
+  /* iframe (जैसे ऐड वाले frame) के अंदर कुछ मत चलाओ */
+  if (window.top !== window.self) return;
+
   /* -------------------- HEADER CONTAINER -------------------- */
 
   var container = document.getElementById("header-container");
@@ -50,11 +53,11 @@
     var script = document.createElement("script");
     script.id = "iti-branding-script";
     /* IMPORTANT: bump this version whenever branding.js changes. */
-    script.src = "/js/branding.js?v=23";
+    script.src = "/js/branding.js?v=24";
     script.dataset.itiBranding = "true";
 
     script.onload = function () {
-      console.log("ITI Study Centre branding loaded (v=23).");
+      console.log("ITI Study Centre branding loaded (v=24).");
     };
 
     script.onerror = function () {
@@ -180,7 +183,7 @@
     var adScript = document.createElement("script");
     adScript.id = "global-ads-script";
     /* IMPORTANT: bump ?v= whenever ads.js changes. */
-    adScript.src = "/js/ads.js?v=4";
+    adScript.src = "/js/ads.js?v=5";
     adScript.async = true;
     document.body.appendChild(adScript);
   }
