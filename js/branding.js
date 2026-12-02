@@ -26,10 +26,16 @@
      • Never inserts inside <ul>/<ol>/<table>/.compare-card.
      • Skips admin pages and pages marked with data-no-branding.
      • Signature check prevents MutationObserver feedback loops.
+     • Ignores ad elements (.iti-ad, iframes, ad scripts) so ads
+       never trigger a credit re-render.
+     • Does nothing inside iframes (e.g. ad frames).
 ========================================================= */
 
 (function () {
   "use strict";
+
+  /* iframe के अंदर कुछ मत चलाओ */
+  if (window.top !== window.self) return;
 
   if (window.__itiBrandingFinalV6) return;
   window.__itiBrandingFinalV6 = true;
@@ -56,7 +62,8 @@
     ".share-section, .mcq-link, .related-modules, " +
     ".iti-comments, .isc-comments, #comments, .comments, " +
     "form, .sidebar, #sidebar, .widget, .advertisement, .ads, " +
-    "td, th, thead, tbody, tr";
+    "td, th, thead, tbody, tr, " +
+    ".iti-ad, [id^='container-']";
 
   var creditTimer = null;
   var lastSignature = "";
@@ -377,10 +384,12 @@
     target = Math.min(target, maxCredits);
     target = Math.max(target, 3);
 
-    var signature = [anchors.length, target, textLen].join("|");
+    /* textLen को signature से हटाया: ऐड का text जुड़ने से
+       credits बार-बार दोबारा न बनें */
+    var signature = [anchors.length, target].join("|");
     var existing = document.querySelectorAll(".isc-article-credit").length;
 
-    if (signature === lastSignature && existing === target) return;
+    if (signature === lastSignature && existing > 0) return;
     lastSignature = signature;
 
     removeAllOldCredits();
@@ -430,6 +439,12 @@
 
         return nodes.some(function (node) {
           if (node.nodeType !== 1) return false;
+
+          /* ऐड से जुड़े nodes को अनदेखा करो */
+          if (node.tagName === "IFRAME" || node.tagName === "SCRIPT") return false;
+          if (node.classList && node.classList.contains("iti-ad")) return false;
+          if (node.closest && node.closest(".iti-ad, [id^='container-']")) return false;
+
           if (node.id === "isc-brand-bar" ||
               node.id === "isc-watermark") return false;
           if (node.classList && node.classList.contains("isc-article-credit")) return false;
