@@ -1,6 +1,7 @@
 // ads.js - ITI Study Centre (auto content detection + sequential iframe ads)
 
 (function () {
+    if (window.top !== window.self) return;      // iframe के अंदर नहीं चलेगा
     if (window.__itiAdsLoaded) return;
     window.__itiAdsLoaded = true;
 
@@ -11,6 +12,7 @@
     // 🟢 ऐड 1: Native Ad
     function createNativeAd() {
         var adDiv = document.createElement("div");
+        adDiv.className = "iti-ad";
         adDiv.style.margin = "20px auto";
         adDiv.style.textAlign = "center";
         var innerDiv = document.createElement("div");
@@ -73,7 +75,7 @@
     function create468x60Ad()  { return createIframeAd("582732cf4b48898b0b8d9f51f5acb3aa", 468, 60); }
 
     // header, footer, nav, comments वगैरह के अंदर के elements गिनती से बाहर
-    var SKIP = "header, footer, nav, aside, form, #header-container, .iti-ad, " +
+    var SKIP = "header, footer, nav, aside, form, #header-container, .iti-ad, .isc-article-credit, " +
                "[id*='comment'], [class*='comment'], [id*='footer'], [class*='footer'], " +
                "[class*='related'], [class*='credit'], li, td, th, blockquote, button";
 
@@ -82,9 +84,9 @@
         var out = [];
         for (var i = 0; i < all.length; i++) {
             var el = all[i];
-            if (el.closest(SKIP)) continue;               // इन जगहों के अंदर वाले छोड़ो
-            if (el.parentElement && el.parentElement.closest("p, ul, ol, table")) continue; // nested छोड़ो
-            if (el.offsetHeight === 0) continue;          // छिपे हुए छोड़ो
+            if (el.closest(SKIP)) continue;
+            if (el.parentElement && el.parentElement.closest("p, ul, ol, table")) continue;
+            if (el.offsetHeight === 0) continue;
             out.push(el);
         }
         return out;
@@ -109,7 +111,6 @@
             return;
         }
 
-        // (पेज में कितना नीचे, कौन-सा ऐड)
         var slots = [
             { at: 0.10, make: createNativeAd },
             { at: 0.30, make: create300x250Ad },
@@ -120,7 +121,6 @@
 
         var lastIdx = -3;
         var placed = 0;
-        // नीचे से ऊपर लगाओ ताकि index न खिसकें
         var plan = [];
         slots.forEach(function (s) {
             var idx = Math.min(n - 1, Math.max(1, Math.floor(n * s.at)));
@@ -139,8 +139,8 @@
         runQueue();
     }
 
-    // branding.js आदि के DOM बदलने के बाद चलाओ
-    function start() { setTimeout(loadAds, 800); }
+    // branding.js के credits लगने के बाद चलाओ
+    function start() { setTimeout(loadAds, 1500); }
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", start);
