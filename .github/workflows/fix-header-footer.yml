@@ -1,54 +1,184 @@
-name: 🔧 ऑटोमैटिक हेडर/फूटर फिक्स (सारी फाइलें एक साथ)
+
+name: 🔧 ऑटोमैटिक हेडर/फूटर फिक्स
 
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   fix-all-headers:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - name: 🧹 सारे HTML पेज स्कैन करो और फिक्स करो
+    steps:
+      - name: 📥 Repository Checkout
+        uses: actions/checkout@v4
+
+      - name: 🧹 HTML Pages Header/Footer Fix
         run: |
-          python -c "
-import os, re, glob
-print('🚀 स्कैनिंग शुरू...')
-fixed_count = 0
-for filepath in glob.glob('**/*.html', recursive=True):
-    if '/.git/' in filepath or 'node_modules' in filepath:
-        continue
-    with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
-        content = f.read()
-    original = content
-    # 1. पुराने हार्डकोडेड हेडर हटाएँ (सभी किस्म के)
-    content = re.sub(r'<div id="header"[^>]*>.*?</div>', '', content, flags=re.DOTALL | re.IGNORECASE)
-    content = re.sub(r'<header[^>]*>.*?</header>', '', content, flags=re.DOTALL | re.IGNORECASE)
-    content = re.sub(r'<div class="main-header"[^>]*>.*?</div>', '', content, flags=re.DOTALL | re.IGNORECASE)
-    # 2. पुराने हार्डकोडेड फूटर हटाएँ
-    content = re.sub(r'<div id="footer"[^>]*>.*?</div>', '', content, flags=re.DOTALL | re.IGNORECASE)
-    content = re.sub(r'<footer[^>]*>.*?</footer>', '', content, flags=re.DOTALL | re.IGNORECASE)
-    # 3. नए प्लेसहोल्डर डालें
-    if '<div id="header-placeholder"' not in content:
-        content = content.replace('<body>', '<body>\n    <div id=\"header-placeholder\"></div>')
-    if '<div id="footer-placeholder"' not in content:
-        content = content.replace('</body>', '    <div id=\"footer-placeholder\"></div>\n</body>')
-    # 4. main.js लिंक करें
-    if '/js/main.js' not in content:
-        content = content.replace('</body>', '    <script src=\"/js/main.js\"></script>\n</body>')
-    if content != original:
-        with open(filepath, 'w', encoding='utf-8') as f:
-            f.write(content)
-        print(f'✅ ठीक किया: {filepath}')
-        fixed_count += 1
-print(f'\n🎉 कुल {fixed_count} फाइलें ठीक हो गईं!')
-"
-      - name: 📤 GitHub पर पुश करें
+          python <<'PY'
+          import os
+          import re
+          import glob
+
+          print("🚀 HTML स्कैनिंग शुरू...")
+
+          fixed_count = 0
+          skipped_count = 0
+
+          # इन फाइलों को Automation से सुरक्षित रखा जाएगा।
+          protected_files = {
+              "ad-frame.html",
+              "header.html",
+              "footer.html"
+          }
+
+          for filepath in glob.glob("**/*.html", recursive=True):
+
+              filepath = filepath.replace("\\", "/")
+              filename = os.path.basename(filepath).lower()
+
+              # Git और dependency folders को छोड़ें।
+              if "/.git/" in filepath or "node_modules/" in filepath:
+                  continue
+
+              # Advertisement और shared layout files को न बदलें।
+              if filename in protected_files:
+                  print(f"⏭️ सुरक्षित फाइल छोड़ी गई: {filepath}")
+                  skipped_count += 1
+                  continue
+
+              try:
+                  with open(filepath, "r", encoding="utf-8") as f:
+                      content = f.read()
+
+                  original = content
+
+                  # 1. पुराने hardcoded Header हटाएँ।
+                  content = re.sub(
+                      r'<div\s+id=["\']header["\'][^>]*>.*?</div>',
+                      '',
+                      content,
+                      flags=re.DOTALL | re.IGNORECASE
+                  )
+
+                  content = re.sub(
+                      r'<header\b[^>]*>.*?</header>',
+                      '',
+                      content,
+                      flags=re.DOTALL | re.IGNORECASE
+                  )
+
+                  content = re.sub(
+                      r'<div\s+class=["\']main-header["\'][^>]*>.*?</div>',
+                      '',
+                      content,
+                      flags=re.DOTALL | re.IGNORECASE
+                  )
+
+                  # 2. पुराने hardcoded Footer हटाएँ।
+                  content = re.sub(
+                      r'<div\s+id=["\']footer["\'][^>]*>.*?</div>',
+                      '',
+                      content,
+                      flags=re.DOTALL | re.IGNORECASE
+                  )
+
+                  content = re.sub(
+                      r'<footer\b[^>]*>.*?</footer>',
+                      '',
+                      content,
+                      flags=re.DOTALL | re.IGNORECASE
+                  )
+
+                  # 3. Header Placeholder जोड़ें।
+                  if not re.search(
+                      r'<div\s+id=["\']header-placeholder["\']',
+                      content,
+                      flags=re.IGNORECASE
+                  ):
+                      content = re.sub(
+                          r'<body\b([^>]*)>',
+                          r'<body\1>\n<div id="header-placeholder"></div>',
+                          content,
+                          count=1,
+                          flags=re.IGNORECASE
+                      )
+
+                  # 4. Footer Placeholder जोड़ें।
+                  if not re.search(
+                      r'<div\s+id=["\']footer-placeholder["\']',
+                      content,
+                      flags=re.IGNORECASE
+                  ):
+                      content = re.sub(
+                          r'</body>',
+                          '<div id="footer-placeholder"></div>\n</body>',
+                          content,
+                          count=1,
+                          flags=re.IGNORECASE
+                      )
+
+                  # 5. Main JS केवल एक बार जोड़ें।
+                  if not re.search(
+                      r'<script[^>]+src=["\']/js/main\.js(?:\?[^"\']*)?["\']',
+                      content,
+                      flags=re.IGNORECASE
+                  ):
+                      content = re.sub(
+                          r'</body>',
+                          '<script src="/js/main.js"></script>\n</body>',
+                          content,
+                          count=1,
+                          flags=re.IGNORECASE
+                      )
+
+                  # 6. केवल बदली हुई फाइल सेव करें।
+                  if content != original:
+                      with open(filepath, "w", encoding="utf-8") as f:
+                          f.write(content)
+
+                      print(f"✅ ठीक किया: {filepath}")
+                      fixed_count += 1
+
+              except Exception as error:
+                  print(f"❌ फाइल में समस्या: {filepath}")
+                  print(error)
+                  raise
+
+          print("\n================================")
+          print(f"✅ बदली गई फाइलें: {fixed_count}")
+          print(f"⏭️ सुरक्षित रखी गई फाइलें: {skipped_count}")
+          print("🎉 Automation पूरा हुआ!")
+          print("================================")
+          PY
+
+      - name: 🔍 बदलाव जाँचें
+        run: |
+          echo "परिवर्तित फाइलें:"
+          git status --short
+
+          echo "ad-frame.html सुरक्षित है:"
+          if git diff --name-only | grep -q '^ad-frame.html$'; then
+            echo "ERROR: ad-frame.html में अनचाहा बदलाव हुआ!"
+            exit 1
+          else
+            echo "OK"
+          fi
+
+      - name: 📤 GitHub पर सुरक्षित Push
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "bot@github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add -A
-          git diff --staged --quiet || git commit -m "🤖 Action: सारे पेजों में यूनिफॉर्म हेडर/फूटर डाल दिया"
-          git push
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Automated header and footer update"
+            git push
+          else
+            echo "कोई बदलाव आवश्यक नहीं है।"
+          fi
