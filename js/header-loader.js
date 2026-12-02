@@ -174,43 +174,13 @@
     document.body.appendChild(script);
   }
 
-  /* -------------------- GLOBAL ADS AUTO LOADER -------------------- */
-
-  function loadAdsScript() {
-    if (document.getElementById("global-ads-script")) return;
-    if (document.querySelector('script[src*="/js/ads.js"]')) return;
-
-    var adScript = document.createElement("script");
-    adScript.id = "global-ads-script";
-    /* IMPORTANT: bump ?v= whenever ads.js changes. */
-    adScript.src = "/js/ads.js?v=5";
-    adScript.async = true;
-    document.body.appendChild(adScript);
-  }
-
-  /* -------------------- INITIALIZATION -------------------- */
-
-  function initHeaderLoader() {
-    loadBranding();
-    loadHeader();
-    loadCommentsSystem();
-    loadAdsScript();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      initHeaderLoader,
-      { once: true }
-    );
-  } else {
-    initHeaderLoader();
-  }
-
-  /* -------------------- SCROLL RESTORATION -------------------- */
-
-  if ("scrollRestoration" in history) {
-    history.scrollRestoration = "auto";
-  }
-
+ // --- Global Ads Auto Loader (Must be at the bottom of header-loader.js) ---
+(function() {
+    if (!document.getElementById('global-ads-script')) {
+        var adScript = document.createElement('script');
+        adScript.id = 'global-ads-script';
+        adScript.src = '/js/ads.js'; 
+        adScript.async = true;
+        document.body.appendChild(adScript);
+    }
 })();
