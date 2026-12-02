@@ -180,7 +180,7 @@
     var adScript = document.createElement("script");
     adScript.id = "global-ads-script";
     /* bump ?v= whenever ads.js changes */
-    adScript.src = "/js/ads.js?v=2";
+    adScript.src = "/js/ads.js?v=3";
     adScript.async = true;
     document.body.appendChild(adScript);
   }
