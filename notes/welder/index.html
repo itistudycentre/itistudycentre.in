@@ -22,6 +22,7 @@ h2{font-size:1.12rem;color:#003366;margin:12px 0 7px}h2 small{display:block;font
 .note{margin:20px auto 30px}footer{text-align:center;padding:22px;background:#e9eef5;color:#445}
 @media(max-width:600px){.hero h1{font-size:1.8rem}.wrap{padding:0 14px}.grid{grid-template-columns:1fr}}
 </style></head><body>
+<div id="header-placeholder"></div>
 <div id="header-container"></div>
 <script defer="" src="/js/header-loader.js"></script>
 
@@ -81,8 +82,10 @@ h2{font-size:1.12rem;color:#003366;margin:12px 0 7px}h2 small{display:block;font
 <section class="note"><h2>📌 पाठ्यक्रम संदर्भ</h2>
 <p>यह मॉड्यूल विभाजन NIMI की Welder Trade Theory पुस्तक (NSQF Level 3, Revised July 2022) की विषय-सूची के सात मॉड्यूलों पर आधारित है। अभ्यास संख्या और विषय पुस्तक की विषय-सूची के अनुसार रखे गए हैं।</p>
 <p><strong>नोट:</strong> प्रत्येक मॉड्यूल के विस्तृत नोट्स संबंधित अलग HTML पेज में तैयार किए जाएंगे।</p></section>
-</main><footer>© <span id="yr"></span> ITI Study Centre. All Rights Reserved.</footer>
+</main>
 <script>
 function filterModules(){const q=document.getElementById('q').value.toLowerCase().trim();document.querySelectorAll('.module-card').forEach(c=>c.style.display=c.dataset.search.includes(q)?'':'none')}
 document.getElementById('q').addEventListener('input',filterModules);document.getElementById('yr').textContent=new Date().getFullYear();
-</script></body></html>
+</script><div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+</body></html>

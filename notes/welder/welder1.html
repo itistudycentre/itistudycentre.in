@@ -27,6 +27,7 @@ footer{background:#1a2634;color:#b0b8c5;padding:24px 20px;text-align:center;marg
 @media(max-width:768px){.container{padding:0 13px}.page-title h1{font-size:1.55rem}.toc-grid{grid-template-columns:1fr}.content-card{padding:18px}.module-navigation,.next-module{flex-direction:column}.module-navigation a,.next-module a{width:100%;text-align:center}.search-section{flex-direction:column}.search-section button{width:100%}}
 @media print{#readingProgress,#scrollTop,.module-navigation,.search-section{display:none!important}body{background:white}.content-card,.toc-card{box-shadow:none;break-inside:avoid}}
 </style></head><body>
+<div id="header-placeholder"></div>
 <div id="header-container"></div>
 <script defer="" src="/js/header-loader.js"></script>
 
@@ -270,11 +271,13 @@ footer{background:#1a2634;color:#b0b8c5;padding:24px 20px;text-align:center;marg
 <section class="disclaimer"><h2>📖 पाठ्यक्रम संदर्भ एवं अध्ययन नोट</h2><p>विषयों का क्रम NIMI Welder Trade Theory, NSQF Level 3, Revised July 2022 की विषय-सूची के Module 1 (अभ्यास 1.1.01 से 1.1.18) के अनुसार रखा गया है। यह अध्ययन-सहायक सामग्री है। कार्यशाला में वास्तविक कार्य हमेशा संस्थान के अनुदेशक, स्वीकृत प्रक्रिया और सुरक्षा निर्देशों के अनुसार करें।</p></section>
 <div class="next-module"><a href="/notes/welder/index.html">← Welder Index</a><a href="/notes/welder/welder2.html">Module 2: Welding Techniques →</a></div>
 </main></div>
-<footer>ITI STUDY CENTRE · Welder Trade Theory</footer>
+
 <button aria-label="Scroll to top" id="scrollTop">↑</button>
 <script>
 function filterSections(){const q=document.getElementById('sectionSearch').value.toLowerCase().trim();document.querySelectorAll('.content-card').forEach(s=>{s.style.display=s.innerText.toLowerCase().includes(q)?'':'none'})}
 document.getElementById('sectionSearch').addEventListener('keydown',e=>{if(e.key==='Enter')filterSections()});
 const bar=document.getElementById('readingProgress');window.addEventListener('scroll',()=>{const d=document.documentElement;bar.style.width=((d.scrollTop/(d.scrollHeight-d.clientHeight))*100)+'%';document.getElementById('scrollTop').style.display=d.scrollTop>350?'block':'none'});
 document.getElementById('scrollTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-</script></body></html>
+</script><div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+</body></html>
