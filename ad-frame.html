@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advertisement</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  </style>
+</head>
+<body>
+<script>
+(function () {
+  "use strict";
+  var params = new URLSearchParams(window.location.search);
+  var key = params.get("key") || "";
+  var width = parseInt(params.get("w"), 10);
+  var height = parseInt(params.get("h"), 10);
+
+  // Only allow the four publisher-issued banner zone IDs already in the site.
+  var allowed = {
+    "bcfe26bbe729db453c876e14b6385055": true,
+    "b0770bb4e968a8854041c665c015cbde": true,
+    "26854335c81b4dee2eacae4d2dbe8d74": true,
+    "582732cf4b48898b0b8d9f51f5acb3aa": true
+  };
+
+  if (!allowed[key] || !width || !height) return;
+
+  window.atOptions = {
+    key: key,
+    format: "iframe",
+    height: height,
+    width: width,
+    params: {}
+  };
+
+  // Keep the provider's documented parser-time loader pattern in this isolated frame.
+  document.write(
+    '<scr' + 'ipt data-cfasync="false" type="text/javascript" src="https://bauval.org/22/' +
+    key + '"></scr' + 'ipt>'
+  );})();
+</script>
+</body>
+</html>
