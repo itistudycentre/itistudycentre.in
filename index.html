@@ -310,7 +310,6 @@
   </style>
 </head>
 <body>
-<div id="header-placeholder"></div>
 <div id="header-container"></div>
 <script defer="" src="/js/header-loader.js"></script>
 
@@ -485,7 +484,15 @@
 <!-- =========================================
     FOOTER (अब पूरा दिखेगा)
 ========================================= -->
-
+<footer style="background:#222; color:#ccc; padding:20px 15px; text-align:center; margin-top:40px; border-top:4px solid #003366;">
+<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px 20px; margin-bottom:10px;">
+<a href="/disclaimer.html" style="color:#aaa; text-decoration:none;">Disclaimer</a>
+<a href="/privacy-policy.html" style="color:#aaa; text-decoration:none;">Privacy Policy</a>
+<a href="/terms.html" style="color:#aaa; text-decoration:none;">Terms</a>
+<a href="/contact.html" style="color:#aaa; text-decoration:none;">Contact</a>
+</div>
+<p style="margin:10px 0 0 0; color:#888;">© 2026 ITI Study Centre. All Rights Reserved.</p>
+</footer>
 <button id="scrollTop" title="Go to Top">⬆</button>
 <script src="js/main.js"></script>
 <script>
@@ -497,11 +504,11 @@
   });
 </script>
 <!-- =========================================
-    नया JavaScript – DGT Updates Loader (सिर्फ 5 न्यूज़, बिना फालतू मेटाडाटा)
+    DGT Updates Loader (अधिकतम 8 नवीनतम खबरें, बिना फालतू मेटाडाटा)
 ========================================= -->
 <script>
 /* =====================================
-   LATEST OFFICIAL UPDATES (सिर्फ 5 न्यूज़)
+   LATEST OFFICIAL UPDATES (अधिकतम 8 नवीनतम खबरें)
 ===================================== */
 async function loadUpdates() {
 
@@ -554,18 +561,25 @@ async function loadUpdates() {
         // 1. फालतू मेटाडेटा (आकार, भाषा, फॉर्मैट) वाली एंट्री हटाएँ
         // 2. सिर्फ सबसे नई 5 एंट्री दिखाएँ
         // ----------------------------------------------
+        const parseUpdateDate = function(value) {
+            const m = String(value || "").match(/^(\d{2})-(\d{2})-(\d{4})$/);
+            return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime() : 0;
+        };
+
         const filteredUpdates = updates.filter(function(item) {
-            const title = item.title || "";
-            // अगर टाइटल में "आकार:", "किलोबाइट", "मेगा बाइट", "भाषा:", "फ़ॉर्मैट:" है तो उसे निकाल दें
-            return !title.includes("आकार:") && 
-                   !title.includes("किलोबाइट") && 
-                   !title.includes("मेगा बाइट") && 
-                   !title.includes("भाषा:") && 
-                   !title.includes("फ़ॉर्मैट:");
+            const title = String(item.title || "").trim();
+            const date = parseUpdateDate(item.date);
+            const lower = title.toLowerCase();
+            const metadataOnly = /^(आकार:|भाषा:|फ़ॉर्मैट:|प्रशिक्षण महानिदेशालय द्वारा प्रशासित साइट)/i.test(title) ||
+                /किलोबाइट|मेगा बाइट|अपलोड करने की तिथि|फ़ॉर्मैट:|भाषा:/.test(title);
+            return title.length > 15 && !!date && !metadataOnly && !!item.link &&
+                /^https?:\/\//i.test(item.link) && lower !== "official update";
         });
 
-        // सिर्फ पहले 5 (जो सबसे नई तारीख वाली हैं, क्योंकि JSON सॉर्टेड है)
-        const latestUpdates = filteredUpdates.slice(0, 5);
+        // तारीख के अनुसार नई से पुरानी खबरें; केवल अंतिम 8 नवीनतम खबरें
+        const latestUpdates = filteredUpdates
+            .sort(function(a, b) { return parseUpdateDate(b.date) - parseUpdateDate(a.date); })
+            .slice(0, 8);
 
         // अगर 5 भी न मिले तो जितनी मिलें उतनी दिखाएँ
         if (latestUpdates.length === 0) {
@@ -686,7 +700,5 @@ document.addEventListener("DOMContentLoaded", function() {
 }
 </script>
 <script defer="" src="/js/branding.js?v=1"></script>
-<div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
 </body>
 </html>
