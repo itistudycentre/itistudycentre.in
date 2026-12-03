@@ -52,19 +52,19 @@
   const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
   // ---------------------------------------------------------
-  // ONLY NOTES PAGES - HOMEPAGE UNCHANGED
+  // PAGE TYPE DETECTION
+  //   - Skip: ad-frame, 404, admin pages
+  //   - Notes/content pages (3+ content sections): Native + banners
+  //   - All other (main) pages: exactly ONE ad
   // ---------------------------------------------------------
 
   const currentPath = window.location.pathname.toLowerCase();
 
-  const isNotesPage =
-    currentPath.startsWith("/notes/") ||
-    document.querySelector(
-      ".toc-card, #toc, #topics, #table-of-contents, .table-of-contents"
-    );
-
-  if (!isNotesPage) {
-    console.log("ITI Ads: Not a notes page. Ads skipped.");
+  if (
+    currentPath.indexOf("ad-frame") !== -1 ||
+    currentPath.indexOf("404") !== -1 ||
+    currentPath.indexOf("admin") !== -1
+  ) {
     return;
   }
 
@@ -119,66 +119,50 @@
   }
 
   // ---------------------------------------------------------
-  // FIND TABLE OF CONTENTS
+  // HELPERS (TOC की ज़रूरत नहीं - सीधे content sections से काम)
   // ---------------------------------------------------------
 
-  function findTOC() {
-    const selectors = [
-      ".toc-card",
-      "#toc",
-      "#topics",
-      "#table-of-contents",
-      ".table-of-contents"
-    ];
+  const SECTION_SELECTOR =
+    ".content-section, .topic-section, .theory-section, .module-content section";
 
-    for (const selector of selectors) {
-      const element = document.querySelector(selector);
-      if (element) return element;
-    }
-
-    return null;
+  function getContentSections() {
+    return [...document.querySelectorAll(SECTION_SELECTOR)].filter(
+      el => !el.closest(".iti-ad-slot")
+    );
   }
 
-  // ---------------------------------------------------------
-  // FIND CONTENT SECTIONS
-  // ---------------------------------------------------------
+  // Section के पूरे-चौड़ाई वाले wrapper (.container) को लौटाता है
+  function anchorFor(section) {
+    const parent = section.parentElement;
+    if (
+      parent &&
+      parent.classList.contains("container") &&
+      parent.children.length === 1
+    ) {
+      return parent;
+    }
+    return section;
+  }
 
-  function findContentSections() {
-    const selectors = [
-      "main .content-section",
-      "main .topic-section",
-      "main .theory-section",
-      "article .content-section",
-      "article section",
-      "main section",
-      ".module-content section"
-    ];
+  function findMainPageAnchor() {
+    const candidates = [
+      ...document.querySelectorAll("body > section.container, main section.container, .container > .card")
+    ].filter(
+      el =>
+        !el.classList.contains("search-section") &&
+        !el.classList.contains("page-title") &&
+        !el.closest(".iti-ad-slot")
+    );
 
-    let sections = [];
-
-    for (const selector of selectors) {
-      sections = [...document.querySelectorAll(selector)].filter(
-        element =>
-          !element.closest(".iti-ad-slot") &&
-          element.offsetHeight > 0
-      );
-
-      if (sections.length >= 2) break;
+    if (candidates.length) {
+      // पहले content block के बाद
+      const first = candidates[0];
+      return first.classList.contains("card") && first.parentElement
+        ? first.parentElement
+        : first;
     }
 
-    // Fallback: use H2 sections if section containers are unavailable
-    if (sections.length < 2) {
-      sections = [...document.querySelectorAll("h2")].map(
-        heading => heading.parentElement
-      ).filter(
-        (element, index, array) =>
-          element &&
-          array.indexOf(element) === index &&
-          !element.closest(".iti-ad-slot")
-      );
-    }
-
-    return sections;
+    return document.getElementById("footer-placeholder");
   }
 
   // ---------------------------------------------------------
@@ -196,30 +180,23 @@
   // NATIVE AD
   // ---------------------------------------------------------
 
-  function insertNativeAd(toc) {
-    if (!toc || document.getElementById("iti-native-ad-slot")) {
-      return;
-    }
+  function insertNativeAdBefore(anchor) {
+    if (!anchor || document.getElementById("iti-native-ad-slot")) return;
 
     const slot = createSlot("iti-native-ad");
     slot.id = "iti-native-ad-slot";
 
     const container = document.createElement("div");
     container.id = "container-" + NATIVE_KEY;
-
     slot.appendChild(container);
 
-    // Native ad script
     const script = document.createElement("script");
     script.async = true;
     script.setAttribute("data-cfasync", "false");
     script.src = "https://bauval.org/21/" + NATIVE_KEY;
-
     slot.appendChild(script);
 
-    // Insert immediately after TOC
-    toc.insertAdjacentElement("afterend", slot);
-
+    anchor.insertAdjacentElement("beforebegin", slot);
     console.log("ITI Ads: Native ad inserted.");
   }
 
@@ -276,73 +253,61 @@
   }
 
   // ---------------------------------------------------------
-  // INSERT BANNER AFTER CONTENT SECTION
+  // INSERT BANNER AFTER A SECTION
   // ---------------------------------------------------------
 
-  function insertBannerAfterSection(sections, sectionNumber, unitName) {
+  function insertBannerAfter(anchor, unitName) {
     const slotId = "iti-banner-" + unitName;
-
-    if (document.getElementById(slotId)) return;
-
-    const section = sections[sectionNumber];
-
-    if (!section || !section.parentNode) {
-      console.warn(
-        "ITI Ads: Section not found for",
-        unitName
-      );
-      return;
-    }
+    if (!anchor || document.getElementById(slotId)) return;
 
     const slot = createBannerAd(unitName);
-
     if (!slot) return;
 
     slot.id = slotId;
-
-    section.insertAdjacentElement("afterend", slot);
-
+    anchor.insertAdjacentElement("afterend", slot);
     console.log("ITI Ads: Banner inserted:", unitName);
   }
 
   // ---------------------------------------------------------
-  // INITIALIZE ADS
+  // INITIALIZE
   // ---------------------------------------------------------
 
   function initializeAds() {
     addAdStyles();
 
-    const toc = findTOC();
+    const sections = getContentSections();
 
-    if (!toc) {
-      console.warn("ITI Ads: Table of Contents not found.");
+    // ---------- NOTES / CONTENT PAGE: कई ऐड ----------
+    if (sections.length >= 3) {
+      const last = sections.length - 1;
+      const pick = n => anchorFor(sections[Math.min(n, last)]);
+
+      // Native: पहले section से पहले (ऊपर)
+      insertNativeAdBefore(anchorFor(sections[0]));
+
+      // 300x250: दूसरे section के बाद
+      insertBannerAfter(pick(1), "banner300");
+
+      if (isMobile) {
+        if (sections.length >= 5) insertBannerAfter(pick(3), "banner320");
+      } else {
+        if (sections.length >= 5) insertBannerAfter(pick(3), "banner468");
+        if (sections.length >= 7) insertBannerAfter(pick(5), "banner728");
+      }
+
+      console.log("ITI Ads initialized: notes page,", sections.length, "sections");
       return;
     }
 
-    // Native Ad immediately after TOC
-    insertNativeAd(toc);
-
-    const sections = findContentSections();
-
-    // First banner: 300 x 250 on both devices
-    insertBannerAfterSection(sections, 1, "banner300");
-
-    if (isMobile) {
-      // Mobile: 320 x 50
-      insertBannerAfterSection(sections, 3, "banner320");
-    } else {
-      // Desktop: 468 x 60 and 728 x 90
-      insertBannerAfterSection(sections, 3, "banner468");
-      insertBannerAfterSection(sections, 5, "banner728");
+    // ---------- MAIN PAGE: सिर्फ़ 1 ऐड ----------
+    const anchor = findMainPageAnchor();
+    if (!anchor) {
+      console.warn("ITI Ads: No place found for ad.");
+      return;
     }
 
-    console.log("ITI Ads initialized.", {
-      device: isMobile ? "Mobile" : "Desktop",
-      native: 1,
-      banners: isMobile
-        ? ["300x250", "320x50"]
-        : ["300x250", "468x60", "728x90"]
-    });
+    insertBannerAfter(anchor, isMobile ? "banner300" : "banner728");
+    console.log("ITI Ads initialized: main page, 1 ad");
   }
 
   // ---------------------------------------------------------
@@ -350,9 +315,7 @@
   // ---------------------------------------------------------
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializeAds, {
-      once: true
-    });
+    document.addEventListener("DOMContentLoaded", initializeAds, { once: true });
   } else {
     initializeAds();
   }

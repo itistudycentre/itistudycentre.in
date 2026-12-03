@@ -18,7 +18,7 @@
     var adScript = document.createElement("script");
 
     adScript.id = "global-ads-script";
-    adScript.src = "/js/ads.js?v=20261202d";
+    adScript.src = "/js/ads.js?v=20261203a";
     adScript.async = true;
 
     adScript.onload = function () {

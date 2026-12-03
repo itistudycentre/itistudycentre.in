@@ -52,8 +52,17 @@ async function loadUpdates() {
 
         let html = "";
 
+        // अधिकतम 8 न्यूज़ (सबसे नई पहले)
+        const parseDate = (v) => {
+            const d = String(v || "").match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+            return d ? new Date(+d[3], +d[2] - 1, +d[1]).getTime() : 0;
+        };
+        const latest = updates
+            .slice()
+            .sort((a, b) => parseDate(b.date) - parseDate(a.date))
+            .slice(0, 8);
 
-        updates.forEach(
+        latest.forEach(
             function(item) {
 
                 const title =
@@ -124,7 +133,7 @@ async function loadUpdates() {
 
         console.log(
             "Official Updates Loaded:",
-            updates.length
+            latest.length
         );
 
 
