@@ -14,7 +14,8 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent
 
 SKIP_DIRS = {'.git', '.github', 'node_modules', 'venv', 'templates'}
-SKIP_FILES = {'header.html', 'footer.html'}
+# ad-frame.html में header कभी नहीं जुड़ना चाहिए (वह सिर्फ़ ऐड iframe है)
+SKIP_FILES = {'header.html', 'footer.html', 'ad-frame.html'}
 
 LOADER_SNIPPET = (
     '\n<div id="header-container"></div>\n'

@@ -30,7 +30,8 @@ const __dirname = path.dirname(__filename);
 const EXCLUDED_FILES = new Set([
     "contact.html",
     "admin-comments.html",
-    "404.html"
+    "404.html",
+    "ad-frame.html"
 ]);
 
 

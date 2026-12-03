@@ -1,67 +1,38 @@
-
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="noindex,nofollow" name="robots"/>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Advertisement</title>
+<!--
+  AD FRAME — सिर्फ़ ऐड दिखाने के लिए।
+  ⚠️ इस फ़ाइल में header-loader.js / header-container कभी न जोड़ें।
+  replace_header.py और बाकी workflows इस फ़ाइल को SKIP करती हैं।
+-->
 <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: transparent;
-    }
-
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-  </style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { display: flex; justify-content: center; align-items: flex-start; }
+</style>
 </head>
 <body>
-<div id="header-container"></div>
-<script defer="" src="/js/header-loader.js"></script>
-
 <script>
 (function () {
   "use strict";
-
   var params = new URLSearchParams(window.location.search);
-  var key = params.get("key") || "";
-  var width = parseInt(params.get("w"), 10);
+  var key    = params.get("key") || "";
+  var width  = parseInt(params.get("w"), 10);
   var height = parseInt(params.get("h"), 10);
 
-  var allowedAds = {
-    "bcfe26bbe729db453c876e14b6385055": {
-      width: 300, height: 250
-    },
-    "b0770bb4e968a8854041c665c015cbde": {
-      width: 320, height: 50
-    },
-    "26854335c81b4dee2eacae4d2dbe8d74": {
-      width: 728, height: 90
-    },
-    "582732cf4b48898b0b8d9f51f5acb3aa": {
-      width: 468, height: 60
-    }
+  // सिर्फ़ वही 4 banner keys जो आपकी Adsterra में बनी हैं
+  var allowed = {
+    "bcfe26bbe729db453c876e14b6385055": true,   // 300x250
+    "b0770bb4e968a8854041c665c015cbde": true,   // 320x50
+    "26854335c81b4dee2eacae4d2dbe8d74": true,   // 728x90
+    "582732cf4b48898b0b8d9f51f5acb3aa": true    // 468x60
   };
 
-  var ad = allowedAds[key];
-
-  if (!ad || width !== ad.width || height !== ad.height) {
-    console.error("Invalid Adsterra configuration.");
-    return;
-  }
+  if (!allowed[key] || !width || !height) return;
 
   window.atOptions = {
     key: key,
@@ -71,20 +42,10 @@
     params: {}
   };
 
-  var script = document.createElement("script");
-  script.type = "text/javascript";
-  script.setAttribute("data-cfasync", "false");
-  script.src = "https://bauval.org/22/" + key;
-
-  script.onload = function () {
-    console.log("Adsterra loaded:", key);
-  };
-
-  script.onerror = function () {
-    console.error("Adsterra failed:", key);
-  };
-
-  document.body.appendChild(script);
+  document.write(
+    '<scr' + 'ipt data-cfasync="false" type="text/javascript" src="https://bauval.org/22/' +
+    key + '"></scr' + 'ipt>'
+  );
 })();
 </script>
 </body>
