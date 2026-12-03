@@ -1,4 +1,3 @@
-
 /* =========================================================
    ITI STUDY CENTRE — HEADER & ADS LOADER
    File: /js/header-loader.js
@@ -18,7 +17,8 @@
     var adScript = document.createElement("script");
 
     adScript.id = "global-ads-script";
-    adScript.src = "/js/ads.js?v=20261202d";
+    // Cache clear karne ke liye version update kiya gaya hai (v=...c)
+    adScript.src = "/js/ads.js?v=20261203c";
     adScript.async = true;
 
     adScript.onload = function () {
