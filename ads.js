@@ -311,6 +311,58 @@
   }
 
   // ---------------------------------------------------------
+  // DEBUG MODE: पेज के URL के अंत में ?adsdebug=1 जोड़ें
+  // (Console खोले बिना ऐड की स्थिति स्क्रीन पर दिखती है)
+  // ---------------------------------------------------------
+
+  function runDebugPanel() {
+    if (window.location.search.indexOf("adsdebug=1") === -1) return;
+
+    const box = document.createElement("div");
+    box.style.cssText =
+      "position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;" +
+      "background:#111;color:#0f0;font:12px/1.5 monospace;padding:10px;" +
+      "border-radius:8px;max-height:45vh;overflow:auto;white-space:pre-wrap;";
+    document.body.appendChild(box);
+
+    const lines = [];
+    const show = () => (box.textContent = lines.join("\n"));
+
+    lines.push("ADS DEBUG | " + (isMobile ? "mobile" : "desktop"));
+    lines.push("content sections: " + getContentSections().length);
+    lines.push("ad slots on page: " + document.querySelectorAll(".iti-ad-slot").length);
+
+    document.querySelectorAll(".iti-ad-slot").forEach(slot => {
+      const r = slot.getBoundingClientRect();
+      lines.push(" - " + (slot.dataset.adUnit || "native") + " height=" + Math.round(r.height));
+    });
+
+    // क्या Adsterra का सर्वर इस ब्राउज़र से पहुँच में है?
+    const probe = document.createElement("script");
+    probe.src = "https://bauval.org/22/" + AD_UNITS.banner300.key;
+    probe.onload = () => { lines.push("bauval.org script: REACHABLE (ऐड सर्वर से जुड़ाव ठीक)"); show(); };
+    probe.onerror = () => { lines.push("bauval.org script: BLOCKED/UNREACHABLE (AdBlock, DNS या नेटवर्क रोक)"); show(); };
+    document.head.appendChild(probe);
+
+    // ad-frame.html मिल रही है या नहीं
+    fetch(AD_FRAME_URL, { cache: "no-store" })
+      .then(r => { lines.push("ad-frame.html: HTTP " + r.status); show(); })
+      .catch(() => { lines.push("ad-frame.html: fetch failed"); show(); });
+
+    show();
+    setTimeout(() => {
+      document.querySelectorAll(".iti-ad-slot iframe").forEach(f => {
+        try {
+          const inner = f.contentDocument;
+          const kids = inner ? inner.querySelectorAll("iframe, img, a, ins, div").length : -1;
+          lines.push("frame " + f.parentElement.dataset.adUnit + ": inner elements=" + kids);
+        } catch (e) { lines.push("frame: cannot inspect"); }
+      });
+      show();
+    }, 4000);
+  }
+
+  // ---------------------------------------------------------
   // WAIT FOR DOM
   // ---------------------------------------------------------
 
@@ -319,5 +371,7 @@
   } else {
     initializeAds();
   }
+
+  window.addEventListener("load", runDebugPanel);
 
 })();
