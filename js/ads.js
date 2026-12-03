@@ -1,5 +1,5 @@
 /* =========================================================
-   ITI STUDY CENTRE - ADSTERRA ADS SYSTEM (Error Free Version)
+   ITI STUDY CENTRE - ADSTERRA ADS SYSTEM (5 Ads, No Iframe)
    File: /js/ads.js
    ========================================================= */
 
@@ -9,81 +9,143 @@
   if (window.__ITI_ADS_INITIALIZED__) return;
   window.__ITI_ADS_INITIALIZED__ = true;
 
-  const currentPath = window.location.pathname.toLowerCase();
-  if (currentPath.indexOf("ad-frame") !== -1 || currentPath.indexOf("404") !== -1 || currentPath.indexOf("admin") !== -1) return;
+  // ---------------------------------------------------------
+  // ADSTERRA KEYS (आपके 5 अलग-अलग कोड)
+  // ---------------------------------------------------------
+  const NATIVE_KEY = "e8f0c51200fde95d17b1dd0e15b49280";
+  
+  // बैनर कोड्स
+  const BANNER_300 = "bcfe26bbe729db453c876e14b6385055";
+  const BANNER_320 = "b0770bb4e968a8854041c665c015cbde";
+  const BANNER_728 = "26854335c81b4dee2eacae4d2dbe8d74";
+  const BANNER_468 = "582732cf4b48898b0b8d9f51f5acb3aa";
 
-  // CSS जोड़ें (ताकि ऐड्स बीच में सही दिखें)
+  const isMobile = window.matchMedia("(max-width: 767px)").matches;
+  const currentPath = window.location.pathname.toLowerCase();
+
+  if (currentPath.indexOf("404") !== -1 || currentPath.indexOf("admin") !== -1) return;
+
+  // ---------------------------------------------------------
+  // CSS
+  // ---------------------------------------------------------
   function addAdStyles() {
     if (document.getElementById("iti-ads-styles")) return;
     const style = document.createElement("style");
     style.id = "iti-ads-styles";
     style.textContent = `
-      .iti-ad-slot { display: block; width: 100%; margin: 25px auto; text-align: center; clear: both; }
+      .iti-ad-slot { display: block; width: 100%; margin: 30px auto; text-align: center; clear: both; overflow: hidden; }
       .iti-ad-slot iframe { display: block; margin: 0 auto; border: 0; max-width: 100%; }
     `;
     document.head.appendChild(style);
   }
 
-  // नोट्स पेज पर ऐड लगाने का लॉजिक
-  function loadAds() {
+  // ---------------------------------------------------------
+  // HELPER: ऐड का कोड बनाना (सीधे स्क्रिप्ट इंजेक्ट)
+  // ---------------------------------------------------------
+  function createAdElement(key, width, height, format) {
+    const container = document.createElement("div");
+    container.className = "iti-ad-slot";
+    
+    // कॉन्फ़िगरेशन स्क्रिप्ट
+    const configScript = document.createElement("script");
+    configScript.type = "text/javascript";
+    configScript.innerHTML = `
+      atOptions = {
+        'key' : '${key}',
+        'format' : '${format || 'iframe'}',
+        'height' : ${height},
+        'width' : ${width},
+        'params' : {}
+      };
+    `;
+    
+    // लोडर स्क्रिप्ट
+    const loaderScript = document.createElement("script");
+    loaderScript.type = "text/javascript";
+    loaderScript.setAttribute("data-cfasync", "false");
+    loaderScript.src = `https://bauval.org/22/${key}`;
+    
+    container.appendChild(configScript);
+    container.appendChild(loaderScript);
+    
+    return container;
+  }
+
+  function createNativeElement() {
+    const container = document.createElement("div");
+    container.className = "iti-ad-slot";
+    
+    const innerDiv = document.createElement("div");
+    innerDiv.id = `container-${NATIVE_KEY}`;
+    
+    const script = document.createElement("script");
+    script.type = "text/javascript";
+    script.async = true;
+    script.setAttribute("data-cfasync", "false");
+    script.src = `https://bauval.org/21/${NATIVE_KEY}`;
+    
+    container.appendChild(innerDiv);
+    container.appendChild(script);
+    
+    return container;
+  }
+
+  // ---------------------------------------------------------
+  // INITIALIZE
+  // ---------------------------------------------------------
+  function initializeAds() {
     addAdStyles();
     
-    // पेज का मुख्य कंटेंट ढूंढें
     const contentArea = document.querySelector("main") || document.querySelector("article") || document.querySelector(".content") || document.body;
     if (!contentArea) return;
     
     const elements = contentArea.querySelectorAll("p, h2, h3, ul, table");
 
-    // अगर पेज छोटा है (होम/रिजल्ट पेज) -> सिर्फ 1 नेटिव ऐड नीचे
+    // ---------- होम/छोटे पेज: सिर्फ 1 ऐड (नीचे) ----------
     if (elements.length < 6) {
-        const topAd = document.createElement("div");
-        topAd.className = "iti-ad-slot";
-        topAd.style.marginTop = "30px";
-        topAd.innerHTML = `
-            <div id="container-e8f0c51200fde95d17b1dd0e15b49280"></div>
-            <script type="text/javascript">
-                atOptions = { 'key' : 'e8f0c51200fde95d17b1dd0e15b49280', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
-            </script>
-            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280"></script>
-        `;
-        contentArea.appendChild(topAd);
-        return;
+      const ad = createNativeElement();
+      contentArea.appendChild(ad);
+      return;
     }
 
-    // अगर पेज बड़ा है (नोट्स पेज) -> 2 ऐड (बिना iframe के, सीधे लोड होंगे)
+    // ---------- नोट्स पेज: 5 ऐड ----------
 
-    // ऐड 1: पेज के बीच में (तीसरे पैराग्राफ के बाद)
+    // 1. पहले पैराग्राफ के बाद -> Native
+    if (elements.length > 1) {
+      elements[0].parentNode.insertBefore(createNativeElement(), elements[0].nextSibling);
+    }
+
+    // 2. तीसरे पैराग्राफ के बाद -> 300x250
     if (elements.length > 3) {
-        const midAd = document.createElement("div");
-        midAd.className = "iti-ad-slot";
-        midAd.innerHTML = `
-            <div id="container-e8f0c51200fde95d17b1dd0e15b49280"></div>
-            <script type="text/javascript">
-                atOptions = { 'key' : 'e8f0c51200fde95d17b1dd0e15b49280', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
-            </script>
-            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280"></script>
-        `;
-        elements[2].parentNode.insertBefore(midAd, elements[2].nextSibling);
+      elements[2].parentNode.insertBefore(createAdElement(BANNER_300, 300, 250), elements[2].nextSibling);
     }
 
-    // ऐड 2: पेज के नीचे (7वें पैराग्राफ के बाद)
-    if (elements.length > 7) {
-        const botAd = document.createElement("div");
-        botAd.className = "iti-ad-slot";
-        botAd.innerHTML = `
-            <script type="text/javascript">
-                atOptions = { 'key' : '582732cf4b48898b0b8d9f51f5acb3aa', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
-            </script>
-            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/582732cf4b48898b0b8d9f51f5acb3aa"></script>
-        `;
-        elements[6].parentNode.insertBefore(botAd, elements[6].nextSibling);
+    // 3. पाँचवें पैराग्राफ के बाद -> 468x60
+    if (elements.length > 5) {
+      elements[4].parentNode.insertBefore(createAdElement(BANNER_468, 468, 60), elements[4].nextSibling);
     }
+
+    // 4. सातवें पैराग्राफ के बाद -> मोबाइल पर 320x50, डेस्कटॉप पर 728x90
+    if (elements.length > 7) {
+      if (isMobile) {
+        elements[6].parentNode.insertBefore(createAdElement(BANNER_320, 320, 50), elements[6].nextSibling);
+      } else {
+        elements[6].parentNode.insertBefore(createAdElement(BANNER_728, 728, 90), elements[6].nextSibling);
+      }
+    }
+
+    // 5. नौवें पैराग्राफ के बाद -> Native (दूसरा)
+    if (elements.length > 9) {
+      elements[8].parentNode.insertBefore(createNativeElement(), elements[8].nextSibling);
+    }
+
+    console.log("ITI Ads: 5 ads initialized (notes page).");
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", loadAds, { once: true });
+    document.addEventListener("DOMContentLoaded", initializeAds, { once: true });
   } else {
-    loadAds();
+    initializeAds();
   }
 
 })();
