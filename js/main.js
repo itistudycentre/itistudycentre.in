@@ -143,14 +143,3 @@ async function loadUpdates() {
 
 }
 
-(function () {
-    var script = document.createElement("script");
-    script.src = "/js/branding.js?v=2";
-    script.onload = function () {
-        console.log("Branding loaded");
-    };
-    script.onerror = function () {
-        console.error("Branding file not found");
-    };
-    document.head.appendChild(script);
-})();
