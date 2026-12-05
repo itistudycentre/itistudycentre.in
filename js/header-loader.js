@@ -6,6 +6,7 @@
 (function () {
   "use strict";
 
+  // Do not run the website header loader inside an advertisement iframe.
   if (window.top !== window.self) return;
 
   /* ---------- Load Ads Script ---------- */
@@ -14,8 +15,8 @@
 
     var adScript = document.createElement("script");
     adScript.id = "global-ads-script";
-    // Cache clear karne ke liye version update kiya gaya hai (v=...e)
-    adScript.src = "/js/ads.js?v=20261203e";
+    // Cache clear karne ke liye version update kiya gaya hai (v=...z)
+    adScript.src = "/js/ads.js?v=20261203z";
     adScript.async = true;
 
     adScript.onload = function () {
