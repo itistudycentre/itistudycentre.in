@@ -1,11 +1,6 @@
 /* =========================================================
-   ITI STUDY CENTRE - ADS SYSTEM (Popunder हटाया गया)
+   ITI STUDY CENTRE - SMART ADS SYSTEM (No Popunder, Clean UX)
    File: /js/ads.js
-   ---------------------------------------------------------
-   समस्या: innerHTML से डाली गई <script> कभी नहीं चलती, और Adsterra का बैनर कोड
-   document.write इस्तेमाल करता है जो पेज लोड के बाद JS से डाली script में नहीं चलता।
-   हल: हर बैनर अपने अलग iframe (srcdoc) में चलता है। वहाँ कोड वैसे ही चलता है जैसा
-   Adsterra ने दिया है, और हर बैनर की atOptions अलग रहती है (आपस में नहीं टकरातीं)।
    ========================================================= */
 
 (function () {
@@ -18,105 +13,79 @@
   if (currentPath.indexOf("404") !== -1 || currentPath.indexOf("admin") !== -1) return;
 
   // ==========================================
-  // 1. Social Bar (स्क्रीन के नीचे)
+  // 1. Social Bar (सिर्फ स्क्रीन के नीचे, इसे बंद किया जा सकता है)
   // ==========================================
   function loadSocialBar() {
     if (!document.getElementById('adsterra-social-bar')) {
-      var socialScript = document.createElement('script');
-      socialScript.id = 'adsterra-social-bar';
-      socialScript.type = 'text/javascript';
-      socialScript.setAttribute('data-cfasync', 'false');
-      socialScript.src = "https://bauval.org/14/b6771219fd43f5d480fbd51dda216f13";
-      document.body.appendChild(socialScript);
-      console.log("ITI Ads: Social Bar loaded.");
+        var socialScript = document.createElement('script');
+        socialScript.id = 'adsterra-social-bar';
+        socialScript.type = 'text/javascript';
+        socialScript.setAttribute('data-cfasync', 'false');
+        socialScript.src = "https://bauval.org/14/b6771219fd43f5d480fbd51dda216f13";
+        document.body.appendChild(socialScript);
+        console.log("ITI Ads: Social Bar loaded.");
     }
   }
 
   // ==========================================
-  // हर बैनर को उसके अपने iframe में चलाने वाला हेल्पर
+  // 2. बैनर ऐड्स (कंटेंट के बीच में)
   // ==========================================
-  function makeBannerBox(key, w, h, src, withContainer) {
-    var box = document.createElement("div");
-    box.style.cssText = "margin: 10px auto; text-align: center; width: 100%; max-width: 100%; overflow: hidden;";
+  function loadContentAds() {
+    // पेज का मुख्य कंटेंट ढूंढें
+    const contentArea = document.querySelector("main") || document.querySelector("article") || document.querySelector(".content") || document.body;
+    if (!contentArea) return;
 
-    var frame = document.createElement("iframe");
-    frame.width = w;
-    frame.height = h;
-    frame.setAttribute("frameborder", "0");
-    frame.setAttribute("scrolling", "no");
-    frame.setAttribute("title", "Advertisement");
-    frame.style.cssText = "border:0; display:block; margin:0 auto; max-width:100%;";
+    // मुख्य कंटेंट के अंदर सारे पैराग्राफ या सेक्शन ढूंढें
+    const elements = contentArea.querySelectorAll("p, h2, h3, .content-section");
 
-    var opts = JSON.stringify({ key: key, format: "iframe", height: h, width: w, params: {} });
-    frame.srcdoc =
-      '<!doctype html><html><head><meta charset="utf-8"></head>' +
-      '<body style="margin:0;background:transparent;">' +
-      (withContainer ? '<div id="container-' + key + '"></div>' : '') +
-      '<script type="text/javascript">atOptions = ' + opts + ';<\/script>' +
-      '<script type="text/javascript" data-cfasync="false" src="' + src + '"><\/script>' +
-      '</body></html>';
-
-    box.appendChild(frame);
-    return box;
-  }
-
-  // ==========================================
-  // 3. Native + 300x250 (ऊपर की तरफ)
-  // ==========================================
-  function loadTopAds() {
-    var top = document.createElement("div");
-    top.style.cssText = "margin: 20px auto; text-align: center; width: 100%; clear: both;";
-
-    top.appendChild(makeBannerBox(
-      "e8f0c51200fde95d17b1dd0e15b49280", 300, 250,
-      "https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280", true));
-
-    top.appendChild(makeBannerBox(
-      "bcfe26bbe729db453c876e14b6385055", 300, 250,
-      "https://bauval.org/22/bcfe26bbe729db453c876e14b6385055", false));
-
-    var headerContainer = document.getElementById('header-container');
-    if (headerContainer) {
-      headerContainer.insertAdjacentElement('afterend', top);
-    } else {
-      document.body.insertBefore(top, document.body.firstChild);
-    }
-  }
-
-  // ==========================================
-  // 4. बाकी बैनर (नीचे की तरफ)
-  // ==========================================
-  function loadBottomAds() {
-    var bottom = document.createElement("div");
-    bottom.style.cssText = "margin: 30px auto; text-align: center; width: 100%; clear: both;";
-
-    // 468x60
-    bottom.appendChild(makeBannerBox(
-      "582732cf4b48898b0b8d9f51f5acb3aa", 468, 60,
-      "https://bauval.org/22/582732cf4b48898b0b8d9f51f5acb3aa", false));
-
-    if (window.innerWidth <= 768) {
-      // 320x50 (Mobile)
-      bottom.appendChild(makeBannerBox(
-        "b0770bb4e968a8854041c665c015cbde", 320, 50,
-        "https://bauval.org/22/b0770bb4e968a8854041c665c015cbde", false));
-    } else {
-      // 728x90 (Desktop)
-      bottom.appendChild(makeBannerBox(
-        "26854335c81b4dee2eacae4d2dbe8d74", 728, 90,
-        "https://bauval.org/22/26854335c81b4dee2eacae4d2dbe8d74", false));
+    // --- ऐड 1: 300x250 (कंटेंट के शुरू में, 3-4 पैराग्राफ के बाद) ---
+    if (elements.length > 3) {
+        const ad1 = document.createElement("div");
+        ad1.style.cssText = "margin: 25px auto; text-align: center; width: 100%; clear: both;";
+        ad1.innerHTML = `
+            <script type="text/javascript">
+                atOptions = { 'key' : 'bcfe26bbe729db453c876e14b6385055', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+            </script>
+            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/bcfe26bbe729db453c876e14b6385055"></script>
+        `;
+        elements[3].parentNode.insertBefore(ad1, elements[3].nextSibling);
     }
 
-    document.body.appendChild(bottom);
+    // --- ऐड 2: 468x60 (कंटेंट के बीच में) ---
+    if (elements.length > 8) {
+        const ad2 = document.createElement("div");
+        ad2.style.cssText = "margin: 25px auto; text-align: center; width: 100%; clear: both;";
+        ad2.innerHTML = `
+            <script type="text/javascript">
+                atOptions = { 'key' : '582732cf4b48898b0b8d9f51f5acb3aa', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+            </script>
+            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/582732cf4b48898b0b8d9f51f5acb3aa"></script>
+        `;
+        elements[8].parentNode.insertBefore(ad2, elements[8].nextSibling);
+    }
+
+    // --- ऐड 3: 300x250 (कंटेंट के नीचे) ---
+    if (elements.length > 14) {
+        const ad3 = document.createElement("div");
+        ad3.style.cssText = "margin: 25px auto; text-align: center; width: 100%; clear: both;";
+        ad3.innerHTML = `
+            <script type="text/javascript">
+                atOptions = { 'key' : 'bcfe26bbe729db453c876e14b6385055', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+            </script>
+            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/bcfe26bbe729db453c876e14b6385055"></script>
+        `;
+        elements[14].parentNode.insertBefore(ad3, elements[14].nextSibling);
+    }
+
+    console.log("ITI Ads: Banners inserted inside content.");
   }
 
   // ==========================================
-  // 5. सब कुछ शुरू करें
+  // 3. शुरू करें
   // ==========================================
   function initAds() {
-    loadSocialBar();
-    loadTopAds();
-    loadBottomAds();
+    loadSocialBar();  
+    loadContentAds(); 
   }
 
   if (document.readyState === "loading") {
