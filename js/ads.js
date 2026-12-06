@@ -1,5 +1,5 @@
 /* =========================================================
-   ITI STUDY CENTRE - ADSTERRA POPUNDER (1 per 24 hours)
+   ITI STUDY CENTRE - ADSTERRA ADS SYSTEM (All-in-One Safe Setup)
    File: /js/ads.js
    ========================================================= */
 
@@ -13,44 +13,111 @@
   if (currentPath.indexOf("404") !== -1 || currentPath.indexOf("admin") !== -1) return;
 
   // ==========================================
-  // Popunder लोड करें (24 घंटे में सिर्फ 1 बार)
+  // 1. Popunder लोड करें (24 घंटे में सिर्फ 1 बार)
   // ==========================================
   function loadPopunder() {
-    
-    // 1. ब्राउज़र से चेक करें कि यूजर ने पिछले 24 घंटे में इसे देखा है या नहीं
     const lastPopunder = localStorage.getItem('iti_popunder_time');
     const now = new Date().getTime();
     
-    // अगर पहले कभी नहीं देखा (या 24 घंटे पूरे हो गए हैं)
+    // अगर 24 घंटे हो गए हैं या पहले कभी नहीं देखा
     if (!lastPopunder || (now - lastPopunder > 24 * 60 * 60 * 1000)) {
-        
         var popScript = document.createElement('script');
         popScript.id = 'adsterra-popunder';
         popScript.type = 'text/javascript';
         popScript.async = true;
         popScript.setAttribute('data-cfasync', 'false');
-        
-        // 🚨 यहाँ आपका Popunder कोड है
         popScript.src = "https://abscloud.org/1/c0e031d23f342e93626998235625765d"; 
-        
         document.body.appendChild(popScript);
-        
-        // 2. अभी का समय सेव कर लें ताकि अगले 24 घंटे तक दोबारा न दिखे
         localStorage.setItem('iti_popunder_time', now);
-        
         console.log("ITI Ads: Popunder loaded (once per 24h).");
-    } else {
-        console.log("ITI Ads: Popunder skipped (already shown in last 24h).");
     }
   }
 
   // ==========================================
-  // शुरू करें
+  // 2. बैनर और नेटिव ऐड लोड करें
   // ==========================================
+  function loadContentAds() {
+    const contentArea = document.querySelector("main") || document.querySelector("article") || document.querySelector(".content") || document.body;
+    if (!contentArea) return;
+    
+    const elements = contentArea.querySelectorAll("p, h2, h3, ul, table");
+
+    // अगर पेज छोटा है (होम/रिजल्ट पेज) -> सिर्फ 1 नेटिव ऐड नीचे
+    if (elements.length < 6) {
+        const topAd = document.createElement("div");
+        topAd.style.cssText = "margin: 30px auto; text-align: center; clear: both;";
+        topAd.innerHTML = `
+            <div id="container-e8f0c51200fde95d17b1dd0e15b49280"></div>
+            <script type="text/javascript">
+                atOptions = { 'key' : 'e8f0c51200fde95d17b1dd0e15b49280', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+            </script>
+            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280"></script>
+        `;
+        contentArea.appendChild(topAd);
+        return;
+    }
+
+    // नोट्स पेज (बड़ा पेज) -> 3 ऐड बीच-बीच में
+
+    // ऐड 1: (2nd पैराग्राफ के बाद) -> Native
+    if (elements.length > 2) {
+        (function() {
+            const ad = document.createElement("div");
+            ad.style.cssText = "margin: 25px auto; text-align: center; clear: both;";
+            ad.innerHTML = `
+                <div id="container-e8f0c51200fde95d17b1dd0e15b49280"></div>
+                <script type="text/javascript">
+                    var atOptions = { 'key' : 'e8f0c51200fde95d17b1dd0e15b49280', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+                </script>
+                <script type="text/javascript" data-cfasync="false" src="https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280"></script>
+            `;
+            elements[1].parentNode.insertBefore(ad, elements[1].nextSibling);
+        })();
+    }
+
+    // ऐड 2: (6th पैराग्राफ के बाद) -> 468x60 Banner
+    if (elements.length > 6) {
+        (function() {
+            const ad = document.createElement("div");
+            ad.style.cssText = "margin: 25px auto; text-align: center; clear: both;";
+            ad.innerHTML = `
+                <script type="text/javascript">
+                    var atOptions = { 'key' : '582732cf4b48898b0b8d9f51f5acb3aa', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+                </script>
+                <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/582732cf4b48898b0b8d9f51f5acb3aa"></script>
+            `;
+            elements[5].parentNode.insertBefore(ad, elements[5].nextSibling);
+        })();
+    }
+
+    // ऐड 3: (10th पैराग्राफ के बाद) -> 300x250 Banner
+    if (elements.length > 10) {
+        (function() {
+            const ad = document.createElement("div");
+            ad.style.cssText = "margin: 25px auto; text-align: center; clear: both;";
+            ad.innerHTML = `
+                <script type="text/javascript">
+                    var atOptions = { 'key' : 'bcfe26bbe729db453c876e14b6385055', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+                </script>
+                <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/bcfe26bbe729db453c876e14b6385055"></script>
+            `;
+            elements[9].parentNode.insertBefore(ad, elements[9].nextSibling);
+        })();
+    }
+  }
+
+  // ==========================================
+  // 3. शुरू करें
+  // ==========================================
+  function initAds() {
+    loadPopunder();   // 24 घंटे में 1 बार
+    loadContentAds(); // बैनर और नेटिव
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", loadPopunder, { once: true });
+    document.addEventListener("DOMContentLoaded", initAds, { once: true });
   } else {
-    loadPopunder();
+    initAds();
   }
 
 })();
