@@ -1,5 +1,5 @@
 /* =========================================================
-   ITI STUDY CENTRE - ADSTERRA ADS SYSTEM (All-in-One Safe Setup)
+   ITI STUDY CENTRE - ADSTERRA ADS (Popunder + Social Bar + Banners)
    File: /js/ads.js
    ========================================================= */
 
@@ -26,6 +26,7 @@
         popScript.type = 'text/javascript';
         popScript.async = true;
         popScript.setAttribute('data-cfasync', 'false');
+        // आपका Popunder कोड
         popScript.src = "https://abscloud.org/1/c0e031d23f342e93626998235625765d"; 
         document.body.appendChild(popScript);
         localStorage.setItem('iti_popunder_time', now);
@@ -34,7 +35,23 @@
   }
 
   // ==========================================
-  // 2. बैनर और नेटिव ऐड लोड करें
+  // 2. Social Bar लोड करें (स्क्रीन के नीचे)
+  // ==========================================
+  function loadSocialBar() {
+    if (!document.getElementById('adsterra-social-bar')) {
+        var socialScript = document.createElement('script');
+        socialScript.id = 'adsterra-social-bar';
+        socialScript.type = 'text/javascript';
+        socialScript.setAttribute('data-cfasync', 'false');
+        // आपका Social Bar कोड
+        socialScript.src = "https://bauval.org/14/b6771219fd43f5d480fbd51dda216f13";
+        document.body.appendChild(socialScript);
+        console.log("ITI Ads: Social Bar loaded.");
+    }
+  }
+
+  // ==========================================
+  // 3. बैनर और नेटिव ऐड लोड करें
   // ==========================================
   function loadContentAds() {
     const contentArea = document.querySelector("main") || document.querySelector("article") || document.querySelector(".content") || document.body;
@@ -57,7 +74,7 @@
         return;
     }
 
-    // नोट्स पेज (बड़ा पेज) -> 3 ऐड बीच-बीच में
+    // अगर नोट्स पेज है (बड़ा पेज) -> 3 ऐड बीच-बीच में
 
     // ऐड 1: (2nd पैराग्राफ के बाद) -> Native
     if (elements.length > 2) {
@@ -107,11 +124,12 @@
   }
 
   // ==========================================
-  // 3. शुरू करें
+  // 4. शुरू करें
   // ==========================================
   function initAds() {
-    loadPopunder();   // 24 घंटे में 1 बार
-    loadContentAds(); // बैनर और नेटिव
+    loadPopunder();    // 24 घंटे में 1 बार
+    loadSocialBar();   // स्क्रीन के नीचे
+    loadContentAds();  // बैनर और नेटिव
   }
 
   if (document.readyState === "loading") {
