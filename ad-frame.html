@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Advertisement</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  body { display: flex; justify-content: center; align-items: flex-start; }
+</style>
+</head>
+<body>
+<script>
+(function () {
+  // URL से key / width / height पढ़ें और जाँचें (सिर्फ सुरक्षित मान स्वीकार होंगे)
+  var q = new URLSearchParams(window.location.search);
+  var key = q.get("key") || "";
+  var w = parseInt(q.get("w"), 10);
+  var h = parseInt(q.get("h"), 10);
+
+  if (!/^[a-f0-9]{32}$/.test(key) || !(w > 0 && w <= 970) || !(h > 0 && h <= 600)) {
+    return;
+  }
+
+  // Adsterra का असली banner कोड, बिना बदले: पहले atOptions, फिर invoke script
+  window.atOptions = { key: key, format: "iframe", height: h, width: w, params: {} };
+  document.write('<script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/' + key + '"><\/script>');
+})();
+</script>
+</body>
+</html>
