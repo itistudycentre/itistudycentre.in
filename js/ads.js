@@ -1,5 +1,5 @@
 /* =========================================================
-   ITI STUDY CENTRE - FINAL ADS SYSTEM (No Iframe, Direct Load)
+   ITI STUDY CENTRE - ADSTERRA ADS (Adsterra Rules Compliant)
    File: /js/ads.js
    ========================================================= */
 
@@ -15,7 +15,7 @@
   const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
   // ==========================================
-  // 1. Social Bar (स्क्रीन के कॉर्नर में)
+  // 1. Social Bar (सिर्फ एक बार, </body> से पहले)
   // ==========================================
   function loadSocialBar() {
     if (!document.getElementById('adsterra-social-bar')) {
@@ -30,97 +30,92 @@
   }
 
   // ==========================================
-  // 2. बैनर और नेटिव ऐड (सीधे पेज में)
+  // 2. बैनर और नेटिव ऐड (सिर्फ एक-एक बार)
   // ==========================================
   function loadContentAds() {
     
-    const allSections = document.querySelectorAll("section.container, .card, section");
+    const contentArea = document.querySelector("main") || document.querySelector("article") || document.querySelector(".content") || document.body;
+    if (!contentArea) return;
     
-    if (allSections.length === 0) {
-        const adFallback = document.createElement("div");
-        adFallback.style.cssText = "margin: 30px auto; text-align: center; width: 100%;";
-        adFallback.innerHTML = `
+    const elements = contentArea.querySelectorAll("p, h2, h3, ul, table");
+
+    // --- अगर पेज छोटा है (होम/रिजल्ट) -> सिर्फ 1 नेटिव ---
+    if (elements.length < 6) {
+        const topAd = document.createElement("div");
+        topAd.style.cssText = "margin: 30px auto; text-align: center; clear: both;";
+        topAd.innerHTML = `
             <div id="container-e8f0c51200fde95d17b1dd0e15b49280"></div>
             <script type="text/javascript">
                 atOptions = { 'key' : 'e8f0c51200fde95d17b1dd0e15b49280', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
             </script>
             <script type="text/javascript" data-cfasync="false" src="https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280"></script>
         `;
-        document.body.appendChild(adFallback);
+        contentArea.appendChild(topAd);
         return;
     }
 
-    // --- ऐड 1: टॉप (पहले सेक्शन के बाद) -> Native ---
-    if (allSections.length >= 1) {
-        (function() {
-            const ad1 = document.createElement("div");
-            ad1.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
-            ad1.innerHTML = `
-                <div id="container-e8f0c51200fde95d17b1dd0e15b49280"></div>
-                <script type="text/javascript">
-                    atOptions = { 'key' : 'e8f0c51200fde95d17b1dd0e15b49280', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
-                </script>
-                <script type="text/javascript" data-cfasync="false" src="https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280"></script>
-            `;
-            allSections[0].parentNode.insertBefore(ad1, allSections[0].nextSibling);
-        })();
+    // --- नोट्स पेज (बड़ा पेज) -> हर कोड सिर्फ एक बार ---
+
+    // 1. Native Banner (सिर्फ एक बार, 2nd पैराग्राफ के बाद)
+    if (elements.length > 2) {
+        const ad1 = document.createElement("div");
+        ad1.style.cssText = "margin: 25px auto; text-align: center; clear: both;";
+        ad1.innerHTML = `
+            <div id="container-e8f0c51200fde95d17b1dd0e15b49280"></div>
+            <script type="text/javascript">
+                atOptions = { 'key' : 'e8f0c51200fde95d17b1dd0e15b49280', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+            </script>
+            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280"></script>
+        `;
+        elements[1].parentNode.insertBefore(ad1, elements[1].nextSibling);
     }
 
-    // --- ऐड 2: मिडिल (तीसरे सेक्शन के बाद) -> 300x250 ---
-    if (allSections.length >= 3) {
-        (function() {
-            const ad2 = document.createElement("div");
-            ad2.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
-            ad2.innerHTML = `
-                <script type="text/javascript">
-                    atOptions = { 'key' : 'bcfe26bbe729db453c876e14b6385055', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
-                </script>
-                <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/bcfe26bbe729db453c876e14b6385055"></script>
-            `;
-            allSections[2].parentNode.insertBefore(ad2, allSections[2].nextSibling);
-        })();
+    // 2. 300x250 Banner (सिर्फ एक बार, 6th पैराग्राफ के बाद)
+    if (elements.length > 6) {
+        const ad2 = document.createElement("div");
+        ad2.style.cssText = "margin: 25px auto; text-align: center; clear: both;";
+        ad2.innerHTML = `
+            <script type="text/javascript">
+                atOptions = { 'key' : 'bcfe26bbe729db453c876e14b6385055', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+            </script>
+            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/bcfe26bbe729db453c876e14b6385055"></script>
+        `;
+        elements[5].parentNode.insertBefore(ad2, elements[5].nextSibling);
     }
 
-    // --- ऐड 3: नीचे (पांचवें सेक्शन के बाद) -> 468x60 ---
-    if (allSections.length >= 5) {
-        (function() {
-            const ad3 = document.createElement("div");
-            ad3.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
-            ad3.innerHTML = `
-                <script type="text/javascript">
-                    atOptions = { 'key' : '582732cf4b48898b0b8d9f51f5acb3aa', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
-                </script>
-                <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/582732cf4b48898b0b8d9f51f5acb3aa"></script>
-            `;
-            allSections[4].parentNode.insertBefore(ad3, allSections[4].nextSibling);
-        })();
+    // 3. 468x60 Banner (सिर्फ एक बार, 10th पैराग्राफ के बाद)
+    if (elements.length > 10) {
+        const ad3 = document.createElement("div");
+        ad3.style.cssText = "margin: 25px auto; text-align: center; clear: both;";
+        ad3.innerHTML = `
+            <script type="text/javascript">
+                atOptions = { 'key' : '582732cf4b48898b0b8d9f51f5acb3aa', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+            </script>
+            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/582732cf4b48898b0b8d9f51f5acb3aa"></script>
+        `;
+        elements[9].parentNode.insertBefore(ad3, elements[9].nextSibling);
     }
 
-    // --- ऐड 4: आखिर में (मोबाइल/डेस्कटॉप) ---
-    if (allSections.length >= 6) {
-        (function() {
-            const ad4 = document.createElement("div");
-            ad4.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
-            
-            if (isMobile) {
-                ad4.innerHTML = `
-                    <script type="text/javascript">
-                        atOptions = { 'key' : 'b0770bb4e968a8854041c665c015cbde', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
-                    </script>
-                    <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/b0770bb4e968a8854041c665c015cbde"></script>
-                `;
-            } else {
-                ad4.innerHTML = `
-                    <script type="text/javascript">
-                        atOptions = { 'key' : '26854335c81b4dee2eacae4d2dbe8d74', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-                    </script>
-                    <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/26854335c81b4dee2eacae4d2dbe8d74"></script>
-                `;
-            }
-            
-            const lastSection = allSections[allSections.length - 1];
-            lastSection.parentNode.insertBefore(ad4, lastSection);
-        })();
+    // 4. 320x50 (मोबाइल) / 728x90 (डेस्कटॉप) — सिर्फ एक बार, 14th पैराग्राफ के बाद
+    if (elements.length > 14) {
+        const ad4 = document.createElement("div");
+        ad4.style.cssText = "margin: 25px auto; text-align: center; clear: both;";
+        if (isMobile) {
+            ad4.innerHTML = `
+                <script type="text/javascript">
+                    atOptions = { 'key' : 'b0770bb4e968a8854041c665c015cbde', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+                </script>
+                <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/b0770bb4e968a8854041c665c015cbde"></script>
+            `;
+        } else {
+            ad4.innerHTML = `
+                <script type="text/javascript">
+                    atOptions = { 'key' : '26854335c81b4dee2eacae4d2dbe8d74', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                </script>
+                <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/26854335c81b4dee2eacae4d2dbe8d74"></script>
+            `;
+        }
+        elements[13].parentNode.insertBefore(ad4, elements[13].nextSibling);
     }
   }
 
