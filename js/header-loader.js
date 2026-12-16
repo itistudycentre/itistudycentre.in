@@ -6,17 +6,14 @@
 (function () {
   "use strict";
 
-  // Do not run the website header loader inside an advertisement iframe.
   if (window.top !== window.self) return;
 
-  /* ---------- Load Ads Script ---------- */
   function loadAds() {
     if (document.getElementById("global-ads-script")) return;
 
     var adScript = document.createElement("script");
     adScript.id = "global-ads-script";
-    // Cache clear karne ke liye version update kiya gaya hai (v=...c)
-    adScript.src = "/js/ads.js?v=20261216iife";
+    adScript.src = "/js/ads.js?v=20261216test";
     adScript.async = true;
 
     adScript.onload = function () {
@@ -29,7 +26,6 @@
     document.body.appendChild(adScript);
   }
 
-  /* ---------- Load Header ---------- */
   function loadHeader() {
     try {
       var container = document.getElementById("header-container");
@@ -37,7 +33,6 @@
         container = document.createElement("div");
         container.id = "header-container";
         if (document.body) {
-          container.style.display = "none"; // Flicker rokne ke liye
           document.body.insertBefore(container, document.body.firstChild);
         }
       }
@@ -59,18 +54,10 @@
           .then(function (html) {
             container.innerHTML = html;
             container.dataset.headerLoaded = "true";
-            container.style.display = "block"; // Header aane par dikhayein
             console.log("Header loaded successfully.");
           })
           .catch(function (error) {
-            console.warn("Header fetch failed, using fallback:", error);
-            container.style.display = "block";
-            if (!container.innerHTML.trim()) {
-              container.innerHTML =
-                '<header style="background:#0b1f35;color:white;padding:10px;text-align:center;">' +
-                '<a href="/" style="color:white;text-decoration:none;font-weight:bold;font-size:18px;">' +
-                'ITI Study Centre</a></header>';
-            }
+            console.warn("Header fetch failed:", error);
           });
       }
     } catch (error) {
@@ -78,7 +65,6 @@
     }
   }
 
-  /* ---------- Initialize ---------- */
   function startSystem() {
     loadAds();
     loadHeader();
