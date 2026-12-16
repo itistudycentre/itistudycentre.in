@@ -1,5 +1,5 @@
 /* =========================================================
-   ITI STUDY CENTRE - FINAL ADS SYSTEM (No Iframe, No Conflict)
+   ITI STUDY CENTRE - FINAL ADS SYSTEM (Fixed IIFE & Scope)
    File: /js/ads.js
    ========================================================= */
 
@@ -30,20 +30,23 @@
   }
 
   // ==========================================
-  // 2. बैनर और नेटिव ऐड (सिर्फ .card के बाद)
+  // 2. बैनर और नेटिव ऐड (सीधे पेज में)
   // ==========================================
   function loadContentAds() {
-    // सिर्फ .card को ढूंढें (जो आपके पेजों में मुख्य कंटेंट है)
-    const cards = document.querySelectorAll(".card");
     
-    if (cards.length === 0) {
-        console.log("ITI Ads: No .card found, using body fallback.");
+    // आपके पेजों के मुख्य हिस्सों (sections/cards) को ढूंढें
+    const allSections = document.querySelectorAll("section.container, .card, section");
+    
+    if (allSections.length === 0) {
+        console.log("ITI Ads: No section found, using body fallback.");
         const adFallback = document.createElement("div");
         adFallback.style.cssText = "margin: 30px auto; text-align: center; width: 100%;";
         adFallback.innerHTML = `
             <div id="container-e8f0c51200fde95d17b1dd0e15b49280"></div>
             <script type="text/javascript">
-                atOptions = { 'key' : 'e8f0c51200fde95d17b1dd0e15b49280', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+                (function(){
+                    atOptions = { 'key' : 'e8f0c51200fde95d17b1dd0e15b49280', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+                })();
             </script>
             <script type="text/javascript" data-cfasync="false" src="https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280"></script>
         `;
@@ -51,8 +54,8 @@
         return;
     }
 
-    // --- ऐड 1: पहले कार्ड के बाद (Native) ---
-    if (cards.length >= 1) {
+    // --- ऐड 1: पहले सेक्शन के बाद (Native) ---
+    if (allSections.length >= 1) {
         (function() {
             const ad1 = document.createElement("div");
             ad1.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
@@ -63,12 +66,12 @@
                 </script>
                 <script type="text/javascript" data-cfasync="false" src="https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280"></script>
             `;
-            cards[0].parentNode.insertBefore(ad1, cards[0].nextSibling);
+            allSections[0].parentNode.insertBefore(ad1, allSections[0].nextSibling);
         })();
     }
 
-    // --- ऐड 2: तीसरे कार्ड के बाद (300x250) ---
-    if (cards.length >= 3) {
+    // --- ऐड 2: तीसरे सेक्शन के बाद (300x250) ---
+    if (allSections.length >= 3) {
         (function() {
             const ad2 = document.createElement("div");
             ad2.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
@@ -78,12 +81,12 @@
                 </script>
                 <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/bcfe26bbe729db453c876e14b6385055"></script>
             `;
-            cards[2].parentNode.insertBefore(ad2, cards[2].nextSibling);
+            allSections[2].parentNode.insertBefore(ad2, allSections[2].nextSibling);
         })();
     }
 
-    // --- ऐड 3: पांचवें कार्ड के बाद (468x60) ---
-    if (cards.length >= 5) {
+    // --- ऐड 3: पांचवें सेक्शन के बाद (468x60) ---
+    if (allSections.length >= 5) {
         (function() {
             const ad3 = document.createElement("div");
             ad3.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
@@ -93,12 +96,12 @@
                 </script>
                 <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/582732cf4b48898b0b8d9f51f5acb3aa"></script>
             `;
-            cards[4].parentNode.insertBefore(ad3, cards[4].nextSibling);
+            allSections[4].parentNode.insertBefore(ad3, allSections[4].nextSibling);
         })();
     }
 
-    // --- ऐड 4: सातवें कार्ड के बाद (मोबाइल/डेस्कटॉप) ---
-    if (cards.length >= 7) {
+    // --- ऐड 4: सातवें सेक्शन के बाद (मोबाइल/डेस्कटॉप) ---
+    if (allSections.length >= 7) {
         (function() {
             const ad4 = document.createElement("div");
             ad4.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
@@ -117,7 +120,7 @@
                     <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/26854335c81b4dee2eacae4d2dbe8d74"></script>
                 `;
             }
-            cards[6].parentNode.insertBefore(ad4, cards[6].nextSibling);
+            allSections[6].parentNode.insertBefore(ad4, allSections[6].nextSibling);
         })();
     }
   }
