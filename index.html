@@ -486,7 +486,7 @@
     FOOTER (अब पूरा दिखेगा)
 ========================================= -->
 <button id="scrollTop" title="Go to Top">⬆</button>
-<script src="/js/main.js"></script>
+<!-- Official updates loader is defined below on this page. -->
 <script>
   document.addEventListener("DOMContentLoaded", function() {
     let dynHeader = document.querySelector('#header-placeholder');
@@ -496,11 +496,11 @@
   });
 </script>
 <!-- =========================================
-    नया JavaScript – DGT Updates Loader (अधिकतम 8 नवीनतम उपयोगी न्यूज़)
+    नया JavaScript – DGT Updates Loader (केवल 5 नवीनतम खबरें)
 ========================================= -->
 <script>
 /* =====================================
-   LATEST OFFICIAL UPDATES — अधिकतम 8 नवीनतम उपयोगी खबरें
+   LATEST OFFICIAL UPDATES — केवल 5 नवीनतम उपयोगी खबरें
 ===================================== */
 async function loadUpdates() {
     const container = document.getElementById("official-updates");
@@ -529,7 +529,7 @@ async function loadUpdates() {
         const latestUpdates = updates
             .filter(isUseful)
             .sort((a, b) => parseDate(b.date) - parseDate(a.date))
-            .slice(0, 8);
+            .slice(0, 5);
 
         container.replaceChildren();
         if (!latestUpdates.length) {
@@ -561,7 +561,18 @@ async function loadUpdates() {
             card.appendChild(linkWrap);
             container.appendChild(card);
         });
-        console.log("Official Updates Loaded:", latestUpdates.length, "(maximum 8)");
+        const moreNews = document.createElement("div");
+        moreNews.className = "official-updates-more";
+        moreNews.style.cssText = "margin-top:14px;padding:12px;text-align:center;border-top:1px solid #e5e7eb;font-weight:600;";
+        const moreLink = document.createElement("a");
+        moreLink.href = "https://www.dgt.gov.in/en/exam-corner";
+        moreLink.target = "_blank";
+        moreLink.rel = "noopener noreferrer";
+        moreLink.textContent = "और अधिक खबरों के लिए यहाँ क्लिक करें →";
+        moreLink.style.cssText = "display:block;color:#0759a5;text-decoration:none;";
+        moreNews.appendChild(moreLink);
+        container.appendChild(moreNews);
+        console.log("Official Updates Loaded:", latestUpdates.length, "(maximum 5)");
     } catch (error) {
         console.error("Official Updates Error:", error);
         container.textContent = "Latest updates अभी उपलब्ध नहीं हैं।";
