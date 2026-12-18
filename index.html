@@ -496,11 +496,11 @@
   });
 </script>
 <!-- =========================================
-    नया JavaScript – DGT Updates Loader (केवल 5 नवीनतम खबरें)
+    नया JavaScript – DGT Updates Loader (केवल 4 नवीनतम खबरें)
 ========================================= -->
 <script>
 /* =====================================
-   LATEST OFFICIAL UPDATES — केवल 5 नवीनतम उपयोगी खबरें
+   LATEST OFFICIAL UPDATES — केवल 4 नवीनतम उपयोगी खबरें
 ===================================== */
 async function loadUpdates() {
     const container = document.getElementById("official-updates");
@@ -529,7 +529,7 @@ async function loadUpdates() {
         const latestUpdates = updates
             .filter(isUseful)
             .sort((a, b) => parseDate(b.date) - parseDate(a.date))
-            .slice(0, 5);
+            .slice(0, 4);
 
         container.replaceChildren();
         if (!latestUpdates.length) {
@@ -568,11 +568,11 @@ async function loadUpdates() {
         moreLink.href = "https://www.dgt.gov.in/en/exam-corner";
         moreLink.target = "_blank";
         moreLink.rel = "noopener noreferrer";
-        moreLink.textContent = "और अधिक खबरों के लिए यहाँ क्लिक करें →";
+        moreLink.textContent = "और अधिक न्यूज़ देखने के लिए DGT के Exam Corner पर यहाँ क्लिक करें →";
         moreLink.style.cssText = "display:block;color:#0759a5;text-decoration:none;";
         moreNews.appendChild(moreLink);
         container.appendChild(moreNews);
-        console.log("Official Updates Loaded:", latestUpdates.length, "(maximum 5)");
+        console.log("Official Updates Loaded:", latestUpdates.length, "(maximum 4)");
     } catch (error) {
         console.error("Official Updates Error:", error);
         container.textContent = "Latest updates अभी उपलब्ध नहीं हैं।";
@@ -604,6 +604,5 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 <script defer="" src="/js/branding.js?v=1"></script>
 <div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
 </body>
 </html>
