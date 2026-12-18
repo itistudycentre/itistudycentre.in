@@ -267,45 +267,42 @@
       text-align: center;
     }
 
-    /* ----- Extra style for dynamic updates (match your theme) ----- */
-    .official-update-item {
+    /* ----- Exam / Affiliation news boxes ----- */
+    .news-boxes {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 20px;
+      height: 100%;
+    }
+    .news-box {
       background: #fff;
-      padding: 12px 15px;
-      margin-bottom: 12px;
-      border-radius: 6px;
-      border-left: 4px solid #003366;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-      transition: 0.2s;
-    }
-    .official-update-item:hover {
-      background: #f8f9fa;
-      border-left-color: #ffcc00;
-    }
-    .official-update-title {
-      font-weight: 600;
-      font-size: 1rem;
-      color: #003366;
-      margin-bottom: 4px;
-    }
-    .official-update-date {
-      font-size: 0.85rem;
-      color: #888;
-      margin-bottom: 4px;
-    }
-    .official-update-link a {
-      display: inline-block;
-      background: #003366;
-      color: #fff;
-      padding: 4px 16px;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      text-decoration: none;
+      border: 1px solid #e5e7eb;
+      border-left: 5px solid #003366;
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: 0.3s;
     }
-    .official-update-link a:hover {
-      background: #002244;
-      transform: scale(1.02);
+    .news-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .news-box h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.2rem;
+      color: #003366;
+    }
+    .news-box p {
+      margin: 0 0 14px 0;
+      font-size: 0.95rem;
+      color: #444;
+      line-height: 1.5;
+    }
+    .news-box .news-btn {
+      align-self: flex-start;
     }
   </style>
 </head>
@@ -350,14 +347,17 @@
 <br/>
 <a class="news-btn" href="iti-result.html">📊 Click Here →</a>
 </div>
-<div class="updates-card">
-<h2>📢 Latest Official Updates</h2>
-<p>यहाँ DGT, Skill India Digital Portal तथा अन्य आधिकारिक संस्थानों द्वारा जारी नवीनतम अपडेट प्रदर्शित किए जाएंगे।</p>
-<!-- ====== JavaScript यहाँ DGT की लाइव अपडेट लोड करेगा ====== -->
-<div id="official-updates">
-<!-- Dynamic Content -->
+<div class="news-boxes">
+<div class="news-box">
+<h3>📝 Exam News (ITI)</h3>
+<p>ITI परीक्षा, Exam Schedule, Date Sheet और Result से जुड़ी DGT की ताज़ा खबरों के लिए यहाँ क्लिक करें।</p>
+<a class="news-btn" href="https://www.dgt.gov.in/en/exam-corner" target="_blank" rel="noopener noreferrer">📌 Exam News के लिए यहाँ क्लिक करें →</a>
 </div>
-<!-- ====== बदलाव यहाँ तक ====== -->
+<div class="news-box">
+<h3>🏛 Affiliation, Admission, Order &amp; Circular News</h3>
+<p>ITI Affiliation, Admission, सरकारी Orders और Circulars की जानकारी के लिए यहाँ क्लिक करें।</p>
+<a class="news-btn" href="https://www.dgt.gov.in/en/affiliation-admission" target="_blank" rel="noopener noreferrer">📌 Affiliation / Admission News के लिए यहाँ क्लिक करें →</a>
+</div>
 </div>
 </div>
 </section>
@@ -401,31 +401,66 @@
 <h2>🏛 Official Government Websites</h2>
 <div class="gov-card-grid">
 <div class="gov-card">
-<a class="gov-link" href="https://www.skillindiadigital.gov.in/" target="_blank">🔗 Skill India Digital →</a>
+<a class="gov-link" href="https://www.skillindiadigital.gov.in/home" target="_blank" rel="noopener noreferrer">1. 🔗 Skill India Digital Hub (SIDH) →</a>
 <div class="gov-desc-box">
-<p><strong>Admission, Student Login, Digital Services, Results</strong> और अन्य ITI सेवाएँ।</p>
-<a class="gov-btn" href="https://www.skillindiadigital.gov.in/" target="_blank">📌 Click Here →</a>
+<p><strong>ITI Admission, Student Login, Digital Services, Certificates</strong> और Skill India की सभी ऑनलाइन सेवाएँ।</p>
+<a class="gov-btn" href="https://www.skillindiadigital.gov.in/home" target="_blank" rel="noopener noreferrer">📌 Click Here →</a>
 </div>
 </div>
 <div class="gov-card">
-<a class="gov-link" href="https://bharatskills.gov.in/" target="_blank">🔗 Bharat Skills →</a>
+<a class="gov-link" href="https://dgt.skillindiadigital.gov.in/" target="_blank" rel="noopener noreferrer">2. 🔗 DGT SIDH Portal →</a>
+<div class="gov-desc-box">
+<p><strong>DGT की SIDH सेवाएँ – ITI, Instructor और Trainee से जुड़े Login, Registration</strong> तथा विभागीय कार्य।</p>
+<a class="gov-btn" href="https://dgt.skillindiadigital.gov.in/" target="_blank" rel="noopener noreferrer">📌 Click Here →</a>
+</div>
+</div>
+<div class="gov-card">
+<a class="gov-link" href="https://www.dgt.gov.in/" target="_blank" rel="noopener noreferrer">3. 🔗 DGT (DGET) Website →</a>
+<div class="gov-desc-box">
+<p><strong>ITI News, Exam, Affiliation, CTS Curriculum, Orders &amp; Circulars</strong> और सभी आधिकारिक सूचनाएँ।</p>
+<a class="gov-btn" href="https://www.dgt.gov.in/" target="_blank" rel="noopener noreferrer">📌 Click Here →</a>
+</div>
+</div>
+<div class="gov-card">
+<a class="gov-link" href="https://www.apprenticeshipindia.gov.in/" target="_blank" rel="noopener noreferrer">4. 🔗 Apprenticeship India →</a>
+<div class="gov-desc-box">
+<p><strong>Apprenticeship Registration, Training Establishments, Apprentice Vacancy</strong> और रोजगार के अवसर।</p>
+<a class="gov-btn" href="https://www.apprenticeshipindia.gov.in/" target="_blank" rel="noopener noreferrer">📌 Click Here →</a>
+</div>
+</div>
+<div class="gov-card">
+<a class="gov-link" href="https://nimi.gov.in/web/index.php" target="_blank" rel="noopener noreferrer">5. 🔗 NIMI Portal →</a>
+<div class="gov-desc-box">
+<p><strong>NIMI की ITI Trades की Books, Instructional Media Package (IMP)</strong> और Study Material।</p>
+<a class="gov-btn" href="https://nimi.gov.in/web/index.php" target="_blank" rel="noopener noreferrer">📌 Click Here →</a>
+</div>
+</div>
+<div class="gov-card">
+<a class="gov-link" href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">6. 🔗 National Career Services (NCS) →</a>
+<div class="gov-desc-box">
+<p><strong>Job Search, Career Counselling, Job Fair</strong> और सरकारी Jobs की जानकारी।</p>
+<a class="gov-btn" href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">📌 Click Here →</a>
+</div>
+</div>
+<div class="gov-card">
+<a class="gov-link" href="https://affiliation-dgt.skillindiadigital.gov.in/" target="_blank" rel="noopener noreferrer">7. 🔗 Affiliation Portal for ITI →</a>
+<div class="gov-desc-box">
+<p><strong>ITI Affiliation के लिए Online Application, Trade/Unit Affiliation</strong> और Renewal की प्रक्रिया।</p>
+<a class="gov-btn" href="https://affiliation-dgt.skillindiadigital.gov.in/" target="_blank" rel="noopener noreferrer">📌 Click Here →</a>
+</div>
+</div>
+<div class="gov-card">
+<a class="gov-link" href="https://ncvet.gov.in/hi/" target="_blank" rel="noopener noreferrer">8. 🔗 NCVET Website →</a>
+<div class="gov-desc-box">
+<p><strong>NCVET की Qualifications, Awarding Bodies, Assessment Agencies</strong> और Vocational Education के नियम।</p>
+<a class="gov-btn" href="https://ncvet.gov.in/hi/" target="_blank" rel="noopener noreferrer">📌 Click Here →</a>
+</div>
+</div>
+<div class="gov-card">
+<a class="gov-link" href="https://bharatskills.gov.in/" target="_blank" rel="noopener noreferrer">9. 🔗 Bharat Skills →</a>
 <div class="gov-desc-box">
 <p><strong>E-Books, CBT, Question Bank, Learning Resources</strong> और Study Material।</p>
-<a class="gov-btn" href="https://bharatskills.gov.in/" target="_blank">📌 Click Here →</a>
-</div>
-</div>
-<div class="gov-card">
-<a class="gov-link" href="https://dgt.gov.in/" target="_blank">🔗 DGT →</a>
-<div class="gov-desc-box">
-<p><strong>CTS Curriculum, Official Notifications, Trade Information</strong> और नई योजनाएँ।</p>
-<a class="gov-btn" href="https://dgt.gov.in/" target="_blank">📌 Click Here →</a>
-</div>
-</div>
-<div class="gov-card">
-<a class="gov-link" href="https://www.apprenticeshipindia.gov.in/" target="_blank">🔗 Apprenticeship India →</a>
-<div class="gov-desc-box">
-<p><strong>Apprenticeship Registration, Training</strong> और रोजगार संबंधी अवसर।</p>
-<a class="gov-btn" href="https://www.apprenticeshipindia.gov.in/" target="_blank">📌 Click Here →</a>
+<a class="gov-btn" href="https://bharatskills.gov.in/" target="_blank" rel="noopener noreferrer">📌 Click Here →</a>
 </div>
 </div>
 </div>
@@ -496,95 +531,6 @@
   });
 </script>
 <!-- =========================================
-    नया JavaScript – DGT Updates Loader (केवल 4 नवीनतम खबरें)
-========================================= -->
-<script>
-/* =====================================
-   LATEST OFFICIAL UPDATES — केवल 4 नवीनतम उपयोगी खबरें
-===================================== */
-async function loadUpdates() {
-    const container = document.getElementById("official-updates");
-    if (!container) return;
-
-    try {
-        const response = await fetch("/data/updates.json?v=" + Date.now(), { cache: "no-store" });
-        if (!response.ok) throw new Error("updates.json HTTP " + response.status);
-        const updates = await response.json();
-        if (!Array.isArray(updates)) throw new Error("Invalid updates.json format");
-
-        const isUseful = (item) => {
-            const title = String(item && item.title || "").trim();
-            const date = String(item && item.date || "").trim();
-            const link = String(item && item.link || "").trim();
-            if (title.length < 12 || !date || !link) return false;
-            if (/(आकार\s*:|किलोबाइट|मेगा\s*बाइट|भाषा\s*:|फ़ॉर्मैट\s*:|फॉर्मैट\s*:|प्रशिक्षण महानिदेशालय द्वारा प्रशासित साइट|आखरी अपडेट)/i.test(title)) return false;
-            if (/^(download|pdf|official link|title|subject|date)$/i.test(title)) return false;
-            return true;
-        };
-        const parseDate = (value) => {
-            const m = String(value || "").match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
-            if (!m) return 0;
-            return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
-        };
-        const latestUpdates = updates
-            .filter(isUseful)
-            .sort((a, b) => parseDate(b.date) - parseDate(a.date))
-            .slice(0, 4);
-
-        container.replaceChildren();
-        if (!latestUpdates.length) {
-            container.textContent = "अभी कोई नई आधिकारिक अपडेट उपलब्ध नहीं है।";
-            return;
-        }
-
-        latestUpdates.forEach((item) => {
-            const card = document.createElement("div");
-            card.className = "official-update-item";
-            const title = document.createElement("div");
-            title.className = "official-update-title";
-            title.textContent = item.title || "Official Update";
-            card.appendChild(title);
-            if (item.date) {
-                const date = document.createElement("div");
-                date.className = "official-update-date";
-                date.textContent = item.date;
-                card.appendChild(date);
-            }
-            const linkWrap = document.createElement("div");
-            linkWrap.className = "official-update-link";
-            const link = document.createElement("a");
-            link.href = item.link;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = "Official Link →";
-            linkWrap.appendChild(link);
-            card.appendChild(linkWrap);
-            container.appendChild(card);
-        });
-        const moreNews = document.createElement("div");
-        moreNews.className = "official-updates-more";
-        moreNews.style.cssText = "margin-top:14px;padding:12px;text-align:center;border-top:1px solid #e5e7eb;font-weight:600;";
-        const moreLink = document.createElement("a");
-        moreLink.href = "https://www.dgt.gov.in/en/exam-corner";
-        moreLink.target = "_blank";
-        moreLink.rel = "noopener noreferrer";
-        moreLink.textContent = "और अधिक न्यूज़ देखने के लिए DGT के Exam Corner पर यहाँ क्लिक करें →";
-        moreLink.style.cssText = "display:block;color:#0759a5;text-decoration:none;";
-        moreNews.appendChild(moreLink);
-        container.appendChild(moreNews);
-        console.log("Official Updates Loaded:", latestUpdates.length, "(maximum 4)");
-    } catch (error) {
-        console.error("Official Updates Error:", error);
-        container.textContent = "Latest updates अभी उपलब्ध नहीं हैं।";
-    }
-}
-
-// जब पेज पूरा लोड हो जाए, तो ऊपर वाला फंक्शन चलाएँ
-document.addEventListener("DOMContentLoaded", function() {
-    loadUpdates();
-});
-</script>
-<!-- =========================================
     SEO SCHEMA
 ========================================= -->
 <script type="application/ld+json">
@@ -604,6 +550,5 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 <script defer="" src="/js/branding.js?v=1"></script>
 <div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
 </body>
 </html>
