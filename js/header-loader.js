@@ -16,7 +16,7 @@
     var adScript = document.createElement("script");
     adScript.id = "global-ads-script";
     // Cache clear karne ke liye version update
-    adScript.src = "/js/ads.js?v=20261216fasync";
+    adScript.src = "/js/ads.js?v=20261218anchors";
     adScript.async = true;
 
     adScript.onload = function () {
