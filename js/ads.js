@@ -1,5 +1,5 @@
 /* =========================================================
-   ITI STUDY CENTRE - FINAL ADS (Anchor Fix for .card/section)
+   ITI STUDY CENTRE - FINAL ADS SYSTEM (.card Anchor Fix)
    File: /js/ads.js
    ========================================================= */
 
@@ -30,21 +30,19 @@
   }
 
   // ==========================================
-  // 2. बैनर और नेटिव ऐड (सीधे .card या section के बाद)
+  // 2. बैनर और नेटिव ऐड (सीधे .card के बाद)
   // ==========================================
   function loadContentAds() {
     
-    // सबसे पहले .card ढूंढें (जो आपके पेजों के मुख्य कंटेंट में है)
-    let containers = document.querySelectorAll(".card");
+    // सिर्फ .card को ढूंढें (जो आपके पेजों में मुख्य कंटेंट है)
+    const cards = document.querySelectorAll(".card");
     
     // अगर .card न मिले, तो section.container ढूंढें
-    if (containers.length === 0) {
-        containers = document.querySelectorAll("section.container");
-    }
+    let containers = cards.length > 0 ? cards : document.querySelectorAll("section.container");
     
     // अगर कुछ भी न मिले, तो body के आखिर में ऐड लगाएं
     if (containers.length === 0) {
-        console.log("ITI Ads: No containers found, using body fallback.");
+        console.log("ITI Ads: No .card or section found, using body fallback.");
         const adFallback = document.createElement("div");
         adFallback.style.cssText = "margin: 30px auto; text-align: center; width: 100%;";
         adFallback.innerHTML = `
