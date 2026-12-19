@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Employability Skills – Module Index | ITI Study Centre</title>
-<meta content="Complete list of Employability Skills modules for ITI students – 1st Year, 2nd Year &amp; AI Module." name="description"/>
+<meta content="ITI विद्यार्थियों के लिए Employability Skills के सभी मॉड्यूल की पूरी सूची – 1st Year, 2nd Year और AI Module। | Complete list of Employability Skills modules for ITI students – 1st Year, 2nd Year &amp; AI Module." name="description"/>
 <link href="/images/favicon.png" rel="icon"/>
 <style>
         /* ===== RESET & BASE ===== */
@@ -500,13 +500,13 @@
 <h2>💬 सुझाव दें</h2>
 <p>यदि आपको किसी Module में सुधार चाहिए, तो हमें बताएं।</p>
 <br/>
-<a class="news-btn" href="/contact.html">💬 Click Here →</a>
+<a class="news-btn" href="/contact.html">💬 यहाँ क्लिक करें / Click Here →</a>
 </div>
 </section>
 <section class="container">
 <div class="card">
 <h2>⚠ Disclaimer</h2>
-<p>ITI Study Centre एक शैक्षणिक एवं सूचना प्रदान करने वाला प्लेटफ़ॉर्म है। यहाँ उपलब्ध सामग्री विद्यार्थियों की अध्ययन सहायता के उद्देश्य से प्रकाशित की जाती है। आधिकारिक पाठ्यक्रम एवं नवीनतम जानकारी के लिए संबंधित विभाग द्वारा जारी सामग्री को प्राथमिकता दें।</p>
+<p>ITI Study Centre एक शैक्षणिक एवं सूचना प्रदान करने वाला प्लेटफ़ॉर्म है। यहाँ उपलब्ध सामग्री विद्यार्थियों की अध्ययन सहायता के उद्देश्य से प्रकाशित की जाती है। ये मॉड्यूल Skill India (NSDC–DGT) की Employability Skills पाठ्यपुस्तक पर आधारित हैं। आधिकारिक पाठ्यक्रम एवं नवीनतम जानकारी के लिए संबंधित विभाग द्वारा जारी सामग्री को प्राथमिकता दें।</p>
 </div>
 </section>
 <!-- ============================================================
@@ -585,7 +585,11 @@
         // ============================================================
         //  TAB SWITCH
         // ============================================================
+        let currentYear = 'year1';
         function switchTab(year) {
+            currentYear = year;
+            document.getElementById('moduleSearch').value = '';
+            filterModules();
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelector(`.tab-btn[data-year="${year}"]`).classList.add('active');
             document.querySelectorAll('.year-section').forEach(el => el.classList.remove('active'));
@@ -608,11 +612,18 @@
                 const data = card.dataset.search || '';
                 card.style.display = (data.includes(keyword) || keyword === '') ? '' : 'none';
             });
+            // खोजते समय सभी टैब के रिज़ल्ट दिखें; खाली करने पर वापस चालू टैब
+            document.querySelectorAll('.year-section').forEach(sec => {
+                if (keyword === '') {
+                    sec.classList.toggle('active', sec.id === currentYear);
+                } else {
+                    const any = Array.from(sec.querySelectorAll('.module-card')).some(c => c.style.display !== 'none');
+                    sec.classList.toggle('active', any);
+                }
+            });
         }
 
-        document.getElementById('moduleSearch').addEventListener('keyup', function(e) {
-            if (e.key === 'Enter') filterModules();
-        });
+        document.getElementById('moduleSearch').addEventListener('input', filterModules);
 
         // ============================================================
         //  SCROLL TO TOP
@@ -631,7 +642,6 @@
         document.querySelector('footer p').textContent = '© ' + new Date().getFullYear() +
             ' ITI Study Centre. All Rights Reserved.';
 
-        console.log('✅ Index page fixed: Single header, Online Test link properly added.');
     </script>
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>
