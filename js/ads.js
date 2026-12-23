@@ -1,5 +1,5 @@
 /* =========================================================
-   ITI STUDY CENTRE - FINAL ADS SYSTEM (.card Anchor Fix)
+   ITI STUDY CENTRE - FINAL ADS SYSTEM (Iframe Isolation)
    File: /js/ads.js
    ========================================================= */
 
@@ -30,105 +30,102 @@
   }
 
   // ==========================================
-  // 2. बैनर और नेटिव ऐड (सीधे .card के बाद)
+  // 2. iframe के अंदर बैनर लोड करने का फंक्शन
+  // ==========================================
+  function createBannerIframe(key, width, height) {
+    const slot = document.createElement("div");
+    slot.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
+    
+    const iframe = document.createElement("iframe");
+    iframe.scrolling = "no";
+    iframe.style.width = width + "px";
+    iframe.style.height = height + "px";
+    iframe.style.border = "0";
+    iframe.style.maxWidth = "100%";
+    iframe.style.display = "block";
+    iframe.style.margin = "0 auto";
+
+    const iframeDoc = iframe.contentWindow.document;
+    iframeDoc.open();
+    iframeDoc.write(`
+        <!DOCTYPE html>
+        <html>
+        <head><style>body { margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; }</style></head>
+        <body>
+            <script type="text/javascript" data-cfasync="false">
+                atOptions = { 'key' : '${key}', 'format' : 'iframe', 'height' : ${height}, 'width' : ${width}, 'params' : {} };
+            </script>
+            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/${key}"></script>
+        </body>
+        </html>
+    `);
+    iframeDoc.close();
+
+    slot.appendChild(iframe);
+    return slot;
+  }
+
+  // ==========================================
+  // 3. बैनर और नेटिव ऐड लगाना
   // ==========================================
   function loadContentAds() {
     
-    // सिर्फ .card को ढूंढें (जो आपके पेजों में मुख्य कंटेंट है)
-    const cards = document.querySelectorAll(".card");
+    // पहले .card ढूंढें (होम पेज और नोट्स पेज)
+    let containers = document.querySelectorAll(".card");
     
     // अगर .card न मिले, तो section.container ढूंढें
-    let containers = cards.length > 0 ? cards : document.querySelectorAll("section.container");
-    
-    // अगर कुछ भी न मिले, तो body के आखिर में ऐड लगाएं
     if (containers.length === 0) {
-        console.log("ITI Ads: No .card or section found, using body fallback.");
-        const adFallback = document.createElement("div");
-        adFallback.style.cssText = "margin: 30px auto; text-align: center; width: 100%;";
-        adFallback.innerHTML = `
-            <div id="container-e8f0c51200fde95d17b1dd0e15b49280"></div>
-            <script type="text/javascript" data-cfasync="false">
-                atOptions = { 'key' : 'e8f0c51200fde95d17b1dd0e15b49280', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
-            </script>
-            <script type="text/javascript" data-cfasync="false" src="https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280"></script>
-        `;
-        document.body.appendChild(adFallback);
+        containers = document.querySelectorAll("section.container");
+    }
+    
+    // अगर कुछ भी न मिले, तो body में लगाएं
+    if (containers.length === 0) {
+        document.body.appendChild(createBannerIframe('e8f0c51200fde95d17b1dd0e15b49280', 300, 250));
         return;
     }
 
     // --- ऐड 1: पहले कंटेनर के बाद (Native) ---
     if (containers.length >= 1) {
-        (function() {
-            const ad1 = document.createElement("div");
-            ad1.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
-            ad1.innerHTML = `
-                <div id="container-e8f0c51200fde95d17b1dd0e15b49280"></div>
-                <script type="text/javascript" data-cfasync="false">
-                    atOptions = { 'key' : 'e8f0c51200fde95d17b1dd0e15b49280', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
-                </script>
-                <script type="text/javascript" data-cfasync="false" src="https://bauval.org/21/e8f0c51200fde95d17b1dd0e15b49280"></script>
-            `;
-            containers[0].parentNode.insertBefore(ad1, containers[0].nextSibling);
-        })();
+        containers[0].parentNode.insertBefore(
+            createBannerIframe('e8f0c51200fde95d17b1dd0e15b49280', 300, 250),
+            containers[0].nextSibling
+        );
     }
 
     // --- ऐड 2: तीसरे कंटेनर के बाद (300x250) ---
     if (containers.length >= 3) {
-        (function() {
-            const ad2 = document.createElement("div");
-            ad2.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
-            ad2.innerHTML = `
-                <script type="text/javascript" data-cfasync="false">
-                    atOptions = { 'key' : 'bcfe26bbe729db453c876e14b6385055', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
-                </script>
-                <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/bcfe26bbe729db453c876e14b6385055"></script>
-            `;
-            containers[2].parentNode.insertBefore(ad2, containers[2].nextSibling);
-        })();
+        containers[2].parentNode.insertBefore(
+            createBannerIframe('bcfe26bbe729db453c876e14b6385055', 300, 250),
+            containers[2].nextSibling
+        );
     }
 
     // --- ऐड 3: पांचवें कंटेनर के बाद (468x60) ---
     if (containers.length >= 5) {
-        (function() {
-            const ad3 = document.createElement("div");
-            ad3.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
-            ad3.innerHTML = `
-                <script type="text/javascript" data-cfasync="false">
-                    atOptions = { 'key' : '582732cf4b48898b0b8d9f51f5acb3aa', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
-                </script>
-                <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/582732cf4b48898b0b8d9f51f5acb3aa"></script>
-            `;
-            containers[4].parentNode.insertBefore(ad3, containers[4].nextSibling);
-        })();
+        containers[4].parentNode.insertBefore(
+            createBannerIframe('582732cf4b48898b0b8d9f51f5acb3aa', 468, 60),
+            containers[4].nextSibling
+        );
     }
 
     // --- ऐड 4: सातवें कंटेनर के बाद (मोबाइल/डेस्कटॉप) ---
     if (containers.length >= 7) {
-        (function() {
-            const ad4 = document.createElement("div");
-            ad4.style.cssText = "margin: 25px auto; text-align: center; clear: both; width: 100%;";
-            if (isMobile) {
-                ad4.innerHTML = `
-                    <script type="text/javascript" data-cfasync="false">
-                        atOptions = { 'key' : 'b0770bb4e968a8854041c665c015cbde', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
-                    </script>
-                    <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/b0770bb4e968a8854041c665c015cbde"></script>
-                `;
-            } else {
-                ad4.innerHTML = `
-                    <script type="text/javascript" data-cfasync="false">
-                        atOptions = { 'key' : '26854335c81b4dee2eacae4d2dbe8d74', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-                    </script>
-                    <script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/26854335c81b4dee2eacae4d2dbe8d74"></script>
-                `;
-            }
-            containers[6].parentNode.insertBefore(ad4, containers[6].nextSibling);
-        })();
+        if (isMobile) {
+            containers[6].parentNode.insertBefore(
+                createBannerIframe('b0770bb4e968a8854041c665c015cbde', 320, 50),
+                containers[6].nextSibling
+            );
+        } else {
+            containers[6].parentNode.insertBefore(
+                createBannerIframe('26854335c81b4dee2eacae4d2dbe8d74', 728, 90),
+                containers[6].nextSibling
+            );
+        }
     }
   }
 
   // ==========================================
-  // 3. शुरू करें
+  // 4. शुरू करें
   // ==========================================
   function initAds() {
     loadSocialBar();   
