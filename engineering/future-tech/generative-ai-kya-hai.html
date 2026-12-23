@@ -120,15 +120,10 @@
 </style>
 </head>
 <body class="show-hi">
+<div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
 
-<header class="site-header">
-  <a href="/" class="logo">⚡ ITI Study Centre</a>
-  <div class="lang-toggle" role="group" aria-label="Language Switcher">
-    <button id="btn-hi" class="active" onclick="setLang('hi')">हिंदी</button>
-    <button id="btn-en" onclick="setLang('en')">English</button>
-  </div>
-</header>
+
 
 <div class="hero">
   <span class="badge lang-hi">✨ Future Tech सीरीज</span>
@@ -304,9 +299,7 @@
   </div>
 </div>
 
-<footer class="site-footer">
-  <p>© 2026 <a href="/">ITI Study Centre</a> — <span class="lang-hi">सर्वाधिकार सुरक्षित</span><span class="lang-en">All Rights Reserved</span></p>
-</footer>
+
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 function setLang(l){document.body.classList.remove('show-hi','show-en');document.body.classList.add('show-'+l);document.documentElement.lang=l;document.getElementById('btn-hi').classList.toggle('active',l==='hi');document.getElementById('btn-en').classList.toggle('active',l==='en');try{localStorage.setItem('preferredLang',l)}catch(e){}}
@@ -318,5 +311,7 @@ window.addEventListener('scroll',function(){
   document.getElementById('scrollTop').classList.toggle('visible',s>400);
 });
 </script>
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
 </body>
 </html>
