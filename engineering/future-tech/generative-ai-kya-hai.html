@@ -1,15 +1,16 @@
 <!DOCTYPE html>
+
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Generative AI Kya Hai? | What is Generative AI? – Complete Guide</title>
-<meta name="description" content="Generative AI kya hai? GenAI ka full guide Hindi & English me – Discriminative vs Generative AI, LLM, Diffusion models, RAG, Prompt Engineering, tools, charts, ethics, FAQ.">
-<meta name="keywords" content="generative ai kya hai, what is generative ai, GenAI in hindi, ChatGPT, Gemini, Claude, Midjourney, LLM, diffusion model, RAG, prompt engineering">
-<link rel="canonical" href="https://www.itistudycentre.in/engineering/future-tech/generative-ai-kya-hai/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="जनरेटिव AI क्या है? चार्ट के साथ पूरी गाइड">
-<meta property="og:url" content="https://www.itistudycentre.in/engineering/future-tech/generative-ai-kya-hai/">
+<meta content="Generative AI kya hai? GenAI ka full guide Hindi &amp; English me – Discriminative vs Generative AI, LLM, Diffusion models, RAG, Prompt Engineering, tools, charts, ethics, FAQ." name="description"/>
+<meta content="generative ai kya hai, what is generative ai, GenAI in hindi, ChatGPT, Gemini, Claude, Midjourney, LLM, diffusion model, RAG, prompt engineering" name="keywords"/>
+<link href="https://www.itistudycentre.in/engineering/future-tech/generative-ai-kya-hai/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="जनरेटिव AI क्या है? चार्ट के साथ पूरी गाइड" property="og:title"/>
+<meta content="https://www.itistudycentre.in/engineering/future-tech/generative-ai-kya-hai/" property="og:url"/>
 <style>
   :root{
     --primary:#1a73e8;
@@ -120,192 +121,177 @@
 </style>
 </head>
 <body class="show-hi">
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
-
 <div class="site-header">
-  <a href="/" class="logo">⚡ ITI Study Centre</a>
-  <div class="lang-toggle" role="group" aria-label="Language Switcher">
-    <button id="btn-hi" class="active" onclick="setLang('hi')">हिंदी</button>
-    <button id="btn-en" onclick="setLang('en')">English</button>
-  </div>
+<a class="logo" href="/">⚡ ITI Study Centre</a>
+<div aria-label="Language Switcher" class="lang-toggle" role="group">
+<button class="active" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+<button id="btn-en" onclick="setLang('en')">English</button>
 </div>
-
+</div>
 <div class="hero">
-  <span class="badge lang-hi">✨ Future Tech सीरीज</span>
-  <span class="badge lang-en">✨ Future Tech Series</span>
-  <h1 class="lang-hi">जनरेटिव AI क्या है? – पूरी गाइड (चार्ट और डायग्राम सहित)</h1>
-  <h1 class="lang-en">What is Generative AI? – Complete Guide (With Charts & Diagrams)</h1>
-  <p class="lang-hi">ChatGPT, Gemini, Claude, Midjourney—LLM, Diffusion, RAG और Prompt Engineering की पूरी कहानी सरल भाषा में।</p>
-  <p class="lang-en">ChatGPT, Gemini, Claude, Midjourney—the complete story of LLMs, Diffusion, RAG, and Prompt Engineering in simple language.</p>
+<span class="badge lang-hi">✨ Future Tech सीरीज</span>
+<span class="badge lang-en">✨ Future Tech Series</span>
+<h1 class="lang-hi">जनरेटिव AI क्या है? – पूरी गाइड (चार्ट और डायग्राम सहित)</h1>
+<h1 class="lang-en">What is Generative AI? – Complete Guide (With Charts &amp; Diagrams)</h1>
+<p class="lang-hi">ChatGPT, Gemini, Claude, Midjourney—LLM, Diffusion, RAG और Prompt Engineering की पूरी कहानी सरल भाषा में।</p>
+<p class="lang-en">ChatGPT, Gemini, Claude, Midjourney—the complete story of LLMs, Diffusion, RAG, and Prompt Engineering in simple language.</p>
 </div>
-
 <div class="container">
-  <nav class="toc">
-    <h2 class="lang-hi">📖 विषय-सूची (Table of Contents)</h2>
-    <h2 class="lang-en">📖 Table of Contents</h2>
-    <ol>
-      <li><a href="#sec-what"><span class="lang-hi">1. जनरेटिव AI क्या है?</span><span class="lang-en">1. What is Generative AI?</span></a></li>
-      <li><a href="#sec-vs"><span class="lang-hi">2. Traditional vs Generative AI (डायग्राम)</span><span class="lang-en">2. Traditional vs Generative AI (Diagram)</span></a></li>
-      <li><a href="#sec-how"><span class="lang-hi">3. कैसे काम करता है? (LLM & Diffusion)</span><span class="lang-en">3. How It Works (LLM & Diffusion)</span></a></li>
-      <li><a href="#sec-rag"><span class="lang-hi">4. RAG (Retrieval-Augmented Generation)</span><span class="lang-en">4. RAG Architecture</span></a></li>
-      <li><a href="#sec-types"><span class="lang-hi">5. जनरेटिव AI के प्रकार (चार्ट)</span><span class="lang-en">5. Types of GenAI (Chart)</span></a></li>
-      <li><a href="#sec-tools"><span class="lang-hi">6. लोकप्रिय टूल्स</span><span class="lang-en">6. Popular Tools</span></a></li>
-      <li><a href="#sec-prompt"><span class="lang-hi">7. Prompt Engineering के 5 नियम</span><span class="lang-en">7. 5 Rules of Prompt Engineering</span></a></li>
-      <li><a href="#sec-uses"><span class="lang-hi">8. उपयोग (Use Cases)</span><span class="lang-en">8. Use Cases</span></a></li>
-      <li><a href="#sec-pros-cons"><span class="lang-hi">9. फायदे और सीमाएँ</span><span class="lang-en">9. Advantages & Limitations</span></a></li>
-      <li><a href="#sec-ethics"><span class="lang-hi">10. नैतिक चिंताएँ</span><span class="lang-en">10. Ethical Concerns</span></a></li>
-      <li><a href="#sec-faq"><span class="lang-hi">11. FAQ</span><span class="lang-en">11. FAQ</span></a></li>
-    </ol>
-  </nav>
-
-  <!-- 1. WHAT IS GENAI -->
-  <section id="sec-what">
-    <h2><span class="lang-hi">1. जनरेटिव AI क्या है?</span><span class="lang-en">1. What is Generative AI?</span></h2>
-    <div class="lang-hi">
-      <p><strong>जनरेटिव AI (Generative AI / GenAI)</strong> आर्टिफिशियल इंटेलिजेंस की वह शाखा है जो <strong>नया कंटेंट पैदा (generate)</strong> करती है—जैसे टेक्स्ट, इमेज, ऑडियो, वीडियो और कंप्यूटर कोड।</p>
-      <div class="highlight-box">💡 <strong>एक लाइन में:</strong> जनरेटिव AI = वह AI जो सिर्फ पहचानता या वर्गीकृत नहीं करता, बल्कि खुद नया कंटेंट <em>बनाता</em> है।</div>
-    </div>
-    <div class="lang-en">
-      <p><strong>Generative AI (GenAI)</strong> is a branch of AI that <strong>creates new content</strong>—text, images, audio, video, and code—based on patterns learned from large datasets.</p>
-      <div class="highlight-box">💡 <strong>In one line:</strong> Generative AI = AI that <em>creates</em> new content rather than only classifying existing data.</div>
-    </div>
-  </section>
-
-  <!-- 2. TRADITIONAL VS GENERATIVE AI (SVG) -->
-  <section id="sec-vs">
-    <h2><span class="lang-hi">2. Traditional vs Generative AI</span><span class="lang-en">2. Traditional vs Generative AI</span></h2>
-    <figure class="chart"><div class="two"><div><div class="bx c0"><em>🖼️</em><b><span class="lang-hi">बिल्ली की फोटो</span><span class="lang-en">A cat photo</span></b></div><i class="ar">▼</i><div class="bx c1"><em>🔍</em><b><span class="lang-hi">पारंपरिक AI पहचानता है</span><span class="lang-en">Traditional AI recognizes</span></b></div><i class="ar">▼</i><div class="bx c1"><em>🏷️</em><b><span class="lang-hi">"यह बिल्ली है"</span><span class="lang-en">"This is a cat"</span></b></div></div><div><div class="bx c0"><em>⌨️</em><b><span class="lang-hi">"बिल्ली की फोटो बनाओ"</span><span class="lang-en">"Draw a cat"</span></b></div><i class="ar">▼</i><div class="bx c2"><em>✨</em><b><span class="lang-hi">Generative AI बनाता है</span><span class="lang-en">Generative AI creates</span></b></div><i class="ar">▼</i><div class="bx c2"><em>🐱</em><b><span class="lang-hi">नई तस्वीर</span><span class="lang-en">A new picture</span></b></div></div></div><figcaption><span class="lang-hi">पहचानना बनाम बनाना</span><span class="lang-en">Recognizing versus creating</span></figcaption></figure>
-  </section>
-
-  <!-- 3. HOW IT WORKS (LLM & DIFFUSION SVG) -->
-  <section id="sec-how">
-    <h2><span class="lang-hi">3. कैसे काम करता है? (LLM &amp; Diffusion)</span><span class="lang-en">3. How Does It Work? (LLM &amp; Diffusion)</span></h2>
-    <figure class="chart"><b>LLM</b><div class="bx c1"><em>📚</em><b><span class="lang-hi">बहुत सारा टेक्स्ट पढ़ता है</span><span class="lang-en">Trains on lots of text</span></b></div><i class="ar">▼</i><div class="bx c2"><em>🧩</em><b><span class="lang-hi">अगला टोकन (शब्द का टुकड़ा) अनुमान</span><span class="lang-en">Predicts the next token</span></b></div><i class="ar">▼</i><div class="bx c4"><em>💬</em><b><span class="lang-hi">जवाब बनता जाता है</span><span class="lang-en">The reply builds up</span></b></div><p><b>Diffusion</b></p><div class="bx c0"><em>🌫️</em><b><span class="lang-hi">बिखरा हुआ शोर (noise)</span><span class="lang-en">Random noise</span></b></div><i class="ar">▼</i><div class="bx c3"><em>🧹</em><b><span class="lang-hi">कदम-दर-कदम शोर हटाना</span><span class="lang-en">Remove noise step by step</span></b></div><i class="ar">▼</i><div class="bx c4"><em>🖼️</em><b><span class="lang-hi">साफ़ तस्वीर</span><span class="lang-en">A clear image</span></b></div><figcaption><span class="lang-hi">टेक्स्ट और तस्वीर बनाने के दो तरीके</span><span class="lang-en">Two ways: text and images</span></figcaption></figure>
-  </section>
-
-  <!-- 4. RAG ARCHITECTURE (NEW TOPIC) -->
-  <section id="sec-rag">
-    <h2><span class="lang-hi">4. RAG (Retrieval-Augmented Generation) क्या है?</span><span class="lang-en">4. What is RAG?</span></h2>
-    <p class="lang-hi"><strong>RAG</strong> तकनीक LLM को बाहरी डेटाबेस या दस्तावेज़ों से जोड़ती है, ताकि AI ताज़ा और सटीक जवाब दे सके और <em>Hallucination</em> (गलत जानकारी) कम हो।</p>
-    <p class="lang-en"><strong>RAG</strong> connects an LLM to external databases or documents so it retrieves up-to-date facts before generating an answer, helping to reduce hallucinations.</p>
-    <figure class="chart"><div class="bx c1"><em>🙋</em><b><span class="lang-hi">आपका सवाल</span><span class="lang-en">Your question</span></b></div><i class="ar">▼</i><div class="bx c3"><em>🗂️</em><b><span class="lang-hi">दस्तावेज़ों में खोज</span><span class="lang-en">Search your documents</span></b></div><i class="ar">▼</i><div class="bx c2"><em>🤖</em><b><span class="lang-hi">LLM सवाल + मिली जानकारी पढ़ता है</span><span class="lang-en">LLM reads question + findings</span></b></div><i class="ar">▼</i><div class="bx c4"><em>✅</em><b><span class="lang-hi">आधार वाला जवाब</span><span class="lang-en">Grounded answer</span></b></div><figcaption><span class="lang-hi">RAG: पहले खोजो, फिर जवाब दो</span><span class="lang-en">RAG: retrieve first, then answer</span></figcaption></figure>
-  </section>
-
-  <!-- 5. TYPES + BAR CHART -->
-  <section id="sec-types">
-    <h2><span class="lang-hi">5. जनरेटिव AI के प्रकार (चार्ट)</span><span class="lang-en">5. Types of Generative AI</span></h2>
-    <figure class="chart"><div class="pics"><div class="bx c1"><em>✍️</em><b><span class="lang-hi">टेक्स्ट</span><span class="lang-en">Text</span></b></div><div class="bx c2"><em>🖼️</em><b><span class="lang-hi">तस्वीर</span><span class="lang-en">Images</span></b></div><div class="bx c3"><em>🎵</em><b><span class="lang-hi">ऑडियो</span><span class="lang-en">Audio</span></b></div><div class="bx c4"><em>🎬</em><b><span class="lang-hi">वीडियो</span><span class="lang-en">Video</span></b></div><div class="bx c5"><em>💻</em><b><span class="lang-hi">कोड</span><span class="lang-en">Code</span></b></div></div><figcaption><span class="lang-hi">जनरेटिव AI क्या-क्या बनाता है</span><span class="lang-en">What generative AI creates</span></figcaption></figure>
-  </section>
-
-  <!-- 6. TOOLS -->
-  <section id="sec-tools">
-    <h2><span class="lang-hi">6. लोकप्रिय टूल्स</span><span class="lang-en">6. Popular Tools</span></h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>श्रेणी / Category</th><th>प्रमुख टूल्स / Tools</th><th>मुख्य उपयोग / Best For</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Text &amp; Reasoning</strong></td><td>ChatGPT, Gemini, Claude</td><td class="lang-hi">लेखन, रिसर्च, विश्लेषण</td><td class="lang-en">Writing, research, analysis</td></tr>
-          <tr><td><strong>Images</strong></td><td>Midjourney, ChatGPT Images, Nano Banana, Stable Diffusion</td><td class="lang-hi">आर्ट, थंबनेल, पोस्टर</td><td class="lang-en">Art, thumbnails, posters</td></tr>
-          <tr><td><strong>Audio &amp; Music</strong></td><td>ElevenLabs, Suno</td><td class="lang-hi">वॉइसओवर, संगीत</td><td class="lang-en">Voiceovers, music</td></tr>
-          <tr><td><strong>Video &amp; Code</strong></td><td>Runway, Veo, Kling, GitHub Copilot, Cursor</td><td class="lang-hi">वीडियो क्लिप, प्रोग्रामिंग</td><td class="lang-en">Video clips, coding</td></tr>
-        </tbody>
-      </table>
-    </div>
-  <div class="highlight-box">🔄 <b><span class="lang-hi">क्या बदला? (2026)</span><span class="lang-en">What changed? (2026)</span></b><br><span class="lang-hi"><b>Sora:</b> पहले OpenAI का वीडियो टूल था, 2026 में इसे बंद करने का फ़ैसला हुआ। अब Runway, Veo, Kling जैसे विकल्प हैं।<br><b>DALL·E:</b> पहले OpenAI का इमेज मॉडल था, अब उसकी जगह ChatGPT Images है।</span><span class="lang-en"><b>Sora:</b> OpenAI’s video tool, which the company decided to discontinue in 2026. Alternatives include Runway, Veo and Kling.<br><b>DALL·E:</b> OpenAI’s earlier image model, now replaced by ChatGPT Images.</span></div></section>
-
-  <!-- 7. PROMPT ENGINEERING -->
-  <section id="sec-prompt">
-    <h2><span class="lang-hi">7. Prompt Engineering के 5 सुनहरे नियम</span><span class="lang-en">7. 5 Rules of Prompt Engineering</span></h2>
-    <div class="grid-2">
-      <div class="mini-card"><h4>1. Role &amp; Context</h4><p class="lang-hi">AI को बताएँ कि उसे किस भूमिका में और किसके लिए जवाब देना है।</p><p class="lang-en">Assign a clear role and target audience.</p></div>
-      <div class="mini-card"><h4>2. Specific Format</h4><p class="lang-hi">टेबल, बुलेट पॉइंट्स, या HTML कोड—आउटपुट का फ़ॉर्मेट साफ़ लिखें।</p><p class="lang-en">Request tables, bullets, JSON, or HTML explicitly.</p></div>
-      <div class="mini-card"><h4>3. Examples (Few-Shot)</h4><p class="lang-hi">1–2 उदाहरण देने से AI का जवाब बहुत सटीक हो जाता है।</p><p class="lang-en">Provide 1–2 examples to steer tone and structure.</p></div>
-      <div class="mini-card"><h4>4. Step-by-Step &amp; Verify</h4><p class="lang-hi">जटिल सवालों में चरणबद्ध सोचने को कहें और ज़रूरी तथ्य जाँचें।</p><p class="lang-en">Ask for step-by-step reasoning and verify key facts.</p></div>
-    </div>
-  </section>
-
-  <!-- 8. USE CASES -->
-  <section id="sec-uses">
-    <h2><span class="lang-hi">8. उपयोग (Use Cases)</span><span class="lang-en">8. Use Cases</span></h2>
-    <ul class="styled lang-hi">
-      <li><strong>शिक्षा:</strong> आसान नोट्स, अभ्यास प्रश्न और पर्सनल ट्यूटर।</li>
-      <li><strong>कोडिंग:</strong> तेज़ प्रोटोटाइप, डिबगिंग और डॉक्यूमेंटेशन।</li>
-      <li><strong>मार्केटिंग व डिज़ाइन:</strong> सोशल मीडिया पोस्ट, विज्ञापन और ग्राफ़िक्स।</li>
-    </ul>
-    <ul class="styled lang-en">
-      <li><strong>Education:</strong> Study notes, quizzes, and interactive tutoring.</li>
-      <li><strong>Coding:</strong> Prototyping, debugging, and documentation.</li>
-      <li><strong>Marketing &amp; Design:</strong> Social posts, ads, and visual concepts.</li>
-    </ul>
-  <figure class="chart"><div class="pics"><div class="bx c1"><em>🎓</em><b><span class="lang-hi">पढ़ाई</span><span class="lang-en">Education</span></b></div><div class="bx c4"><em>💻</em><b><span class="lang-hi">कोडिंग</span><span class="lang-en">Coding</span></b></div><div class="bx c3"><em>📣</em><b><span class="lang-hi">मार्केटिंग और डिज़ाइन</span><span class="lang-en">Marketing and design</span></b></div></div><figcaption><span class="lang-hi">मुख्य उपयोग</span><span class="lang-en">Main uses</span></figcaption></figure></section>
-
-  <!-- 9. PROS & CONS -->
-  <section id="sec-pros-cons">
-    <h2><span class="lang-hi">9. फायदे और सीमाएँ</span><span class="lang-en">9. Advantages &amp; Limitations</span></h2>
-    <div class="grid-2">
-      <div>
-        <h3 class="lang-hi">फायदे</h3><h3 class="lang-en">Advantages</h3>
-        <ul class="styled lang-hi"><li>तेज़ कंटेंट निर्माण और क्रिएटिविटी।</li><li>समय और लागत की बचत।</li></ul>
-        <ul class="styled lang-en"><li>Rapid content creation &amp; ideation.</li><li>Lower time and production costs.</li></ul>
-      </div>
-      <div>
-        <h3 class="lang-hi">सीमाएँ</h3><h3 class="lang-en">Limitations</h3>
-        <ul class="styled warning lang-hi"><li>Hallucination (गलत/मनगढ़ंत तथ्य)।</li><li>डेटा बायस और कॉपीराइट विवाद।</li></ul>
-        <ul class="styled warning lang-en"><li>Hallucinations (confident mistakes).</li><li>Training bias and copyright questions.</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. ETHICS -->
-  <section id="sec-ethics">
-    <h2><span class="lang-hi">10. नैतिक चिंताएँ</span><span class="lang-en">10. Ethical Concerns</span></h2>
-    <ul class="styled warning lang-hi">
-      <li><strong>Deepfakes और भ्रामक सूचना:</strong> नकली ऑडियो/वीडियो से धोखाधड़ी का खतरा।</li>
-      <li><strong>गोपनीयता (Privacy):</strong> संवेदनशील या व्यक्तिगत डेटा पब्लिक टूल में साझा न करें।</li>
-      <li><strong>जवाबदेही:</strong> महत्वपूर्ण निर्णयों में इंसानी समीक्षा (Human-in-the-loop) ज़रूरी है।</li>
-    </ul>
-    <ul class="styled warning lang-en">
-      <li><strong>Deepfakes &amp; Misinformation:</strong> Risk of deceptive synthetic media.</li>
-      <li><strong>Privacy:</strong> Never paste confidential or personal data into public tools.</li>
-      <li><strong>Accountability:</strong> Keep human review in the loop for critical decisions.</li>
-    </ul>
-  </section>
-
-  <!-- 11. FAQ -->
-  <section id="sec-faq">
-    <h2><span class="lang-hi">11. FAQ</span><span class="lang-en">11. FAQ</span></h2>
-    <div class="lang-hi">
-      <details class="faq-item" open><summary>Q1. जनरेटिव AI और पारंपरिक AI में क्या अंतर है?</summary><div class="faq-body">पारंपरिक AI लेबल/अनुमान देता है; जनरेटिव AI नया टेक्स्ट, इमेज, ऑडियो या कोड बनाता है।</div></details>
-      <details class="faq-item"><summary>Q2. क्या GenAI का हर जवाब सही होता है?</summary><div class="faq-body">नहीं—कभी-कभी AI गलत जानकारी दे सकता है (Hallucination), इसलिए महत्वपूर्ण तथ्यों को जाँच लें।</div></details>
-    </div>
-    <div class="lang-en">
-      <details class="faq-item" open><summary>Q1. Difference between Generative AI and traditional AI?</summary><div class="faq-body">Traditional AI classifies/predicts; Generative AI creates new text, images, audio, or code.</div></details>
-      <details class="faq-item"><summary>Q2. Is GenAI output always accurate?</summary><div class="faq-body">No—models can hallucinate; always verify critical facts.</div></details>
-    </div>
-  </section>
-
-  <div class="related-topics">
-    <h2><span class="lang-hi">🔗 आगे क्या पढ़ें?</span><span class="lang-en">🔗 Related Topics</span></h2>
-    <div class="related-grid">
-      <a href="/engineering/future-tech/ai-kya-hai/"><span class="lang-hi">AI क्या है?</span><span class="lang-en">What is AI?</span></a>
-      <a href="/engineering/future-tech/machine-learning-kya-hai/"><span class="lang-hi">मशीन लर्निंग क्या है?</span><span class="lang-en">What is Machine Learning?</span></a>
-      <a href="/engineering/future-tech/deep-learning-kya-hai/"><span class="lang-hi">डीप लर्निंग क्या है?</span><span class="lang-en">What is Deep Learning?</span></a>
-      <a href="/engineering/future-tech/neural-network-kya-hai/"><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span><span class="lang-en">What is a Neural Network?</span></a>
-    </div>
-  </div>
-
-  <div class="conclusion">
-    <h2 class="lang-hi">✅ निष्कर्ष</h2>
-    <h2 class="lang-en">✅ Conclusion</h2>
-    <p class="lang-hi">जनरेटिव AI रचनात्मकता और उत्पादकता को नई रफ़्तार देता है—सही प्रॉम्प्टिंग, RAG और मानवीय सत्यापन के साथ इसका सबसे सुरक्षित और असरदार उपयोग होता है।</p>
-    <p class="lang-en">Generative AI accelerates creativity and productivity—best used with strong prompting, grounded RAG context, and human verification.</p>
-  </div>
+<nav class="toc">
+<h2 class="lang-hi">📖 विषय-सूची (Table of Contents)</h2>
+<h2 class="lang-en">📖 Table of Contents</h2>
+<ol>
+<li><a href="#sec-what"><span class="lang-hi">1. जनरेटिव AI क्या है?</span><span class="lang-en">1. What is Generative AI?</span></a></li>
+<li><a href="#sec-vs"><span class="lang-hi">2. Traditional vs Generative AI (डायग्राम)</span><span class="lang-en">2. Traditional vs Generative AI (Diagram)</span></a></li>
+<li><a href="#sec-how"><span class="lang-hi">3. कैसे काम करता है? (LLM &amp; Diffusion)</span><span class="lang-en">3. How It Works (LLM &amp; Diffusion)</span></a></li>
+<li><a href="#sec-rag"><span class="lang-hi">4. RAG (Retrieval-Augmented Generation)</span><span class="lang-en">4. RAG Architecture</span></a></li>
+<li><a href="#sec-types"><span class="lang-hi">5. जनरेटिव AI के प्रकार (चार्ट)</span><span class="lang-en">5. Types of GenAI (Chart)</span></a></li>
+<li><a href="#sec-tools"><span class="lang-hi">6. लोकप्रिय टूल्स</span><span class="lang-en">6. Popular Tools</span></a></li>
+<li><a href="#sec-prompt"><span class="lang-hi">7. Prompt Engineering के 5 नियम</span><span class="lang-en">7. 5 Rules of Prompt Engineering</span></a></li>
+<li><a href="#sec-uses"><span class="lang-hi">8. उपयोग (Use Cases)</span><span class="lang-en">8. Use Cases</span></a></li>
+<li><a href="#sec-pros-cons"><span class="lang-hi">9. फायदे और सीमाएँ</span><span class="lang-en">9. Advantages &amp; Limitations</span></a></li>
+<li><a href="#sec-ethics"><span class="lang-hi">10. नैतिक चिंताएँ</span><span class="lang-en">10. Ethical Concerns</span></a></li>
+<li><a href="#sec-faq"><span class="lang-hi">11. FAQ</span><span class="lang-en">11. FAQ</span></a></li>
+</ol>
+</nav>
+<!-- 1. WHAT IS GENAI -->
+<section id="sec-what">
+<h2><span class="lang-hi">1. जनरेटिव AI क्या है?</span><span class="lang-en">1. What is Generative AI?</span></h2>
+<div class="lang-hi">
+<p><strong>जनरेटिव AI (Generative AI / GenAI)</strong> आर्टिफिशियल इंटेलिजेंस की वह शाखा है जो <strong>नया कंटेंट पैदा (generate)</strong> करती है—जैसे टेक्स्ट, इमेज, ऑडियो, वीडियो और कंप्यूटर कोड।</p>
+<div class="highlight-box">💡 <strong>एक लाइन में:</strong> जनरेटिव AI = वह AI जो सिर्फ पहचानता या वर्गीकृत नहीं करता, बल्कि खुद नया कंटेंट <em>बनाता</em> है।</div>
 </div>
-
-
+<div class="lang-en">
+<p><strong>Generative AI (GenAI)</strong> is a branch of AI that <strong>creates new content</strong>—text, images, audio, video, and code—based on patterns learned from large datasets.</p>
+<div class="highlight-box">💡 <strong>In one line:</strong> Generative AI = AI that <em>creates</em> new content rather than only classifying existing data.</div>
+</div>
+</section>
+<!-- 2. TRADITIONAL VS GENERATIVE AI (SVG) -->
+<section id="sec-vs">
+<h2><span class="lang-hi">2. Traditional vs Generative AI</span><span class="lang-en">2. Traditional vs Generative AI</span></h2>
+<figure class="chart"><div class="two"><div><div class="bx c0"><em>🖼️</em><b><span class="lang-hi">बिल्ली की फोटो</span><span class="lang-en">A cat photo</span></b></div><i class="ar">▼</i><div class="bx c1"><em>🔍</em><b><span class="lang-hi">पारंपरिक AI पहचानता है</span><span class="lang-en">Traditional AI recognizes</span></b></div><i class="ar">▼</i><div class="bx c1"><em>🏷️</em><b><span class="lang-hi">"यह बिल्ली है"</span><span class="lang-en">"This is a cat"</span></b></div></div><div><div class="bx c0"><em>⌨️</em><b><span class="lang-hi">"बिल्ली की फोटो बनाओ"</span><span class="lang-en">"Draw a cat"</span></b></div><i class="ar">▼</i><div class="bx c2"><em>✨</em><b><span class="lang-hi">Generative AI बनाता है</span><span class="lang-en">Generative AI creates</span></b></div><i class="ar">▼</i><div class="bx c2"><em>🐱</em><b><span class="lang-hi">नई तस्वीर</span><span class="lang-en">A new picture</span></b></div></div></div><figcaption><span class="lang-hi">पहचानना बनाम बनाना</span><span class="lang-en">Recognizing versus creating</span></figcaption></figure>
+</section>
+<!-- 3. HOW IT WORKS (LLM & DIFFUSION SVG) -->
+<section id="sec-how">
+<h2><span class="lang-hi">3. कैसे काम करता है? (LLM &amp; Diffusion)</span><span class="lang-en">3. How Does It Work? (LLM &amp; Diffusion)</span></h2>
+<figure class="chart"><b>LLM</b><div class="bx c1"><em>📚</em><b><span class="lang-hi">बहुत सारा टेक्स्ट पढ़ता है</span><span class="lang-en">Trains on lots of text</span></b></div><i class="ar">▼</i><div class="bx c2"><em>🧩</em><b><span class="lang-hi">अगला टोकन (शब्द का टुकड़ा) अनुमान</span><span class="lang-en">Predicts the next token</span></b></div><i class="ar">▼</i><div class="bx c4"><em>💬</em><b><span class="lang-hi">जवाब बनता जाता है</span><span class="lang-en">The reply builds up</span></b></div><p><b>Diffusion</b></p><div class="bx c0"><em>🌫️</em><b><span class="lang-hi">बिखरा हुआ शोर (noise)</span><span class="lang-en">Random noise</span></b></div><i class="ar">▼</i><div class="bx c3"><em>🧹</em><b><span class="lang-hi">कदम-दर-कदम शोर हटाना</span><span class="lang-en">Remove noise step by step</span></b></div><i class="ar">▼</i><div class="bx c4"><em>🖼️</em><b><span class="lang-hi">साफ़ तस्वीर</span><span class="lang-en">A clear image</span></b></div><figcaption><span class="lang-hi">टेक्स्ट और तस्वीर बनाने के दो तरीके</span><span class="lang-en">Two ways: text and images</span></figcaption></figure>
+</section>
+<!-- 4. RAG ARCHITECTURE (NEW TOPIC) -->
+<section id="sec-rag">
+<h2><span class="lang-hi">4. RAG (Retrieval-Augmented Generation) क्या है?</span><span class="lang-en">4. What is RAG?</span></h2>
+<p class="lang-hi"><strong>RAG</strong> तकनीक LLM को बाहरी डेटाबेस या दस्तावेज़ों से जोड़ती है, ताकि AI ताज़ा और सटीक जवाब दे सके और <em>Hallucination</em> (गलत जानकारी) कम हो।</p>
+<p class="lang-en"><strong>RAG</strong> connects an LLM to external databases or documents so it retrieves up-to-date facts before generating an answer, helping to reduce hallucinations.</p>
+<figure class="chart"><div class="bx c1"><em>🙋</em><b><span class="lang-hi">आपका सवाल</span><span class="lang-en">Your question</span></b></div><i class="ar">▼</i><div class="bx c3"><em>🗂️</em><b><span class="lang-hi">दस्तावेज़ों में खोज</span><span class="lang-en">Search your documents</span></b></div><i class="ar">▼</i><div class="bx c2"><em>🤖</em><b><span class="lang-hi">LLM सवाल + मिली जानकारी पढ़ता है</span><span class="lang-en">LLM reads question + findings</span></b></div><i class="ar">▼</i><div class="bx c4"><em>✅</em><b><span class="lang-hi">आधार वाला जवाब</span><span class="lang-en">Grounded answer</span></b></div><figcaption><span class="lang-hi">RAG: पहले खोजो, फिर जवाब दो</span><span class="lang-en">RAG: retrieve first, then answer</span></figcaption></figure>
+</section>
+<!-- 5. TYPES + BAR CHART -->
+<section id="sec-types">
+<h2><span class="lang-hi">5. जनरेटिव AI के प्रकार (चार्ट)</span><span class="lang-en">5. Types of Generative AI</span></h2>
+<figure class="chart"><div class="pics"><div class="bx c1"><em>✍️</em><b><span class="lang-hi">टेक्स्ट</span><span class="lang-en">Text</span></b></div><div class="bx c2"><em>🖼️</em><b><span class="lang-hi">तस्वीर</span><span class="lang-en">Images</span></b></div><div class="bx c3"><em>🎵</em><b><span class="lang-hi">ऑडियो</span><span class="lang-en">Audio</span></b></div><div class="bx c4"><em>🎬</em><b><span class="lang-hi">वीडियो</span><span class="lang-en">Video</span></b></div><div class="bx c5"><em>💻</em><b><span class="lang-hi">कोड</span><span class="lang-en">Code</span></b></div></div><figcaption><span class="lang-hi">जनरेटिव AI क्या-क्या बनाता है</span><span class="lang-en">What generative AI creates</span></figcaption></figure>
+</section>
+<!-- 6. TOOLS -->
+<section id="sec-tools">
+<h2><span class="lang-hi">6. लोकप्रिय टूल्स</span><span class="lang-en">6. Popular Tools</span></h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>श्रेणी / Category</th><th>प्रमुख टूल्स / Tools</th><th>मुख्य उपयोग / Best For</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Text &amp; Reasoning</strong></td><td>ChatGPT, Gemini, Claude</td><td class="lang-hi">लेखन, रिसर्च, विश्लेषण</td><td class="lang-en">Writing, research, analysis</td></tr>
+<tr><td><strong>Images</strong></td><td>Midjourney, ChatGPT Images, Nano Banana, Stable Diffusion</td><td class="lang-hi">आर्ट, थंबनेल, पोस्टर</td><td class="lang-en">Art, thumbnails, posters</td></tr>
+<tr><td><strong>Audio &amp; Music</strong></td><td>ElevenLabs, Suno</td><td class="lang-hi">वॉइसओवर, संगीत</td><td class="lang-en">Voiceovers, music</td></tr>
+<tr><td><strong>Video &amp; Code</strong></td><td>Runway, Veo, Kling, GitHub Copilot, Cursor</td><td class="lang-hi">वीडियो क्लिप, प्रोग्रामिंग</td><td class="lang-en">Video clips, coding</td></tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-box">🔄 <b><span class="lang-hi">क्या बदला? (2026)</span><span class="lang-en">What changed? (2026)</span></b><br/><span class="lang-hi"><b>Sora:</b> पहले OpenAI का वीडियो टूल था, 2026 में इसे बंद करने का फ़ैसला हुआ। अब Runway, Veo, Kling जैसे विकल्प हैं।<br/><b>DALL·E:</b> पहले OpenAI का इमेज मॉडल था, अब उसकी जगह ChatGPT Images है।</span><span class="lang-en"><b>Sora:</b> OpenAI’s video tool, which the company decided to discontinue in 2026. Alternatives include Runway, Veo and Kling.<br/><b>DALL·E:</b> OpenAI’s earlier image model, now replaced by ChatGPT Images.</span></div></section>
+<!-- 7. PROMPT ENGINEERING -->
+<section id="sec-prompt">
+<h2><span class="lang-hi">7. Prompt Engineering के 5 सुनहरे नियम</span><span class="lang-en">7. 5 Rules of Prompt Engineering</span></h2>
+<div class="grid-2">
+<div class="mini-card"><h4>1. Role &amp; Context</h4><p class="lang-hi">AI को बताएँ कि उसे किस भूमिका में और किसके लिए जवाब देना है।</p><p class="lang-en">Assign a clear role and target audience.</p></div>
+<div class="mini-card"><h4>2. Specific Format</h4><p class="lang-hi">टेबल, बुलेट पॉइंट्स, या HTML कोड—आउटपुट का फ़ॉर्मेट साफ़ लिखें।</p><p class="lang-en">Request tables, bullets, JSON, or HTML explicitly.</p></div>
+<div class="mini-card"><h4>3. Examples (Few-Shot)</h4><p class="lang-hi">1–2 उदाहरण देने से AI का जवाब बहुत सटीक हो जाता है।</p><p class="lang-en">Provide 1–2 examples to steer tone and structure.</p></div>
+<div class="mini-card"><h4>4. Step-by-Step &amp; Verify</h4><p class="lang-hi">जटिल सवालों में चरणबद्ध सोचने को कहें और ज़रूरी तथ्य जाँचें।</p><p class="lang-en">Ask for step-by-step reasoning and verify key facts.</p></div>
+</div>
+</section>
+<!-- 8. USE CASES -->
+<section id="sec-uses">
+<h2><span class="lang-hi">8. उपयोग (Use Cases)</span><span class="lang-en">8. Use Cases</span></h2>
+<ul class="styled lang-hi">
+<li><strong>शिक्षा:</strong> आसान नोट्स, अभ्यास प्रश्न और पर्सनल ट्यूटर।</li>
+<li><strong>कोडिंग:</strong> तेज़ प्रोटोटाइप, डिबगिंग और डॉक्यूमेंटेशन।</li>
+<li><strong>मार्केटिंग व डिज़ाइन:</strong> सोशल मीडिया पोस्ट, विज्ञापन और ग्राफ़िक्स।</li>
+</ul>
+<ul class="styled lang-en">
+<li><strong>Education:</strong> Study notes, quizzes, and interactive tutoring.</li>
+<li><strong>Coding:</strong> Prototyping, debugging, and documentation.</li>
+<li><strong>Marketing &amp; Design:</strong> Social posts, ads, and visual concepts.</li>
+</ul>
+<figure class="chart"><div class="pics"><div class="bx c1"><em>🎓</em><b><span class="lang-hi">पढ़ाई</span><span class="lang-en">Education</span></b></div><div class="bx c4"><em>💻</em><b><span class="lang-hi">कोडिंग</span><span class="lang-en">Coding</span></b></div><div class="bx c3"><em>📣</em><b><span class="lang-hi">मार्केटिंग और डिज़ाइन</span><span class="lang-en">Marketing and design</span></b></div></div><figcaption><span class="lang-hi">मुख्य उपयोग</span><span class="lang-en">Main uses</span></figcaption></figure></section>
+<!-- 9. PROS & CONS -->
+<section id="sec-pros-cons">
+<h2><span class="lang-hi">9. फायदे और सीमाएँ</span><span class="lang-en">9. Advantages &amp; Limitations</span></h2>
+<div class="grid-2">
+<div>
+<h3 class="lang-hi">फायदे</h3><h3 class="lang-en">Advantages</h3>
+<ul class="styled lang-hi"><li>तेज़ कंटेंट निर्माण और क्रिएटिविटी।</li><li>समय और लागत की बचत।</li></ul>
+<ul class="styled lang-en"><li>Rapid content creation &amp; ideation.</li><li>Lower time and production costs.</li></ul>
+</div>
+<div>
+<h3 class="lang-hi">सीमाएँ</h3><h3 class="lang-en">Limitations</h3>
+<ul class="styled warning lang-hi"><li>Hallucination (गलत/मनगढ़ंत तथ्य)।</li><li>डेटा बायस और कॉपीराइट विवाद।</li></ul>
+<ul class="styled warning lang-en"><li>Hallucinations (confident mistakes).</li><li>Training bias and copyright questions.</li></ul>
+</div>
+</div>
+</section>
+<!-- 10. ETHICS -->
+<section id="sec-ethics">
+<h2><span class="lang-hi">10. नैतिक चिंताएँ</span><span class="lang-en">10. Ethical Concerns</span></h2>
+<ul class="styled warning lang-hi">
+<li><strong>Deepfakes और भ्रामक सूचना:</strong> नकली ऑडियो/वीडियो से धोखाधड़ी का खतरा।</li>
+<li><strong>गोपनीयता (Privacy):</strong> संवेदनशील या व्यक्तिगत डेटा पब्लिक टूल में साझा न करें।</li>
+<li><strong>जवाबदेही:</strong> महत्वपूर्ण निर्णयों में इंसानी समीक्षा (Human-in-the-loop) ज़रूरी है।</li>
+</ul>
+<ul class="styled warning lang-en">
+<li><strong>Deepfakes &amp; Misinformation:</strong> Risk of deceptive synthetic media.</li>
+<li><strong>Privacy:</strong> Never paste confidential or personal data into public tools.</li>
+<li><strong>Accountability:</strong> Keep human review in the loop for critical decisions.</li>
+</ul>
+</section>
+<!-- 11. FAQ -->
+<section id="sec-faq">
+<h2><span class="lang-hi">11. FAQ</span><span class="lang-en">11. FAQ</span></h2>
+<div class="lang-hi">
+<details class="faq-item" open=""><summary>Q1. जनरेटिव AI और पारंपरिक AI में क्या अंतर है?</summary><div class="faq-body">पारंपरिक AI लेबल/अनुमान देता है; जनरेटिव AI नया टेक्स्ट, इमेज, ऑडियो या कोड बनाता है।</div></details>
+<details class="faq-item"><summary>Q2. क्या GenAI का हर जवाब सही होता है?</summary><div class="faq-body">नहीं—कभी-कभी AI गलत जानकारी दे सकता है (Hallucination), इसलिए महत्वपूर्ण तथ्यों को जाँच लें।</div></details>
+</div>
+<div class="lang-en">
+<details class="faq-item" open=""><summary>Q1. Difference between Generative AI and traditional AI?</summary><div class="faq-body">Traditional AI classifies/predicts; Generative AI creates new text, images, audio, or code.</div></details>
+<details class="faq-item"><summary>Q2. Is GenAI output always accurate?</summary><div class="faq-body">No—models can hallucinate; always verify critical facts.</div></details>
+</div>
+</section>
+<div class="related-topics">
+<h2><span class="lang-hi">🔗 आगे क्या पढ़ें?</span><span class="lang-en">🔗 Related Topics</span></h2>
+<div class="related-grid">
+<a href="/engineering/future-tech/ai-kya-hai/"><span class="lang-hi">AI क्या है?</span><span class="lang-en">What is AI?</span></a>
+<a href="/engineering/future-tech/machine-learning-kya-hai/"><span class="lang-hi">मशीन लर्निंग क्या है?</span><span class="lang-en">What is Machine Learning?</span></a>
+<a href="/engineering/future-tech/deep-learning-kya-hai/"><span class="lang-hi">डीप लर्निंग क्या है?</span><span class="lang-en">What is Deep Learning?</span></a>
+<a href="/engineering/future-tech/neural-network-kya-hai/"><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span><span class="lang-en">What is a Neural Network?</span></a>
+</div>
+</div>
+<div class="conclusion">
+<h2 class="lang-hi">✅ निष्कर्ष</h2>
+<h2 class="lang-en">✅ Conclusion</h2>
+<p class="lang-hi">जनरेटिव AI रचनात्मकता और उत्पादकता को नई रफ़्तार देता है—सही प्रॉम्प्टिंग, RAG और मानवीय सत्यापन के साथ इसका सबसे सुरक्षित और असरदार उपयोग होता है।</p>
+<p class="lang-en">Generative AI accelerates creativity and productivity—best used with strong prompting, grounded RAG context, and human verification.</p>
+</div>
+</div>
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 function setLang(l){document.body.classList.remove('show-hi','show-en');document.body.classList.add('show-'+l);document.documentElement.lang=l;document.getElementById('btn-hi').classList.toggle('active',l==='hi');document.getElementById('btn-en').classList.toggle('active',l==='en');try{localStorage.setItem('preferredLang',l)}catch(e){}}
