@@ -125,6 +125,7 @@
 </style>
 <style>span.lang-en{display:block;margin-top:3px}.lang-toggle{display:none}</style></head>
 <body class="show-hi">
+<div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
 <div class="site-header">
 <a class="logo" href="/">⚡ ITI Study Centre</a>
@@ -314,9 +315,7 @@
 <p class="lang-en">Neural networks form the backbone of modern AI—powering everything from vision to modern language models.</p>
 </div>
 </div>
-<footer class="site-footer">
-<p>© 2026 <a href="/">ITI Study Centre</a> — <span class="lang-hi">सर्वाधिकार सुरक्षित</span><span class="lang-en">All Rights Reserved</span></p>
-</footer>
+
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 function setLang(l){document.body.classList.remove('show-hi','show-en');document.body.classList.add('show-'+l);document.documentElement.lang=l;document.getElementById('btn-hi').classList.toggle('active',l==='hi');document.getElementById('btn-en').classList.toggle('active',l==='en');try{localStorage.setItem('preferredLang',l)}catch(e){}}
@@ -329,5 +328,7 @@ window.addEventListener('scroll',function(){
 });
 </script>
 <script>if(new URLSearchParams(location.search).get('lang')==='en')setLang('en');</script>
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
 </body>
 </html>
