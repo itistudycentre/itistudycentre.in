@@ -1,15 +1,16 @@
 <!DOCTYPE html>
+
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Deep Learning Kya Hai? | What is Deep Learning? – Complete Guide</title>
-<meta name="description" content="Deep Learning kya hai? DL ka full guide Hindi & English me – AI vs ML vs DL, hierarchical feature learning, CNN, RNN, Transformer, scaling curve, hardware, frameworks, examples, FAQ.">
-<meta name="keywords" content="deep learning kya hai, what is deep learning, DL in hindi, CNN, RNN, LSTM, Transformer, TensorFlow, PyTorch, neural network, GPU vs CPU">
-<link rel="canonical" href="https://www.itistudycentre.in/engineering/future-tech/deep-learning-kya-hai/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="डीप लर्निंग क्या है? चार्ट के साथ पूरी गाइड">
-<meta property="og:url" content="https://www.itistudycentre.in/engineering/future-tech/deep-learning-kya-hai/">
+<meta content="Deep Learning kya hai? DL ka full guide Hindi &amp; English me – AI vs ML vs DL, hierarchical feature learning, CNN, RNN, Transformer, scaling curve, hardware, frameworks, examples, FAQ." name="description"/>
+<meta content="deep learning kya hai, what is deep learning, DL in hindi, CNN, RNN, LSTM, Transformer, TensorFlow, PyTorch, neural network, GPU vs CPU" name="keywords"/>
+<link href="https://www.itistudycentre.in/engineering/future-tech/deep-learning-kya-hai/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="डीप लर्निंग क्या है? चार्ट के साथ पूरी गाइड" property="og:title"/>
+<meta content="https://www.itistudycentre.in/engineering/future-tech/deep-learning-kya-hai/" property="og:url"/>
 <style>
   :root{
     --primary:#1a73e8;
@@ -124,190 +125,175 @@
 </style>
 </head>
 <body class="show-hi">
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
-
-
-
 <div class="hero">
-  <span class="badge lang-hi">🚀 AI & Deep Learning सीरीज</span>
-  <span class="badge lang-en">🚀 AI & Deep Learning Series</span>
-  <h1 class="lang-hi">डीप लर्निंग क्या है? – पूरी गाइड (चार्ट और डायग्राम सहित)</h1>
-  <h1 class="lang-en">What is Deep Learning? – Complete Guide (With Charts & Diagrams)</h1>
-  <p class="lang-hi">AI के सबसे शक्तिशाली रूप की पूरी कहानी—AI vs ML vs DL, लेयर-बाय-लेयर लर्निंग, स्केलिंग कर्व, GPU vs CPU और Frameworks तक।</p>
-  <p class="lang-en">The complete story of AI's most powerful form—AI vs ML vs DL, hierarchical feature learning, scaling curves, GPU vs CPU, and frameworks.</p>
+<span class="badge lang-hi">🚀 AI &amp; Deep Learning सीरीज</span>
+<span class="badge lang-en">🚀 AI &amp; Deep Learning Series</span>
+<h1 class="lang-hi">डीप लर्निंग क्या है? – पूरी गाइड (चार्ट और डायग्राम सहित)</h1>
+<h1 class="lang-en">What is Deep Learning? – Complete Guide (With Charts &amp; Diagrams)</h1>
+<p class="lang-hi">AI के सबसे शक्तिशाली रूप की पूरी कहानी—AI vs ML vs DL, लेयर-बाय-लेयर लर्निंग, स्केलिंग कर्व, GPU vs CPU और Frameworks तक।</p>
+<p class="lang-en">The complete story of AI's most powerful form—AI vs ML vs DL, hierarchical feature learning, scaling curves, GPU vs CPU, and frameworks.</p>
 </div>
-
 <div class="container">
-  <nav class="toc">
-    <h2 class="lang-hi">📖 विषय-सूची (Table of Contents)</h2>
-    <h2 class="lang-en">📖 Table of Contents</h2>
-    <ol>
-      <li><a href="#sec-what"><span class="lang-hi">1. डीप लर्निंग क्या है?</span><span class="lang-en">1. What is Deep Learning?</span></a></li>
-      <li><a href="#sec-vs"><span class="lang-hi">2. AI vs ML vs DL (डायग्राम)</span><span class="lang-en">2. AI vs ML vs DL (Diagram)</span></a></li>
-      <li><a href="#sec-how"><span class="lang-hi">3. लेयर-बाय-लेयर लर्निंग</span><span class="lang-en">3. How It Works (Layers)</span></a></li>
-      <li><a href="#sec-scaling"><span class="lang-hi">4. डेटा के साथ प्रदर्शन (ग्राफ़)</span><span class="lang-en">4. Performance vs Data (Graph)</span></a></li>
-      <li><a href="#sec-types"><span class="lang-hi">5. प्रमुख प्रकार</span><span class="lang-en">5. Major Types</span></a></li>
-      <li><a href="#sec-hardware"><span class="lang-hi">6. CPU vs GPU vs TPU (चार्ट)</span><span class="lang-en">6. CPU vs GPU vs TPU (Chart)</span></a></li>
-      <li><a href="#sec-frameworks"><span class="lang-hi">7. Frameworks तुलना</span><span class="lang-en">7. Frameworks Comparison</span></a></li>
-      <li><a href="#sec-examples"><span class="lang-hi">8. रोज़मर्रा के उदाहरण</span><span class="lang-en">8. Real-Life Examples</span></a></li>
-      <li><a href="#sec-pros-cons"><span class="lang-hi">9. फायदे और सीमाएँ</span><span class="lang-en">9. Advantages & Limitations</span></a></li>
-      <li><a href="#sec-faq"><span class="lang-hi">10. FAQ</span><span class="lang-en">10. FAQ</span></a></li>
-    </ol>
-  </nav>
-
-  <!-- 1. WHAT IS DL -->
-  <section id="sec-what">
-    <h2><span class="lang-hi">1. डीप लर्निंग क्या है?</span><span class="lang-en">1. What is Deep Learning?</span></h2>
-    <div class="lang-hi">
-      <p><strong>डीप लर्निंग (Deep Learning / DL)</strong> मशीन लर्निंग की एक शाखा है, जिसमें <strong>कई परतों वाले न्यूरल नेटवर्क (Deep Neural Networks)</strong> का उपयोग होता है। इसे "डीप" (गहरा) इसलिए कहते हैं क्योंकि डेटा कई परतों से गुज़रता है—जहाँ हर परत पिछली परत से ज़्यादा जटिल पैटर्न सीखती है।</p>
-      <p>सरल शब्दों में, ChatGPT, Gemini, फेस अनलॉक, और सेल्फ-ड्राइविंग कारें—ये सभी डीप लर्निंग पर आधारित हैं।</p>
-      <div class="highlight-box">💡 <strong>एक लाइन में:</strong> डीप लर्निंग = गहरे (multi-layer) न्यूरल नेटवर्क से अपने-आप फीचर सीखने की तकनीक।</div>
-    </div>
-    <div class="lang-en">
-      <p><strong>Deep Learning (DL)</strong> is a branch of Machine Learning that uses <strong>Deep Neural Networks</strong>—neural networks with many layers. It is called "deep" because data passes through multiple layers, each learning progressively more complex patterns.</p>
-      <p>In simple words, ChatGPT, Gemini, face unlock, and self-driving cars are all powered by Deep Learning.</p>
-      <div class="highlight-box">💡 <strong>In one line:</strong> Deep Learning = learning features automatically through multi-layer neural networks.</div>
-    </div>
-  </section>
-
-  <!-- 2. AI VS ML VS DL + CONCENTRIC SVG DIAGRAM -->
-  <section id="sec-vs">
-    <h2><span class="lang-hi">2. AI vs ML vs DL (आसान तुलना)</span><span class="lang-en">2. AI vs ML vs DL (Visual Comparison)</span></h2>
-    <figure class="chart"><div class="ring c1"><b>AI</b><div class="ring c2"><b>Machine Learning</b><div class="ring c3"><b>Deep Learning</b></div></div></div><figcaption><span class="lang-hi">एक के अंदर एक</span><span class="lang-en">One inside another</span></figcaption></figure>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th class="lang-hi">पहलू</th><th class="lang-hi">AI</th><th class="lang-hi">ML</th><th class="lang-hi">DL</th>
-            <th class="lang-en">Aspect</th><th class="lang-en">AI</th><th class="lang-en">ML</th><th class="lang-en">DL</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="lang-hi">डेटा ज़रूरत</td><td class="lang-hi">कम/कोई भी</td><td class="lang-hi">मध्यम</td><td class="lang-hi">बहुत बड़ा डेटा</td><td class="lang-en">Data Need</td><td class="lang-en">Low / Any</td><td class="lang-en">Medium</td><td class="lang-en">Very Large</td></tr>
-          <tr><td class="lang-hi">हार्डवेयर</td><td class="lang-hi">सामान्य</td><td class="lang-hi">CPU</td><td class="lang-hi">GPU / TPU</td><td class="lang-en">Hardware</td><td class="lang-en">Standard</td><td class="lang-en">CPU</td><td class="lang-en">GPU / TPU</td></tr>
-          <tr><td class="lang-hi">फीचर इंजीनियरिंग</td><td class="lang-hi">मैनुअल</td><td class="lang-hi">मैनुअल</td><td class="lang-hi">अपने-आप सीखता है</td><td class="lang-en">Feature Eng.</td><td class="lang-en">Manual</td><td class="lang-en">Manual</td><td class="lang-en">Automatic</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 3. HOW IT WORKS + HIERARCHICAL LAYERS SVG -->
-  <section id="sec-how">
-    <h2><span class="lang-hi">3. कैसे काम करता है? (लेयर-बाय-लेयर लर्निंग)</span><span class="lang-en">3. How It Works (Hierarchical Feature Learning)</span></h2>
-    <figure class="chart"><div class="bx c0"><em>🖼️</em><b><span class="lang-hi">फोटो के पिक्सेल</span><span class="lang-en">Photo pixels</span></b></div><i class="ar">▼</i><div class="bx c1"><em>📐</em><b><span class="lang-hi">परत 1: किनारे और रेखाएँ</span><span class="lang-en">Layer 1: edges and lines</span></b></div><i class="ar">▼</i><div class="bx c2"><em>👂</em><b><span class="lang-hi">परत 2: आँख, कान जैसे आकार</span><span class="lang-en">Layer 2: shapes such as eyes and ears</span></b></div><i class="ar">▼</i><div class="bx c3"><em>🐱</em><b><span class="lang-hi">परत 3: पूरा चेहरा</span><span class="lang-en">Layer 3: the whole face</span></b></div><i class="ar">▼</i><div class="bx c4"><em>✅</em><b><span class="lang-hi">नतीजा: बिल्ली</span><span class="lang-en">Result: cat</span></b></div><figcaption><span class="lang-hi">हर परत पिछली से जटिल चीज़ पहचानती है (सरल रूप)</span><span class="lang-en">Each layer picks up something more complex (simplified)</span></figcaption></figure>
-  </section>
-
-  <!-- 4. DATA SCALING CURVE SVG -->
-  <section id="sec-scaling">
-    <h2><span class="lang-hi">4. डेटा के साथ प्रदर्शन (DL बनाम Traditional ML)</span><span class="lang-en">4. Performance vs Data Size</span></h2>
-    <figure class="chart"><svg viewBox="0 0 300 180" role="img" aria-label="performance against data"><path d="M25 10V160H290" fill="none" stroke="currentColor"/><path d="M25 150C70 80 130 75 285 72" fill="none" stroke="#1a73e8" stroke-width="5"/><path d="M25 155C110 130 170 60 285 18" fill="none" stroke="#ff6b35" stroke-width="5"/></svg><div>🔵 <span class="lang-hi">पारंपरिक ML</span><span class="lang-en">Traditional ML</span> &nbsp; 🟠 Deep Learning<br><span class="lang-hi">खड़ा: प्रदर्शन ↑ | आड़ा: डेटा →</span><span class="lang-en">Up: performance | Across: data →</span></div><figcaption><span class="lang-hi">ज़्यादा डेटा पर DL अक्सर आगे निकलता है (अवधारणा का चित्र)</span><span class="lang-en">With more data, DL often pulls ahead (concept sketch)</span></figcaption></figure>
-  </section>
-
-  <!-- 5. TYPES -->
-  <section id="sec-types">
-    <h2><span class="lang-hi">5. प्रमुख प्रकार</span><span class="lang-en">5. Major Types</span></h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th class="lang-hi">प्रकार</th><th class="lang-hi">मुख्य कार्य</th><th class="lang-hi">प्रसिद्ध उपयोग</th>
-            <th class="lang-en">Type</th><th class="lang-en">Core Strength</th><th class="lang-en">Popular Use</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>CNN</strong></td><td class="lang-hi">छवि पैटर्न पहचान</td><td class="lang-hi">मेडिकल स्कैन, फेस अनलॉक</td><td class="lang-en">Image patterns</td><td class="lang-en">Medical scans, face unlock</td></tr>
-          <tr><td><strong>RNN / LSTM</strong></td><td class="lang-hi">क्रम (Sequence) याद</td><td class="lang-hi">स्पीच, टाइम सीरीज़</td><td class="lang-en">Sequence memory</td><td class="lang-en">Speech, time series</td></tr>
-          <tr><td><strong>Transformer</strong></td><td class="lang-hi">Self-Attention</td><td class="lang-hi">ChatGPT, Gemini, अनुवाद</td><td class="lang-en">Self-Attention</td><td class="lang-en">ChatGPT, Gemini, translation</td></tr>
-          <tr><td><strong>GAN / Diffusion</strong></td><td class="lang-hi">नया डेटा बनाना</td><td class="lang-hi">इमेज और वीडियो जनरेशन</td><td class="lang-en">Generating new data</td><td class="lang-en">Image &amp; video generation</td></tr>
-          <tr><td><strong>Autoencoder</strong></td><td class="lang-hi">कंप्रेशन / डी-नॉइज़िंग</td><td class="lang-hi">इमेज साफ़ करना</td><td class="lang-en">Compression / denoising</td><td class="lang-en">Image restoration</td></tr>
-        </tbody>
-      </table>
-    </div>
-  <figure class="chart"><div class="pics"><div class="bx c1"><em>🖼️</em><b><span class="lang-hi">CNN: फोटो</span><span class="lang-en">CNN: images</span></b></div><div class="bx c2"><em>🎙️</em><b><span class="lang-hi">RNN: आवाज़</span><span class="lang-en">RNN: speech</span></b></div><div class="bx c3"><em>💬</em><b><span class="lang-hi">Transformer: भाषा</span><span class="lang-en">Transformer: language</span></b></div><div class="bx c4"><em>🎨</em><b><span class="lang-hi">GAN / Diffusion: नई तस्वीरें</span><span class="lang-en">GAN / Diffusion: new images</span></b></div><div class="bx c5"><em>🧹</em><b><span class="lang-hi">Autoencoder: सफ़ाई</span><span class="lang-en">Autoencoder: clean-up</span></b></div></div><figcaption><span class="lang-hi">किस काम के लिए कौन-सा मॉडल</span><span class="lang-en">Which model for which job</span></figcaption></figure></section>
-
-  <!-- 6. HARDWARE BAR CHART (CPU vs GPU vs TPU) -->
-  <section id="sec-hardware">
-    <h2><span class="lang-hi">6. हार्डवेयर: CPU vs GPU vs TPU (चार्ट)</span><span class="lang-en">6. Hardware: CPU vs GPU vs TPU</span></h2>
-    <figure class="chart"><b><span class="lang-hi">बड़े DL मॉडल की ट्रेनिंग गति</span><span class="lang-en">Training speed for large DL models</span></b><div class="br"><span><span class="lang-hi">CPU: कुछ तेज़ कोर</span><span class="lang-en">CPU: a few fast cores</span></span><div><i class="c1" style="width:15%">&nbsp;</i></div></div><div class="br"><span><span class="lang-hi">GPU: हज़ारों समानांतर कोर</span><span class="lang-en">GPU: thousands of parallel cores</span></span><div><i class="c4" style="width:80%">&nbsp;</i></div></div><div class="br"><span><span class="lang-hi">TPU: टेंसर गणना के लिए बना चिप</span><span class="lang-en">TPU: chip built for tensor maths</span></span><div><i class="c2" style="width:90%">&nbsp;</i></div></div><figcaption><span class="lang-hi">केवल अंदाज़ा समझाने के लिए; असली गति चिप और मॉडल पर निर्भर है</span><span class="lang-en">Rough illustration only; real speed depends on chip and model</span></figcaption></figure>
-  </section>
-
-  <!-- 7. FRAMEWORKS -->
-  <section id="sec-frameworks">
-    <h2><span class="lang-hi">7. डीप लर्निंग Frameworks तुलना</span><span class="lang-en">7. Deep Learning Frameworks</span></h2>
-    <div class="grid-2">
-      <div class="mini-card"><h4>TensorFlow &amp; Keras (Google)</h4><p class="lang-hi">प्रोडक्शन डिप्लॉयमेंट और शुरुआती लोगों (Keras) के लिए शानदार।</p><p class="lang-en">Strong for production deployment and beginner-friendly Keras API.</p></div>
-      <div class="mini-card"><h4>PyTorch (Meta)</h4><p class="lang-hi">रिसर्च, LLM और आसान डिबगिंग के लिए सबसे लोकप्रिय।</p><p class="lang-en">Top choice for research, LLMs, and intuitive debugging.</p></div>
-      <div class="mini-card"><h4>JAX (Google)</h4><p class="lang-hi">हाई-स्पीड वैज्ञानिक और TPU कंप्यूटिंग के लिए।</p><p class="lang-en">Built for high-speed numerical and TPU computing.</p></div>
-      <div class="mini-card"><h4>ONNX</h4><p class="lang-hi">अलग-अलग फ्रेमवर्क के बीच मॉडल एक्सचेंज करने का मानक।</p><p class="lang-en">Open standard for running models across runtimes.</p></div>
-    </div>
-  <p>📌 <span class="lang-hi">ध्यान दें: ONNX ट्रेनिंग फ्रेमवर्क नहीं, बल्कि मॉडल को एक से दूसरी जगह ले जाने का फ़ॉर्मेट है।</span><span class="lang-en">Note: ONNX is not a training framework; it is a format for moving models between tools.</span></p></section>
-
-  <!-- 8. EXAMPLES -->
-  <section id="sec-examples">
-    <h2><span class="lang-hi">8. रोज़मर्रा के उदाहरण</span><span class="lang-en">8. Real-Life Examples</span></h2>
-    <ul class="styled lang-hi">
-      <li><strong>ChatGPT / Gemini:</strong> भाषा समझना, लिखना और कोडिंग।</li>
-      <li><strong>फेस अनलॉक और कैमरा:</strong> चेहरा पहचान और पोर्ट्रेट मोड।</li>
-      <li><strong>मेडिकल डायग्नोसिस:</strong> X-ray/MRI में बीमारी पहचानना।</li>
-      <li><strong>सेल्फ-ड्राइविंग कारें:</strong> ट्रैफ़िक और लेन की समझ।</li>
-    </ul>
-    <ul class="styled lang-en">
-      <li><strong>ChatGPT / Gemini:</strong> Language understanding, writing, and coding.</li>
-      <li><strong>Face Unlock &amp; Camera:</strong> Recognition and portrait mode.</li>
-      <li><strong>Medical Diagnosis:</strong> Detecting anomalies in X-ray/MRI scans.</li>
-      <li><strong>Self-Driving Cars:</strong> Understanding lanes and traffic.</li>
-    </ul>
-  <figure class="chart"><div class="pics"><div class="bx c1"><em>💬</em><b><span class="lang-hi">चैटबॉट</span><span class="lang-en">Chatbots</span></b></div><div class="bx c2"><em>📱</em><b><span class="lang-hi">फेस अनलॉक</span><span class="lang-en">Face unlock</span></b></div><div class="bx c4"><em>🩻</em><b><span class="lang-hi">मेडिकल जाँच</span><span class="lang-en">Medical scans</span></b></div><div class="bx c3"><em>🚗</em><b><span class="lang-hi">ड्राइविंग</span><span class="lang-en">Driving</span></b></div></div><figcaption><span class="lang-hi">रोज़ की ज़िंदगी में</span><span class="lang-en">In daily life</span></figcaption></figure></section>
-
-  <!-- 9. PROS & CONS -->
-  <section id="sec-pros-cons">
-    <h2><span class="lang-hi">9. फायदे और सीमाएँ</span><span class="lang-en">9. Advantages &amp; Limitations</span></h2>
-    <div class="grid-2">
-      <div>
-        <h3 class="lang-hi">फायदे</h3><h3 class="lang-en">Advantages</h3>
-        <ul class="styled lang-hi"><li>जटिल डेटा पर सबसे सटीक नतीजे।</li><li>फीचर अपने-आप सीखता है।</li></ul>
-        <ul class="styled lang-en"><li>Top accuracy on unstructured data.</li><li>Automatic feature learning.</li></ul>
-      </div>
-      <div>
-        <h3 class="lang-hi">सीमाएँ</h3><h3 class="lang-en">Limitations</h3>
-        <ul class="styled warning lang-hi"><li>ज़्यादा डेटा, GPU और बिजली खर्च।</li><li>Black Box व्याख्या की कमी।</li></ul>
-        <ul class="styled warning lang-en"><li>Heavy data, GPU, and energy needs.</li><li>Black-box explainability challenge.</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. FAQ -->
-  <section id="sec-faq">
-    <h2><span class="lang-hi">10. FAQ</span><span class="lang-en">10. FAQ</span></h2>
-    <div class="lang-hi">
-      <details class="faq-item" open><summary>Q1. डीप लर्निंग और मशीन लर्निंग में मुख्य अंतर क्या है?</summary><div class="faq-body">ML में अक्सर हाथ से फीचर बनाए जाते हैं; DL में मल्टी-लेयर न्यूरल नेटवर्क खुद फीचर सीखता है।</div></details>
-      <details class="faq-item"><summary>Q2. क्या DL सीखने के लिए महंगा लैपटॉप चाहिए?</summary><div class="faq-body">नहीं, शुरुआत Google Colab और Kaggle के मुफ़्त GPU से की जा सकती है।</div></details>
-    </div>
-    <div class="lang-en">
-      <details class="faq-item" open><summary>Q1. Main difference between Deep Learning and ML?</summary><div class="faq-body">ML often uses manual feature engineering; DL learns features automatically using deep networks.</div></details>
-      <details class="faq-item"><summary>Q2. Do I need an expensive laptop to learn DL?</summary><div class="faq-body">No, you can start with free cloud GPUs on Google Colab or Kaggle.</div></details>
-    </div>
-  </section>
-
-  <div class="related-topics">
-    <h2><span class="lang-hi">🔗 आगे क्या पढ़ें?</span><span class="lang-en">🔗 Related Topics</span></h2>
-    <div class="related-grid">
-      <a href="/engineering/future-tech/ai-kya-hai/"><span class="lang-hi">AI क्या है?</span><span class="lang-en">What is AI?</span></a>
-      <a href="/engineering/future-tech/machine-learning-kya-hai/"><span class="lang-hi">मशीन लर्निंग क्या है?</span><span class="lang-en">What is Machine Learning?</span></a>
-      <a href="/engineering/future-tech/neural-network-kya-hai/"><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span><span class="lang-en">What is a Neural Network?</span></a>
-    </div>
-  </div>
-
-  <div class="conclusion">
-    <h2 class="lang-hi">✅ निष्कर्ष</h2>
-    <h2 class="lang-en">✅ Conclusion</h2>
-    <p class="lang-hi">डीप लर्निंग आज की AI क्रांति का इंजन है—बड़े डेटा, GPU कंप्यूट और सही आर्किटेक्चर (CNN, Transformer) से यह असंभव लगने वाले काम संभव बनाता है।</p>
-    <p class="lang-en">Deep Learning powers today's AI revolution—turning massive data and compute into real-world breakthroughs.</p>
-  </div>
+<nav class="toc">
+<h2 class="lang-hi">📖 विषय-सूची (Table of Contents)</h2>
+<h2 class="lang-en">📖 Table of Contents</h2>
+<ol>
+<li><a href="#sec-what"><span class="lang-hi">1. डीप लर्निंग क्या है?</span><span class="lang-en">1. What is Deep Learning?</span></a></li>
+<li><a href="#sec-vs"><span class="lang-hi">2. AI vs ML vs DL (डायग्राम)</span><span class="lang-en">2. AI vs ML vs DL (Diagram)</span></a></li>
+<li><a href="#sec-how"><span class="lang-hi">3. लेयर-बाय-लेयर लर्निंग</span><span class="lang-en">3. How It Works (Layers)</span></a></li>
+<li><a href="#sec-scaling"><span class="lang-hi">4. डेटा के साथ प्रदर्शन (ग्राफ़)</span><span class="lang-en">4. Performance vs Data (Graph)</span></a></li>
+<li><a href="#sec-types"><span class="lang-hi">5. प्रमुख प्रकार</span><span class="lang-en">5. Major Types</span></a></li>
+<li><a href="#sec-hardware"><span class="lang-hi">6. CPU vs GPU vs TPU (चार्ट)</span><span class="lang-en">6. CPU vs GPU vs TPU (Chart)</span></a></li>
+<li><a href="#sec-frameworks"><span class="lang-hi">7. Frameworks तुलना</span><span class="lang-en">7. Frameworks Comparison</span></a></li>
+<li><a href="#sec-examples"><span class="lang-hi">8. रोज़मर्रा के उदाहरण</span><span class="lang-en">8. Real-Life Examples</span></a></li>
+<li><a href="#sec-pros-cons"><span class="lang-hi">9. फायदे और सीमाएँ</span><span class="lang-en">9. Advantages &amp; Limitations</span></a></li>
+<li><a href="#sec-faq"><span class="lang-hi">10. FAQ</span><span class="lang-en">10. FAQ</span></a></li>
+</ol>
+</nav>
+<!-- 1. WHAT IS DL -->
+<section id="sec-what">
+<h2><span class="lang-hi">1. डीप लर्निंग क्या है?</span><span class="lang-en">1. What is Deep Learning?</span></h2>
+<div class="lang-hi">
+<p><strong>डीप लर्निंग (Deep Learning / DL)</strong> मशीन लर्निंग की एक शाखा है, जिसमें <strong>कई परतों वाले न्यूरल नेटवर्क (Deep Neural Networks)</strong> का उपयोग होता है। इसे "डीप" (गहरा) इसलिए कहते हैं क्योंकि डेटा कई परतों से गुज़रता है—जहाँ हर परत पिछली परत से ज़्यादा जटिल पैटर्न सीखती है।</p>
+<p>सरल शब्दों में, ChatGPT, Gemini, फेस अनलॉक, और सेल्फ-ड्राइविंग कारें—ये सभी डीप लर्निंग पर आधारित हैं।</p>
+<div class="highlight-box">💡 <strong>एक लाइन में:</strong> डीप लर्निंग = गहरे (multi-layer) न्यूरल नेटवर्क से अपने-आप फीचर सीखने की तकनीक।</div>
 </div>
-
-
+<div class="lang-en">
+<p><strong>Deep Learning (DL)</strong> is a branch of Machine Learning that uses <strong>Deep Neural Networks</strong>—neural networks with many layers. It is called "deep" because data passes through multiple layers, each learning progressively more complex patterns.</p>
+<p>In simple words, ChatGPT, Gemini, face unlock, and self-driving cars are all powered by Deep Learning.</p>
+<div class="highlight-box">💡 <strong>In one line:</strong> Deep Learning = learning features automatically through multi-layer neural networks.</div>
+</div>
+</section>
+<!-- 2. AI VS ML VS DL + CONCENTRIC SVG DIAGRAM -->
+<section id="sec-vs">
+<h2><span class="lang-hi">2. AI vs ML vs DL (आसान तुलना)</span><span class="lang-en">2. AI vs ML vs DL (Visual Comparison)</span></h2>
+<figure class="chart"><div class="ring c1"><b>AI</b><div class="ring c2"><b>Machine Learning</b><div class="ring c3"><b>Deep Learning</b></div></div></div><figcaption><span class="lang-hi">एक के अंदर एक</span><span class="lang-en">One inside another</span></figcaption></figure>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th class="lang-hi">पहलू</th><th class="lang-hi">AI</th><th class="lang-hi">ML</th><th class="lang-hi">DL</th>
+<th class="lang-en">Aspect</th><th class="lang-en">AI</th><th class="lang-en">ML</th><th class="lang-en">DL</th>
+</tr>
+</thead>
+<tbody>
+<tr><td class="lang-hi">डेटा ज़रूरत</td><td class="lang-hi">कम/कोई भी</td><td class="lang-hi">मध्यम</td><td class="lang-hi">बहुत बड़ा डेटा</td><td class="lang-en">Data Need</td><td class="lang-en">Low / Any</td><td class="lang-en">Medium</td><td class="lang-en">Very Large</td></tr>
+<tr><td class="lang-hi">हार्डवेयर</td><td class="lang-hi">सामान्य</td><td class="lang-hi">CPU</td><td class="lang-hi">GPU / TPU</td><td class="lang-en">Hardware</td><td class="lang-en">Standard</td><td class="lang-en">CPU</td><td class="lang-en">GPU / TPU</td></tr>
+<tr><td class="lang-hi">फीचर इंजीनियरिंग</td><td class="lang-hi">मैनुअल</td><td class="lang-hi">मैनुअल</td><td class="lang-hi">अपने-आप सीखता है</td><td class="lang-en">Feature Eng.</td><td class="lang-en">Manual</td><td class="lang-en">Manual</td><td class="lang-en">Automatic</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- 3. HOW IT WORKS + HIERARCHICAL LAYERS SVG -->
+<section id="sec-how">
+<h2><span class="lang-hi">3. कैसे काम करता है? (लेयर-बाय-लेयर लर्निंग)</span><span class="lang-en">3. How It Works (Hierarchical Feature Learning)</span></h2>
+<figure class="chart"><div class="bx c0"><em>🖼️</em><b><span class="lang-hi">फोटो के पिक्सेल</span><span class="lang-en">Photo pixels</span></b></div><i class="ar">▼</i><div class="bx c1"><em>📐</em><b><span class="lang-hi">परत 1: किनारे और रेखाएँ</span><span class="lang-en">Layer 1: edges and lines</span></b></div><i class="ar">▼</i><div class="bx c2"><em>👂</em><b><span class="lang-hi">परत 2: आँख, कान जैसे आकार</span><span class="lang-en">Layer 2: shapes such as eyes and ears</span></b></div><i class="ar">▼</i><div class="bx c3"><em>🐱</em><b><span class="lang-hi">परत 3: पूरा चेहरा</span><span class="lang-en">Layer 3: the whole face</span></b></div><i class="ar">▼</i><div class="bx c4"><em>✅</em><b><span class="lang-hi">नतीजा: बिल्ली</span><span class="lang-en">Result: cat</span></b></div><figcaption><span class="lang-hi">हर परत पिछली से जटिल चीज़ पहचानती है (सरल रूप)</span><span class="lang-en">Each layer picks up something more complex (simplified)</span></figcaption></figure>
+</section>
+<!-- 4. DATA SCALING CURVE SVG -->
+<section id="sec-scaling">
+<h2><span class="lang-hi">4. डेटा के साथ प्रदर्शन (DL बनाम Traditional ML)</span><span class="lang-en">4. Performance vs Data Size</span></h2>
+<figure class="chart"><svg aria-label="performance against data" role="img" viewbox="0 0 300 180"><path d="M25 10V160H290" fill="none" stroke="currentColor"></path><path d="M25 150C70 80 130 75 285 72" fill="none" stroke="#1a73e8" stroke-width="5"></path><path d="M25 155C110 130 170 60 285 18" fill="none" stroke="#ff6b35" stroke-width="5"></path></svg><div>🔵 <span class="lang-hi">पारंपरिक ML</span><span class="lang-en">Traditional ML</span>   🟠 Deep Learning<br/><span class="lang-hi">खड़ा: प्रदर्शन ↑ | आड़ा: डेटा →</span><span class="lang-en">Up: performance | Across: data →</span></div><figcaption><span class="lang-hi">ज़्यादा डेटा पर DL अक्सर आगे निकलता है (अवधारणा का चित्र)</span><span class="lang-en">With more data, DL often pulls ahead (concept sketch)</span></figcaption></figure>
+</section>
+<!-- 5. TYPES -->
+<section id="sec-types">
+<h2><span class="lang-hi">5. प्रमुख प्रकार</span><span class="lang-en">5. Major Types</span></h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th class="lang-hi">प्रकार</th><th class="lang-hi">मुख्य कार्य</th><th class="lang-hi">प्रसिद्ध उपयोग</th>
+<th class="lang-en">Type</th><th class="lang-en">Core Strength</th><th class="lang-en">Popular Use</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>CNN</strong></td><td class="lang-hi">छवि पैटर्न पहचान</td><td class="lang-hi">मेडिकल स्कैन, फेस अनलॉक</td><td class="lang-en">Image patterns</td><td class="lang-en">Medical scans, face unlock</td></tr>
+<tr><td><strong>RNN / LSTM</strong></td><td class="lang-hi">क्रम (Sequence) याद</td><td class="lang-hi">स्पीच, टाइम सीरीज़</td><td class="lang-en">Sequence memory</td><td class="lang-en">Speech, time series</td></tr>
+<tr><td><strong>Transformer</strong></td><td class="lang-hi">Self-Attention</td><td class="lang-hi">ChatGPT, Gemini, अनुवाद</td><td class="lang-en">Self-Attention</td><td class="lang-en">ChatGPT, Gemini, translation</td></tr>
+<tr><td><strong>GAN / Diffusion</strong></td><td class="lang-hi">नया डेटा बनाना</td><td class="lang-hi">इमेज और वीडियो जनरेशन</td><td class="lang-en">Generating new data</td><td class="lang-en">Image &amp; video generation</td></tr>
+<tr><td><strong>Autoencoder</strong></td><td class="lang-hi">कंप्रेशन / डी-नॉइज़िंग</td><td class="lang-hi">इमेज साफ़ करना</td><td class="lang-en">Compression / denoising</td><td class="lang-en">Image restoration</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="chart"><div class="pics"><div class="bx c1"><em>🖼️</em><b><span class="lang-hi">CNN: फोटो</span><span class="lang-en">CNN: images</span></b></div><div class="bx c2"><em>🎙️</em><b><span class="lang-hi">RNN: आवाज़</span><span class="lang-en">RNN: speech</span></b></div><div class="bx c3"><em>💬</em><b><span class="lang-hi">Transformer: भाषा</span><span class="lang-en">Transformer: language</span></b></div><div class="bx c4"><em>🎨</em><b><span class="lang-hi">GAN / Diffusion: नई तस्वीरें</span><span class="lang-en">GAN / Diffusion: new images</span></b></div><div class="bx c5"><em>🧹</em><b><span class="lang-hi">Autoencoder: सफ़ाई</span><span class="lang-en">Autoencoder: clean-up</span></b></div></div><figcaption><span class="lang-hi">किस काम के लिए कौन-सा मॉडल</span><span class="lang-en">Which model for which job</span></figcaption></figure></section>
+<!-- 6. HARDWARE BAR CHART (CPU vs GPU vs TPU) -->
+<section id="sec-hardware">
+<h2><span class="lang-hi">6. हार्डवेयर: CPU vs GPU vs TPU (चार्ट)</span><span class="lang-en">6. Hardware: CPU vs GPU vs TPU</span></h2>
+<figure class="chart"><b><span class="lang-hi">बड़े DL मॉडल की ट्रेनिंग गति</span><span class="lang-en">Training speed for large DL models</span></b><div class="br"><span><span class="lang-hi">CPU: कुछ तेज़ कोर</span><span class="lang-en">CPU: a few fast cores</span></span><div><i class="c1" style="width:15%"> </i></div></div><div class="br"><span><span class="lang-hi">GPU: हज़ारों समानांतर कोर</span><span class="lang-en">GPU: thousands of parallel cores</span></span><div><i class="c4" style="width:80%"> </i></div></div><div class="br"><span><span class="lang-hi">TPU: टेंसर गणना के लिए बना चिप</span><span class="lang-en">TPU: chip built for tensor maths</span></span><div><i class="c2" style="width:90%"> </i></div></div><figcaption><span class="lang-hi">केवल अंदाज़ा समझाने के लिए; असली गति चिप और मॉडल पर निर्भर है</span><span class="lang-en">Rough illustration only; real speed depends on chip and model</span></figcaption></figure>
+</section>
+<!-- 7. FRAMEWORKS -->
+<section id="sec-frameworks">
+<h2><span class="lang-hi">7. डीप लर्निंग Frameworks तुलना</span><span class="lang-en">7. Deep Learning Frameworks</span></h2>
+<div class="grid-2">
+<div class="mini-card"><h4>TensorFlow &amp; Keras (Google)</h4><p class="lang-hi">प्रोडक्शन डिप्लॉयमेंट और शुरुआती लोगों (Keras) के लिए शानदार।</p><p class="lang-en">Strong for production deployment and beginner-friendly Keras API.</p></div>
+<div class="mini-card"><h4>PyTorch (Meta)</h4><p class="lang-hi">रिसर्च, LLM और आसान डिबगिंग के लिए सबसे लोकप्रिय।</p><p class="lang-en">Top choice for research, LLMs, and intuitive debugging.</p></div>
+<div class="mini-card"><h4>JAX (Google)</h4><p class="lang-hi">हाई-स्पीड वैज्ञानिक और TPU कंप्यूटिंग के लिए।</p><p class="lang-en">Built for high-speed numerical and TPU computing.</p></div>
+<div class="mini-card"><h4>ONNX</h4><p class="lang-hi">अलग-अलग फ्रेमवर्क के बीच मॉडल एक्सचेंज करने का मानक।</p><p class="lang-en">Open standard for running models across runtimes.</p></div>
+</div>
+<p>📌 <span class="lang-hi">ध्यान दें: ONNX ट्रेनिंग फ्रेमवर्क नहीं, बल्कि मॉडल को एक से दूसरी जगह ले जाने का फ़ॉर्मेट है।</span><span class="lang-en">Note: ONNX is not a training framework; it is a format for moving models between tools.</span></p></section>
+<!-- 8. EXAMPLES -->
+<section id="sec-examples">
+<h2><span class="lang-hi">8. रोज़मर्रा के उदाहरण</span><span class="lang-en">8. Real-Life Examples</span></h2>
+<ul class="styled lang-hi">
+<li><strong>ChatGPT / Gemini:</strong> भाषा समझना, लिखना और कोडिंग।</li>
+<li><strong>फेस अनलॉक और कैमरा:</strong> चेहरा पहचान और पोर्ट्रेट मोड।</li>
+<li><strong>मेडिकल डायग्नोसिस:</strong> X-ray/MRI में बीमारी पहचानना।</li>
+<li><strong>सेल्फ-ड्राइविंग कारें:</strong> ट्रैफ़िक और लेन की समझ।</li>
+</ul>
+<ul class="styled lang-en">
+<li><strong>ChatGPT / Gemini:</strong> Language understanding, writing, and coding.</li>
+<li><strong>Face Unlock &amp; Camera:</strong> Recognition and portrait mode.</li>
+<li><strong>Medical Diagnosis:</strong> Detecting anomalies in X-ray/MRI scans.</li>
+<li><strong>Self-Driving Cars:</strong> Understanding lanes and traffic.</li>
+</ul>
+<figure class="chart"><div class="pics"><div class="bx c1"><em>💬</em><b><span class="lang-hi">चैटबॉट</span><span class="lang-en">Chatbots</span></b></div><div class="bx c2"><em>📱</em><b><span class="lang-hi">फेस अनलॉक</span><span class="lang-en">Face unlock</span></b></div><div class="bx c4"><em>🩻</em><b><span class="lang-hi">मेडिकल जाँच</span><span class="lang-en">Medical scans</span></b></div><div class="bx c3"><em>🚗</em><b><span class="lang-hi">ड्राइविंग</span><span class="lang-en">Driving</span></b></div></div><figcaption><span class="lang-hi">रोज़ की ज़िंदगी में</span><span class="lang-en">In daily life</span></figcaption></figure></section>
+<!-- 9. PROS & CONS -->
+<section id="sec-pros-cons">
+<h2><span class="lang-hi">9. फायदे और सीमाएँ</span><span class="lang-en">9. Advantages &amp; Limitations</span></h2>
+<div class="grid-2">
+<div>
+<h3 class="lang-hi">फायदे</h3><h3 class="lang-en">Advantages</h3>
+<ul class="styled lang-hi"><li>जटिल डेटा पर सबसे सटीक नतीजे।</li><li>फीचर अपने-आप सीखता है।</li></ul>
+<ul class="styled lang-en"><li>Top accuracy on unstructured data.</li><li>Automatic feature learning.</li></ul>
+</div>
+<div>
+<h3 class="lang-hi">सीमाएँ</h3><h3 class="lang-en">Limitations</h3>
+<ul class="styled warning lang-hi"><li>ज़्यादा डेटा, GPU और बिजली खर्च।</li><li>Black Box व्याख्या की कमी।</li></ul>
+<ul class="styled warning lang-en"><li>Heavy data, GPU, and energy needs.</li><li>Black-box explainability challenge.</li></ul>
+</div>
+</div>
+</section>
+<!-- 10. FAQ -->
+<section id="sec-faq">
+<h2><span class="lang-hi">10. FAQ</span><span class="lang-en">10. FAQ</span></h2>
+<div class="lang-hi">
+<details class="faq-item" open=""><summary>Q1. डीप लर्निंग और मशीन लर्निंग में मुख्य अंतर क्या है?</summary><div class="faq-body">ML में अक्सर हाथ से फीचर बनाए जाते हैं; DL में मल्टी-लेयर न्यूरल नेटवर्क खुद फीचर सीखता है।</div></details>
+<details class="faq-item"><summary>Q2. क्या DL सीखने के लिए महंगा लैपटॉप चाहिए?</summary><div class="faq-body">नहीं, शुरुआत Google Colab और Kaggle के मुफ़्त GPU से की जा सकती है।</div></details>
+</div>
+<div class="lang-en">
+<details class="faq-item" open=""><summary>Q1. Main difference between Deep Learning and ML?</summary><div class="faq-body">ML often uses manual feature engineering; DL learns features automatically using deep networks.</div></details>
+<details class="faq-item"><summary>Q2. Do I need an expensive laptop to learn DL?</summary><div class="faq-body">No, you can start with free cloud GPUs on Google Colab or Kaggle.</div></details>
+</div>
+</section>
+<div class="related-topics">
+<h2><span class="lang-hi">🔗 आगे क्या पढ़ें?</span><span class="lang-en">🔗 Related Topics</span></h2>
+<div class="related-grid">
+<a href="/engineering/future-tech/ai-kya-hai/"><span class="lang-hi">AI क्या है?</span><span class="lang-en">What is AI?</span></a>
+<a href="/engineering/future-tech/machine-learning-kya-hai/"><span class="lang-hi">मशीन लर्निंग क्या है?</span><span class="lang-en">What is Machine Learning?</span></a>
+<a href="/engineering/future-tech/neural-network-kya-hai/"><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span><span class="lang-en">What is a Neural Network?</span></a>
+</div>
+</div>
+<div class="conclusion">
+<h2 class="lang-hi">✅ निष्कर्ष</h2>
+<h2 class="lang-en">✅ Conclusion</h2>
+<p class="lang-hi">डीप लर्निंग आज की AI क्रांति का इंजन है—बड़े डेटा, GPU कंप्यूट और सही आर्किटेक्चर (CNN, Transformer) से यह असंभव लगने वाले काम संभव बनाता है।</p>
+<p class="lang-en">Deep Learning powers today's AI revolution—turning massive data and compute into real-world breakthroughs.</p>
+</div>
+</div>
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 function setLang(l){document.body.classList.remove('show-hi','show-en');document.body.classList.add('show-'+l);document.documentElement.lang=l;document.getElementById('btn-hi').classList.toggle('active',l==='hi');document.getElementById('btn-en').classList.toggle('active',l==='en');try{localStorage.setItem('preferredLang',l)}catch(e){}}
