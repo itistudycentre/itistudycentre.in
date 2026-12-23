@@ -119,9 +119,8 @@
 .c0{background:#455a64}.c1{background:#1557b0}.c2{background:#7b1fa2}.c3{background:#b34700}.c4{background:#1b6e34}.c5{background:#b3261e}.ar{display:block;font-style:normal;color:#ff6b35}
 .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
-<style>span.lang-en{display:block;margin-top:3px;color:#1565c0}@media(prefers-color-scheme:dark){span.lang-en{color:#9cc8ff}}h1 span.lang-en,thead span.lang-en,.hero span.lang-en,thead th span,.site-header span.lang-en{color:inherit}.lang-toggle{display:none}</style></head>
+<style>span.lang-en{display:block;margin-top:3px}.lang-toggle{display:none}</style></head>
 <body class="show-hi">
-<div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
 <div class="site-header">
 <a class="logo" href="/">⚡ ITI Study Centre</a>
@@ -289,7 +288,9 @@
 <p class="lang-en">Generative AI accelerates creativity and productivity—best used with strong prompting, grounded RAG context, and human verification.</p>
 </div>
 </div>
-
+<footer class="site-footer">
+<p>© 2026 <a href="/">ITI Study Centre</a> — <span class="lang-hi">सर्वाधिकार सुरक्षित</span><span class="lang-en">All Rights Reserved</span></p>
+</footer>
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 function setLang(l){document.body.classList.remove('show-hi','show-en');document.body.classList.add('show-'+l);document.documentElement.lang=l;document.getElementById('btn-hi').classList.toggle('active',l==='hi');document.getElementById('btn-en').classList.toggle('active',l==='en');try{localStorage.setItem('preferredLang',l)}catch(e){}}
@@ -302,7 +303,5 @@ window.addEventListener('scroll',function(){
 });
 </script>
 <script>if(new URLSearchParams(location.search).get('lang')==='en')setLang('en');</script>
-<div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
 </body>
 </html>
