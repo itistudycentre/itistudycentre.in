@@ -105,8 +105,8 @@
   .site-footer{background:#202124;color:#e0e0e0;text-align:center;padding:28px 20px;margin-top:40px;font-size:.92rem}
   .site-footer a{color:var(--accent);text-decoration:none;font-weight:600}
 
-  body.show-hi .lang-en{display:none !important}
-  body.show-en .lang-hi{display:none !important}
+  
+  
 
   @media(max-width:768px){
     .hero h1{font-size:1.7rem}
@@ -123,14 +123,8 @@
 .br{text-align:left;margin:6px 0}.br>div{background:#8884;border-radius:8px}.br i{display:block;color:#fff;border-radius:8px;padding:4px 8px;font-style:normal}
 .soon{padding:14px;border:1px dashed #888;border-radius:12px;font-weight:600}
 </style>
-</head>
+<style>span.lang-en{display:block;margin-top:3px;color:#1565c0}@media(prefers-color-scheme:dark){span.lang-en{color:#9cc8ff}}h1 span.lang-en,thead span.lang-en,.hero span.lang-en,thead th span,.site-header span.lang-en{color:inherit}.lang-toggle{display:none}</style></head>
 <body class="show-hi">
-<div id="header-container"></div>
-<script defer="" src="/js/header-loader.js"></script>
-
-
-
-<div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
 <div class="site-header">
 <a class="logo" href="/">⚡ ITI Study Centre</a>
@@ -237,16 +231,16 @@
 <table>
 <thead>
 <tr>
-<th class="lang-hi">आर्किटेक्चर</th><th class="lang-hi">खासियत</th><th class="lang-hi">मुख्य उपयोग</th>
-<th class="lang-en">Architecture</th><th class="lang-en">Key Feature</th><th class="lang-en">Main Use Case</th>
+<th class=""><span class="lang-hi">आर्किटेक्चर</span><span class="lang-en">Architecture</span></th><th class=""><span class="lang-hi">खासियत</span><span class="lang-en">Key Feature</span></th><th class=""><span class="lang-hi">मुख्य उपयोग</span><span class="lang-en">Main Use Case</span></th>
+
 </tr>
 </thead>
 <tbody>
-<tr><td><strong>FNN / MLP</strong></td><td class="lang-hi">एक दिशा में डेटा</td><td class="lang-hi">टेबलर डेटा</td><td class="lang-en">One-way data flow</td><td class="lang-en">Tabular data</td></tr>
-<tr><td><strong>CNN</strong></td><td class="lang-hi">कन्वोल्यूशन फ़िल्टर</td><td class="lang-hi">फोटो, चेहरा, मेडिकल स्कैन</td><td class="lang-en">Convolution filters</td><td class="lang-en">Images, face, medical scans</td></tr>
-<tr><td><strong>RNN / LSTM</strong></td><td class="lang-hi">अनुक्रम (Sequence) याद</td><td class="lang-hi">टाइम सीरीज़, ऑडियो</td><td class="lang-en">Sequence memory</td><td class="lang-en">Time series, speech</td></tr>
-<tr><td><strong>Transformer</strong></td><td class="lang-hi">Self-Attention</td><td class="lang-hi">ChatGPT, Gemini, अनुवाद</td><td class="lang-en">Self-Attention</td><td class="lang-en">ChatGPT, Gemini, translation</td></tr>
-<tr><td><strong>GAN</strong></td><td class="lang-hi">Generator बनाम Discriminator</td><td class="lang-hi">नई इमेज/मीडिया बनाना</td><td class="lang-en">Generator vs Discriminator</td><td class="lang-en">Image/media generation</td></tr>
+<tr><td><strong>FNN / MLP</strong></td><td class=""><span class="lang-hi">एक दिशा में डेटा</span><span class="lang-en">One-way data flow</span></td><td class=""><span class="lang-hi">टेबलर डेटा</span><span class="lang-en">Tabular data</span></td></tr>
+<tr><td><strong>CNN</strong></td><td class=""><span class="lang-hi">कन्वोल्यूशन फ़िल्टर</span><span class="lang-en">Convolution filters</span></td><td class=""><span class="lang-hi">फोटो, चेहरा, मेडिकल स्कैन</span><span class="lang-en">Images, face, medical scans</span></td></tr>
+<tr><td><strong>RNN / LSTM</strong></td><td class=""><span class="lang-hi">अनुक्रम (Sequence) याद</span><span class="lang-en">Sequence memory</span></td><td class=""><span class="lang-hi">टाइम सीरीज़, ऑडियो</span><span class="lang-en">Time series, speech</span></td></tr>
+<tr><td><strong>Transformer</strong></td><td class=""><span class="lang-hi">Self-Attention</span><span class="lang-en">Self-Attention</span></td><td class=""><span class="lang-hi">ChatGPT, Gemini, अनुवाद</span><span class="lang-en">ChatGPT, Gemini, translation</span></td></tr>
+<tr><td><strong>GAN</strong></td><td class=""><span class="lang-hi">Generator बनाम Discriminator</span><span class="lang-en">Generator vs Discriminator</span></td><td class=""><span class="lang-hi">नई इमेज/मीडिया बनाना</span><span class="lang-en">Image/media generation</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -320,6 +314,9 @@
 <p class="lang-en">Neural networks form the backbone of modern AI—powering everything from vision to modern language models.</p>
 </div>
 </div>
+<footer class="site-footer">
+<p>© 2026 <a href="/">ITI Study Centre</a> — <span class="lang-hi">सर्वाधिकार सुरक्षित</span><span class="lang-en">All Rights Reserved</span></p>
+</footer>
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 function setLang(l){document.body.classList.remove('show-hi','show-en');document.body.classList.add('show-'+l);document.documentElement.lang=l;document.getElementById('btn-hi').classList.toggle('active',l==='hi');document.getElementById('btn-en').classList.toggle('active',l==='en');try{localStorage.setItem('preferredLang',l)}catch(e){}}
@@ -332,7 +329,5 @@ window.addEventListener('scroll',function(){
 });
 </script>
 <script>if(new URLSearchParams(location.search).get('lang')==='en')setLang('en');</script>
-<div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
 </body>
 </html>

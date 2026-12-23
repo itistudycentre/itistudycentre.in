@@ -104,8 +104,8 @@
   .site-footer{background:#202124;color:#e0e0e0;text-align:center;padding:28px 20px;margin-top:40px;font-size:.92rem}
   .site-footer a{color:var(--accent);text-decoration:none;font-weight:600}
 
-  body.show-hi .lang-en{display:none !important}
-  body.show-en .lang-hi{display:none !important}
+  
+  
 
   @media(max-width:768px){
     .hero h1{font-size:1.7rem}
@@ -123,14 +123,8 @@
 .soon{padding:14px;border:1px dashed #888;border-radius:12px;font-weight:600}
 .c0{background:#455a64}.ar{display:block;font-style:normal;color:#ff6b35}.ring{color:#fff;border-radius:40px;padding:16px 12px;border:2px solid #fff}.ring .ring{margin-top:10px}
 </style>
-</head>
+<style>span.lang-en{display:block;margin-top:3px;color:#1565c0}@media(prefers-color-scheme:dark){span.lang-en{color:#9cc8ff}}h1 span.lang-en,thead span.lang-en,.hero span.lang-en,thead th span,.site-header span.lang-en{color:inherit}.lang-toggle{display:none}</style></head>
 <body class="show-hi">
-<div id="header-container"></div>
-<script defer="" src="/js/header-loader.js"></script>
-
-
-
-<div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
 <div class="site-header">
 <a class="logo" href="/">⚡ ITI Study Centre</a>
@@ -186,14 +180,14 @@
 <table>
 <thead>
 <tr>
-<th class="lang-hi">पहलू</th><th class="lang-hi">AI</th><th class="lang-hi">ML</th><th class="lang-hi">DL</th>
-<th class="lang-en">Aspect</th><th class="lang-en">AI</th><th class="lang-en">ML</th><th class="lang-en">DL</th>
+<th class=""><span class="lang-hi">पहलू</span><span class="lang-en">Aspect</span></th><th class=""><span class="lang-hi">AI</span><span class="lang-en">AI</span></th><th class=""><span class="lang-hi">ML</span><span class="lang-en">ML</span></th><th class=""><span class="lang-hi">DL</span><span class="lang-en">DL</span></th>
+
 </tr>
 </thead>
 <tbody>
-<tr><td class="lang-hi">डेटा ज़रूरत</td><td class="lang-hi">कम/कोई भी</td><td class="lang-hi">मध्यम</td><td class="lang-hi">बहुत बड़ा डेटा</td><td class="lang-en">Data Need</td><td class="lang-en">Low / Any</td><td class="lang-en">Medium</td><td class="lang-en">Very Large</td></tr>
-<tr><td class="lang-hi">हार्डवेयर</td><td class="lang-hi">सामान्य</td><td class="lang-hi">CPU</td><td class="lang-hi">GPU / TPU</td><td class="lang-en">Hardware</td><td class="lang-en">Standard</td><td class="lang-en">CPU</td><td class="lang-en">GPU / TPU</td></tr>
-<tr><td class="lang-hi">फीचर इंजीनियरिंग</td><td class="lang-hi">मैनुअल</td><td class="lang-hi">मैनुअल</td><td class="lang-hi">अपने-आप सीखता है</td><td class="lang-en">Feature Eng.</td><td class="lang-en">Manual</td><td class="lang-en">Manual</td><td class="lang-en">Automatic</td></tr>
+<tr><td class=""><span class="lang-hi">डेटा ज़रूरत</span><span class="lang-en">Data Need</span></td><td class=""><span class="lang-hi">कम/कोई भी</span><span class="lang-en">Low / Any</span></td><td class=""><span class="lang-hi">मध्यम</span><span class="lang-en">Medium</span></td><td class=""><span class="lang-hi">बहुत बड़ा डेटा</span><span class="lang-en">Very Large</span></td></tr>
+<tr><td class=""><span class="lang-hi">हार्डवेयर</span><span class="lang-en">Hardware</span></td><td class=""><span class="lang-hi">सामान्य</span><span class="lang-en">Standard</span></td><td class=""><span class="lang-hi">CPU</span><span class="lang-en">CPU</span></td><td class=""><span class="lang-hi">GPU / TPU</span><span class="lang-en">GPU / TPU</span></td></tr>
+<tr><td class=""><span class="lang-hi">फीचर इंजीनियरिंग</span><span class="lang-en">Feature Eng.</span></td><td class=""><span class="lang-hi">मैनुअल</span><span class="lang-en">Manual</span></td><td class=""><span class="lang-hi">मैनुअल</span><span class="lang-en">Manual</span></td><td class=""><span class="lang-hi">अपने-आप सीखता है</span><span class="lang-en">Automatic</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -215,16 +209,16 @@
 <table>
 <thead>
 <tr>
-<th class="lang-hi">प्रकार</th><th class="lang-hi">मुख्य कार्य</th><th class="lang-hi">प्रसिद्ध उपयोग</th>
-<th class="lang-en">Type</th><th class="lang-en">Core Strength</th><th class="lang-en">Popular Use</th>
+<th class=""><span class="lang-hi">प्रकार</span><span class="lang-en">Type</span></th><th class=""><span class="lang-hi">मुख्य कार्य</span><span class="lang-en">Core Strength</span></th><th class=""><span class="lang-hi">प्रसिद्ध उपयोग</span><span class="lang-en">Popular Use</span></th>
+
 </tr>
 </thead>
 <tbody>
-<tr><td><strong>CNN</strong></td><td class="lang-hi">छवि पैटर्न पहचान</td><td class="lang-hi">मेडिकल स्कैन, फेस अनलॉक</td><td class="lang-en">Image patterns</td><td class="lang-en">Medical scans, face unlock</td></tr>
-<tr><td><strong>RNN / LSTM</strong></td><td class="lang-hi">क्रम (Sequence) याद</td><td class="lang-hi">स्पीच, टाइम सीरीज़</td><td class="lang-en">Sequence memory</td><td class="lang-en">Speech, time series</td></tr>
-<tr><td><strong>Transformer</strong></td><td class="lang-hi">Self-Attention</td><td class="lang-hi">ChatGPT, Gemini, अनुवाद</td><td class="lang-en">Self-Attention</td><td class="lang-en">ChatGPT, Gemini, translation</td></tr>
-<tr><td><strong>GAN / Diffusion</strong></td><td class="lang-hi">नया डेटा बनाना</td><td class="lang-hi">इमेज और वीडियो जनरेशन</td><td class="lang-en">Generating new data</td><td class="lang-en">Image &amp; video generation</td></tr>
-<tr><td><strong>Autoencoder</strong></td><td class="lang-hi">कंप्रेशन / डी-नॉइज़िंग</td><td class="lang-hi">इमेज साफ़ करना</td><td class="lang-en">Compression / denoising</td><td class="lang-en">Image restoration</td></tr>
+<tr><td><strong>CNN</strong></td><td class=""><span class="lang-hi">छवि पैटर्न पहचान</span><span class="lang-en">Image patterns</span></td><td class=""><span class="lang-hi">मेडिकल स्कैन, फेस अनलॉक</span><span class="lang-en">Medical scans, face unlock</span></td></tr>
+<tr><td><strong>RNN / LSTM</strong></td><td class=""><span class="lang-hi">क्रम (Sequence) याद</span><span class="lang-en">Sequence memory</span></td><td class=""><span class="lang-hi">स्पीच, टाइम सीरीज़</span><span class="lang-en">Speech, time series</span></td></tr>
+<tr><td><strong>Transformer</strong></td><td class=""><span class="lang-hi">Self-Attention</span><span class="lang-en">Self-Attention</span></td><td class=""><span class="lang-hi">ChatGPT, Gemini, अनुवाद</span><span class="lang-en">ChatGPT, Gemini, translation</span></td></tr>
+<tr><td><strong>GAN / Diffusion</strong></td><td class=""><span class="lang-hi">नया डेटा बनाना</span><span class="lang-en">Generating new data</span></td><td class=""><span class="lang-hi">इमेज और वीडियो जनरेशन</span><span class="lang-en">Image &amp; video generation</span></td></tr>
+<tr><td><strong>Autoencoder</strong></td><td class=""><span class="lang-hi">कंप्रेशन / डी-नॉइज़िंग</span><span class="lang-en">Compression / denoising</span></td><td class=""><span class="lang-hi">इमेज साफ़ करना</span><span class="lang-en">Image restoration</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -303,6 +297,9 @@
 <p class="lang-en">Deep Learning powers today's AI revolution—turning massive data and compute into real-world breakthroughs.</p>
 </div>
 </div>
+<footer class="site-footer">
+<p>© 2026 <a href="/">ITI Study Centre</a> — <span class="lang-hi">सर्वाधिकार सुरक्षित</span><span class="lang-en">All Rights Reserved</span></p>
+</footer>
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 function setLang(l){document.body.classList.remove('show-hi','show-en');document.body.classList.add('show-'+l);document.documentElement.lang=l;document.getElementById('btn-hi').classList.toggle('active',l==='hi');document.getElementById('btn-en').classList.toggle('active',l==='en');try{localStorage.setItem('preferredLang',l)}catch(e){}}
@@ -315,7 +312,5 @@ window.addEventListener('scroll',function(){
 });
 </script>
 <script>if(new URLSearchParams(location.search).get('lang')==='en')setLang('en');</script>
-<div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
 </body>
 </html>

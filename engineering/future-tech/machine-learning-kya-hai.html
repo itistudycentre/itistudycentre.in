@@ -353,8 +353,8 @@
   }
   .site-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
 
-  body.show-hi .lang-en { display: none !important; }
-  body.show-en .lang-hi { display: none !important; }
+  
+  
 
   @media (max-width: 768px) {
     .hero h1 { font-size: 1.7rem; }
@@ -398,14 +398,8 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.pics em{font-size:2.4rem;font-style:normal}
 .more summary{cursor:pointer;color:var(--primary);font-weight:600;margin:8px 0}
 </style>
-</head>
+<style>span.lang-en{display:block;margin-top:3px;color:#1565c0}@media(prefers-color-scheme:dark){span.lang-en{color:#9cc8ff}}h1 span.lang-en,thead span.lang-en,.hero span.lang-en,thead th span,.site-header span.lang-en{color:inherit}.lang-toggle{display:none}</style></head>
 <body class="show-hi">
-<div id="header-container"></div>
-<script defer="" src="/js/header-loader.js"></script>
-
-
-
-<div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
 <div class="site-header">
 <a class="logo" href="/">⚡ ITI Study Centre</a>
@@ -460,22 +454,22 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 <table>
 <thead>
 <tr>
-<th class="lang-hi">पहलू</th><th class="lang-hi">पारंपरिक प्रोग्रामिंग</th><th class="lang-hi">मशीन लर्निंग</th>
-<th class="lang-en">Aspect</th><th class="lang-en">Traditional Programming</th><th class="lang-en">Machine Learning</th>
+<th class=""><span class="lang-hi">पहलू</span><span class="lang-en">Aspect</span></th><th class=""><span class="lang-hi">पारंपरिक प्रोग्रामिंग</span><span class="lang-en">Traditional Programming</span></th><th class=""><span class="lang-hi">मशीन लर्निंग</span><span class="lang-en">Machine Learning</span></th>
+
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="lang-hi">इनपुट</td><td class="lang-hi">डेटा + नियम</td><td class="lang-hi">डेटा + आउटपुट (उदाहरण)</td>
-<td class="lang-en">Input</td><td class="lang-en">Data + Rules</td><td class="lang-en">Data + Output (Examples)</td>
+<td class=""><span class="lang-hi">इनपुट</span><span class="lang-en">Input</span></td><td class=""><span class="lang-hi">डेटा + नियम</span><span class="lang-en">Data + Rules</span></td><td class=""><span class="lang-hi">डेटा + आउटपुट (उदाहरण)</span><span class="lang-en">Data + Output (Examples)</span></td>
+
 </tr>
 <tr>
-<td class="lang-hi">आउटपुट</td><td class="lang-hi">जवाब</td><td class="lang-hi">मॉडल (सीखे हुए नियम)</td>
-<td class="lang-en">Output</td><td class="lang-en">Answer</td><td class="lang-en">Model (Learned Rules)</td>
+<td class=""><span class="lang-hi">आउटपुट</span><span class="lang-en">Output</span></td><td class=""><span class="lang-hi">जवाब</span><span class="lang-en">Answer</span></td><td class=""><span class="lang-hi">मॉडल (सीखे हुए नियम)</span><span class="lang-en">Model (Learned Rules)</span></td>
+
 </tr>
 <tr>
-<td class="lang-hi">नियम कौन बनाता है?</td><td class="lang-hi">प्रोग्रामर</td><td class="lang-hi">मशीन खुद सीखती है</td>
-<td class="lang-en">Who creates rules?</td><td class="lang-en">Programmer</td><td class="lang-en">Machine learns automatically</td>
+<td class=""><span class="lang-hi">नियम कौन बनाता है?</span><span class="lang-en">Who creates rules?</span></td><td class=""><span class="lang-hi">प्रोग्रामर</span><span class="lang-en">Programmer</span></td><td class=""><span class="lang-hi">मशीन खुद सीखती है</span><span class="lang-en">Machine learns automatically</span></td>
+
 </tr>
 </tbody>
 </table>
@@ -505,22 +499,22 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 <table>
 <thead>
 <tr>
-<th class="lang-hi">प्रकार</th><th class="lang-hi">सीखने का तरीका</th><th class="lang-hi">उदाहरण</th>
-<th class="lang-en">Type</th><th class="lang-en">How It Learns</th><th class="lang-en">Example</th>
+<th class=""><span class="lang-hi">प्रकार</span><span class="lang-en">Type</span></th><th class=""><span class="lang-hi">सीखने का तरीका</span><span class="lang-en">How It Learns</span></th><th class=""><span class="lang-hi">उदाहरण</span><span class="lang-en">Example</span></th>
+
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="lang-hi"><strong>Supervised Learning</strong></td><td class="lang-hi">लेबल वाले डेटा (प्रश्न + उत्तर) से</td><td class="lang-hi">स्पैम फ़िल्टर, मकान की कीमत</td>
-<td class="lang-en"><strong>Supervised Learning</strong></td><td class="lang-en">From labeled data (input + answer)</td><td class="lang-en">Spam filter, house price</td>
+<td class=""><span class="lang-hi"><strong>Supervised Learning</strong></span><span class="lang-en"><strong>Supervised Learning</strong></span></td><td class=""><span class="lang-hi">लेबल वाले डेटा (प्रश्न + उत्तर) से</span><span class="lang-en">From labeled data (input + answer)</span></td><td class=""><span class="lang-hi">स्पैम फ़िल्टर, मकान की कीमत</span><span class="lang-en">Spam filter, house price</span></td>
+
 </tr>
 <tr>
-<td class="lang-hi"><strong>Unsupervised Learning</strong></td><td class="lang-hi">बिना लेबल वाले डेटा में समूह खोजकर</td><td class="lang-hi">ग्राहकों के सेगमेंट</td>
-<td class="lang-en"><strong>Unsupervised Learning</strong></td><td class="lang-en">Finds hidden clusters in unlabeled data</td><td class="lang-en">Customer segmentation</td>
+<td class=""><span class="lang-hi"><strong>Unsupervised Learning</strong></span><span class="lang-en"><strong>Unsupervised Learning</strong></span></td><td class=""><span class="lang-hi">बिना लेबल वाले डेटा में समूह खोजकर</span><span class="lang-en">Finds hidden clusters in unlabeled data</span></td><td class=""><span class="lang-hi">ग्राहकों के सेगमेंट</span><span class="lang-en">Customer segmentation</span></td>
+
 </tr>
 <tr>
-<td class="lang-hi"><strong>Reinforcement Learning</strong></td><td class="lang-hi">इनाम (Reward) और सज़ा से</td><td class="lang-hi">गेम AI, रोबोटिक्स</td>
-<td class="lang-en"><strong>Reinforcement Learning</strong></td><td class="lang-en">Trial-and-error via rewards/penalties</td><td class="lang-en">Game AI, robotics</td>
+<td class=""><span class="lang-hi"><strong>Reinforcement Learning</strong></span><span class="lang-en"><strong>Reinforcement Learning</strong></span></td><td class=""><span class="lang-hi">इनाम (Reward) और सज़ा से</span><span class="lang-en">Trial-and-error via rewards/penalties</span></td><td class=""><span class="lang-hi">गेम AI, रोबोटिक्स</span><span class="lang-en">Game AI, robotics</span></td>
+
 </tr>
 </tbody>
 </table>
@@ -533,22 +527,22 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 <table>
 <thead>
 <tr>
-<th class="lang-hi">Algorithm</th><th class="lang-hi">काम</th><th class="lang-hi">उपयोग</th>
-<th class="lang-en">Algorithm</th><th class="lang-en">Role</th><th class="lang-en">Use Case</th>
+<th class=""><span class="lang-hi">Algorithm</span><span class="lang-en">Algorithm</span></th><th class=""><span class="lang-hi">काम</span><span class="lang-en">Role</span></th><th class=""><span class="lang-hi">उपयोग</span><span class="lang-en">Use Case</span></th>
+
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Linear Regression</strong></td><td class="lang-hi">संख्या का अनुमान</td><td class="lang-hi">बिक्री, कीमत</td><td class="lang-en">Numeric prediction</td><td class="lang-en">Sales, pricing</td>
+<td><strong>Linear Regression</strong></td><td class=""><span class="lang-hi">संख्या का अनुमान</span><span class="lang-en">Numeric prediction</span></td><td class=""><span class="lang-hi">बिक्री, कीमत</span><span class="lang-en">Sales, pricing</span></td>
 </tr>
 <tr>
-<td><strong>Logistic Regression</strong></td><td class="lang-hi">हाँ/ना वर्गीकरण</td><td class="lang-hi">स्पैम, रोग जांच</td><td class="lang-en">Binary classification</td><td class="lang-en">Spam, screening</td>
+<td><strong>Logistic Regression</strong></td><td class=""><span class="lang-hi">हाँ/ना वर्गीकरण</span><span class="lang-en">Binary classification</span></td><td class=""><span class="lang-hi">स्पैम, रोग जांच</span><span class="lang-en">Spam, screening</span></td>
 </tr>
 <tr>
-<td><strong>Random Forest</strong></td><td class="lang-hi">कई ट्री का समूह</td><td class="lang-hi">फ्रॉड डिटेक्शन</td><td class="lang-en">Ensemble of trees</td><td class="lang-en">Fraud detection</td>
+<td><strong>Random Forest</strong></td><td class=""><span class="lang-hi">कई ट्री का समूह</span><span class="lang-en">Ensemble of trees</span></td><td class=""><span class="lang-hi">फ्रॉड डिटेक्शन</span><span class="lang-en">Fraud detection</span></td>
 </tr>
 <tr>
-<td><strong>K-Means</strong></td><td class="lang-hi">समूह (Clustering)</td><td class="lang-hi">मार्केट सेगमेंटेशन</td><td class="lang-en">Clustering</td><td class="lang-en">Market segmentation</td>
+<td><strong>K-Means</strong></td><td class=""><span class="lang-hi">समूह (Clustering)</span><span class="lang-en">Clustering</span></td><td class=""><span class="lang-hi">मार्केट सेगमेंटेशन</span><span class="lang-en">Market segmentation</span></td>
 </tr>
 </tbody>
 </table>
@@ -673,6 +667,9 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 <p class="lang-en">ML powers modern software and careers—clean data, sound algorithms, and consistent practice make it accessible.</p>
 </div>
 </div>
+<footer class="site-footer">
+<p>© 2026 <a href="/">ITI Study Centre</a> — <span class="lang-hi">सर्वाधिकार सुरक्षित</span><span class="lang-en">All Rights Reserved</span></p>
+</footer>
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
   function setLang(lang) {
@@ -698,7 +695,5 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
     document.getElementById('scrollTop').classList.toggle('visible', scrollTop > 400);
   });
 </script>
-<div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
 </body>
 </html>
