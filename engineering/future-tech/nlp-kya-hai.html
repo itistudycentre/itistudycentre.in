@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLP Kya Hai? | What is Natural Language Processing? – Complete Guide</title>
+<meta name="description" content="NLP kya hai? Natural Language Processing ka full guide Hindi & English me – NLU, NLG, pipeline, embeddings, attention, models, charts, challenges, FAQ.">
+<meta name="keywords" content="nlp kya hai, what is nlp, natural language processing in hindi, NLU, NLG, tokenization, embeddings, BERT, GPT, sentiment analysis">
+<link rel="canonical" href="https://www.itistudycentre.in/engineering/future-tech/nlp-kya-hai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NLP क्या है? चार्ट के साथ पूरी गाइड">
+<meta property="og:url" content="https://www.itistudycentre.in/engineering/future-tech/nlp-kya-hai/">
+<style>
+  :root{
+    --primary:#1a73e8;
+    --primary-dark:#0d47a1;
+    --primary-light:#e8f0fe;
+    --accent:#ff6b35;
+    --text:#202124;
+    --text-light:#4a4d52;
+    --bg:#ffffff;
+    --bg-alt:#f4f6f9;
+    --border:#dfe3e8;
+    --success:#1e8e3e;
+    --warning:#f29900;
+    --radius:12px;
+    --shadow:0 2px 10px rgba(0,0,0,.06);
+    --shadow-lg:0 10px 28px rgba(0,0,0,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI','Noto Sans Devanagari','Mangal',system-ui,-apple-system,Arial,sans-serif;line-height:1.78;color:var(--text);background:var(--bg);font-size:16.5px}
+
+  .progress-bar{position:fixed;top:0;left:0;height:4px;background:var(--accent);width:0%;z-index:1001;transition:width .1s ease-out}
+
+  .site-header{background:var(--primary);color:#fff;padding:12px 24px;position:sticky;top:0;z-index:1000;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .site-header .logo{font-size:1.25rem;font-weight:700;color:#fff;text-decoration:none}
+  .lang-toggle{display:flex;gap:4px;background:rgba(255,255,255,.18);border-radius:25px;padding:4px}
+  .lang-toggle button{background:transparent;border:none;color:#fff;padding:6px 18px;border-radius:20px;cursor:pointer;font-size:.9rem;font-weight:600;transition:.25s}
+  .lang-toggle button.active{background:#fff;color:var(--primary-dark)}
+
+  .hero{background:linear-gradient(135deg,#0d47a1 0%,#1a73e8 60%,#4285f4 100%);color:#fff;padding:58px 20px 52px;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.2);padding:5px 14px;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:14px}
+  .hero h1{font-size:2.3rem;margin-bottom:14px;line-height:1.3}
+  .hero p{font-size:1.1rem;opacity:.95;max-width:740px;margin:0 auto}
+
+  .container{max-width:1020px;margin:0 auto;padding:30px 20px 45px}
+
+  .toc{background:var(--bg-alt);border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:var(--radius);padding:22px 26px;margin:25px 0 35px;box-shadow:var(--shadow)}
+  .toc h2{font-size:1.2rem;margin-bottom:14px;color:var(--primary-dark);border:none;padding:0}
+  .toc ol{padding-left:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 20px}
+  .toc a{color:var(--primary-dark);text-decoration:none;font-weight:500}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+
+  section{margin:46px 0;scroll-margin-top:85px}
+  section h2{font-size:1.65rem;color:var(--primary-dark);border-bottom:3px solid var(--accent);padding-bottom:8px;margin-bottom:20px;display:inline-block;line-height:1.35}
+  section h3{font-size:1.22rem;color:var(--primary);margin:24px 0 10px}
+  section p{margin-bottom:15px}
+
+  .chart-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:22px 0;box-shadow:var(--shadow);text-align:center}
+  .chart-card svg{width:100%;max-width:860px;height:auto;display:block;margin:0 auto}
+  .chart-card figcaption{font-size:.88rem;color:var(--text-light);margin-top:10px;font-style:italic}
+  .chart-title{font-size:1.05rem;font-weight:700;color:var(--primary-dark);margin-bottom:10px}
+
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:20px 0}
+  .mini-card{background:var(--bg-alt);border:1px solid var(--border);border-top:4px solid var(--primary);border-radius:var(--radius);padding:16px}
+  .mini-card h4{color:var(--primary-dark);margin-bottom:8px;font-size:1.05rem}
+  .mini-card p{margin:0;font-size:.94rem;color:var(--text-light)}
+
+  .highlight-box{background:#fff8e1;border-left:5px solid var(--accent);padding:15px 20px;border-radius:var(--radius);margin:20px 0;font-weight:500;color:#3e2723}
+
+  .table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border)}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem}
+  thead{background:var(--primary);color:#fff}
+  th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfc}
+  tbody tr:hover{background:var(--primary-light)}
+
+  ul.styled{list-style:none;padding-left:0;margin:14px 0}
+  ul.styled li{padding:9px 0 9px 32px;position:relative;border-bottom:1px solid #f0f0f0}
+  ul.styled li:last-child{border-bottom:none}
+  ul.styled li::before{content:"✅";position:absolute;left:0;top:9px}
+  ul.warning li::before{content:"⚠️"}
+
+  details.faq-item{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);margin:11px 0;overflow:hidden}
+  details.faq-item[open]{background:#fff;border-color:var(--primary);box-shadow:var(--shadow)}
+  details.faq-item summary{padding:15px 20px;font-weight:600;color:var(--primary-dark);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:"+";font-size:1.3rem;color:var(--primary)}
+  details.faq-item[open] summary::after{content:"−";color:var(--accent)}
+  details.faq-item .faq-body{padding:0 20px 16px;color:var(--text-light)}
+
+  .related-topics{background:var(--bg-alt);border-radius:var(--radius);padding:25px;margin:35px 0;border:1px solid var(--border)}
+  .related-topics h2{border:none;margin-bottom:16px;font-size:1.35rem;padding:0}
+  .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .related-grid a{display:block;background:#fff;padding:14px 16px;border-radius:var(--radius);text-decoration:none;color:var(--primary-dark);font-weight:600;box-shadow:var(--shadow);border-left:4px solid var(--primary);transition:.2s}
+  .related-grid a:hover{transform:translateY(-2px);border-left-color:var(--accent);color:var(--accent)}
+
+  .conclusion{background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 100%);border-radius:var(--radius);padding:26px;border-left:5px solid var(--success);margin:35px 0 20px}
+  .conclusion h2{border:none;color:var(--success);margin-bottom:12px;padding:0}
+
+  .site-footer{background:#202124;color:#e0e0e0;text-align:center;padding:28px 20px;margin-top:40px;font-size:.92rem}
+  .site-footer a{color:var(--accent);text-decoration:none;font-weight:600}
+
+  body.show-hi .lang-en{display:none !important}
+  body.show-en .lang-hi{display:none !important}
+
+  @media(max-width:768px){
+    .hero h1{font-size:1.7rem}
+    .container{padding:20px 15px}
+    .toc ol{grid-template-columns:1fr}
+    .chart-card{padding:12px}
+  }
+  .scroll-top{position:fixed;bottom:24px;right:24px;background:var(--primary);color:#fff;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;font-size:1.25rem;box-shadow:var(--shadow-lg);display:none;z-index:999}
+  .scroll-top.visible{display:block}
+.chart{margin:22px 0;text-align:center}.chart figcaption{font-size:.9rem;margin-top:10px}.bx{color:#fff;border-radius:12px;padding:10px;margin:4px 0;text-align:center}.bx b,.bx em{display:block}.bx em{font-size:2rem;font-style:normal}
+.c0{background:#455a64}.c1{background:#1557b0}.c2{background:#7b1fa2}.c3{background:#b34700}.c4{background:#1b6e34}.c5{background:#b3261e}.ar{display:block;font-style:normal;color:#ff6b35}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.br{text-align:left;margin:6px 0}.br>div{background:#8884;border-radius:8px}.br i{display:block;border-radius:8px;padding:4px}
+</style>
+</head>
+<body class="show-hi">
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="site-header">
+  <a href="/" class="logo">⚡ ITI Study Centre</a>
+  <div class="lang-toggle" role="group" aria-label="Language Switcher">
+    <button id="btn-hi" class="active" onclick="setLang('hi')">हिंदी</button>
+    <button id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="badge lang-hi">💬 Language AI सीरीज</span>
+  <span class="badge lang-en">💬 Language AI Series</span>
+  <h1 class="lang-hi">NLP क्या है? – पूरी गाइड (चार्ट और डायग्राम सहित)</h1>
+  <h1 class="lang-en">What is NLP? – Complete Guide (With Charts & Diagrams)</h1>
+  <p class="lang-hi">कंप्यूटर भाषा कैसे समझता है—NLU, NLG, Tokenization, Embeddings, Transformer, मॉडल तुलना और चुनौतियों की पूरी कहानी।</p>
+  <p class="lang-en">How machines understand human language—NLU, NLG, tokenization, embeddings, transformers, models, and challenges.</p>
+</div>
+
+<div class="container">
+  <nav class="toc">
+    <h2 class="lang-hi">📖 विषय-सूची (Table of Contents)</h2>
+    <h2 class="lang-en">📖 Table of Contents</h2>
+    <ol>
+      <li><a href="#sec-what"><span class="lang-hi">1. NLP क्या है?</span><span class="lang-en">1. What is NLP?</span></a></li>
+      <li><a href="#sec-components"><span class="lang-hi">2. NLU vs NLG (डायग्राम)</span><span class="lang-en">2. NLU vs NLG (Diagram)</span></a></li>
+      <li><a href="#sec-how"><span class="lang-hi">3. NLP पाइपलाइन (कैसे काम करता है?)</span><span class="lang-en">3. NLP Pipeline</span></a></li>
+      <li><a href="#sec-evolution"><span class="lang-hi">4. NLP का विकास (चार्ट)</span><span class="lang-en">4. Evolution of NLP (Chart)</span></a></li>
+      <li><a href="#sec-techniques"><span class="lang-hi">5. मुख्य तकनीकें</span><span class="lang-en">5. Key Techniques</span></a></li>
+      <li><a href="#sec-models"><span class="lang-hi">6. लोकप्रिय NLP मॉडल</span><span class="lang-en">6. Popular NLP Models</span></a></li>
+      <li><a href="#sec-applications"><span class="lang-hi">7. उपयोग (Applications)</span><span class="lang-en">7. Applications</span></a></li>
+      <li><a href="#sec-challenges"><span class="lang-hi">8. चुनौतियाँ</span><span class="lang-en">8. Challenges</span></a></li>
+      <li><a href="#sec-faq"><span class="lang-hi">9. FAQ</span><span class="lang-en">9. FAQ</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. WHAT IS NLP -->
+  <section id="sec-what">
+    <h2><span class="lang-hi">1. NLP क्या है?</span><span class="lang-en">1. What is NLP?</span></h2>
+    <div class="lang-hi">
+      <p><strong>NLP (Natural Language Processing / प्राकृतिक भाषा प्रसंस्करण)</strong> AI की वह शाखा है जिससे कंप्यूटर <strong>इंसानी भाषा</strong> (हिंदी, अंग्रेज़ी, आदि) को पढ़कर या सुनकर <strong>समझता, विश्लेषित करता और जवाब देता</strong> है।</p>
+      <div class="highlight-box">💡 <strong>एक लाइन में:</strong> NLP = AI और इंसानी भाषा के बीच का पुल।</div>
+    </div>
+    <div class="lang-en">
+      <p><strong>NLP (Natural Language Processing)</strong> is the branch of AI that enables machines to <strong>read, listen to, analyze, and generate</strong> human language.</p>
+      <div class="highlight-box">💡 <strong>In one line:</strong> NLP = the bridge between human language and computation.</div>
+    </div>
+  <figure class="chart"><div class="bx c1"><em>🗣️</em><b><span class="lang-hi">आप बोलते या लिखते हैं</span><span class="lang-en">You speak or type</span></b></div><i class="ar">▼</i><div class="bx c2"><em>💻</em><b><span class="lang-hi">कंप्यूटर समझता है</span><span class="lang-en">The computer interprets</span></b></div><i class="ar">▼</i><div class="bx c4"><em>💬</em><b><span class="lang-hi">जवाब देता है</span><span class="lang-en">It replies</span></b></div><figcaption><span class="lang-hi">इंसान और कंप्यूटर के बीच भाषा का पुल</span><span class="lang-en">Language as a bridge to computers</span></figcaption></figure></section>
+
+  <!-- 2. NLU VS NLG (SVG) -->
+  <section id="sec-components">
+    <h2><span class="lang-hi">2. NLU vs NLG (डायग्राम)</span><span class="lang-en">2. NLU vs NLG (Diagram)</span></h2>
+    <figure class="chart"><div class="two"><div class="bx c1"><em>👂</em><b><span class="lang-hi">NLU: समझना। "कल दिल्ली का मौसम?" → इरादा: मौसम, जगह: दिल्ली</span><span class="lang-en">NLU: understanding. "Delhi weather tomorrow?" → intent: weather, place: Delhi</span></b></div><div class="bx c4"><em>🗣️</em><b><span class="lang-hi">NLG: लिखना या बोलना। "कल दिल्ली में धूप रहेगी" (उदाहरण)</span><span class="lang-en">NLG: generating. "Delhi will be sunny tomorrow" (example)</span></b></div></div><figcaption><span class="lang-hi">NLP के दो हिस्से</span><span class="lang-en">Two halves of NLP</span></figcaption></figure>
+  </section>
+
+  <!-- 3. NLP PIPELINE (SVG) -->
+  <section id="sec-how">
+    <h2><span class="lang-hi">3. NLP पाइपलाइन (कैसे काम करता है?)</span><span class="lang-en">3. How NLP Works (Pipeline)</span></h2>
+    <figure class="chart"><div class="bx c0"><em>📝</em><b><span class="lang-hi">कच्चा टेक्स्ट: "मुझे चाय पसंद है"</span><span class="lang-en">Raw text: "I like tea"</span></b></div><i class="ar">▼</i><div class="bx c1"><em>✂️</em><b><span class="lang-hi">Tokenization: मुझे | चाय | पसंद | है</span><span class="lang-en">Tokenization: I | like | tea</span></b></div><i class="ar">▼</i><div class="bx c2"><em>🔢</em><b><span class="lang-hi">Embeddings: हर टोकन संख्याओं में</span><span class="lang-en">Embeddings: tokens become numbers</span></b></div><i class="ar">▼</i><div class="bx c3"><em>🧠</em><b><span class="lang-hi">मॉडल संदर्भ समझता है</span><span class="lang-en">The model reads context</span></b></div><i class="ar">▼</i><div class="bx c4"><em>✅</em><b><span class="lang-hi">आउटपुट: भावना सकारात्मक</span><span class="lang-en">Output: positive sentiment</span></b></div><figcaption><span class="lang-hi">टेक्स्ट से नतीजे तक (सरल रूप)</span><span class="lang-en">From text to result (simplified)</span></figcaption></figure>
+  </section>
+
+  <!-- 4. EVOLUTION OF NLP (SVG CHART) -->
+  <section id="sec-evolution">
+    <h2><span class="lang-hi">4. NLP का विकास (चार्ट)</span><span class="lang-en">4. Evolution of NLP</span></h2>
+    <figure class="chart"><div class="br"><span><span class="lang-hi">नियम आधारित</span><span class="lang-en">Rule-based</span></span><div><i class="c0" style="width:20%">&nbsp;</i></div></div><div class="br"><span><span class="lang-hi">सांख्यिकीय तरीके</span><span class="lang-en">Statistical methods</span></span><div><i class="c3" style="width:40%">&nbsp;</i></div></div><div class="br"><span><span class="lang-hi">RNN / LSTM</span><span class="lang-en">RNN / LSTM</span></span><div><i class="c2" style="width:60%">&nbsp;</i></div></div><div class="br"><span><span class="lang-hi">Transformer / LLM</span><span class="lang-en">Transformer / LLM</span></span><div><i class="c4" style="width:95%">&nbsp;</i></div></div><figcaption><span class="lang-hi">संदर्भ समझने की क्षमता (अवधारणा का चित्र, असली माप नहीं)</span><span class="lang-en">Context capacity (concept sketch, not a measurement)</span></figcaption></figure>
+  </section>
+
+  <!-- 5. TECHNIQUES -->
+  <section id="sec-techniques">
+    <h2><span class="lang-hi">5. मुख्य तकनीकें</span><span class="lang-en">5. Key Techniques</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>तकनीक / Technique</th><th>क्या करती है? / What It Does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Tokenization</strong></td><td class="lang-hi">वाक्य को शब्दों या subword tokens में बाँटना।</td><td class="lang-en">Splits text into word or subword units.</td></tr>
+          <tr><td><strong>NER (Named Entity Recognition)</strong></td><td class="lang-hi">नाम, स्थान, तारीख या संस्था पहचानना।</td><td class="lang-en">Extracts people, places, dates, and organizations.</td></tr>
+          <tr><td><strong>Sentiment Analysis</strong></td><td class="lang-hi">रिव्यू या संदेश की भावना (सकारात्मक/नकारात्मक) पहचानना।</td><td class="lang-en">Classifies polarity and emotion in text.</td></tr>
+          <tr><td><strong>Embeddings &amp; Semantic Search</strong></td><td class="lang-hi">अर्थ के आधार पर मिलते-जुलते वाक्य खोजना।</td><td class="lang-en">Matches meaning in vector space.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  <figure class="chart"><div class="pics"><div class="bx c1"><em>✂️</em><b><span class="lang-hi">Tokenization</span><span class="lang-en">Tokenization</span></b></div><div class="bx c2"><em>🏷️</em><b><span class="lang-hi">NER: नाम और जगह</span><span class="lang-en">NER: names and places</span></b></div><div class="bx c3"><em>😊</em><b><span class="lang-hi">Sentiment: भावना</span><span class="lang-en">Sentiment</span></b></div><div class="bx c4"><em>🔎</em><b><span class="lang-hi">अर्थ से खोज</span><span class="lang-en">Semantic search</span></b></div></div><figcaption><span class="lang-hi">मुख्य तकनीकें एक नज़र में</span><span class="lang-en">Main techniques at a glance</span></figcaption></figure></section>
+
+  <!-- 6. MODELS -->
+  <section id="sec-models">
+    <h2><span class="lang-hi">6. लोकप्रिय NLP मॉडल</span><span class="lang-en">6. Popular NLP Models</span></h2>
+    <div class="grid-2">
+      <div class="mini-card"><h4>BERT &amp; RoBERTa</h4><p class="lang-hi">क्लासिफिकेशन, सर्च और NER के लिए तेज़ encoder मॉडल।</p><p class="lang-en">Fast encoders for search, classification, and NER.</p></div>
+      <div class="mini-card"><h4>GPT, Gemini &amp; LLaMA</h4><p class="lang-hi">जनरेशन, कोडिंग, सारांश और बातचीत के लिए आधुनिक LLMs।</p><p class="lang-en">Modern LLMs for generation, coding, and dialogue.</p></div>
+    </div>
+  </section>
+
+  <!-- 7. APPLICATIONS -->
+  <section id="sec-applications">
+    <h2><span class="lang-hi">7. उपयोग (Applications)</span><span class="lang-en">7. Applications</span></h2>
+    <ul class="styled lang-hi">
+      <li><strong>अनुवाद और सर्च:</strong> बहुभाषी अनुवाद और स्मार्ट क्वेरी समझ।</li>
+      <li><strong>कस्टमर सपोर्ट:</strong> चैटबॉट, टिकट रूटिंग और सारांश।</li>
+    </ul>
+    <ul class="styled lang-en">
+      <li><strong>Translation &amp; Search:</strong> Cross-lingual understanding and query intent.</li>
+      <li><strong>Support Automation:</strong> Routing, summarization, and assistants.</li>
+    </ul>
+  <figure class="chart"><div class="pics"><div class="bx c1"><em>🌐</em><b><span class="lang-hi">अनुवाद</span><span class="lang-en">Translation</span></b></div><div class="bx c2"><em>🔍</em><b><span class="lang-hi">सर्च</span><span class="lang-en">Search</span></b></div><div class="bx c4"><em>🤖</em><b><span class="lang-hi">चैटबॉट</span><span class="lang-en">Chatbot</span></b></div><div class="bx c3"><em>📋</em><b><span class="lang-hi">सारांश</span><span class="lang-en">Summaries</span></b></div></div><figcaption><span class="lang-hi">NLP के उपयोग</span><span class="lang-en">Uses of NLP</span></figcaption></figure></section>
+
+  <!-- 8. CHALLENGES -->
+  <section id="sec-challenges">
+    <h2><span class="lang-hi">8. चुनौतियाँ</span><span class="lang-en">8. Challenges</span></h2>
+    <ul class="styled warning lang-hi">
+      <li><strong>संदर्भ और व्यंग्य (Sarcasm):</strong> एक ही वाक्य के अलग-अलग अर्थ।</li>
+      <li><strong>भारतीय भाषाएँ:</strong> कम संसाधन वाली भाषाओं में डेटा की कमी और बायस।</li>
+    </ul>
+    <ul class="styled warning lang-en">
+      <li><strong>Ambiguity &amp; Sarcasm:</strong> Context-dependent meaning shifts.</li>
+      <li><strong>Low-Resource Languages:</strong> Data scarcity and evaluation gaps.</li>
+    </ul>
+  <figure class="chart"><div class="pics"><div class="bx c5"><em>🙄</em><b><span class="lang-hi">व्यंग्य: "वाह, फिर बिजली गई!"</span><span class="lang-en">Sarcasm: "Great, another power cut!"</span></b></div><div class="bx c3"><em>📚</em><b><span class="lang-hi">कुछ भाषाओं में कम डेटा</span><span class="lang-en">Little data for some languages</span></b></div></div><figcaption><span class="lang-hi">मुश्किलें</span><span class="lang-en">Challenges</span></figcaption></figure></section>
+
+  <!-- 9. FAQ -->
+  <section id="sec-faq">
+    <h2><span class="lang-hi">9. FAQ</span><span class="lang-en">9. FAQ</span></h2>
+    <div class="lang-hi">
+      <details class="faq-item" open><summary>Q1. NLP और NLU में क्या अंतर है?</summary><div class="faq-body">NLP पूरा क्षेत्र है; NLU उसका हिस्सा है जो अर्थ समझता है, और NLG जवाब तैयार करता है।</div></details>
+      <details class="faq-item"><summary>Q2. क्या हिंदी में NLP काम करता है?</summary><div class="faq-body">हाँ, आधुनिक बहुभाषी मॉडल और Indic टूल्स हिंदी व अन्य भारतीय भाषाओं को सपोर्ट करते हैं।</div></details>
+    </div>
+    <div class="lang-en">
+      <details class="faq-item" open><summary>Q1. Difference between NLP and NLU?</summary><div class="faq-body">NLP is the broader field; NLU focuses on comprehension while NLG handles generation.</div></details>
+      <details class="faq-item"><summary>Q2. Does NLP work well for Hindi?</summary><div class="faq-body">Yes—modern multilingual transformers and Indic models support Hindi and regional scripts.</div></details>
+    </div>
+  </section>
+
+  <div class="related-topics">
+    <h2><span class="lang-hi">🔗 आगे क्या पढ़ें?</span><span class="lang-en">🔗 Related Topics</span></h2>
+    <div class="related-grid"><a href="/engineering/future-tech/machine-learning-kya-hai/"><span class="lang-hi">मशीन लर्निंग क्या है?</span><span class="lang-en">What is Machine Learning?</span></a><a href="/engineering/future-tech/deep-learning-kya-hai/"><span class="lang-hi">डीप लर्निंग क्या है?</span><span class="lang-en">What is Deep Learning?</span></a><a href="/engineering/future-tech/neural-network-kya-hai/"><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span><span class="lang-en">What is a Neural Network?</span></a>
+      <a href="/engineering/future-tech/ai-kya-hai/"><span class="lang-hi">AI क्या है?</span><span class="lang-en">What is AI?</span></a>
+      <a href="/engineering/future-tech/generative-ai-kya-hai/"><span class="lang-hi">जनरेटिव AI क्या है?</span><span class="lang-en">What is Generative AI?</span></a>
+      <a href="/engineering/future-tech/ai-agent-kya-hai/"><span class="lang-hi">AI एजेंट क्या है?</span><span class="lang-en">What is an AI Agent?</span></a>
+    </div>
+  </div>
+
+  <div class="conclusion">
+    <h2 class="lang-hi">✅ निष्कर्ष</h2>
+    <h2 class="lang-en">✅ Conclusion</h2>
+    <p class="lang-hi">NLP आज हर सर्च, चैट और अनुवाद की रीढ़ है—Tokenization, Embeddings और Transformer आर्किटेक्चर ने भाषा को मशीनों के लिए अधिक समझदार बनाया है।</p>
+    <p class="lang-en">NLP underpins modern search, chat, and translation—with embeddings and transformers making language processing far more capable.</p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>© 2026 <a href="/">ITI Study Centre</a> — <span class="lang-hi">सर्वाधिकार सुरक्षित</span><span class="lang-en">All Rights Reserved</span></p>
+</footer>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+function setLang(l){document.body.classList.remove('show-hi','show-en');document.body.classList.add('show-'+l);document.documentElement.lang=l;document.getElementById('btn-hi').classList.toggle('active',l==='hi');document.getElementById('btn-en').classList.toggle('active',l==='en');try{localStorage.setItem('preferredLang',l)}catch(e){}}
+window.addEventListener('DOMContentLoaded',function(){try{if(localStorage.getItem('preferredLang')==='en')setLang('en')}catch(e){}});
+window.addEventListener('scroll',function(){
+  const s=window.scrollY||document.documentElement.scrollTop;
+  const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width=(h>0?(s/h)*100:0)+'%';
+  document.getElementById('scrollTop').classList.toggle('visible',s>400);
+});
+</script>
+</body>
+</html>

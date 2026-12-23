@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>मशीन लर्निंग क्या है? | What is Machine Learning? – पूरी गाइड</title>
+<meta name="description" content="Machine Learning kya hai? ML ka full guide Hindi & English me – types, algorithms, pipeline, charts, examples, advantages, limitations, FAQ.">
+<meta name="keywords" content="machine learning kya hai, what is machine learning, ML in hindi, supervised learning, unsupervised learning, reinforcement learning, ML algorithms">
+<link rel="canonical" href="https://www.itistudycentre.in/engineering/future-tech/machine-learning-kya-hai/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="मशीन लर्निंग क्या है? आसान और पूरी गाइड">
+<meta property="og:url" content="https://www.itistudycentre.in/engineering/future-tech/machine-learning-kya-hai/">
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-dark: #0d47a1;
+    --primary-light: #e8f0fe;
+    --accent: #ff6b35;
+    --text: #202124;
+    --text-light: #4a4d52;
+    --bg: #ffffff;
+    --bg-alt: #f4f6f9;
+    --border: #dfe3e8;
+    --success: #1e8e3e;
+    --warning: #f29900;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 28px rgba(0,0,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Mangal', system-ui, -apple-system, Arial, sans-serif;
+    line-height: 1.78;
+    color: var(--text);
+    background: var(--bg);
+    font-size: 16.5px;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: var(--accent);
+    width: 0%;
+    z-index: 1001;
+    transition: width 0.1s ease-out;
+  }
+
+  .site-header {
+    background: var(--primary);
+    color: white;
+    padding: 12px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .site-header .logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+  }
+  .lang-toggle {
+    display: flex;
+    gap: 4px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 25px;
+    padding: 4px;
+  }
+  .lang-toggle button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 6px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.25s;
+  }
+  .lang-toggle button.active {
+    background: white;
+    color: var(--primary-dark);
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0d47a1 0%, #1a73e8 60%, #4285f4 100%);
+    color: white;
+    padding: 58px 20px 52px;
+    text-align: center;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 2.3rem;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 30px 20px 45px;
+  }
+
+  .toc {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin: 25px 0 35px;
+    box-shadow: var(--shadow);
+  }
+  .toc h2 {
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+    color: var(--primary-dark);
+    border: none;
+    padding: 0;
+  }
+  .toc ol {
+    padding-left: 22px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 6px 20px;
+  }
+  .toc a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+
+  section {
+    margin: 45px 0;
+    scroll-margin-top: 85px;
+  }
+  section h2 {
+    font-size: 1.65rem;
+    color: var(--primary-dark);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+  section h3 {
+    font-size: 1.22rem;
+    color: var(--primary);
+    margin: 24px 0 10px;
+  }
+  section p { margin-bottom: 15px; }
+
+  .img-block {
+    margin: 22px 0;
+    text-align: center;
+  }
+  .img-block img, .img-block svg {
+    width: 100%;
+    max-width: 820px;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: block;
+    margin: 0 auto;
+    background: white;
+  }
+  .img-block figcaption {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .highlight-box {
+    background: #fff8e1;
+    border-left: 5px solid var(--accent);
+    padding: 15px 20px;
+    border-radius: var(--radius);
+    margin: 20px 0;
+    font-weight: 500;
+    color: #3e2723;
+  }
+
+  .pipeline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .pipeline-step {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .pipeline-step strong {
+    display: block;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+    font-size: 0.98rem;
+  }
+  .pipeline-step span {
+    font-size: 0.9rem;
+    color: var(--text-light);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 0.95rem;
+  }
+  thead { background: var(--primary); color: white; }
+  th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: #fafbfc; }
+  tbody tr:hover { background: var(--primary-light); }
+
+  ul.styled {
+    list-style: none;
+    padding-left: 0;
+    margin: 14px 0;
+  }
+  ul.styled li {
+    padding: 9px 0 9px 32px;
+    position: relative;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  ul.styled li:last-child { border-bottom: none; }
+  ul.styled li::before { content: "✅"; position: absolute; left: 0; top: 9px; }
+  ul.warning li::before { content: "⚠️"; }
+  ul.myth li::before { content: "❌"; }
+
+  details.faq-item {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 11px 0;
+    overflow: hidden;
+  }
+  details.faq-item[open] {
+    background: white;
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+  }
+  details.faq-item summary {
+    padding: 15px 20px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary::after {
+    content: "+";
+    font-size: 1.3rem;
+    color: var(--primary);
+  }
+  details.faq-item[open] summary::after { content: "−"; color: var(--accent); }
+  details.faq-item .faq-body {
+    padding: 0 20px 16px;
+    color: var(--text-light);
+  }
+
+  .related-topics {
+    background: var(--bg-alt);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin: 35px 0;
+    border: 1px solid var(--border);
+  }
+  .related-topics h2 { border: none; margin-bottom: 16px; font-size: 1.35rem; padding: 0; }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .related-grid a {
+    display: block;
+    background: white;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: 0.2s;
+  }
+  .related-grid a:hover {
+    transform: translateY(-2px);
+    border-left-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .conclusion {
+    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+    border-radius: var(--radius);
+    padding: 26px;
+    border-left: 5px solid var(--success);
+    margin: 35px 0 20px;
+  }
+  .conclusion h2 { border: none; color: var(--success); margin-bottom: 12px; padding: 0; }
+
+  .site-footer {
+    background: #202124;
+    color: #e0e0e0;
+    text-align: center;
+    padding: 28px 20px;
+    margin-top: 40px;
+    font-size: 0.92rem;
+  }
+  .site-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+  body.show-hi .lang-en { display: none !important; }
+  body.show-en .lang-hi { display: none !important; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.7rem; }
+    .container { padding: 20px 15px; }
+    .toc ol { grid-template-columns: 1fr; }
+  }
+
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--primary);
+    color: white;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    z-index: 999;
+  }
+  .scroll-top.visible { display: block; }
+
+.chart{margin:22px 0;text-align:center}.chart figcaption{font-size:.9rem;margin-top:10px;color:var(--text-light)}
+.bx{color:#fff;border-radius:12px;padding:12px;margin:4px 0;text-align:center}.bx b,.bx small{display:block}
+.c0{background:#455a64}.c1{background:#1557b0}.c2{background:#7b1fa2}.c3{background:#b34700}.c4{background:#1b6e34}.c5{background:#b3261e}
+.ar{display:block;font-style:normal;color:#ff6b35;text-align:center}
+.two,.three{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tl{border-left:5px solid #ff6b35;padding-left:14px;text-align:left}.tl .bx{text-align:left}
+.ring{color:#fff;border-radius:40px;padding:16px 12px;border:2px solid #fff}.ring b,.ring small{display:block}.ring .ring{margin-top:10px}
+.soon{padding:14px;border:1px dashed var(--border);border-radius:12px;font-weight:600}.soon small{display:block;font-weight:400}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111720;--bg-alt:#1a2230;--text:#e8eaed;--text-light:#bdc4cf;--border:#323d4f;--primary-dark:#9cc2ff;--primary-light:#22324d}
+table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-alt)!important;color:var(--text)}tbody tr:nth-child(even){background:#1f2938}tbody tr:hover{background:var(--primary-light)}
+.highlight-box{background:#33290f;color:#ffe9b0}.conclusion{background:#14291b}.lang-toggle button.active{color:#0d47a1}}
+.br{text-align:left;margin:8px 0}.br>div{background:var(--border);border-radius:8px}.br i{display:block;color:#fff;border-radius:8px;padding:4px 8px;font-style:normal}
+.chart svg{width:100%;max-width:440px;height:auto}.ax{font-size:.9rem}
+.pie{width:170px;height:170px;border-radius:50%;margin:auto;background:conic-gradient(#1a73e8 0 80%,#ff6b35 0)}
+.loop{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.pics em{font-size:2.4rem;font-style:normal}
+.more summary{cursor:pointer;color:var(--primary);font-weight:600;margin:8px 0}
+</style>
+</head>
+<body class="show-hi">
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="site-header">
+  <a href="/" class="logo">⚡ ITI Study Centre</a>
+  <div class="lang-toggle" role="group" aria-label="Language Switcher">
+    <button id="btn-hi" class="active" onclick="setLang('hi')">हिंदी</button>
+    <button id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="badge lang-hi">📊 फ्यूचर टेक्नोलॉजी गाइड</span>
+  <span class="badge lang-en">📊 Future Technology Guide</span>
+  <h1 class="lang-hi">मशीन लर्निंग क्या है? – आसान और पूरी गाइड</h1>
+  <h1 class="lang-en">What is Machine Learning? – Simple & Complete Guide</h1>
+  <p class="lang-hi">ML की बुनियादी बातों से लेकर प्रकार, एल्गोरिदम, चार्ट, प्रक्रिया और रोज़मर्रा के उदाहरणों तक—सब कुछ सरल भाषा में।</p>
+  <p class="lang-en">From ML basics to types, algorithms, charts, pipeline, and real-life examples—all in simple language.</p>
+</div>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2 class="lang-hi">📖 विषय-सूची (Table of Contents)</h2>
+    <h2 class="lang-en">📖 Table of Contents</h2>
+    <ol>
+      <li><a href="#sec-what"><span class="lang-hi">ML क्या है?</span><span class="lang-en">What is ML?</span></a></li>
+      <li><a href="#sec-history"><span class="lang-hi">ML का इतिहास</span><span class="lang-en">History of ML</span></a></li>
+      <li><a href="#sec-how"><span class="lang-hi">ML कैसे काम करता है?</span><span class="lang-en">How ML Works</span></a></li>
+      <li><a href="#sec-types"><span class="lang-hi">ML के प्रकार (चार्ट सहित)</span><span class="lang-en">Types of ML (With Chart)</span></a></li>
+      <li><a href="#sec-algorithms"><span class="lang-hi">प्रमुख ML Algorithms</span><span class="lang-en">Popular ML Algorithms</span></a></li>
+      <li><a href="#sec-vs"><span class="lang-hi">ML vs AI vs DL</span><span class="lang-en">ML vs AI vs DL</span></a></li>
+      <li><a href="#sec-process"><span class="lang-hi">ML की 7-चरणीय प्रक्रिया</span><span class="lang-en">7-Step ML Pipeline</span></a></li>
+      <li><a href="#sec-examples"><span class="lang-hi">रोज़मर्रा के उदाहरण</span><span class="lang-en">Real-Life Examples</span></a></li>
+      <li><a href="#sec-advantages"><span class="lang-hi">फायदे</span><span class="lang-en">Advantages</span></a></li>
+      <li><a href="#sec-limitations"><span class="lang-hi">सीमाएँ</span><span class="lang-en">Limitations</span></a></li>
+      <li><a href="#sec-myths"><span class="lang-hi">आम गलतफहमियाँ</span><span class="lang-en">Common Myths</span></a></li>
+      <li><a href="#sec-future"><span class="lang-hi">भविष्य और सीखने का रोडमैप</span><span class="lang-en">Future & Roadmap</span></a></li>
+      <li><a href="#sec-career"><span class="lang-hi">ITI और ML</span><span class="lang-en">ML for ITI</span></a></li>
+<li><a href="#sec-quiz"><span class="lang-hi">क्विज़</span><span class="lang-en">Quiz</span></a></li>
+<li><a href="#sec-faq">FAQ</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. WHAT IS ML -->
+  <section id="sec-what">
+    <h2><span class="lang-hi">1. मशीन लर्निंग क्या है?</span><span class="lang-en">1. What is Machine Learning?</span></h2>
+    <figure class="chart"><div class="two"><div><div class="bx c1"><b><span class="lang-hi">पारंपरिक प्रोग्रामिंग</span><span class="lang-en">Traditional Programming</span></b></div><div class="bx c0"><b><span class="lang-hi">डेटा + नियम</span><span class="lang-en">Data + Rules</span></b></div><i class="ar">▼</i><div class="bx c0"><b><span class="lang-hi">कंप्यूटर</span><span class="lang-en">Computer</span></b></div><i class="ar">▼</i><div class="bx c1"><b><span class="lang-hi">जवाब</span><span class="lang-en">Answer</span></b></div></div><div><div class="bx c2"><b><span class="lang-hi">मशीन लर्निंग</span><span class="lang-en">Machine Learning</span></b></div><div class="bx c0"><b><span class="lang-hi">डेटा + जवाब</span><span class="lang-en">Data + Answers</span></b></div><i class="ar">▼</i><div class="bx c0"><b><span class="lang-hi">कंप्यूटर</span><span class="lang-en">Computer</span></b></div><i class="ar">▼</i><div class="bx c2"><b><span class="lang-hi">नियम (मॉडल)</span><span class="lang-en">Rules (Model)</span></b></div></div></div><figcaption><span class="lang-hi">ML में मशीन उदाहरणों से खुद नियम सीखती है</span><span class="lang-en">In ML the machine learns the rules from examples</span></figcaption></figure>
+    <div class="lang-hi">
+      <details class="more"><summary>📖 <span class="lang-hi">विस्तार से पढ़ें</span><span class="lang-en">Read more</span></summary><p><strong>मशीन लर्निंग (Machine Learning / ML)</strong> आर्टिफिशियल इंटेलिजेंस (AI) की एक महत्वपूर्ण शाखा है, जिसमें कंप्यूटर <strong>डेटा और उदाहरणों से सीखता है</strong>। पारंपरिक प्रोग्रामिंग में इंसान हर नियम लिखता है, जबकि ML में हम मशीन को डेटा और सही जवाब देते हैं और वह खुद पैटर्न खोजकर मॉडल तैयार करती है।</p></details>
+      <div class="highlight-box">💡 <strong>एक लाइन में:</strong> ML = मशीनों को पुराने डेटा से सीखकर नया अनुमान लगाने की तकनीक।</div>
+    </div>
+    <div class="lang-en">
+      <details class="more"><summary>📖 <span class="lang-hi">विस्तार से पढ़ें</span><span class="lang-en">Read more</span></summary><p><strong>Machine Learning (ML)</strong> is a core branch of Artificial Intelligence (AI) where computers <strong>learn from data and examples</strong>. Unlike traditional programming where humans write every rule, ML discovers patterns from data to build a predictive model.</p></details>
+      <div class="highlight-box">💡 <strong>In one line:</strong> ML = teaching machines to predict from past data.</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="lang-hi">पहलू</th><th class="lang-hi">पारंपरिक प्रोग्रामिंग</th><th class="lang-hi">मशीन लर्निंग</th>
+            <th class="lang-en">Aspect</th><th class="lang-en">Traditional Programming</th><th class="lang-en">Machine Learning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lang-hi">इनपुट</td><td class="lang-hi">डेटा + नियम</td><td class="lang-hi">डेटा + आउटपुट (उदाहरण)</td>
+            <td class="lang-en">Input</td><td class="lang-en">Data + Rules</td><td class="lang-en">Data + Output (Examples)</td>
+          </tr>
+          <tr>
+            <td class="lang-hi">आउटपुट</td><td class="lang-hi">जवाब</td><td class="lang-hi">मॉडल (सीखे हुए नियम)</td>
+            <td class="lang-en">Output</td><td class="lang-en">Answer</td><td class="lang-en">Model (Learned Rules)</td>
+          </tr>
+          <tr>
+            <td class="lang-hi">नियम कौन बनाता है?</td><td class="lang-hi">प्रोग्रामर</td><td class="lang-hi">मशीन खुद सीखती है</td>
+            <td class="lang-en">Who creates rules?</td><td class="lang-en">Programmer</td><td class="lang-en">Machine learns automatically</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. HISTORY -->
+  <section id="sec-history">
+    <h2><span class="lang-hi">2. ML का इतिहास</span><span class="lang-en">2. History of ML</span></h2>
+    <figure class="chart"><div class="tl"><div class="bx c1"><b>1958</b><small><span class="lang-hi">Perceptron: शुरुआती सीखने वाला न्यूरल नेटवर्क</span><span class="lang-en">Perceptron: an early trainable neural network</span></small></div><div class="bx c2"><b>1959</b><small><span class="lang-hi">Arthur Samuel ने "Machine Learning" शब्द को लोकप्रिय किया</span><span class="lang-en">Arthur Samuel popularized "Machine Learning"</span></small></div><div class="bx c3"><b>1980–2000s</b><small><span class="lang-hi">Decision Tree, SVM, Random Forest, Boosting</span><span class="lang-en">Decision Trees, SVMs, Random Forests, Boosting</span></small></div><div class="bx c4"><b>2012</b><small><span class="lang-hi">Deep Learning से इमेज पहचान में बड़ी छलांग</span><span class="lang-en">Deep Learning leap in image recognition</span></small></div><div class="bx c5"><b>2017</b><small><span class="lang-hi">Transformer मॉडल आया</span><span class="lang-en">The Transformer arrived</span></small></div><div class="bx c1"><b>2022–2026</b><small><span class="lang-hi">LLM आम लोगों तक पहुँचे</span><span class="lang-en">LLMs reached everyday users</span></small></div></div><figcaption><span class="lang-hi">ML का सफ़र</span><span class="lang-en">The journey of ML</span></figcaption></figure>
+</section>
+
+  <!-- 3. HOW ML WORKS (SVG DIAGRAM) -->
+  <section id="sec-how">
+    <h2><span class="lang-hi">3. ML कैसे काम करता है?</span><span class="lang-en">3. How ML Works</span></h2>
+    <figure class="chart"><div class="bx c1"><b><span class="lang-hi">1. डेटा</span><span class="lang-en">1. Data</span></b><small><span class="lang-hi">हज़ारों ईमेल, "स्पैम" या "सही" लेबल के साथ</span><span class="lang-en">Thousands of emails labelled spam or not</span></small></div><i class="ar">▼</i><div class="bx c3"><b><span class="lang-hi">2. ट्रेनिंग</span><span class="lang-en">2. Training</span></b><small><span class="lang-hi">एल्गोरिदम पैटर्न ढूँढता है और गलती घटाता है</span><span class="lang-en">The algorithm finds patterns and reduces errors</span></small></div><i class="ar">▼</i><div class="bx c2"><b><span class="lang-hi">3. मॉडल</span><span class="lang-en">3. Model</span></b><small><span class="lang-hi">सीखे हुए नियम</span><span class="lang-en">The learned rules</span></small></div><i class="ar">▼</i><div class="bx c4"><b><span class="lang-hi">4. भविष्यवाणी</span><span class="lang-en">4. Prediction</span></b><small><span class="lang-hi">नया ईमेल: स्पैम है या नहीं?</span><span class="lang-en">New email: spam or not?</span></small></div><figcaption><span class="lang-hi">उदाहरण: स्पैम फ़िल्टर कैसे बनता है</span><span class="lang-en">Example: how a spam filter is built</span></figcaption></figure>
+    <div class="lang-hi">
+      <p><strong>डेटा</strong> ML की किताबें हैं, <strong>ट्रेनिंग</strong> पढ़ाई है, <strong>मॉडल</strong> तैयार समझ है, और <strong>भविष्यवाणी</strong> परीक्षा का उत्तर है।</p>
+    </div>
+    <div class="lang-en">
+      <p><strong>Data</strong> is ML's textbook, <strong>training</strong> is studying, the <strong>model</strong> is learned knowledge, and <strong>prediction</strong> is the answer on new inputs.</p>
+    </div>
+  <figure class="chart"><svg viewBox="0 0 300 180" role="img" aria-label="price rises with area"><path d="M30 10V155H290" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="132" r="6" fill="#1a73e8"/><circle cx="95" cy="118" r="6" fill="#1a73e8"/><circle cx="130" cy="108" r="6" fill="#1a73e8"/><circle cx="165" cy="86" r="6" fill="#1a73e8"/><circle cx="200" cy="74" r="6" fill="#1a73e8"/><circle cx="240" cy="52" r="6" fill="#1a73e8"/><circle cx="270" cy="42" r="6" fill="#1a73e8"/><path d="M45 140L285 32" stroke="#ff6b35" stroke-width="4"/></svg><div class="ax"><span class="lang-hi">आड़ा: मकान का क्षेत्रफल → | खड़ा: कीमत ↑</span><span class="lang-en">Across: house area → | Up: price ↑</span></div><figcaption><span class="lang-hi">Linear Regression: बिंदु पुराना डेटा हैं, रेखा से नई कीमत का अनुमान</span><span class="lang-en">Linear Regression: dots are past data, the line estimates a new price</span><br><small><span class="lang-hi">समझाने के लिए काल्पनिक आँकड़े</span><span class="lang-en">Illustrative numbers, for explanation only</span></small></figcaption></figure><figure class="chart"><div class="pie"></div><div class="ax">🔵 <span class="lang-hi">80% ट्रेनिंग</span><span class="lang-en">80% training</span> &nbsp; 🟠 <span class="lang-hi">20% जाँच</span><span class="lang-en">20% testing</span></div><figcaption><span class="lang-hi">डेटा का बँटवारा</span><span class="lang-en">Splitting the data</span><br><small><span class="lang-hi">समझाने के लिए काल्पनिक आँकड़े</span><span class="lang-en">Illustrative numbers, for explanation only</span></small></figcaption></figure><figure class="chart"><div class="br"><span><span class="lang-hi">100 ईमेल</span><span class="lang-en">100 emails</span></span><div><i class="c5" style="width:60%">60%</i></div></div><div class="br"><span><span class="lang-hi">1,000 ईमेल</span><span class="lang-en">1,000 emails</span></span><div><i class="c3" style="width:80%">80%</i></div></div><div class="br"><span><span class="lang-hi">10,000 ईमेल</span><span class="lang-en">10,000 emails</span></span><div><i class="c4" style="width:95%">95%</i></div></div><figcaption><span class="lang-hi">ज़्यादा अच्छा डेटा, आम तौर पर बेहतर सटीकता</span><span class="lang-en">More good data usually means better accuracy</span><br><small><span class="lang-hi">समझाने के लिए काल्पनिक आँकड़े</span><span class="lang-en">Illustrative numbers, for explanation only</span></small></figcaption></figure></section>
+
+  <!-- 4. TYPES OF ML + BAR GRAPH -->
+  <section id="sec-types">
+    <h2><span class="lang-hi">4. ML के प्रकार</span><span class="lang-en">4. Types of ML</span></h2>
+    <figure class="chart"><div class="bx c0"><b><span class="lang-hi">मशीन लर्निंग के 3 मुख्य प्रकार</span><span class="lang-en">3 main types of Machine Learning</span></b></div><i class="ar">▼</i><div class="three"><div class="bx c1"><b><span class="lang-hi">Supervised</span><span class="lang-en">Supervised</span></b><small><span class="lang-hi">जवाब के साथ पढ़ाई, जैसे आंसर-की वाली किताब। उदाहरण: मकान की कीमत</span><span class="lang-en">Learning with answers, like a book with an answer key. E.g. house price</span></small></div><div class="bx c2"><b><span class="lang-hi">Unsupervised</span><span class="lang-en">Unsupervised</span></b><small><span class="lang-hi">बिना जवाब के खुद समूह बनाना, जैसे मिले-जुले पुर्ज़े छाँटना। उदाहरण: ग्राहक समूह</span><span class="lang-en">Grouping without answers, like sorting mixed parts. E.g. customer groups</span></small></div><div class="bx c3"><b><span class="lang-hi">Reinforcement</span><span class="lang-en">Reinforcement</span></b><small><span class="lang-hi">कोशिश, इनाम और सज़ा से सीखना, जैसे साइकिल चलाना। उदाहरण: गेम AI</span><span class="lang-en">Trial, reward and penalty, like learning to cycle. E.g. game AI</span></small></div></div><figcaption><span class="lang-hi">तीनों प्रकार आसान उदाहरण के साथ</span><span class="lang-en">The three types with simple examples</span></figcaption></figure>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="lang-hi">प्रकार</th><th class="lang-hi">सीखने का तरीका</th><th class="lang-hi">उदाहरण</th>
+            <th class="lang-en">Type</th><th class="lang-en">How It Learns</th><th class="lang-en">Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lang-hi"><strong>Supervised Learning</strong></td><td class="lang-hi">लेबल वाले डेटा (प्रश्न + उत्तर) से</td><td class="lang-hi">स्पैम फ़िल्टर, मकान की कीमत</td>
+            <td class="lang-en"><strong>Supervised Learning</strong></td><td class="lang-en">From labeled data (input + answer)</td><td class="lang-en">Spam filter, house price</td>
+          </tr>
+          <tr>
+            <td class="lang-hi"><strong>Unsupervised Learning</strong></td><td class="lang-hi">बिना लेबल वाले डेटा में समूह खोजकर</td><td class="lang-hi">ग्राहकों के सेगमेंट</td>
+            <td class="lang-en"><strong>Unsupervised Learning</strong></td><td class="lang-en">Finds hidden clusters in unlabeled data</td><td class="lang-en">Customer segmentation</td>
+          </tr>
+          <tr>
+            <td class="lang-hi"><strong>Reinforcement Learning</strong></td><td class="lang-hi">इनाम (Reward) और सज़ा से</td><td class="lang-hi">गेम AI, रोबोटिक्स</td>
+            <td class="lang-en"><strong>Reinforcement Learning</strong></td><td class="lang-en">Trial-and-error via rewards/penalties</td><td class="lang-en">Game AI, robotics</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  <figure class="chart"><svg viewBox="0 0 300 180" role="img" aria-label="three customer groups"><path d="M30 10V155H290" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="120" r="6" fill="#1a73e8"/><circle cx="75" cy="135" r="6" fill="#1a73e8"/><circle cx="90" cy="115" r="6" fill="#1a73e8"/><circle cx="70" cy="105" r="6" fill="#1a73e8"/><circle cx="150" cy="50" r="6" fill="#9c27b0"/><circle cx="170" cy="35" r="6" fill="#9c27b0"/><circle cx="180" cy="60" r="6" fill="#9c27b0"/><circle cx="160" cy="70" r="6" fill="#9c27b0"/><circle cx="235" cy="110" r="6" fill="#ff6b35"/><circle cx="255" cy="125" r="6" fill="#ff6b35"/><circle cx="265" cy="100" r="6" fill="#ff6b35"/><circle cx="240" cy="135" r="6" fill="#ff6b35"/></svg><figcaption><span class="lang-hi">K-Means: मिलते-जुलते ग्राहक अपने-आप तीन समूह में</span><span class="lang-en">K-Means: similar customers fall into three groups</span><br><small><span class="lang-hi">समझाने के लिए काल्पनिक आँकड़े</span><span class="lang-en">Illustrative numbers, for explanation only</span></small></figcaption></figure><figure class="chart"><div class="loop"><div class="bx c1">🤖<b>Agent</b></div><b>➡️<br><span class="lang-hi">कदम</span><span class="lang-en">Action</span></b><div class="bx c4">🌍<b><span class="lang-hi">माहौल</span><span class="lang-en">Environment</span></b></div></div><div class="bx c3">⬅️ 🏆 <span class="lang-hi">इनाम या सज़ा, फिर अगली कोशिश</span><span class="lang-en">Reward or penalty, then try again</span></div><figcaption><span class="lang-hi">Reinforcement Learning का चक्र</span><span class="lang-en">The reinforcement learning loop</span><br><small><span class="lang-hi">समझाने के लिए काल्पनिक आँकड़े</span><span class="lang-en">Illustrative numbers, for explanation only</span></small></figcaption></figure></section>
+
+  <!-- 5. ALGORITHMS -->
+  <section id="sec-algorithms">
+    <h2><span class="lang-hi">5. प्रमुख ML Algorithms</span><span class="lang-en">5. Popular ML Algorithms</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="lang-hi">Algorithm</th><th class="lang-hi">काम</th><th class="lang-hi">उपयोग</th>
+            <th class="lang-en">Algorithm</th><th class="lang-en">Role</th><th class="lang-en">Use Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Linear Regression</strong></td><td class="lang-hi">संख्या का अनुमान</td><td class="lang-hi">बिक्री, कीमत</td><td class="lang-en">Numeric prediction</td><td class="lang-en">Sales, pricing</td>
+          </tr>
+          <tr>
+            <td><strong>Logistic Regression</strong></td><td class="lang-hi">हाँ/ना वर्गीकरण</td><td class="lang-hi">स्पैम, रोग जांच</td><td class="lang-en">Binary classification</td><td class="lang-en">Spam, screening</td>
+          </tr>
+          <tr>
+            <td><strong>Random Forest</strong></td><td class="lang-hi">कई ट्री का समूह</td><td class="lang-hi">फ्रॉड डिटेक्शन</td><td class="lang-en">Ensemble of trees</td><td class="lang-en">Fraud detection</td>
+          </tr>
+          <tr>
+            <td><strong>K-Means</strong></td><td class="lang-hi">समूह (Clustering)</td><td class="lang-hi">मार्केट सेगमेंटेशन</td><td class="lang-en">Clustering</td><td class="lang-en">Market segmentation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. VS -->
+  <section id="sec-vs">
+    <h2><span class="lang-hi">6. ML vs AI vs DL</span><span class="lang-en">6. ML vs AI vs DL</span></h2>
+    <figure class="chart"><div class="ring c1"><b>AI</b><small><span class="lang-hi">मशीनों को समझदार बनाना</span><span class="lang-en">Making machines intelligent</span></small><div class="ring c2"><b>ML</b><small><span class="lang-hi">डेटा से सीखना</span><span class="lang-en">Learning from data</span></small><div class="ring c3"><b>Deep Learning</b><small><span class="lang-hi">कई परतों वाले न्यूरल नेटवर्क</span><span class="lang-en">Many-layered neural networks</span></small></div></div></div><figcaption><span class="lang-hi">DL, ML के अंदर है और ML, AI के अंदर</span><span class="lang-en">DL sits inside ML, and ML inside AI</span></figcaption></figure><div class="highlight-box lang-hi">🏢 <strong>आसान तुलना:</strong> AI = पूरी इमारत, ML = एक मंज़िल, DL = उस मंज़िल का एक कमरा।</div>
+    <div class="highlight-box lang-en">🏢 <strong>Analogy:</strong> AI = whole building, ML = one floor, DL = one room on that floor.</div>
+  </section>
+
+  <!-- 7. PIPELINE -->
+  <section id="sec-process">
+    <h2><span class="lang-hi">7. ML की 7-चरणीय प्रक्रिया</span><span class="lang-en">7. 7-Step ML Pipeline</span></h2>
+    <div class="pipeline-grid">
+      <div class="pipeline-step"><strong>1. Problem</strong><span><span class="lang-hi">समस्या तय करें</span><span class="lang-en">Define the goal</span></span></div>
+      <div class="pipeline-step"><strong>2. Collection</strong><span><span class="lang-hi">डेटा जुटाएँ</span><span class="lang-en">Gather data</span></span></div>
+      <div class="pipeline-step"><strong>3. Cleaning</strong><span><span class="lang-hi">डेटा साफ़ करें</span><span class="lang-en">Fix missing/noisy data</span></span></div>
+      <div class="pipeline-step"><strong>4. Split</strong><span><span class="lang-hi">जैसे 80% ट्रेनिंग, 20% जाँच</span><span class="lang-en">e.g. 80% train, 20% test</span></span></div>
+      <div class="pipeline-step"><strong>5. Training</strong><span><span class="lang-hi">मॉडल सिखाएँ</span><span class="lang-en">Fit the algorithm</span></span></div>
+      <div class="pipeline-step"><strong>6. Evaluation</strong><span><span class="lang-hi">नतीजे परखें</span><span class="lang-en">Check accuracy and metrics</span></span></div>
+      <div class="pipeline-step"><strong>7. Deployment</strong><span><span class="lang-hi">ऐप में लगाएँ</span><span class="lang-en">Put it in a live app</span></span></div>
+    </div>
+  <figure class="chart"><div class="three"><div><svg viewBox="0 0 300 180" role="img" aria-label="❌ Underfitting: learned too little"><path d="M30 10V155H290" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="130" r="6" fill="#1a73e8"/><circle cx="90" cy="80" r="6" fill="#1a73e8"/><circle cx="130" cy="95" r="6" fill="#1a73e8"/><circle cx="170" cy="55" r="6" fill="#1a73e8"/><circle cx="210" cy="75" r="6" fill="#1a73e8"/><circle cx="260" cy="35" r="6" fill="#1a73e8"/><path d="M40 90L280 85" fill="none" stroke="#e53935" stroke-width="4"/></svg><b><span class="lang-hi">❌ Underfitting: कुछ नहीं सीखा</span><span class="lang-en">❌ Underfitting: learned too little</span></b></div><div><svg viewBox="0 0 300 180" role="img" aria-label="✅ Good fit"><path d="M30 10V155H290" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="130" r="6" fill="#1a73e8"/><circle cx="90" cy="80" r="6" fill="#1a73e8"/><circle cx="130" cy="95" r="6" fill="#1a73e8"/><circle cx="170" cy="55" r="6" fill="#1a73e8"/><circle cx="210" cy="75" r="6" fill="#1a73e8"/><circle cx="260" cy="35" r="6" fill="#1a73e8"/><path d="M40 135Q130 60 280 35" fill="none" stroke="#e53935" stroke-width="4"/></svg><b><span class="lang-hi">✅ सही फिट</span><span class="lang-en">✅ Good fit</span></b></div><div><svg viewBox="0 0 300 180" role="img" aria-label="⚠️ Overfitting: memorized"><path d="M30 10V155H290" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="130" r="6" fill="#1a73e8"/><circle cx="90" cy="80" r="6" fill="#1a73e8"/><circle cx="130" cy="95" r="6" fill="#1a73e8"/><circle cx="170" cy="55" r="6" fill="#1a73e8"/><circle cx="210" cy="75" r="6" fill="#1a73e8"/><circle cx="260" cy="35" r="6" fill="#1a73e8"/><path d="M50 130L90 80L130 95L170 55L210 75L260 35" fill="none" stroke="#e53935" stroke-width="4"/></svg><b><span class="lang-hi">⚠️ Overfitting: रट लिया</span><span class="lang-en">⚠️ Overfitting: memorized</span></b></div></div><figcaption><span class="lang-hi">मॉडल ने कितना सही सीखा?</span><span class="lang-en">How well did the model learn?</span><br><small><span class="lang-hi">समझाने के लिए काल्पनिक आँकड़े</span><span class="lang-en">Illustrative numbers, for explanation only</span></small></figcaption></figure></section>
+
+  <!-- 8. EXAMPLES -->
+  <section id="sec-examples">
+    <h2><span class="lang-hi">8. रोज़मर्रा के उदाहरण</span><span class="lang-en">8. Real-Life Examples</span></h2>
+    <div class="lang-hi">
+      <ul class="styled">
+        <li><strong>Gmail:</strong> स्पैम ईमेल अलग करना।</li>
+        <li><strong>YouTube / Netflix:</strong> पसंद के हिसाब से वीडियो सुझाव।</li>
+        <li><strong>बैंकिंग:</strong> संदिग्ध कार्ड लेन-देन रोकना।</li>
+      </ul>
+    </div>
+    <div class="lang-en">
+      <ul class="styled">
+        <li><strong>Gmail:</strong> Filtering spam emails.</li>
+        <li><strong>YouTube / Netflix:</strong> Personalized recommendations.</li>
+        <li><strong>Banking:</strong> Flagging suspicious card activity.</li>
+      </ul>
+    </div>
+  <figure class="chart"><div class="pics"><div class="bx c1"><em>📧</em><b><span class="lang-hi">स्पैम पहचान</span><span class="lang-en">Spam filter</span></b></div><div class="bx c2"><em>🎬</em><b><span class="lang-hi">वीडियो सुझाव</span><span class="lang-en">Video suggestions</span></b></div><div class="bx c3"><em>🏦</em><b><span class="lang-hi">धोखाधड़ी पकड़ना</span><span class="lang-en">Fraud detection</span></b></div><div class="bx c4"><em>🗺️</em><b><span class="lang-hi">रास्ते का समय</span><span class="lang-en">Travel time</span></b></div><div class="bx c5"><em>📷</em><b><span class="lang-hi">चेहरा पहचान</span><span class="lang-en">Face recognition</span></b></div><div class="bx c1"><em>🩺</em><b><span class="lang-hi">बीमारी जाँच में मदद</span><span class="lang-en">Medical screening</span></b></div></div><figcaption><span class="lang-hi">रोज़ की ज़िंदगी में ML</span><span class="lang-en">ML in daily life</span></figcaption></figure></section>
+
+  <!-- 9 & 10 -->
+  <section id="sec-advantages">
+    <h2><span class="lang-hi">9. फायदे</span><span class="lang-en">9. Advantages</span></h2>
+    <ul class="styled lang-hi">
+      <li>बड़े डेटा से तेज़ पैटर्न पहचान।</li>
+      <li>दोहराव वाले कामों का ऑटोमेशन।</li>
+      <li>नए डेटा से दोबारा ट्रेन करके सुधार।</li>
+    </ul>
+    <ul class="styled lang-en">
+      <li>Fast pattern discovery in large data.</li>
+      <li>Automating repetitive workflows.</li>
+      <li>Improves when retrained on new data.</li>
+    </ul>
+  </section>
+
+  <section id="sec-limitations">
+    <h2><span class="lang-hi">10. सीमाएँ</span><span class="lang-en">10. Limitations</span></h2>
+    <ul class="styled warning lang-hi">
+      <li>खराब डेटा = खराब नतीजा (Garbage In, Garbage Out)।</li>
+      <li>डेटा बायस और Overfitting का खतरा।</li>
+      <li>ब्लैक-बॉक्स व्याख्या की कमी।</li>
+    </ul>
+    <ul class="styled warning lang-en">
+      <li>Garbage in, garbage out on poor data.</li>
+      <li>Risk of bias and overfitting.</li>
+      <li>Limited explainability in complex models.</li>
+    </ul>
+  </section>
+
+  <section id="sec-myths">
+    <h2><span class="lang-hi">11. आम गलतफहमियाँ</span><span class="lang-en">11. Common Myths</span></h2>
+    <ul class="styled myth lang-hi">
+      <li><strong>मिथक:</strong> ML बिना डेटा या बिना किसी नियम के जादू करता है। <br><strong>सच:</strong> यह गणित और साफ़ डेटा पर चलता है।</li>
+    </ul>
+    <ul class="styled myth lang-en">
+      <li><strong>Myth:</strong> ML works like magic without data. <br><strong>Truth:</strong> It relies on math and clean data.</li>
+    </ul>
+  </section>
+
+  <!-- 12. FUTURE + ROADMAP CHART -->
+  <section id="sec-future">
+    <h2><span class="lang-hi">12. भविष्य और सीखने का रोडमैप</span><span class="lang-en">12. Future &amp; Learning Roadmap</span></h2>
+    <figure class="chart"><div class="tl"><div class="bx c1"><b><span class="lang-hi">महीना 1–3</span><span class="lang-en">Months 1–3</span></b><small><span class="lang-hi">Python और बेसिक गणित-स्टैटिस्टिक्स</span><span class="lang-en">Python and basic maths/statistics</span></small></div><div class="bx c2"><b><span class="lang-hi">महीना 4–6</span><span class="lang-en">Months 4–6</span></b><small><span class="lang-hi">डेटा साफ़ करना और ML एल्गोरिदम</span><span class="lang-en">Data cleaning and ML algorithms</span></small></div><div class="bx c3"><b><span class="lang-hi">महीना 7–9</span><span class="lang-en">Months 7–9</span></b><small><span class="lang-hi">छोटे प्रोजेक्ट: कीमत अनुमान, स्पैम फ़िल्टर</span><span class="lang-en">Small projects: price prediction, spam filter</span></small></div><div class="bx c5"><b><span class="lang-hi">महीना 10–12</span><span class="lang-en">Months 10–12</span></b><small><span class="lang-hi">Deep Learning का परिचय और मॉडल डिप्लॉय करना</span><span class="lang-en">Intro to Deep Learning and deployment</span></small></div></div><figcaption><span class="lang-hi">12 महीने का सुझाया गया रोडमैप (गति अपनी सुविधा से रखें)</span><span class="lang-en">A suggested 12-month roadmap (go at your own pace)</span></figcaption></figure>
+  </section>
+
+  <!-- 13. FAQ -->
+  <section id="sec-career"><h2><span class="lang-hi">ITI छात्रों के लिए ML</span><span class="lang-en">ML for ITI Students</span></h2><div class="three"><div class="bx c1"><b><span class="lang-hi">इलेक्ट्रीशियन</span><span class="lang-en">Electrician</span></b><small><span class="lang-hi">मोटर की खराबी का पहले अनुमान</span><span class="lang-en">Predicting motor faults</span></small></div><div class="bx c2"><b><span class="lang-hi">फिटर / मशीनिस्ट</span><span class="lang-en">Fitter / Machinist</span></b><small><span class="lang-hi">कैमरे से क्वालिटी जाँच</span><span class="lang-en">Camera quality checks</span></small></div><div class="bx c3"><b><span class="lang-hi">COPA</span><span class="lang-en">COPA</span></b><small><span class="lang-hi">डेटा तैयार करना और रिपोर्ट</span><span class="lang-en">Data preparation and reports</span></small></div></div></section>
+<section id="sec-quiz" class="quiz"><h2><span class="lang-hi">खुद को परखें</span><span class="lang-en">Test Yourself</span></h2><details class="faq-item"><summary><span class="lang-hi">लेबल वाले डेटा से सीखना क्या कहलाता है?</span><span class="lang-en">What is learning from labelled data called?</span></summary><div class="faq-body"><span class="lang-hi">Supervised Learning</span><span class="lang-en">Supervised Learning</span></div></details><details class="faq-item"><summary><span class="lang-hi">ग्राहकों के समूह बनाने वाला एक एल्गोरिदम?</span><span class="lang-en">Name an algorithm for grouping customers.</span></summary><div class="faq-body"><span class="lang-hi">K-Means</span><span class="lang-en">K-Means</span></div></details><details class="faq-item"><summary><span class="lang-hi">मॉडल ट्रेनिंग डेटा रट ले पर नए डेटा पर गलती करे, तो?</span><span class="lang-en">A model memorizes training data but fails on new data. What is it?</span></summary><div class="faq-body"><span class="lang-hi">Overfitting</span><span class="lang-en">Overfitting</span></div></details></section>
+<section id="sec-faq">
+    <h2>FAQ</h2>
+    <div class="lang-hi">
+      <details class="faq-item" open>
+        <summary>Q1. क्या ITI या डिप्लोमा के बाद ML सीख सकते हैं?</summary>
+        <div class="faq-body">हाँ, पहले Python और बेसिक स्टैटिस्टिक्स सीखें, फिर छोटे प्रोजेक्ट्स पर काम करें।</div>
+      </details>
+      <details class="faq-item">
+        <summary>Q2. ML के लिए कौन-सी भाषा सबसे अच्छी है?</summary>
+        <div class="faq-body">Python—क्योंकि इसमें Scikit-learn, PyTorch और TensorFlow का मजबूत इकोसिस्टम है।</div>
+      </details>
+    <details class="faq-item"><summary>Q3. क्या ML के लिए बहुत ज़्यादा गणित चाहिए?</summary><div class="faq-body">शुरुआत के लिए प्रतिशत, औसत, ग्राफ़ और बेसिक बीजगणित काफ़ी हैं। आगे गहराई बढ़ती है।</div></details><details class="faq-item"><summary>Q4. क्या मोबाइल से सीख सकते हैं?</summary><div class="faq-body">कॉन्सेप्ट पढ़ सकते हैं, पर अभ्यास के लिए कंप्यूटर बेहतर है।</div></details></div>
+    <div class="lang-en">
+      <details class="faq-item" open>
+        <summary>Q1. Can students learn ML after ITI or diploma?</summary>
+        <div class="faq-body">Yes—start with Python and basic statistics, then build small practical projects.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Q2. Which language is best for ML?</summary>
+        <div class="faq-body">Python, due to libraries like Scikit-learn, PyTorch, and TensorFlow.</div>
+      </details>
+    <details class="faq-item"><summary>Q3. Do I need a lot of maths?</summary><div class="faq-body">Percentages, averages, graphs and basic algebra are enough to start.</div></details><details class="faq-item"><summary>Q4. Can I learn on a phone?</summary><div class="faq-body">You can read concepts, but a computer is better for practice.</div></details></div>
+  </section>
+
+  <div class="related-topics">
+    <h2><span class="lang-hi">🔗 आगे क्या पढ़ें?</span><span class="lang-en">🔗 Related Topics</span></h2>
+    <div class="related-grid">
+      <a href="/engineering/future-tech/ai-kya-hai/"><span class="lang-hi">AI क्या है?</span><span class="lang-en">What is AI?</span></a>
+      <a href="/engineering/future-tech/deep-learning-kya-hai/"><span class="lang-hi">डीप लर्निंग क्या है?</span><span class="lang-en">What is Deep Learning?</span></a>
+      <a href="/engineering/future-tech/neural-network-kya-hai/"><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span><span class="lang-en">What is a Neural Network?</span></a>
+    </div>
+  </div>
+
+  <div class="conclusion">
+    <h2 class="lang-hi">✅ निष्कर्ष</h2>
+    <h2 class="lang-en">✅ Conclusion</h2>
+    <p class="lang-hi">ML आज के सॉफ़्टवेयर, उद्योग और करियर का अहम हिस्सा है—साफ़ डेटा, सही एल्गोरिदम और अभ्यास से इसे आसानी से सीखा जा सकता है।</p>
+    <p class="lang-en">ML powers modern software and careers—clean data, sound algorithms, and consistent practice make it accessible.</p>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <p>© 2026 <a href="/">ITI Study Centre</a> — <span class="lang-hi">सर्वाधिकार सुरक्षित</span><span class="lang-en">All Rights Reserved</span></p>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  function setLang(lang) {
+    document.body.classList.remove('show-hi', 'show-en');
+    document.body.classList.add('show-' + lang);
+    document.documentElement.lang = lang;
+    document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    try { localStorage.setItem('preferredLang', lang); } catch(e) {}
+  }
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      const saved = localStorage.getItem('preferredLang');
+      if (saved === 'en') setLang('en');
+    } catch(e) {}
+  });
+  window.addEventListener('scroll', function() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('progressBar').style.width = progress + '%';
+    document.getElementById('scrollTop').classList.toggle('visible', scrollTop > 400);
+  });
+</script>
+
+</body>
+</html>
