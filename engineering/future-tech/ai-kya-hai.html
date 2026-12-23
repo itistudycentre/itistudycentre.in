@@ -469,6 +469,9 @@ table,details.faq-item[open],.related-grid a{background:var(--bg-alt)}tbody tr:n
 </style>
 <style>span.lang-en{display:block;margin-top:3px}.lang-toggle{display:none}</style></head>
 <body class="show-hi">
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
 <div class="site-header">
@@ -592,21 +595,17 @@ table,details.faq-item[open],.related-grid a{background:var(--bg-alt)}tbody tr:n
 <thead>
 <tr>
 <th class=""><span class="lang-hi">प्रकार</span><span class="lang-en">Type</span></th><th class=""><span class="lang-hi">आसान मतलब</span><span class="lang-en">Simple Meaning</span></th><th class=""><span class="lang-hi">उदाहरण</span><span class="lang-en">Example</span></th>
-
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class=""><span class="lang-hi"><strong>1. नैरो AI (Weak AI)</strong></span><span class="lang-en"><strong>1. Narrow AI (Weak AI)</strong></span></td><td class=""><span class="lang-hi">जो सिर्फ़ एक खास काम में माहिर हो। आज का लगभग सारा AI यही है।</span><span class="lang-en">Good at only one specific task. Almost all AI today falls here.</span></td><td class=""><span class="lang-hi">वॉइस असिस्टेंट, शतरंज गेम, स्पैम फ़िल्टर</span><span class="lang-en">Voice assistant, chess engine, spam filter</span></td>
-
 </tr>
 <tr>
 <td class=""><span class="lang-hi"><strong>2. जनरल AI (AGI)</strong></span><span class="lang-en"><strong>2. General AI (AGI)</strong></span></td><td class=""><span class="lang-hi">जो इंसान की तरह हर तरह का काम खुद सोचकर सीख सके।</span><span class="lang-en">Can think and learn any task just like a human being.</span></td><td class=""><span class="lang-hi">अभी तक नहीं बना है</span><span class="lang-en">Not built yet</span></td>
-
 </tr>
 <tr>
 <td class=""><span class="lang-hi"><strong>3. सुपर AI (ASI)</strong></span><span class="lang-en"><strong>3. Super AI (ASI)</strong></span></td><td class=""><span class="lang-hi">जो दिमाग़ के मामले में इंसान से भी कई गुना आगे निकल जाए।</span><span class="lang-en">Far more intelligent than the smartest human brain.</span></td><td class=""><span class="lang-hi">केवल एक कल्पना (शोध जारी)</span><span class="lang-en">Theoretical only</span></td>
-
 </tr>
 </tbody>
 </table>
@@ -618,25 +617,20 @@ table,details.faq-item[open],.related-grid a{background:var(--bg-alt)}tbody tr:n
 <thead>
 <tr>
 <th class=""><span class="lang-hi">प्रकार</span><span class="lang-en">Type</span></th><th class=""><span class="lang-hi">याददाश्त</span><span class="lang-en">Memory</span></th><th class=""><span class="lang-hi">क्या करता है?</span><span class="lang-en">What does it do?</span></th><th class=""><span class="lang-hi">उदाहरण</span><span class="lang-en">Example</span></th>
-
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class=""><span class="lang-hi"><strong>1. रिएक्टिव मशीन</strong></span><span class="lang-en"><strong>1. Reactive Machine</strong></span></td><td class=""><span class="lang-hi">नहीं</span><span class="lang-en">No</span></td><td class=""><span class="lang-hi">पुरानी बातें याद नहीं रखता, सिर्फ़ अभी की स्थिति देखकर जवाब देता है।</span><span class="lang-en">Has no past memory; reacts only to the current situation.</span></td><td class=""><span class="lang-hi">IBM Deep Blue</span><span class="lang-en">IBM Deep Blue</span></td>
-
 </tr>
 <tr>
 <td class=""><span class="lang-hi"><strong>2. लिमिटेड मेमोरी AI</strong></span><span class="lang-en"><strong>2. Limited Memory AI</strong></span></td><td class=""><span class="lang-hi">थोड़ी</span><span class="lang-en">Short-term</span></td><td class=""><span class="lang-hi">पिछले अनुभवों और हाल के डेटा से सीखकर बेहतर फैसले लेता है।</span><span class="lang-en">Uses recent data and past experiences to make better decisions.</span></td><td class=""><span class="lang-hi">सेल्फ-ड्राइविंग कार, ChatGPT</span><span class="lang-en">Self-driving cars, ChatGPT</span></td>
-
 </tr>
 <tr>
 <td class=""><span class="lang-hi"><strong>3. थ्योरी ऑफ माइंड AI</strong></span><span class="lang-en"><strong>3. Theory of Mind AI</strong></span></td><td class=""><span class="lang-hi">उन्नत</span><span class="lang-en">Advanced</span></td><td class=""><span class="lang-hi">इंसानों की भावनाओं, मूड और विचारों को समझने की क्षमता।</span><span class="lang-en">Capable of understanding human emotions, mood, and beliefs.</span></td><td class=""><span class="lang-hi">शोध के स्तर पर</span><span class="lang-en">In research</span></td>
-
 </tr>
 <tr>
 <td class=""><span class="lang-hi"><strong>4. सेल्फ-अवेयर AI</strong></span><span class="lang-en"><strong>4. Self-Aware AI</strong></span></td><td class=""><span class="lang-hi">पूर्ण चेतना</span><span class="lang-en">Self-conscious</span></td><td class=""><span class="lang-hi">जिसमें खुद का अहसास और अपनी भावनाएँ हों।</span><span class="lang-en">Has self-awareness and its own feelings.</span></td><td class=""><span class="lang-hi">अभी मौजूद नहीं</span><span class="lang-en">Not yet</span></td>
-
 </tr>
 </tbody>
 </table>
@@ -883,7 +877,6 @@ table,details.faq-item[open],.related-grid a{background:var(--bg-alt)}tbody tr:n
 <p class="lang-en">AI is a smart tool, not magic. Learning to work with it keeps you ahead.</p>
 </div>
 </div>
-
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="ऊपर जाएं / Back to top">↑</button>
 <script>
   function setLang(lang) {
