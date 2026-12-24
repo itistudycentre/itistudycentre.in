@@ -11,6 +11,17 @@ STYLE = """<style>
 ORDER = ["ai-kya-hai", "machine-learning-kya-hai", "neural-network-kya-hai", "deep-learning-kya-hai",
          "nlp-kya-hai", "generative-ai-kya-hai", "ai-agent-kya-hai"]
 
+# बॉक्स के नाम: English / हिंदी. नए पेज के <title> में भी "English / हिंदी | ITI" लिखें।
+TITLES = {
+    "ai-kya-hai": "What is AI? / AI क्या है?",
+    "machine-learning-kya-hai": "What is Machine Learning? / मशीन लर्निंग क्या है?",
+    "neural-network-kya-hai": "What is a Neural Network? / न्यूरल नेटवर्क क्या है?",
+    "deep-learning-kya-hai": "What is Deep Learning? / डीप लर्निंग क्या है?",
+    "nlp-kya-hai": "What is NLP? / NLP क्या है?",
+    "generative-ai-kya-hai": "What is Generative AI? / जनरेटिव AI क्या है?",
+    "ai-agent-kya-hai": "What is an AI Agent? / AI एजेंट क्या है?",
+}
+
 def rank(path):
     name = os.path.basename(path)[:-5]
     return (ORDER.index(name), 0) if name in ORDER else (len(ORDER), added(path))
@@ -32,7 +43,9 @@ for folder in ["future-tech", "auto-ev", "gadgets-web", "other"]:
         m = re.search(r"<title>(.*?)</title>", text, re.S | re.I)
         title = html.unescape(m.group(1).split("|")[0].strip()) if m else ""
         title = title or os.path.basename(p)[:-5]
-        items.append(f'<a class="post-box" href="{os.path.basename(p)}"><small>टॉपिक {number}</small>{html.escape(title)}</a>')
+        title = TITLES.get(os.path.basename(p)[:-5], title)
+        label = "<br>".join(html.escape(x) for x in title.split(" / "))
+        items.append(f'<a class="post-box" href="{os.path.basename(p)}"><small>टॉपिक {number}</small>{label}</a>')
     body = STYLE + '\n<div class="post-list">\n' + "\n".join(items) + "\n</div>" if items else "<p>अभी कोई पेज उपलब्ध नहीं है। जल्द ही जोड़े जाएंगे।</p>"
     old = open(index, encoding="utf-8").read()
     new = re.sub(r"(<!-- LIST:START -->).*?(<!-- LIST:END -->)",
