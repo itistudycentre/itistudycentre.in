@@ -1,40 +1,252 @@
 <!DOCTYPE html>
-
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Auto &amp; EV | ITI Study Centre</title>
-<meta content="Auto &amp; EV से संबंधित नए लेख और पेज।" name="description"/>
-<link href="/images/favicon.png" rel="icon"/>
-<link href="/css/style.css" rel="stylesheet"/>
-<link href="https://www.itistudycentre.in/engineering/auto-ev/index.html" rel="canonical"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITI Study Centre – EV & Auto Notes | ITI स्टडी सेंटर</title>
+<meta name="description" content="ITI Study Centre: EV guides, EV battery explained, auto and electrical notes in English and Hindi.">
+<link rel="icon" href="/images/favicon.png">
+<style>
+  :root{
+    --ink:#14243a; --muted:#37475c; --blue:#003366; --line:#c9d6ea;
+    --bg-soft:#f8fbff; --orange:#e65100; --green:#2e7d32; --gold:#ffb300;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,'Noto Sans Devanagari',sans-serif;background:#fff;color:var(--ink);line-height:1.7}
+  a{color:var(--blue)}
+
+  /* ---------- HEADER ---------- */
+  .site-header{
+    background:#003366;
+    color:#fff;
+    padding:10px 16px 8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+  }
+  .header-inner{
+    max-width:1000px;
+    margin:auto;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .brand{
+    color:#fff;
+    font-weight:800;
+    font-size:1.15rem;
+    text-decoration:none;
+    letter-spacing:.2px;
+  }
+  .brand span{color:#ffd54f}
+  .main-nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px;
+  }
+  .main-nav a{
+    color:#e8f0fc;
+    text-decoration:none;
+    font-size:.92rem;
+    padding:5px 10px;
+    border-radius:6px;
+    white-space:nowrap;
+  }
+  .main-nav a:hover,
+  .main-nav a[aria-current="page"]{
+    background:rgba(255,255,255,.16);
+    color:#fff;
+  }
+
+  /* ---------- MAIN ---------- */
+  main{max-width:1000px;margin:auto;padding:18px 16px 40px}
+
+  .hero{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+    margin:8px 0 22px;
+  }
+  .hero h1{
+    margin:0 0 6px;
+    color:var(--blue);
+    font-size:1.7rem;
+    line-height:1.3;
+  }
+  .hero p{margin:0;color:var(--muted)}
+  .hero p.hi{margin-top:4px}
+
+  .section-title{
+    color:var(--blue);
+    font-size:1.35rem;
+    border-bottom:2px solid var(--line);
+    padding-bottom:4px;
+    margin:26px 0 14px;
+  }
+
+  /* ---------- TOPIC CARDS ---------- */
+  .topic-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+    margin:14px 0 26px;
+  }
+  .topic-card{
+    display:flex;
+    flex-direction:column;
+    text-decoration:none;
+    background:#f8fbff;
+    border:2px solid #c9d6ea;
+    border-top:6px solid #003366;
+    border-radius:14px;
+    padding:18px 16px;
+    text-align:center;
+    color:var(--ink);
+    transition:transform .15s, box-shadow .15s, border-color .15s;
+  }
+  .topic-card:hover,
+  .topic-card:focus-visible{
+    transform:translateY(-3px);
+    box-shadow:0 6px 18px rgba(0,51,102,.15);
+    border-color:var(--gold);
+    outline:none;
+  }
+  .topic-label{
+    display:inline-block;
+    font-size:.85rem;
+    font-weight:800;
+    color:#8a5a00;
+    background:#fff3cd;
+    border:1px solid #f1c40f;
+    border-radius:20px;
+    padding:2px 12px;
+    margin:0 auto 10px;
+  }
+  .topic-card h3{
+    margin:6px 0 4px;
+    color:#003366;
+    font-size:1.18rem;
+    line-height:1.35;
+  }
+  .topic-card .hi-title{
+    display:block;
+    color:var(--muted);
+    font-size:.95rem;
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .topic-card p{
+    margin:0;
+    color:var(--muted);
+    font-size:.93rem;
+  }
+  .topic-card .go{
+    margin-top:12px;
+    font-weight:700;
+    color:var(--orange);
+    font-size:.9rem;
+  }
+
+  /* ---------- INFO BOX ---------- */
+  .note{
+    background:#e8f4fd;
+    border-left:6px solid #1565c0;
+    padding:8px 16px;
+    border-radius:0 8px 8px 0;
+    margin:18px 0;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .site-footer{
+    background:#0b1d3a;
+    color:#c7d4e6;
+    padding:18px 16px;
+    margin-top:30px;
+    font-size:.9rem;
+  }
+  .footer-inner{
+    max-width:1000px;
+    margin:auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .site-footer a{color:#ffd54f;text-decoration:none}
+  .site-footer a:hover{text-decoration:underline}
+
+  @media(max-width:640px){
+    .topic-grid{grid-template-columns:1fr}
+    .hero h1{font-size:1.45rem}
+  }
+</style>
 </head>
 <body>
-<div id="header-container"></div>
-<script defer="" src="/js/header-loader.js"></script>
 
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">⚡ ITI Study Centre</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/iti-result.html">ITI Result</a>
+      <a href="/iti-notes.html">ITI Notes</a>
+      <a href="/engineering-notes.html">Engineering Notes</a>
+      <a href="/question-bank.html">Question Bank</a>
+      <a href="/online-test.html">Online Test</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
 
+<!-- ===== MAIN ===== -->
+<main>
 
-<div id="header-placeholder"></div>
-<section class="page-title"><h1>🚗 Auto &amp; EV</h1><p>Auto &amp; EV से संबंधित नवीनतम पेज यहाँ अपलोड किए जाएंगे।</p></section>
-<section class="container"><div class="card">
-<h2>उपलब्ध आर्टिकल</h2>
-<!-- LIST:START -->
-<style>
-.post-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:16px 0}
-.post-box{display:block;padding:14px;border:1px solid #c9d6ea;border-top:5px solid #003366;border-radius:10px;background:#f4f8ff;color:#003366;font-weight:700;text-align:center;text-decoration:none}
-.post-box small{display:block;margin-bottom:4px;color:#8a5a00}
-.post-box:hover,.post-box:focus-visible{background:#fff6cc;border-top-color:#ffaa00}
-</style>
-<div class="post-list">
-<a class="post-box" href="ev_guide_iti_study_centre.html"><small>टॉपिक 1</small>What is an EV? Parts, Types &amp; Working Explained</a>
-<a class="post-box" href="ev-battery-guide.html.html"><small>टॉपिक 2</small>EV Battery Explained – Cells, Pack, BMS, Charging &amp; Safety</a>
-</div>
-<!-- LIST:END -->
-<a class="news-btn" href="/engineering-notes.html">⬅ Engineering Notes पर वापस जाएँ</a>
-</div></section>
-<div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
+  <section class="hero">
+    <h1>Auto &amp; EV Notes</h1>
+    <p>Simple, exam-ready guides on electric vehicles and EV batteries in English and Hindi.</p>
+    <p class="hi" lang="hi">इलेक्ट्रिक वाहन और EV बैटरी पर आसान, परीक्षा-उपयोगी गाइड — अंग्रेज़ी और हिंदी में।</p>
+  </section>
+
+  <h2 class="section-title">उपलब्ध आर्टिकल</h2>
+
+  <div class="topic-grid">
+
+    <!-- टॉपिक 1: What is an EV? -->
+    <a class="topic-card" href="/ev.html">
+      <span class="topic-label">टॉपिक 1</span>
+      <h3>What is an EV?</h3>
+      <span class="hi-title" lang="hi">EV क्या है?</span>
+      <p>Parts, Types &amp; Working Explained</p>
+      <p class="go">पढ़ें →</p>
+    </a>
+
+    <!-- टॉपिक 2: EV Battery Explained -->
+    <a class="topic-card" href="/ev-battery-guide.html">
+      <span class="topic-label">टॉपिक 2</span>
+      <h3>EV Battery Explained</h3>
+      <span class="hi-title" lang="hi">EV बैटरी को समझें</span>
+      <p>Cells, Pack, BMS &amp; Charging</p>
+      <p class="go">पढ़ें →</p>
+    </a>
+
+  </div>
+
+  <div class="note">
+    <b>Note / ध्यान दें:</b> टॉपिक 1 का लिंक <code>/ev.html</code> पर है। अगर आपकी पहली फ़ाइल का नाम भी अलग है, तो उसे भी अपने फ़ाइल नाम से बदल दें।
+  </div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© <span id="yr"></span> ITI Study Centre</span>
+    <span><a href="/">Home</a> · <a href="/about.html">About</a></span>
+  </div>
+</footer>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+
 </body>
 </html>
