@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Your Phone Connect to a Satellite? Direct-to-Cell Explained | क्या आपका फ़ोन satellite से जुड़ सकता है? | ITI Study Centre</title>
+<meta name="description" content="Complete bilingual guide to Direct-to-Cell (D2D / NTN) satellite connectivity: 3GPP NTN, LEO vs GEO, link budget, frequency bands, handover, India & US status, interactive simulator, FAQs and quiz.">
+<link rel="icon" href="/images/favicon.png">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  :root{
+    --ink:#14243a; --muted:#37475c; --blue:#003366; --blue-mid:#1565c0;
+    --line:#c9d6ea; --bg-soft:#f5f9ff; --orange:#e65100; --green:#2e7d32;
+    --red:#c62828; --purple:#6a1b9a; --radius:12px; --shadow:0 4px 16px rgba(0,51,102,0.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,'Segoe UI','Noto Sans Devanagari',sans-serif;background:#f4f7fb;color:var(--ink);line-height:1.75}
+  #progress-bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--orange),var(--blue-mid),var(--purple));width:0;z-index:1000}
+  .toolbar{position:sticky;top:64px;z-index:900;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .toolbar .brand{font-weight:700;color:var(--blue);font-size:.92rem}
+  .lang-group{display:flex;gap:4px;background:#eef4fb;padding:3px;border-radius:999px;border:1px solid var(--line)}
+  .lang-btn{border:0;background:transparent;color:var(--blue);padding:4px 12px;border-radius:999px;font-size:.84rem;font-weight:600;cursor:pointer}
+  .lang-btn.active{background:var(--blue);color:#fff}
+  body.mode-en [lang=hi]{display:none!important}
+  body.mode-hi .en-only{display:none!important}
+  main{max-width:920px;margin:18px auto;padding:22px 24px 48px;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+  .hero{background:linear-gradient(135deg,#091933,#0d47a1);color:#fff;padding:26px 24px;border-radius:14px;margin-bottom:20px}
+  .hero h1{color:#fff;margin:0 0 6px;font-size:1.85rem;line-height:1.25}
+  .hero h1 [lang=hi]{display:block;font-size:1.28rem;color:#dbeafe;margin-top:6px;font-weight:600}
+  .hero p{margin:10px 0 0;color:#e3f2fd;font-size:.95rem}
+  nav.toc{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:18px 0}
+  nav.toc b{display:block;color:var(--blue);margin-bottom:8px}
+  nav.toc ol{margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 18px}
+  nav.toc a{color:var(--blue-mid);text-decoration:none;font-size:.92rem;font-weight:500}
+  nav.toc a:hover{text-decoration:underline;color:var(--orange)}
+  h2{margin:34px 0 6px;font-size:1.42rem;color:var(--blue);border-bottom:2px solid var(--line);padding-bottom:5px;scroll-margin-top:116px}
+  h2 [lang=hi]{display:block;font-size:1.12rem;color:var(--blue-mid);margin-top:2px;font-weight:600}
+  h3{margin:20px 0 6px;font-size:1.12rem;color:var(--ink)}
+  [lang=hi]{display:block;color:var(--muted)}
+  p [lang=hi]{margin-top:4px}
+  figure{margin:18px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);padding:12px}
+  svg{width:100%;height:auto;display:block;border-radius:10px}
+  figcaption{text-align:center;font-size:.88rem;color:var(--muted);margin-top:8px}
+  .note,.tip,.warn{padding:11px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+  .note{background:#e8f4fd;border-left:6px solid var(--blue-mid)}
+  .tip{background:#e8f5e9;border-left:6px solid var(--green)}
+  .warn{background:#fff8e1;border-left:6px solid var(--orange)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eef4fb;color:var(--blue)}
+  .sc{overflow-x:auto}
+  .bar{margin:12px 0}
+  .bar b{display:block;margin-bottom:4px;font-size:.93rem}
+  .bar .track{background:#e8eef6;border-radius:999px;height:18px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:999px}
+  .bar small{color:var(--muted);display:block;margin-top:2px}
+  .tl{padding:0;list-style:none}
+  .tl li{border-left:5px solid var(--orange);padding:4px 14px;margin:12px 0;background:#fffdfa;border-radius:0 8px 8px 0}
+  .sim-box{background:var(--bg-soft);border:1.5px solid #b6d0ee;border-radius:var(--radius);padding:16px 18px;margin:18px 0}
+  .sim-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0}
+  .sim-controls label{display:block;font-size:.84rem;font-weight:700;color:var(--blue);margin-bottom:4px}
+  select{width:100%;font-size:.95rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .sim-out{margin-top:12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;font-weight:600}
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  summary{font-weight:700;cursor:pointer;color:var(--blue)}
+  .quiz-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+  .quiz-q{font-weight:700;color:var(--blue);margin-bottom:8px}
+  .quiz-opts{display:flex;flex-wrap:wrap;gap:8px}
+  .quiz-btn{border:1px solid #b0c4de;background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:.9rem}
+  .quiz-btn.ok{background:var(--green);color:#fff;border-color:var(--green)}
+  .quiz-btn.no{background:var(--red);color:#fff;border-color:var(--red)}
+  .quiz-fb{margin-top:8px;font-size:.88rem;font-weight:600}
+  #topBtn{position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:1.2rem;cursor:pointer;display:none;box-shadow:0 4px 12px rgba(0,0,0,0.2);z-index:950}
+  #topBtn:hover{background:var(--orange)}
+  .badge{display:inline-block;background:#eef4fb;border:1px solid var(--line);border-radius:20px;padding:1px 10px;font-size:.8rem;color:var(--blue);margin-right:6px}
+  @media(max-width:560px){main{margin:10px;padding:14px}.hero h1{font-size:1.48rem}h2{font-size:1.22rem}}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<div class="toolbar">
+  <span class="brand">🛰️ ITI Study Centre • Direct-to-Cell (D2D)</span>
+  <div class="lang-group" role="group" aria-label="Language toggle">
+    <button class="lang-btn active" onclick="setLang('both',this)">Both</button>
+    <button class="lang-btn" onclick="setLang('en',this)">English</button>
+    <button class="lang-btn" onclick="setLang('hi',this)">हिंदी</button>
+  </div>
+</div>
+
+<main>
+  <div class="hero">
+    <h1>Can Your Phone Connect to a Satellite? Direct-to-Cell Explained
+      <span lang="hi">क्या आपका फ़ोन satellite से जुड़ सकता है? Direct-to-Cell की पूरी जानकारी</span>
+    </h1>
+    <p><span class="en-only">3GPP NTN standards, LEO vs GEO, link budget, Doppler shift, India &amp; US status, simulator &amp; quiz.</span>
+    <span lang="hi">3GPP NTN मानक, LEO vs GEO, लिंक बजट, डॉप्लर शिफ़्ट, भारत-अमेरिका स्थिति, सिम्युलेटर और क्विज़।</span></p>
+  </div>
+
+  <nav class="toc">
+    <b>Contents / विषय-सूची</b>
+    <ol>
+      <li><a href="#quick">Quick Answer / सीधा जवाब</a></li>
+      <li><a href="#how">How It Works / कार्यप्रणाली</a></li>
+      <li><a href="#distance">Distance &amp; Orbits / दूरी और कक्षाएँ</a></li>
+      <li><a href="#compare">Comparison / तुलना</a></li>
+      <li><a href="#tech">Bands, 3GPP NTN &amp; Physics / तकनीक</a></li>
+      <li><a href="#status">Global &amp; India Status / ताज़ा स्थिति</a></li>
+      <li><a href="#check">Phone Check &amp; Simulator / जाँच</a></li>
+      <li><a href="#safety">Safety, Privacy &amp; Limits / सुरक्षा</a></li>
+      <li><a href="#faq">FAQs &amp; Quick Quiz / सवाल और क्विज़</a></li>
+    </ol>
+  </nav>
+
+  <!-- Quick answer -->
+  <section id="quick">
+    <h2>Quick answer <span lang="hi">सीधा जवाब</span></h2>
+    <p><span class="en-only"><b>Yes, in some places and on some phones.</b> Direct-to-Cell (D2D / 3GPP NTN) links a standard-looking smartphone directly to a satellite where terrestrial towers are absent.</span>
+    <span lang="hi"><b>हाँ, कुछ जगहों पर और कुछ फ़ोन में।</b> Direct-to-Cell (D2D / 3GPP NTN) बिना टावर वाले क्षेत्र में आम दिखने वाले स्मार्टफोन को सीधे satellite से जोड़ता है।</span></p>
+    <div class="note">
+      <b>Important / ज़रूरी:</b> <span class="en-only">Today D2D focuses on emergency SOS, SMS and low-bitrate data. Full voice and high-speed broadband remain limited or in trials.</span>
+      <span lang="hi">आज D2D मुख्यतः आपातकालीन SOS, SMS और कम गति के डेटा तक सीमित है; वॉइस और तेज़ डेटा अभी परीक्षण या सीमित स्तर पर हैं।</span>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <h2>How it works <span lang="hi">यह कैसे काम करता है</span></h2>
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-label="Phone to satellite to ground station">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#071329"/>
+            <stop offset="100%" stop-color="#173869"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="330" rx="14" fill="url(#sky)"/>
+        <g fill="#fff" opacity="0.8">
+          <circle cx="48" cy="36" r="1.8"/><circle cx="150" cy="70" r="1.5"/><circle cx="520" cy="44" r="2"/><circle cx="590" cy="96" r="1.5"/><circle cx="240" cy="28" r="1.5"/><circle cx="410" cy="82" r="1.8"/>
+        </g>
+        <g transform="translate(320 72)">
+          <rect x="-22" y="-16" width="44" height="32" rx="4" fill="#ffd54f" stroke="#14243a" stroke-width="2"/>
+          <rect x="-92" y="-11" width="62" height="22" rx="3" fill="#42a5f5" stroke="#fff" stroke-width="1.2"/>
+          <rect x="30" y="-11" width="62" height="22" rx="3" fill="#42a5f5" stroke="#fff" stroke-width="1.2"/>
+        </g>
+        <text x="320" y="34" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">LEO Satellite (Phased-Array Node)</text>
+        <path d="M0 282 Q320 225 640 282 V330 H0Z" fill="#2e7d32"/>
+        <rect x="92" y="212" width="38" height="66" rx="7" fill="#fff" stroke="#14243a" stroke-width="2"/>
+        <rect x="101" y="222" width="20" height="40" rx="2" fill="#90caf9"/>
+        <path d="M510 266 L532 214 L554 266 Z" fill="#cfd8dc"/>
+        <line x1="532" y1="214" x2="532" y2="282" stroke="#eceff1" stroke-width="5"/>
+        <path d="M128 212 L296 88 M344 88 L526 226" stroke="#ffab40" stroke-width="5" stroke-dasharray="12 8" fill="none">
+          <animate attributeName="stroke-dashoffset" from="40" to="0" dur="1.1s" repeatCount="indefinite"/>
+        </path>
+        <text x="111" y="308" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">1. Phone</text>
+        <text x="320" y="138" font-size="15" font-weight="700" text-anchor="middle" fill="#ffeb3b">2. Relay / Handover</text>
+        <text x="532" y="308" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">3. Ground Gateway</text>
+      </svg>
+      <figcaption>Fig 1: End-to-End D2D Link — Phone → LEO Satellite → Ground Gateway</figcaption>
+    </figure>
+    <ol>
+      <li><b>Uplink:</b> <span class="en-only">Phone sends a low-power signal on licensed mobile or MSS spectrum.</span><span lang="hi">फ़ोन लाइसेंस प्राप्त मोबाइल या MSS बैंड पर कम-पावर सिग्नल भेजता है।</span></li>
+      <li><b>Reception:</b> <span class="en-only">Large satellite phased-array antennas boost link margin.</span><span lang="hi">सैटेलाइट के बड़े फ़ेज़्ड-अरे एंटीना लिंक मार्जिन बढ़ाते हैं।</span></li>
+      <li><b>Processing:</b> <span class="en-only">Bent-pipe relay or regenerative on-board processing.</span><span lang="hi">बेंट-पाइप रिले या ऑन-बोर्ड रीजेनरेटिव प्रोसेसिंग।</span></li>
+      <li><b>Core &amp; Handover:</b> <span class="en-only">Gateway routes to IMS/core; handover switches beams every few minutes in LEO.</span><span lang="hi">गेटवे कोर नेटवर्क से जोड़ता है; LEO में हर कुछ मिनट में बीम/सैटेलाइट बदलता है।</span></li>
+    </ol>
+  </section>
+
+  <!-- Distance -->
+  <section id="distance">
+    <h2>How far is the signal going? <span lang="hi">सिग्नल कितनी दूर जाता है?</span></h2>
+    <div class="bar"><b>Cell tower mast</b><div class="track"><div class="fill" style="width:4%;background:#2e7d32"></div></div><small>tens of metres (कम देरी, उच्च क्षमता)</small></div>
+    <div class="bar"><b>Low Earth orbit (LEO)</b><div class="track"><div class="fill" style="width:26%;background:#ef6c00"></div></div><small>~300–700 km (तेज़ मूवमेंट, कम लेटेंसी)</small></div>
+    <div class="bar"><b>Geostationary orbit (GEO)</b><div class="track"><div class="fill" style="width:100%;background:#6a1b9a"></div></div><small>35,786 km (स्थिर दृश्य, उच्च लेटेंसी)</small></div>
+    <div class="sc">
+      <table>
+        <tr><th>Orbit / कक्षा</th><th>Height / ऊँचाई</th><th>One-way propagation</th><th>Primary Use / उपयोग</th></tr>
+        <tr><td>LEO</td><td>300–700 km</td><td>~1–5 ms</td><td>D2D SMS/SOS, low-rate data, broadband</td></tr>
+        <tr><td>MEO</td><td>~20,000 km</td><td>~70 ms</td><td>Navigation, regional links</td></tr>
+        <tr><td>GEO</td><td>35,786 km</td><td>~240 ms</td><td>Broadcast, legacy sat-phones</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section id="compare">
+    <h2>Tower vs Direct-to-Cell vs Satellite phone <span lang="hi">तुलना</span></h2>
+    <div class="sc">
+      <table>
+        <tr><th>Feature</th><th>Mobile Tower</th><th>Direct-to-Cell (D2D)</th><th>Satellite Phone</th></tr>
+        <tr><td>Handset</td><td>Normal phone</td><td>Supported modem/OS</td><td>Dedicated handset</td></tr>
+        <tr><td>Indoor use</td><td>Yes</td><td>Usually no</td><td>Usually no</td></tr>
+        <tr><td>Throughput</td><td>High (Mbps–Gbps)</td><td>Low (kbps / text)</td><td>Low–moderate</td></tr>
+        <tr><td>Role</td><td>Primary network</td><td>Dead-zone supplement</td><td>Expedition/maritime</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Tech -->
+  <section id="tech">
+    <h2>Frequency bands, 3GPP NTN &amp; physics <span lang="hi">फ़्रीक्वेंसी, 3GPP NTN और भौतिकी</span></h2>
+    <ul>
+      <li><b>3GPP NTN:</b> <span class="en-only">Standardizes timing advance, HARQ timers and ephemeris broadcast for space links.</span><span lang="hi">अंतरिक्ष लिंक के लिए टाइमिंग एडवांस और ऑर्बिट डेटा का मानकीकरण।</span></li>
+      <li><b>Link budget &amp; Doppler:</b> <span class="en-only">High path loss and ~7.5 km/s orbital speed cause large Doppler shifts corrected by AFC.</span><span lang="hi">अधिक पाथ लॉस और तेज़ कक्षीय गति से होने वाली फ़्रीक्वेंसी शिफ़्ट को AFC ठीक करता है।</span></li>
+      <li><b>Battery impact:</b> <span class="en-only">Sustained uplink searches drain phone battery faster than normal tower camping.</span><span lang="hi">लगातार सैटेलाइट खोजने से फ़ोन की बैटरी सामान्य से तेज़ घट सकती है।</span></li>
+    </ul>
+  </section>
+
+  <!-- Status -->
+  <section id="status">
+    <h2>Where does it stand? <span lang="hi">अभी क्या स्थिति है?</span></h2>
+    <ol class="tl">
+      <li><b>USA (T-Mobile / Starlink):</b> <span class="en-only">Direct-to-Cell messaging offered for dead zones on supported plans.</span><span lang="hi">सपोर्टेड प्लान में बिना टावर वाले क्षेत्रों के लिए मैसेजिंग सेवा।</span></li>
+      <li><b>21 Dec 2026:</b> <span class="en-only">AT&amp;T, T-Mobile and Verizon joint venture selected AST SpaceMobile as initial D2D partner.</span><span lang="hi">AT&amp;T, T-Mobile और Verizon के साझा उपक्रम ने AST SpaceMobile को चुना[cite: 4]।</span></li>
+      <li><b>2027 (planned):</b> <span class="en-only">Commercial rollout subject to launches and regulatory approvals.</span><span lang="hi">लॉन्च और नियामक मंज़ूरी के अधीन व्यावसायिक विस्तार[cite: 4]।</span></li>
+      <li><b>India (5 Nov 2026):</b> <span class="en-only">TRAI issued D2D recommendations; final government policy, spectrum &amp; security rules govern launch.</span><span lang="hi">TRAI की सिफ़ारिशों के बाद स्पेक्ट्रम, सुरक्षा और सरकारी नीति पर निर्भर[cite: 4]।</span></li>
+    </ol>
+  </section>
+
+  <!-- Check & Simulator -->
+  <section id="check">
+    <h2>Phone check &amp; interactive link simulator <span lang="hi">फ़ोन जाँच और लिंक सिम्युलेटर</span></h2>
+    <div class="sim-box">
+      <div class="sim-controls">
+        <div>
+          <label for="c">Country / देश</label>
+          <select id="c">
+            <option value="">Choose / चुनें</option>
+            <option value="us">USA</option>
+            <option value="in">India / भारत</option>
+            <option value="o">Other / अन्य</option>
+          </select>
+        </div>
+        <div>
+          <label for="env">Sky View / आसमान की स्थिति</label>
+          <select id="env">
+            <option value="clear">Open Sky / खुला आसमान</option>
+            <option value="trees">Light Trees / हल्के पेड़</option>
+            <option value="indoor">Indoors / घर के अंदर</option>
+          </select>
+        </div>
+        <div>
+          <label for="svc">Service Type / सेवा</label>
+          <select id="svc">
+            <option value="sos">Emergency SOS / SMS</option>
+            <option value="voice">Voice Call</option>
+            <option value="data">Heavy Data / Video</option>
+          </select>
+        </div>
+      </div>
+      <div class="sim-out" id="r" aria-live="polite">Select country and environment to simulate.</div>
+    </div>
+  </section>
+
+  <!-- Safety -->
+  <section id="safety">
+    <h2>Safety and privacy <span lang="hi">सुरक्षा और गोपनीयता</span></h2>
+    <div class="warn">
+      <b>Field caution / सावधानी:</b> <span class="en-only">Do not treat D2D as a guaranteed lifeline in deep canyons, dense forests or indoors without verified carrier SOS support.</span>
+      <span lang="hi">पुष्ट ऑपरेटर SOS सपोर्ट के बिना गहरी घाटियों, घने जंगलों या घर के अंदर D2D को पक्का सहारा न मानें।</span>
+    </div>
+  </section>
+
+  <!-- FAQ & Quiz -->
+  <section id="faq">
+    <h2>FAQs &amp; quick check <span lang="hi">आम सवाल और क्विज़</span></h2>
+    <details>
+      <summary>Do I need a dish? <span lang="hi">क्या dish चाहिए?</span></summary>
+      <p><span class="en-only">No. The phone communicates directly with the satellite.</span><span lang="hi">नहीं, फ़ोन सीधे satellite से जुड़ता है।</span></p>
+    </details>
+    <details>
+      <summary>Will it replace cell towers? <span lang="hi">क्या यह टावर की जगह लेगा?</span></summary>
+      <p><span class="en-only">No. Towers still win on speed, indoor coverage and cost per GB.</span><span lang="hi">नहीं, गति और इनडोर कवरेज में टावर ही आगे रहेंगे।</span></p>
+    </details>
+
+    <div class="quiz-card">
+      <div class="quiz-q">Q. Which orbit gives lower propagation delay for D2D? / D2D में कम देरी किस कक्षा से मिलती है?</div>
+      <div class="quiz-opts">
+        <button class="quiz-btn" onclick="ans(this,true,'q1','Correct: LEO (~300–700 km) has much lower delay than GEO.')">LEO</button>
+        <button class="quiz-btn" onclick="ans(this,false,'q1','GEO is at 35,786 km, so delay is much higher.')">GEO</button>
+      </div>
+      <div class="quiz-fb" id="q1"></div>
+    </div>
+  </section>
+
+  <p><small>Sources / स्रोत (checked 24 Dec 2026):
+    <a href="https://www.globenewswire.com/news-release/2026/12/21/3425192/0/en/at-t-t-mobile-and-verizon-joint-venture-selects-ast-spacemobile-as-first-strategic-direct-to-device-satellite-partner-to-help-end-dead-zones.html">AT&amp;T / T-Mobile / Verizon release</a>,
+    <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2333145">PIB: TRAI recommendations</a>
+  </small></p>
+  <p><a href="index.html">← Gadgets &amp; Web</a></p>
+</main>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">↑</button>
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+  function setLang(mode, btn){
+    document.body.className = mode === 'both' ? '' : 'mode-' + mode;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('topBtn').style.display = h.scrollTop > 300 ? 'block' : 'none';
+  });
+  function updateSim(){
+    const c = document.getElementById('c').value;
+    const env = document.getElementById('env').value;
+    const svc = document.getElementById('svc').value;
+    const out = document.getElementById('r');
+    if(!c){ out.textContent = 'Select country and environment to simulate.'; return; }
+    const base = {
+      us: 'US: Carrier/plan support varies. ',
+      in: 'India: Commercial D2D rollout awaits final policy/licensing. ',
+      o: 'Other: Depends on national spectrum & operator agreements. '
+    }[c];
+    const link = {
+      clear: 'Sky clear (best link). ',
+      trees: 'Partial obstruction (retries likely). ',
+      indoor: 'Indoors (usually fails). '
+    }[env];
+    const cap = {
+      sos: 'SOS/SMS is the primary fit.',
+      voice: 'Voice is limited/experimental.',
+      data: 'Heavy data is generally not suited to D2D.'
+    }[svc];
+    out.textContent = base + link + cap;
+  }
+  ['c','env','svc'].forEach(id => document.getElementById(id).addEventListener('change', updateSim));
+  function ans(btn, ok, id, msg){
+    btn.parentElement.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('ok','no'));
+    btn.classList.add(ok ? 'ok' : 'no');
+    const fb = document.getElementById(id);
+    fb.textContent = msg;
+    fb.style.color = ok ? '#2e7d32' : '#c62828';
+  }
+</script>
+</body>
+</html>
