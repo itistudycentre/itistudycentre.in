@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EV Battery Explained – Cells, Pack, BMS, Charging & Safety | EV बैटरी को समझें | ITI Study Centre</title>
-<meta name="description" content="Complete interactive guide to EV batteries: cell, module and pack, cell shapes, chemistry (LFP, NMC, sodium-ion), voltage, Ah, kWh, range calculation, series-parallel, BMS, C-rate, charging, cooling, thermal runaway, SOH, faults, safe checks and interview questions in English and Hindi.">
-<link rel="icon" href="/images/favicon.png">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>EV Battery Explained – Cells, Pack, BMS, Charging &amp; Safety | EV बैटरी को समझें | ITI Study Centre</title>
+<meta content="Complete interactive guide to EV batteries: cell, module and pack, cell shapes, chemistry (LFP, NMC, sodium-ion), voltage, Ah, kWh, range calculation, series-parallel, BMS, C-rate, charging, cooling, thermal runaway, SOH, faults, safe checks and interview questions in English and Hindi." name="description"/>
+<link href="/images/favicon.png" rel="icon"/>
 <style>
   :root{
     --ink:#14243a; --muted:#3d4f66; --blue:#003366; --blue-light:#1565c0;
@@ -101,105 +102,79 @@
 </style>
 </head>
 <body>
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="progress-bar"></div>
 <div id="header-placeholder"></div>
-<script defer src="/js/header-loader.js"></script>
 
 <div class="toolbar">
-  <span class="brand">⚡ ITI Study Centre • EV Battery Guide</span>
-  <div class="lang-group" role="group" aria-label="Language view toggle">
-    <button class="lang-btn active" onclick="setLang('both',this)">Both</button>
-    <button class="lang-btn" onclick="setLang('en',this)">English</button>
-    <button class="lang-btn" onclick="setLang('hi',this)">हिंदी</button>
-  </div>
+<span class="brand">⚡ ITI Study Centre • EV Battery Guide</span>
+<div aria-label="Language view toggle" class="lang-group" role="group">
+<button class="lang-btn active" onclick="setLang('both',this)">Both</button>
+<button class="lang-btn" onclick="setLang('en',this)">English</button>
+<button class="lang-btn" onclick="setLang('hi',this)">हिंदी</button>
 </div>
-
+</div>
 <main>
-  <h1 class="en">EV Battery Explained</h1>
-  <h1 class="hi" lang="hi">EV बैटरी को समझें</h1>
-
-  <nav class="toc">
-    <b>Contents / विषय-सूची</b>
-    <ol>
-      <li><a href="#s1">1. Cell, Module &amp; Pack / सेल, मॉड्यूल और पैक</a></li>
-      <li><a href="#s2">2. Cell Shapes / सेल के आकार</a></li>
-      <li><a href="#s3">3. Battery Chemistry / बैटरी के प्रकार</a></li>
-      <li><a href="#s4">4. Voltage, Ah, kWh &amp; Range / रेंज कैलकुलेटर</a></li>
-      <li><a href="#s5">5. Series &amp; Parallel / सीरीज़ और पैरेलल</a></li>
-      <li><a href="#s6">6. BMS / बैटरी मैनेजमेंट सिस्टम</a></li>
-      <li><a href="#s7">7. Charging &amp; C-rate / चार्जिंग और C-rate</a></li>
-      <li><a href="#s8">8. Heat, Cooling &amp; Fire Risk / गर्मी व सुरक्षा</a></li>
-      <li><a href="#s9">9. Health, Faults &amp; Checks / बैटरी हेल्थ व खराबी</a></li>
-      <li><a href="#s10">10. Maintenance / रखरखाव</a></li>
-      <li><a href="#s11">11. Interview Q&amp;A &amp; Quiz / इंटरव्यू व क्विज़</a></li>
-    </ol>
-  </nav>
-
-  <!-- 1 -->
-  <section id="s1">
-    <h2 class="en">1. Cell, Module and Pack</h2>
-    <h2 class="hi" lang="hi">1. सेल, मॉड्यूल और पैक</h2>
-    <p class="en">A <b>cell</b> is the smallest unit that stores energy. Cells joined together form a <b>module</b>. Modules, wiring, BMS, cooling and a strong case form the <b>pack</b>. In <b>cell-to-pack</b> designs, cells go straight into the pack, saving space and weight.</p>
-    <p class="hi" lang="hi"><b>सेल</b> सबसे छोटी इकाई है जो ऊर्जा जमा करती है। कई सेल जुड़कर <b>मॉड्यूल</b> बनाते हैं। मॉड्यूल, वायरिंग, BMS, कूलिंग और मज़बूत डिब्बा मिलकर <b>पैक</b> बनाते हैं। <b>Cell-to-pack</b> डिज़ाइन में सेल सीधे पैक में लगते हैं, जिससे जगह और वज़न बचता है।</p>
-    
-    <figure>
-      <svg viewBox="0 0 680 210" role="img" aria-label="Cell to Module to Pack">
-        <defs>
-          <linearGradient id="gCell" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#81c784"/><stop offset="100%" stop-color="#43a047"/></linearGradient>
-          <linearGradient id="gMod" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8f5e9"/><stop offset="100%" stop-color="#c8e6c9"/></linearGradient>
-          <linearGradient id="gPack" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e3f2fd"/><stop offset="100%" stop-color="#bbdefb"/></linearGradient>
-        </defs>
-        <!-- Cell -->
-        <rect x="28" y="62" width="110" height="84" rx="12" fill="url(#gCell)" stroke="#14243a" stroke-width="2"/>
-        <rect x="63" y="50" width="40" height="12" rx="4" fill="#37474f"/>
-        <text x="83" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">CELL</text>
-        <text x="83" y="122" text-anchor="middle" font-size="12" fill="#e8f5e9">3.2–3.7 V</text>
-        
-        <path d="M148 104 H210" stroke="#e65100" stroke-width="5" class="flow"/>
-        <polygon points="210,96 226,104 210,112" fill="#e65100"/>
-
-        <!-- Module -->
-        <rect x="234" y="48" width="166" height="112" rx="14" fill="url(#gMod)" stroke="#14243a" stroke-width="2"/>
-        <rect x="250" y="64" width="28" height="62" rx="5" fill="#43a047" stroke="#14243a" stroke-width="1.5"/>
-        <rect x="286" y="64" width="28" height="62" rx="5" fill="#43a047" stroke="#14243a" stroke-width="1.5"/>
-        <rect x="322" y="64" width="28" height="62" rx="5" fill="#43a047" stroke="#14243a" stroke-width="1.5"/>
-        <rect x="358" y="64" width="28" height="62" rx="5" fill="#43a047" stroke="#14243a" stroke-width="1.5"/>
-        <text x="317" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">MODULE (मॉड्यूल)</text>
-
-        <path d="M408 104 H466" stroke="#e65100" stroke-width="5" class="flow"/>
-        <polygon points="466,96 482,104 466,112" fill="#e65100"/>
-
-        <!-- Pack -->
-        <rect x="490" y="24" width="168" height="160" rx="14" fill="url(#gPack)" stroke="#14243a" stroke-width="2.5"/>
-        <rect x="506" y="40" width="64" height="44" rx="6" fill="#66bb6a" stroke="#14243a" stroke-width="1.5"/>
-        <rect x="578" y="40" width="64" height="44" rx="6"आपके द्वारा भेजे गए `deepseek_html_20261224_8d63dc.html` (EV Battery Explained) कोड को बाकी पेजों की तरह आधुनिक, इंटरएक्टिव, द्विभाषी (English + हिंदी) और विज़ुअली आकर्षक बना दिया गया है[cite: 3]।
-
-### इस फ़ाइनल कोड में किए गए मुख्य सुधार:
-* **मॉडर्न द्विभाषी UI व टूल्स:** सबसे ऊपर **Reading Progress Bar**, **Both / English / हिंदी** लैंग्वेज टॉगल बार, ग्रिड आधारित **Contents / विषय-सूची**, और **Back to Top** बटन जोड़ा गया है।
-* **अपग्रेडेड एनिमेटेड Inline SVG डायग्राम्स:**
-  * **Cell → Module → Pack** फ्लो डायग्राम (ग्रेडिएंट और एनिमेटेड कनेक्टर के साथ)।
-  * **Cylindrical, Prismatic, Pouch** सेल आकारों का स्पष्ट 3D-स्टाइल तुलनात्मक चित्र।
-  * **Series बनाम Parallel** कनेक्शन का रंगीन और स्पष्ट सर्किट आरेख।
-  * **BMS सिग्नल और प्रोटेक्शन ब्लॉक डायग्राम** (वोल्टेज, करंट, तापमान सेंसर, कॉन्टैक्टर और CAN बस के साथ)।
-* **इंटरएक्टिव फ़ीचर्स (यूज़र एंगेजमेंट के लिए):**
-  * **Live Pack & Range Calculator:** यूज़र `Cell Voltage`, `Cell Ah`, `Series (S)`, `Parallel (P)` और `Wh/km` डालकर तुरंत कुल पैक वोल्टेज, Ah, kWh और अनुमानित रेंज देख सकते हैं।
-  * **C-Rate तुलनात्मक बार चार्ट (Inline SVG):** 0.2C, 0.5C, 1C और 2C के चार्ज समय की विज़ुअल तुलना।
-  * **Interactive Quiz:** इंटरव्यू और ITI परीक्षा की तैयारी के लिए तुरंत रिज़ल्ट और व्याख्या (Explanation) वाले सवाल।
-* **संरचना सुरक्षित:** आपके वेबसाइट का `#header-placeholder`, `/js/header-loader.js`, `#footer-placeholder`, `/js/main.js` और `index.html` लिंक पूरी तरह सुरक्षित रखे गए हैं[cite: 3]।
-
----
-
-### पूरा कोड (`deepseek_html_20261224_8d63dc.html`)
-
-```html
-<!DOCTYPE html>
+<h1 class="en">EV Battery Explained</h1>
+<h1 class="hi" lang="hi">EV बैटरी को समझें</h1>
+<nav class="toc">
+<b>Contents / विषय-सूची</b>
+<ol>
+<li><a href="#s1">1. Cell, Module &amp; Pack / सेल, मॉड्यूल और पैक</a></li>
+<li><a href="#s2">2. Cell Shapes / सेल के आकार</a></li>
+<li><a href="#s3">3. Battery Chemistry / बैटरी के प्रकार</a></li>
+<li><a href="#s4">4. Voltage, Ah, kWh &amp; Range / रेंज कैलकुलेटर</a></li>
+<li><a href="#s5">5. Series &amp; Parallel / सीरीज़ और पैरेलल</a></li>
+<li><a href="#s6">6. BMS / बैटरी मैनेजमेंट सिस्टम</a></li>
+<li><a href="#s7">7. Charging &amp; C-rate / चार्जिंग और C-rate</a></li>
+<li><a href="#s8">8. Heat, Cooling &amp; Fire Risk / गर्मी व सुरक्षा</a></li>
+<li><a href="#s9">9. Health, Faults &amp; Checks / बैटरी हेल्थ व खराबी</a></li>
+<li><a href="#s10">10. Maintenance / रखरखाव</a></li>
+<li><a href="#s11">11. Interview Q&amp;A &amp; Quiz / इंटरव्यू व क्विज़</a></li>
+</ol>
+</nav>
+<!-- 1 -->
+<section id="s1">
+<h2 class="en">1. Cell, Module and Pack</h2>
+<h2 class="hi" lang="hi">1. सेल, मॉड्यूल और पैक</h2>
+<p class="en">A <b>cell</b> is the smallest unit that stores energy. Cells joined together form a <b>module</b>. Modules, wiring, BMS, cooling and a strong case form the <b>pack</b>. In <b>cell-to-pack</b> designs, cells go straight into the pack, saving space and weight.</p>
+<p class="hi" lang="hi"><b>सेल</b> सबसे छोटी इकाई है जो ऊर्जा जमा करती है। कई सेल जुड़कर <b>मॉड्यूल</b> बनाते हैं। मॉड्यूल, वायरिंग, BMS, कूलिंग और मज़बूत डिब्बा मिलकर <b>पैक</b> बनाते हैं। <b>Cell-to-pack</b> डिज़ाइन में सेल सीधे पैक में लगते हैं, जिससे जगह और वज़न बचता है।</p>
+<figure>
+<svg aria-label="Cell to Module to Pack" role="img" viewbox="0 0 680 210">
+<defs>
+<lineargradient id="gCell" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#81c784"></stop><stop offset="100%" stop-color="#43a047"></stop></lineargradient>
+<lineargradient id="gMod" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#e8f5e9"></stop><stop offset="100%" stop-color="#c8e6c9"></stop></lineargradient>
+<lineargradient id="gPack" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#e3f2fd"></stop><stop offset="100%" stop-color="#bbdefb"></stop></lineargradient>
+</defs>
+<!-- Cell -->
+<rect fill="url(#gCell)" height="84" rx="12" stroke="#14243a" stroke-width="2" width="110" x="28" y="62"></rect>
+<rect fill="#37474f" height="12" rx="4" width="40" x="63" y="50"></rect>
+<text fill="#fff" font-size="16" font-weight="700" text-anchor="middle" x="83" y="102">CELL</text>
+<text fill="#e8f5e9" font-size="12" text-anchor="middle" x="83" y="122">3.2–3.7 V</text>
+<path class="flow" d="M148 104 H210" stroke="#e65100" stroke-width="5"></path>
+<polygon fill="#e65100" points="210,96 226,104 210,112"></polygon>
+<!-- Module -->
+<rect fill="url(#gMod)" height="112" rx="14" stroke="#14243a" stroke-width="2" width="166" x="234" y="48"></rect>
+<rect fill="#43a047" height="62" rx="5" stroke="#14243a" stroke-width="1.5" width="28" x="250" y="64"></rect>
+<rect fill="#43a047" height="62" rx="5" stroke="#14243a" stroke-width="1.5" width="28" x="286" y="64"></rect>
+<rect fill="#43a047" height="62" rx="5" stroke="#14243a" stroke-width="1.5" width="28" x="322" y="64"></rect>
+<rect fill="#43a047" height="62" rx="5" stroke="#14243a" stroke-width="1.5" width="28" x="358" y="64"></rect>
+<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="317" y="148">MODULE (मॉड्यूल)</text>
+<path class="flow" d="M408 104 H466" stroke="#e65100" stroke-width="5"></path>
+<polygon fill="#e65100" points="466,96 482,104 466,112"></polygon>
+<!-- Pack -->
+<rect fill="url(#gPack)" height="160" rx="14" stroke="#14243a" stroke-width="2.5" width="168" x="490" y="24"></rect>
+<rect fill="#66bb6a" height="44" rx="6" stroke="#14243a" stroke-width="1.5" width="64" x="506" y="40"></rect>
+<rect ###="" &="" (`deepseek_html_20261224_8d63dc.html`)="" (english="" (ev="" (explanation)="" (inline="" (p)`="" (s)`,="" (ग्रेडिएंट="" (यूज़र="" (वोल्टेज,="" *="" **back="" **bms="" **both="" **c-rate="" **cell="" **contents="" **cylindrical,="" **interactive="" **live="" **reading="" **series="" **अपग्रेडेड="" **इंटरएक्टिव="" **मॉडर्न="" **संरचना="" +="" ---="" 0.2c,="" 0.5c,="" 1c="" 2c="" 3]।="" 3d-स्टाइल="" <!doctype="" `="" `#footer-placeholder`,="" `#header-placeholder`,="" ```html="" `cell="" `deepseek_html_20261224_8d63dc.html`="" `index.html`="" `parallel="" `series="" `wh="" ah,="" ah`,="" bar**,="" battery="" calculator:**="" can="" english="" explained)="" header-loader.js`,="" height="44" html="" inline="" iti="" js="" km`="" kwh="" main.js`="" module="" pack="" pack**="" parallel**="" pouch**="" prismatic,="" progress="" quiz:**="" range="" rx="6" svg="" svg):**="" to="" top**="" ui="" voltage`,="" width="64" x="578" y="40" अनुमानित="" आकर्षक="" आकारों="" आधारित="" आधुनिक,="" आपके="" आरेख।="" इंटरएक्टिव,="" इंटरव्यू="" इस="" ऊपर="" एंगेजमेंट="" एनिमेटेड="" और="" कनेक्टर="" कनेक्शन="" करंट,="" का="" किए="" की="" कुल="" के="" कॉन्टैक्टर="" को="" कोड="" गए="" गया="" ग्रिड="" चार्ज="" चार्ट="" चित्र।="" जोड़ा="" टूल्स:**="" टॉगल="" डायग्राम="" डायग्राम**="" डायग्राम्स:**="" डालकर="" तरह="" तापमान="" तुरंत="" तुलनात्मक="" तुलना।="" तैयारी="" दिया="" देख="" द्वारा="" द्विभाषी="" परीक्षा="" पूरा="" पूरी="" पेजों="" पैक="" प्रोटेक्शन="" फ़ाइनल="" फ़ीचर्स="" फ्लो="" बटन="" बना="" बनाम="" बस="" बाकी="" बार="" बार,="" ब्लॉक="" भेजे="" मुख्य="" में="" यूज़र="" रंगीन="" रखे="" रिज़ल्ट="" रेंज="" लिंक="" लिए="" लिए):**="" लैंग्वेज="" व="" वाले="" विज़ुअल="" विज़ुअली="" विषय-सूची**,="" वेबसाइट="" वोल्टेज,="" व्याख्या="" सकते="" सबसे="" समय="" सर्किट="" सवाल।="" साथ)।="" सिग्नल="" सुधार:="" सुरक्षित="" सुरक्षित:**="" सेंसर,="" सेल="" स्पष्ट="" हिंदी)="" हिंदी**="" है[cite:="" हैं[cite:="" हैं।="" है।="" →="">
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EV Battery Explained – Cells, Pack, BMS, Charging & Safety | EV बैटरी को समझें | ITI Study Centre</title>
-<meta name="description" content="Complete interactive guide to EV batteries: cell, module and pack, cell shapes, chemistry (LFP, NMC, sodium-ion), voltage, Ah, kWh, range calculator, series-parallel, BMS, C-rate, charging, cooling, thermal runaway, SOH, faults, safe checks and interview quiz in English and Hindi.">
-<link rel="icon" href="/images/favicon.png">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>EV Battery Explained – Cells, Pack, BMS, Charging &amp; Safety | EV बैटरी को समझें | ITI Study Centre</title>
+<meta content="Complete interactive guide to EV batteries: cell, module and pack, cell shapes, chemistry (LFP, NMC, sodium-ion), voltage, Ah, kWh, range calculator, series-parallel, BMS, C-rate, charging, cooling, thermal runaway, SOH, faults, safe checks and interview quiz in English and Hindi." name="description"/>
+<link href="/images/favicon.png" rel="icon"/>
 <style>
   :root{
     --ink:#14243a; --muted:#37475c; --blue:#003366; --blue-mid:#1565c0;
@@ -305,294 +280,269 @@
 <body>
 <div id="progress-bar"></div>
 <div id="header-placeholder"></div>
-<script defer src="/js/header-loader.js"></script>
 
 <div class="lang-bar">
-  <span>Language / भाषा:</span>
-  <button class="lang-btn active" onclick="setLang('both', this)">Both (EN + हि)</button>
-  <button class="lang-btn" onclick="setLang('en', this)">English Only</button>
-  <button class="lang-btn" onclick="setLang('hi', this)">केवल हिंदी</button>
+<span>Language / भाषा:</span>
+<button class="lang-btn active" onclick="setLang('both', this)">Both (EN + हि)</button>
+<button class="lang-btn" onclick="setLang('en', this)">English Only</button>
+<button class="lang-btn" onclick="setLang('hi', this)">केवल हिंदी</button>
 </div>
-
 <main>
-  <div class="hero">
-    <h1 class="en">EV Battery Explained</h1>
-    <h1 class="hi" lang="hi">EV बैटरी को समझें</h1>
-    <p class="en">Cells, Module &amp; Pack, Chemistry, BMS, C-rate, Range Calculator, Safety &amp; Interview Quiz</p>
-    <p class="hi" lang="hi">सेल, मॉड्यूल और पैक, केमिस्ट्री, BMS, C-rate, रेंज कैलकुलेटर, सुरक्षा और इंटरव्यू क्विज़</p>
-  </div>
-
-  <nav class="toc">
-    <div class="toc-title">Contents / विषय-सूची</div>
-    <ol>
-      <li><a href="#s1">Cell, Module &amp; Pack / सेल, मॉड्यूल और पैक</a></li>
-      <li><a href="#s2">Cell Shapes / सेल के आकार</a></li>
-      <li><a href="#s3">Battery Chemistry / बैटरी के प्रकार</a></li>
-      <li><a href="#s4">Voltage, Ah, kWh &amp; Range / वोल्टेज, Ah, kWh और रेंज</a></li>
-      <li><a href="#s5">Series &amp; Parallel / सीरीज़ और पैरेलल</a></li>
-      <li><a href="#s6">BMS (Management System) / बैटरी मैनेजमेंट सिस्टम</a></li>
-      <li><a href="#s7">Charging &amp; C-rate / चार्जिंग और C-rate</a></li>
-      <li><a href="#s8">Heat, Cooling &amp; Fire Risk / गर्मी, कूलिंग और आग का ख़तरा</a></li>
-      <li><a href="#s9">Health, Faults &amp; Checks / बैटरी हेल्थ, खराबी और जाँच</a></li>
-      <li><a href="#s10">Maintenance &amp; Best Practices / रखरखाव और सर्वोत्तम तरीके</a></li>
-      <li><a href="#s11">Interview Questions &amp; Quiz / इंटरव्यू सवाल और क्विज़</a></li>
-    </ol>
-  </nav>
-
-  <!-- 1 -->
-  <section id="s1">
-    <h2 class="en">1. Cell, Module and Pack</h2>
-    <h2 class="hi" lang="hi">1. सेल, मॉड्यूल और पैक</h2>
-    <p class="en">A <b>cell</b> is the smallest unit that stores energy. Cells joined together form a <b>module</b>. Modules, wiring, BMS, cooling and a strong case form the <b>pack</b>. In <b>cell-to-pack</b> designs, cells go straight into the pack, saving space and weight.</p>
-    <p class="hi" lang="hi"><b>सेल</b> सबसे छोटी इकाई है जो ऊर्जा जमा करती है। कई सेल जुड़कर <b>मॉड्यूल</b> बनाते हैं। मॉड्यूल, वायरिंग, BMS, कूलिंग और मज़बूत डिब्बा मिलकर <b>पैक</b> बनाते हैं। <b>Cell-to-pack</b> डिज़ाइन में सेल सीधे पैक में लगते हैं, जिससे जगह और वज़न बचता है।</p>
-    
-    <figure>
-      <svg viewBox="0 0 680 210" role="img" aria-label="Cell to Module to Pack">
-        <defs>
-          <linearGradient id="gCell" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#81c784"/><stop offset="100%" stop-color="#43a047"/></linearGradient>
-          <linearGradient id="gMod" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64b5f6"/><stop offset="100%" stop-color="#1e88e5"/></linearGradient>
-          <linearGradient id="gPack" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#003366"/><stop offset="100%" stop-color="#1565c0"/></linearGradient>
-        </defs>
-        <!-- Cell -->
-        <rect x="25" y="65" width="90" height="80" rx="10" fill="url(#gCell)" stroke="#1b5e20" stroke-width="2.5"/>
-        <rect x="52" y="55" width="36" height="10" rx="3" fill="#ff9800" stroke="#1b5e20" stroke-width="1.5"/>
-        <text x="70" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">CELL</text>
-        <text x="70" y="168" text-anchor="middle" font-size="13" font-weight="600" fill="#14243a">3.2–3.7 V</text>
-
-        <!-- Arrow 1 -->
-        <path d="M125 105 H188" stroke="#e65100" stroke-width="5" class="flow-line"/>
-        <polygon points="185,96 202,105 185,114" fill="#e65100"/>
-
-        <!-- Module -->
-        <rect x="210" y="45" width="160" height="120" rx="12" fill="url(#gMod)" stroke="#0d47a1" stroke-width="2.5"/>
-        <rect x="224" y="60" width="28" height="75" rx="4" fill="url(#gCell)" stroke="#fff" stroke-width="1"/>
-        <rect x="258" y="60" width="28" height="75" rx="4" fill="url(#gCell)" stroke="#fff" stroke-width="1"/>
-        <rect x="292" y="60" width="28" height="75" rx="4" fill="url(#gCell)" stroke="#fff" stroke-width="1"/>
-        <rect x="326" y="60" width="28" height="75" rx="4" fill="url(#gCell)" stroke="#fff" stroke-width="1"/>
-        <text x="290" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">MODULE (कई सेल)</text>
-
-        <!-- Arrow 2 -->
-        <path d="M380 105 H442" stroke="#e65100" stroke-width="5" class="flow-line"/>
-        <polygon points="439,96 456,105 439,114" fill="#e65100"/>
-
-        <!-- Pack -->
-        <rect x="464" y="25" width="190" height="160" rx="14" fill="url(#gPack)" stroke="#0a1f38" stroke-width="3"/>
-        <rect x="480" y="42" width="74" height="50" rx="6" fill="url(#gMod)" stroke="#fff" stroke-width="1.2"/>
-        <rect x="564" y="42" width="74" height="50" rx="6" fill="url(#gMod)" stroke="#fff" stroke-width="1.2"/>
-        <rect x="480" y="102" width="158" height="28" rx="6" fill="#ffca28" stroke="#fff" stroke-width="1.2"/>
-        <text x="559" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">BMS + Cooling Plate</text>
-        <text x="559" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">BATTERY PACK</text>
-        <text x="559" y="180" text-anchor="middle" font-size="11" fill="#bbdefb">48 V – 800 V</text>
-      </svg>
-      <figcaption>Fig 1: EV Battery Hierarchy — Cell → Module → Pack / बैटरी संरचना</figcaption>
-    </figure>
-
-    <h3><span class="en">Inside a cell</span><span class="hi" lang="hi">सेल के अंदर</span></h3>
-    <ul>
-      <li><span class="en"><b>Cathode</b> (positive electrode)</span><span class="hi" lang="hi"><b>कैथोड</b> (धनात्मक इलेक्ट्रोड)</span></li>
-      <li><span class="en"><b>Anode</b> (negative electrode, often graphite)</span><span class="hi" lang="hi"><b>एनोड</b> (ऋणात्मक इलेक्ट्रोड, अक्सर ग्रेफ़ाइट)</span></li>
-      <li><span class="en"><b>Separator</b> – prevents short circuit, allows ions</span><span class="hi" lang="hi"><b>सेपरेटर</b> – शॉर्ट सर्किट रोकता है, आयन जाने देता है</span></li>
-      <li><span class="en"><b>Electrolyte</b> – carries ions between electrodes</span><span class="hi" lang="hi"><b>इलेक्ट्रोलाइट</b> – इलेक्ट्रोड के बीच आयन ले जाता है</span></li>
-      <li><span class="en"><b>Current collectors</b> – copper (anode), aluminium (cathode)</span><span class="hi" lang="hi"><b>करंट कलेक्टर</b> – तांबा (एनोड), एल्यूमिनियम (कैथोड)</span></li>
-    </ul>
-  </section>
-
-  <!-- 2 -->
-  <section id="s2">
-    <h2 class="en">2. Cell Shapes</h2>
-    <h2 class="hi" lang="hi">2. सेल के आकार</h2>
-    <figure>
-      <svg viewBox="0 0 660 220" role="img" aria-label="Cylindrical, Prismatic, Pouch">
-        <!-- Cylindrical -->
-        <rect x="75" y="38" width="84" height="132" rx="14" fill="#64b5f6" stroke="#0d47a1" stroke-width="2.5"/>
-        <ellipse cx="117" cy="38" rx="42" ry="12" fill="#bbdefb" stroke="#0d47a1" stroke-width="2.5"/>
-        <ellipse cx="117" cy="34" rx="16" ry="5" fill="#e65100"/>
-        <ellipse cx="117" cy="170" rx="42" ry="12" fill="#42a5f5" stroke="#0d47a1" stroke-width="2.5"/>
-        <text x="117" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">18650 / 21700</text>
-        <text x="117" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Cylindrical</text>
-
-        <!-- Prismatic -->
-        <rect x="260" y="42" width="136" height="128" rx="8" fill="#81c784" stroke="#1b5e20" stroke-width="2.5"/>
-        <rect x="278" y="30" width="24" height="12" rx="2" fill="#e65100"/>
-        <rect x="354" y="30" width="24" height="12" rx="2" fill="#37474f"/>
-        <text x="290" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#1b5e20">+</text>
-        <text x="366" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#1b5e20">−</text>
-        <text x="328" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Hard Case</text>
-        <text x="328" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Prismatic</text>
-
-        <!-- Pouch -->
-        <rect x="475" y="46" width="120" height="124" rx="14" fill="#ffb74d" stroke="#e65100" stroke-width="2.5"/>
-        <rect x="498" y="26" width="18" height="20" fill="#90a4ae" stroke="#37474f" stroke-width="1.5"/>
-        <rect x="554" y="26" width="18" height="20" fill="#d97706" stroke="#37474f" stroke-width="1.5"/>
-        <text x="535" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#7c2d12">Soft Foil</text>
-        <text x="535" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Pouch</text>
-      </svg>
-      <figcaption>Fig 2: Common EV Cell Formats — Cylindrical, Prismatic &amp; Pouch</figcaption>
-    </figure>
-    <ul>
-      <li><span class="en"><b>Cylindrical</b> (18650, 21700, 4680): strong metal can, good for mass production, many cells needed.</span><span class="hi" lang="hi"><b>सिलिंड्रिकल</b>: मज़बूत धातु का खोल, बड़े पैमाने पर उत्पादन के लिए अच्छा, बहुत सारे सेल लगते हैं।</span></li>
-      <li><span class="en"><b>Prismatic</b>: flat hard box, uses space well, common in cars.</span><span class="hi" lang="hi"><b>प्रिज़्मैटिक</b>: चपटा सख़्त डिब्बा, जगह का अच्छा उपयोग, कारों में आम।</span></li>
-      <li><span class="en"><b>Pouch</b>: light soft cover, high packing efficiency, needs support and room to swell.</span><span class="hi" lang="hi"><b>पाउच</b>: हल्का नरम कवर, अच्छी पैकिंग, सहारे और फूलने की जगह की ज़रूरत।</span></li>
-    </ul>
-  </section>
-
-  <!-- 3 -->
-  <section id="s3">
-    <h2 class="en">3. Battery Chemistry</h2>
-    <h2 class="hi" lang="hi">3. बैटरी के प्रकार</h2>
-    <p class="en">Figures below are approximate cell-level values and differ between makers.</p>
-    <p class="hi" lang="hi">नीचे के आँकड़े सेल के लगभग मान हैं और कंपनी के अनुसार बदलते हैं।</p>
-    <div class="scroll">
-      <table>
-        <tr><th>Type / प्रकार</th><th>Cell Voltage</th><th>Wh/kg</th><th>Cycle Life</th><th>Main Point / मुख्य बात</th></tr>
-        <tr><td><b>Lead-acid</b></td><td>2.0 V</td><td>30–50</td><td>~300–500</td><td><span class="en">Cheap, heavy</span><span class="hi">सस्ती, भारी</span></td></tr>
-        <tr><td><b>LFP</b></td><td>3.2 V</td><td>150–200</td><td>~3000–6000</td><td><span class="en">Long life, heat-stable, safer</span><span class="hi">लंबी उम्र, गर्मी में स्थिर, सुरक्षित</span></td></tr>
-        <tr><td><b>NMC</b></td><td>3.6–3.7 V</td><td>200–300</td><td>~1500–3000</td><td><span class="en">More range for the weight</span><span class="hi">कम वज़न में ज़्यादा रेंज</span></td></tr>
-        <tr><td><b>NCA</b></td><td>3.6–3.7 V</td><td>220–280</td><td>~1000–2000</td><td><span class="en">High energy, some cars</span><span class="hi">ज़्यादा ऊर्जा, कुछ कारों में</span></td></tr>
-        <tr><td><b>Sodium-ion</b></td><td>~3.1 V</td><td>100–175</td><td>~2000–4000</td><td><span class="en">No lithium, good in cold</span><span class="hi">लिथियम नहीं, ठंड में अच्छी</span></td></tr>
-      </table>
-    </div>
-    <div class="note">
-      <span class="en"><b>Note:</b> LFP is common in Indian EVs (e.g. many Tata models) because it is safer and cheaper. NMC gives more range in the same weight but is more sensitive to heat.</span>
-      <span class="hi" lang="hi"><b>ध्यान दें:</b> भारतीय EV (जैसे कई Tata मॉडल) में LFP आम है क्योंकि यह सुरक्षित और सस्ती है। NMC उसी वज़न में ज़्यादा रेंज देती है पर गर्मी के प्रति अधिक संवेदनशील है।</span>
-    </div>
-  </section>
-
-  <!-- 4 -->
-  <section id="s4">
-    <h2 class="en">4. Voltage, Ah, kWh and Range</h2>
-    <h2 class="hi" lang="hi">4. वोल्टेज, Ah, kWh और रेंज</h2>
-    <p class="en"><b>Voltage (V)</b> is electrical push. <b>Ah</b> is charge capacity. <b>Energy (Wh) = V × Ah</b>. 1000 Wh = 1 kWh.</p>
-    <p class="hi" lang="hi"><b>वोल्टेज (V)</b> बिजली का दबाव है। <b>Ah</b> चार्ज क्षमता है। <b>ऊर्जा (Wh) = V × Ah</b>। 1000 Wh = 1 kWh।</p>
-    <div class="formula">Energy (Wh) = Voltage (V) × Capacity (Ah) &nbsp;|&nbsp; Pack kWh = (V × Ah) ÷ 1000</div>
-    <p class="en"><b>Example:</b> 72 V × 40 Ah = 2880 Wh = 2.88 kWh. If 90% is usable and a scooter uses 30 Wh/km, range = 2880 × 0.9 ÷ 30 ≈ 86 km.</p>
-    <p class="hi" lang="hi"><b>उदाहरण:</b> 72 V × 40 Ah = 2880 Wh = 2.88 kWh। अगर 90% ऊर्जा काम आए और स्कूटर 30 Wh प्रति km ले, तो रेंज = 2880 × 0.9 ÷ 30 ≈ 86 km।</p>
-
-    <!-- Interactive Calculator -->
-    <div class="calc-box">
-      <h3 style="margin:0 0 6px;color:var(--blue)">Interactive EV Battery Pack &amp; Range Calculator / इंटरएक्टिव पैक कैलकुलेटर</h3>
-      <div class="calc-grid">
-        <div class="calc-field">
-          <label>Cell Voltage (V)</label>
-          <input type="number" id="cV" value="3.2" step="0.1" oninput="calcPack()">
-        </div>
-        <div class="calc-field">
-          <label>Cell Capacity (Ah)</label>
-          <input type="number" id="cAh" value="20" step="1" oninput="calcPack()">
-        </div>
-        <div class="calc-field">
-          <label>Series (S)</label>
-          <input type="number" id="cS" value="16" step="1" oninput="calcPack()">
-        </div>
-        <div class="calc-field">
-          <label>Parallel (P)</label>
-          <input type="number" id="cP" value="2" step="1" oninput="calcPack()">
-        </div>
-        <div class="calc-field">
-          <label>Usage (Wh/km)</label>
-          <input type="number" id="cUse" value="30" step="1" oninput="calcPack()">
-        </div>
-      </div>
-      <div class="calc-results">
-        <div class="calc-res-item"><small>Pack Voltage</small><b id="rV">51.2 V</b></div>
-        <div class="calc-res-item"><small>Pack Capacity</small><b id="rAh">40 Ah</b></div>
-        <div class="calc-res-item"><small>Total Energy</small><b id="rKwh">2.05 kWh</b></div>
-        <div class="calc-res-item"><small>Est. Range (90%)</small><b id="rKm">61 km</b></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 -->
-  <section id="s5">
-    <h2 class="en">5. Series and Parallel</h2>
-    <h2 class="hi" lang="hi">5. सीरीज़ और पैरेलल</h2>
-    <p class="en"><b>Series (S)</b> adds voltage. <b>Parallel (P)</b> adds Ah. 16S2P with 3.2 V, 20 Ah cells gives 51.2 V and 40 Ah, about 2.05 kWh.</p>
-    <p class="hi" lang="hi"><b>सीरीज़ (S)</b> में वोल्टेज जुड़ता है। <b>पैरेलल (P)</b> में Ah जुड़ता है। 3.2 V, 20 Ah सेल का 16S2P पैक 51.2 V और 40 Ah यानी लगभग 2.05 kWh देता है।</p>
-    <figure>
-      <svg viewBox="0 0 640 240" role="img" aria-label="Series and Parallel">
-        <!-- Series -->
-        <text x="20" y="34" font-size="14" font-weight="700" fill="#1b5e20">SERIES (V adds): 3.2 + 3.2 + 3.2 = 9.6 V</text>
-        <rect x="70" y="48" width="110" height="44" rx="8" fill="#81c784" stroke="#1b5e20" stroke-width="2"/>
-        <text x="125" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3.2 V / 20 Ah</text>
-        <rect x="240" y="48" width="110" height="44" rx="8" fill="#81c784" stroke="#1b5e20" stroke-width="2"/>
-        <text x="295" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3.2 V / 20 Ah</text>
-        <rect x="410" y="48" width="110" height="44" rx="8" fill="#81c784" stroke="#1b5e20" stroke-width="2"/>
-        <text x="465" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3.2 V / 20 Ah</text>
-        <path d="M180 70 H240 M350 70 H410" stroke="#e65100" stroke-width="4" class="flow-line"/>
-
-        <!-- Parallel -->
-        <text x="20" y="132" font-size="14" font-weight="700" fill="#0d47a1">PARALLEL (Ah adds): 20 + 20 = 40 Ah (3.2 V)</text>
-        <rect x="230" y="146" width="150" height="36" rx="8" fill="#64b5f6" stroke="#0d47a1" stroke-width="2"/>
-        <text x="305" y="169" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3.2 V / 20 Ah</text>
-        <rect x="230" y="194" width="150" height="36" rx="8" fill="#64b5f6" stroke="#0d47a1" stroke-width="2"/>
-        <text x="305" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3.2 V / 20 Ah</text>
-        <path d="M230 164 H175 V212 H230 M380 164 H435 V212 H380" fill="none" stroke="#e65100" stroke-width="4"/>
-      </svg>
-      <figcaption>Fig 3: Series (Voltage adds) vs Parallel (Capacity Ah adds)</figcaption>
-    </figure>
-    <div class="scroll">
-      <table>
-        <tr><th>Connection / जोड़</th><th>Voltage / वोल्टेज</th><th>Ah</th><th>Energy / ऊर्जा</th></tr>
-        <tr><td>Series / सीरीज़</td><td>Adds / जुड़ता है</td><td>Same / वही</td><td>Adds / जुड़ती है</td></tr>
-        <tr><td>Parallel / पैरेलल</td><td>Same / वही</td><td>Adds / जुड़ता है</td><td>Adds / जुड़ती है</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <!-- 6 -->
-  <section id="s6">
-    <h2 class="en">6. Battery Management System (BMS)</h2>
-    <h2 class="hi" lang="hi">6. बैटरी मैनेजमेंट सिस्टम</h2>
-    <figure>
-      <svg viewBox="0 0 660 220" role="img" aria-label="BMS Block Diagram">
-        <rect x="20" y="65" width="145" height="90" rx="10" fill="#81c784" stroke="#1b5e20" stroke-width="2.5"/>
-        <text x="92" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Battery Cells</text>
-        <text x="92" y="124" text-anchor="middle" font-size="12" fill="#e8f5e9">V, I &amp; Temp Sensors</text>
-
-        <rect x="245" y="50" width="165" height="120" rx="12" fill="#fff59d" stroke="#f57f17" stroke-width="2.5"/>
-        <text x="327" y="96" text-anchor="middle" font-size="19" font-weight="800" fill="#14243a">BMS</text>
-        <text x="327" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#37475c">Balancing • SOC • SOH</text>
-        <text x="327" y="138" text-anchor="middle" font-size="12" font-weight="600" fill="#37475c">Protection &amp; Logs</text>
-
-        <rect x="490" y="25" width="150" height="72" rx="10" fill="#64b5f6" stroke="#0d47a1" stroke-width="2"/>
-        <text x="565" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Contactor / MOSFET</text>
-        <text x="565" y="76" text-anchor="middle" font-size="11" fill="#e3f2fd">Safety Cut-off</text>
-
-        <rect x="490" y="122" width="150" height="72" rx="10" fill="#ce93d8" stroke="#4a148c" stroke-width="2"/>
-        <text x="565" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Display / CAN Bus</text>
-        <text x="565" y="173" text-anchor="middle" font-size="11" fill="#f3e5f5">Data &amp; Fault Codes</text>
-
-        <path d="M165 110 H245" stroke="#e65100" stroke-width="4" class="flow-line"/>
-        <path d="M410 92 L490 61" stroke="#0d47a1" stroke-width="4" class="flow-line"/>
-        <path d="M410 128 L490 158" stroke="#6a1b9a" stroke-width="4" class="flow-line"/>
-      </svg>
-      <figcaption>Fig 4: BMS Monitoring, Protection &amp; Communication Signals</figcaption>
-    </figure>
-    <ul>
-      <li><span class="en"><b>Monitoring:</b> cell voltages, pack current, temperature sensors.</span><span class="hi" lang="hi"><b>निगरानी:</b> हर सेल समूह का वोल्टेज, कुल करंट, तापमान सेंसर।</span></li>
-      <li><span class="en"><b>Protection:</b> over-voltage, under-voltage, over-current, short circuit, over/under-temperature.</span><span class="hi" lang="hi"><b>सुरक्षा:</b> ओवर/अंडर-वोल्टेज, ओवर-करंट, शॉर्ट सर्किट, ओवर/अंडर-तापमान।</span></li>
-      <li><span class="en"><b>Cell balancing:</b> passive (resistor) or active (energy transfer).</span><span class="hi" lang="hi"><b>सेल बैलेंसिंग:</b> पैसिव (रेज़िस्टर) या एक्टिव (ऊर्जा स्थानांतरण)।</span></li>
-      <li><span class="en"><b>SOC &amp; SOH:</b> coulomb counting, fault logging &amp; CAN bus communication.</span><span class="hi" lang="hi"><b>SOC और SOH:</b> अनुमान, फ़ॉल्ट लॉगिंग और CAN बस संचार।</span></li>
-    </ul>
-  </section>
-
-  <!-- 7 -->
-  <section id="s7">
-    <h2 class="en">7. Charging and C-rate</h2>
-    <h2 class="hi" lang="hi">7. चार्जिंग और C-rate</h2>
-    <p class="en"><b>1C</b> means current equal to the Ah rating. For 40 Ah, 0.5C = 20 A (~2 hours). Charging runs in <b>CC (Constant Current)</b> first, then <b>CV (Constant Voltage)</b>, so above ~80% it slows down to protect the battery.</p>
-    <p class="hi" lang="hi"><b>1C</b> का मतलब Ah के बराबर करंट। 40 Ah के लिए 0.5C = 20 A (~2 घंटे)। चार्जिंग पहले <b>CC</b> फिर <b>CV</b> मोड में चलती है, इसलिए ~80% के बाद धीमी हो जाती है।</p>
-    
-    <figure>
-      <svg viewBox="0 0 640 200" role="img" aria-label="C-rate Charge Time Bar Chart">
-        <text x="20" y="26" font-size="14" font-weight="700" fill="#003366">40 Ah Pack – Approx. Charge Time by C-rate (कम समय = तेज़ चार्जिंग)</text>
-        <!-- 0.2C -->
-        <text x="20" y="64" font-size="13" font-weight="700" fill="#14243a">0.2C (8 A)</text>
-        <rect x="130" y="46" width="440" height="24" rx="6" fill="#90caf9"/>
-        <text x="578" y="63" font-size="13" font-weight="700" fill="#0d47a1">~5 hr</text>
-        <!-- 0.5C -->
-        <text x="20" y="102" font-size="13" font-weight="700" fill="#14243a">0.5C (20 A)</text>
-        <rect x="130" y="84" width="210" height="24" rx="6" fill="#66bb6a"/>
-        <text x="348" y="101" font-size="13" font-weight="700" fill="#1b5e20">~2 hr</text>
-        <!-- 1C -->
-        <text x="20" y="140" font-size="13" font-weight="700" fill="#14243a">1C (4
+<div class="hero">
+<h1 class="en">EV Battery Explained</h1>
+<h1 class="hi" lang="hi">EV बैटरी को समझें</h1>
+<p class="en">Cells, Module &amp; Pack, Chemistry, BMS, C-rate, Range Calculator, Safety &amp; Interview Quiz</p>
+<p class="hi" lang="hi">सेल, मॉड्यूल और पैक, केमिस्ट्री, BMS, C-rate, रेंज कैलकुलेटर, सुरक्षा और इंटरव्यू क्विज़</p>
+</div>
+<nav class="toc">
+<div class="toc-title">Contents / विषय-सूची</div>
+<ol>
+<li><a href="#s1">Cell, Module &amp; Pack / सेल, मॉड्यूल और पैक</a></li>
+<li><a href="#s2">Cell Shapes / सेल के आकार</a></li>
+<li><a href="#s3">Battery Chemistry / बैटरी के प्रकार</a></li>
+<li><a href="#s4">Voltage, Ah, kWh &amp; Range / वोल्टेज, Ah, kWh और रेंज</a></li>
+<li><a href="#s5">Series &amp; Parallel / सीरीज़ और पैरेलल</a></li>
+<li><a href="#s6">BMS (Management System) / बैटरी मैनेजमेंट सिस्टम</a></li>
+<li><a href="#s7">Charging &amp; C-rate / चार्जिंग और C-rate</a></li>
+<li><a href="#s8">Heat, Cooling &amp; Fire Risk / गर्मी, कूलिंग और आग का ख़तरा</a></li>
+<li><a href="#s9">Health, Faults &amp; Checks / बैटरी हेल्थ, खराबी और जाँच</a></li>
+<li><a href="#s10">Maintenance &amp; Best Practices / रखरखाव और सर्वोत्तम तरीके</a></li>
+<li><a href="#s11">Interview Questions &amp; Quiz / इंटरव्यू सवाल और क्विज़</a></li>
+</ol>
+</nav>
+<!-- 1 -->
+<section id="s1">
+<h2 class="en">1. Cell, Module and Pack</h2>
+<h2 class="hi" lang="hi">1. सेल, मॉड्यूल और पैक</h2>
+<p class="en">A <b>cell</b> is the smallest unit that stores energy. Cells joined together form a <b>module</b>. Modules, wiring, BMS, cooling and a strong case form the <b>pack</b>. In <b>cell-to-pack</b> designs, cells go straight into the pack, saving space and weight.</p>
+<p class="hi" lang="hi"><b>सेल</b> सबसे छोटी इकाई है जो ऊर्जा जमा करती है। कई सेल जुड़कर <b>मॉड्यूल</b> बनाते हैं। मॉड्यूल, वायरिंग, BMS, कूलिंग और मज़बूत डिब्बा मिलकर <b>पैक</b> बनाते हैं। <b>Cell-to-pack</b> डिज़ाइन में सेल सीधे पैक में लगते हैं, जिससे जगह और वज़न बचता है।</p>
+<figure>
+<svg aria-label="Cell to Module to Pack" role="img" viewbox="0 0 680 210">
+<defs>
+<lineargradient id="gCell" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#81c784"></stop><stop offset="100%" stop-color="#43a047"></stop></lineargradient>
+<lineargradient id="gMod" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#64b5f6"></stop><stop offset="100%" stop-color="#1e88e5"></stop></lineargradient>
+<lineargradient id="gPack" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#003366"></stop><stop offset="100%" stop-color="#1565c0"></stop></lineargradient>
+</defs>
+<!-- Cell -->
+<rect fill="url(#gCell)" height="80" rx="10" stroke="#1b5e20" stroke-width="2.5" width="90" x="25" y="65"></rect>
+<rect fill="#ff9800" height="10" rx="3" stroke="#1b5e20" stroke-width="1.5" width="36" x="52" y="55"></rect>
+<text fill="#fff" font-size="16" font-weight="700" text-anchor="middle" x="70" y="110">CELL</text>
+<text fill="#14243a" font-size="13" font-weight="600" text-anchor="middle" x="70" y="168">3.2–3.7 V</text>
+<!-- Arrow 1 -->
+<path class="flow-line" d="M125 105 H188" stroke="#e65100" stroke-width="5"></path>
+<polygon fill="#e65100" points="185,96 202,105 185,114"></polygon>
+<!-- Module -->
+<rect fill="url(#gMod)" height="120" rx="12" stroke="#0d47a1" stroke-width="2.5" width="160" x="210" y="45"></rect>
+<rect fill="url(#gCell)" height="75" rx="4" stroke="#fff" stroke-width="1" width="28" x="224" y="60"></rect>
+<rect fill="url(#gCell)" height="75" rx="4" stroke="#fff" stroke-width="1" width="28" x="258" y="60"></rect>
+<rect fill="url(#gCell)" height="75" rx="4" stroke="#fff" stroke-width="1" width="28" x="292" y="60"></rect>
+<rect fill="url(#gCell)" height="75" rx="4" stroke="#fff" stroke-width="1" width="28" x="326" y="60"></rect>
+<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="290" y="155">MODULE (कई सेल)</text>
+<!-- Arrow 2 -->
+<path class="flow-line" d="M380 105 H442" stroke="#e65100" stroke-width="5"></path>
+<polygon fill="#e65100" points="439,96 456,105 439,114"></polygon>
+<!-- Pack -->
+<rect fill="url(#gPack)" height="160" rx="14" stroke="#0a1f38" stroke-width="3" width="190" x="464" y="25"></rect>
+<rect fill="url(#gMod)" height="50" rx="6" stroke="#fff" stroke-width="1.2" width="74" x="480" y="42"></rect>
+<rect fill="url(#gMod)" height="50" rx="6" stroke="#fff" stroke-width="1.2" width="74" x="564" y="42"></rect>
+<rect fill="#ffca28" height="28" rx="6" stroke="#fff" stroke-width="1.2" width="158" x="480" y="102"></rect>
+<text fill="#14243a" font-size="12" font-weight="700" text-anchor="middle" x="559" y="121">BMS + Cooling Plate</text>
+<text fill="#fff" font-size="16" font-weight="700" text-anchor="middle" x="559" y="164">BATTERY PACK</text>
+<text fill="#bbdefb" font-size="11" text-anchor="middle" x="559" y="180">48 V – 800 V</text>
+</svg>
+<figcaption>Fig 1: EV Battery Hierarchy — Cell → Module → Pack / बैटरी संरचना</figcaption>
+</figure>
+<h3><span class="en">Inside a cell</span><span class="hi" lang="hi">सेल के अंदर</span></h3>
+<ul>
+<li><span class="en"><b>Cathode</b> (positive electrode)</span><span class="hi" lang="hi"><b>कैथोड</b> (धनात्मक इलेक्ट्रोड)</span></li>
+<li><span class="en"><b>Anode</b> (negative electrode, often graphite)</span><span class="hi" lang="hi"><b>एनोड</b> (ऋणात्मक इलेक्ट्रोड, अक्सर ग्रेफ़ाइट)</span></li>
+<li><span class="en"><b>Separator</b> – prevents short circuit, allows ions</span><span class="hi" lang="hi"><b>सेपरेटर</b> – शॉर्ट सर्किट रोकता है, आयन जाने देता है</span></li>
+<li><span class="en"><b>Electrolyte</b> – carries ions between electrodes</span><span class="hi" lang="hi"><b>इलेक्ट्रोलाइट</b> – इलेक्ट्रोड के बीच आयन ले जाता है</span></li>
+<li><span class="en"><b>Current collectors</b> – copper (anode), aluminium (cathode)</span><span class="hi" lang="hi"><b>करंट कलेक्टर</b> – तांबा (एनोड), एल्यूमिनियम (कैथोड)</span></li>
+</ul>
+</section>
+<!-- 2 -->
+<section id="s2">
+<h2 class="en">2. Cell Shapes</h2>
+<h2 class="hi" lang="hi">2. सेल के आकार</h2>
+<figure>
+<svg aria-label="Cylindrical, Prismatic, Pouch" role="img" viewbox="0 0 660 220">
+<!-- Cylindrical -->
+<rect fill="#64b5f6" height="132" rx="14" stroke="#0d47a1" stroke-width="2.5" width="84" x="75" y="38"></rect>
+<ellipse cx="117" cy="38" fill="#bbdefb" rx="42" ry="12" stroke="#0d47a1" stroke-width="2.5"></ellipse>
+<ellipse cx="117" cy="34" fill="#e65100" rx="16" ry="5"></ellipse>
+<ellipse cx="117" cy="170" fill="#42a5f5" rx="42" ry="12" stroke="#0d47a1" stroke-width="2.5"></ellipse>
+<text fill="#0d47a1" font-size="13" font-weight="700" text-anchor="middle" x="117" y="112">18650 / 21700</text>
+<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="117" y="206">Cylindrical</text>
+<!-- Prismatic -->
+<rect fill="#81c784" height="128" rx="8" stroke="#1b5e20" stroke-width="2.5" width="136" x="260" y="42"></rect>
+<rect fill="#e65100" height="12" rx="2" width="24" x="278" y="30"></rect>
+<rect fill="#37474f" height="12" rx="2" width="24" x="354" y="30"></rect>
+<text fill="#1b5e20" font-size="16" font-weight="700" text-anchor="middle" x="290" y="66">+</text>
+<text fill="#1b5e20" font-size="16" font-weight="700" text-anchor="middle" x="366" y="66">−</text>
+<text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="328" y="116">Hard Case</text>
+<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="328" y="206">Prismatic</text>
+<!-- Pouch -->
+<rect fill="#ffb74d" height="124" rx="14" stroke="#e65100" stroke-width="2.5" width="120" x="475" y="46"></rect>
+<rect fill="#90a4ae" height="20" stroke="#37474f" stroke-width="1.5" width="18" x="498" y="26"></rect>
+<rect fill="#d97706" height="20" stroke="#37474f" stroke-width="1.5" width="18" x="554" y="26"></rect>
+<text fill="#7c2d12" font-size="15" font-weight="700" text-anchor="middle" x="535" y="114">Soft Foil</text>
+<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="535" y="206">Pouch</text>
+</svg>
+<figcaption>Fig 2: Common EV Cell Formats — Cylindrical, Prismatic &amp; Pouch</figcaption>
+</figure>
+<ul>
+<li><span class="en"><b>Cylindrical</b> (18650, 21700, 4680): strong metal can, good for mass production, many cells needed.</span><span class="hi" lang="hi"><b>सिलिंड्रिकल</b>: मज़बूत धातु का खोल, बड़े पैमाने पर उत्पादन के लिए अच्छा, बहुत सारे सेल लगते हैं।</span></li>
+<li><span class="en"><b>Prismatic</b>: flat hard box, uses space well, common in cars.</span><span class="hi" lang="hi"><b>प्रिज़्मैटिक</b>: चपटा सख़्त डिब्बा, जगह का अच्छा उपयोग, कारों में आम।</span></li>
+<li><span class="en"><b>Pouch</b>: light soft cover, high packing efficiency, needs support and room to swell.</span><span class="hi" lang="hi"><b>पाउच</b>: हल्का नरम कवर, अच्छी पैकिंग, सहारे और फूलने की जगह की ज़रूरत।</span></li>
+</ul>
+</section>
+<!-- 3 -->
+<section id="s3">
+<h2 class="en">3. Battery Chemistry</h2>
+<h2 class="hi" lang="hi">3. बैटरी के प्रकार</h2>
+<p class="en">Figures below are approximate cell-level values and differ between makers.</p>
+<p class="hi" lang="hi">नीचे के आँकड़े सेल के लगभग मान हैं और कंपनी के अनुसार बदलते हैं।</p>
+<div class="scroll">
+<table>
+<tr><th>Type / प्रकार</th><th>Cell Voltage</th><th>Wh/kg</th><th>Cycle Life</th><th>Main Point / मुख्य बात</th></tr>
+<tr><td><b>Lead-acid</b></td><td>2.0 V</td><td>30–50</td><td>~300–500</td><td><span class="en">Cheap, heavy</span><span class="hi">सस्ती, भारी</span></td></tr>
+<tr><td><b>LFP</b></td><td>3.2 V</td><td>150–200</td><td>~3000–6000</td><td><span class="en">Long life, heat-stable, safer</span><span class="hi">लंबी उम्र, गर्मी में स्थिर, सुरक्षित</span></td></tr>
+<tr><td><b>NMC</b></td><td>3.6–3.7 V</td><td>200–300</td><td>~1500–3000</td><td><span class="en">More range for the weight</span><span class="hi">कम वज़न में ज़्यादा रेंज</span></td></tr>
+<tr><td><b>NCA</b></td><td>3.6–3.7 V</td><td>220–280</td><td>~1000–2000</td><td><span class="en">High energy, some cars</span><span class="hi">ज़्यादा ऊर्जा, कुछ कारों में</span></td></tr>
+<tr><td><b>Sodium-ion</b></td><td>~3.1 V</td><td>100–175</td><td>~2000–4000</td><td><span class="en">No lithium, good in cold</span><span class="hi">लिथियम नहीं, ठंड में अच्छी</span></td></tr>
+</table>
+</div>
+<div class="note">
+<span class="en"><b>Note:</b> LFP is common in Indian EVs (e.g. many Tata models) because it is safer and cheaper. NMC gives more range in the same weight but is more sensitive to heat.</span>
+<span class="hi" lang="hi"><b>ध्यान दें:</b> भारतीय EV (जैसे कई Tata मॉडल) में LFP आम है क्योंकि यह सुरक्षित और सस्ती है। NMC उसी वज़न में ज़्यादा रेंज देती है पर गर्मी के प्रति अधिक संवेदनशील है।</span>
+</div>
+</section>
+<!-- 4 -->
+<section id="s4">
+<h2 class="en">4. Voltage, Ah, kWh and Range</h2>
+<h2 class="hi" lang="hi">4. वोल्टेज, Ah, kWh और रेंज</h2>
+<p class="en"><b>Voltage (V)</b> is electrical push. <b>Ah</b> is charge capacity. <b>Energy (Wh) = V × Ah</b>. 1000 Wh = 1 kWh.</p>
+<p class="hi" lang="hi"><b>वोल्टेज (V)</b> बिजली का दबाव है। <b>Ah</b> चार्ज क्षमता है। <b>ऊर्जा (Wh) = V × Ah</b>। 1000 Wh = 1 kWh।</p>
+<div class="formula">Energy (Wh) = Voltage (V) × Capacity (Ah)  |  Pack kWh = (V × Ah) ÷ 1000</div>
+<p class="en"><b>Example:</b> 72 V × 40 Ah = 2880 Wh = 2.88 kWh. If 90% is usable and a scooter uses 30 Wh/km, range = 2880 × 0.9 ÷ 30 ≈ 86 km.</p>
+<p class="hi" lang="hi"><b>उदाहरण:</b> 72 V × 40 Ah = 2880 Wh = 2.88 kWh। अगर 90% ऊर्जा काम आए और स्कूटर 30 Wh प्रति km ले, तो रेंज = 2880 × 0.9 ÷ 30 ≈ 86 km।</p>
+<!-- Interactive Calculator -->
+<div class="calc-box">
+<h3 style="margin:0 0 6px;color:var(--blue)">Interactive EV Battery Pack &amp; Range Calculator / इंटरएक्टिव पैक कैलकुलेटर</h3>
+<div class="calc-grid">
+<div class="calc-field">
+<label>Cell Voltage (V)</label>
+<input id="cV" oninput="calcPack()" step="0.1" type="number" value="3.2"/>
+</div>
+<div class="calc-field">
+<label>Cell Capacity (Ah)</label>
+<input id="cAh" oninput="calcPack()" step="1" type="number" value="20"/>
+</div>
+<div class="calc-field">
+<label>Series (S)</label>
+<input id="cS" oninput="calcPack()" step="1" type="number" value="16"/>
+</div>
+<div class="calc-field">
+<label>Parallel (P)</label>
+<input id="cP" oninput="calcPack()" step="1" type="number" value="2"/>
+</div>
+<div class="calc-field">
+<label>Usage (Wh/km)</label>
+<input id="cUse" oninput="calcPack()" step="1" type="number" value="30"/>
+</div>
+</div>
+<div class="calc-results">
+<div class="calc-res-item"><small>Pack Voltage</small><b id="rV">51.2 V</b></div>
+<div class="calc-res-item"><small>Pack Capacity</small><b id="rAh">40 Ah</b></div>
+<div class="calc-res-item"><small>Total Energy</small><b id="rKwh">2.05 kWh</b></div>
+<div class="calc-res-item"><small>Est. Range (90%)</small><b id="rKm">61 km</b></div>
+</div>
+</div>
+</section>
+<!-- 5 -->
+<section id="s5">
+<h2 class="en">5. Series and Parallel</h2>
+<h2 class="hi" lang="hi">5. सीरीज़ और पैरेलल</h2>
+<p class="en"><b>Series (S)</b> adds voltage. <b>Parallel (P)</b> adds Ah. 16S2P with 3.2 V, 20 Ah cells gives 51.2 V and 40 Ah, about 2.05 kWh.</p>
+<p class="hi" lang="hi"><b>सीरीज़ (S)</b> में वोल्टेज जुड़ता है। <b>पैरेलल (P)</b> में Ah जुड़ता है। 3.2 V, 20 Ah सेल का 16S2P पैक 51.2 V और 40 Ah यानी लगभग 2.05 kWh देता है।</p>
+<figure>
+<svg aria-label="Series and Parallel" role="img" viewbox="0 0 640 240">
+<!-- Series -->
+<text fill="#1b5e20" font-size="14" font-weight="700" x="20" y="34">SERIES (V adds): 3.2 + 3.2 + 3.2 = 9.6 V</text>
+<rect fill="#81c784" height="44" rx="8" stroke="#1b5e20" stroke-width="2" width="110" x="70" y="48"></rect>
+<text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="125" y="75">3.2 V / 20 Ah</text>
+<rect fill="#81c784" height="44" rx="8" stroke="#1b5e20" stroke-width="2" width="110" x="240" y="48"></rect>
+<text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="295" y="75">3.2 V / 20 Ah</text>
+<rect fill="#81c784" height="44" rx="8" stroke="#1b5e20" stroke-width="2" width="110" x="410" y="48"></rect>
+<text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="465" y="75">3.2 V / 20 Ah</text>
+<path class="flow-line" d="M180 70 H240 M350 70 H410" stroke="#e65100" stroke-width="4"></path>
+<!-- Parallel -->
+<text fill="#0d47a1" font-size="14" font-weight="700" x="20" y="132">PARALLEL (Ah adds): 20 + 20 = 40 Ah (3.2 V)</text>
+<rect fill="#64b5f6" height="36" rx="8" stroke="#0d47a1" stroke-width="2" width="150" x="230" y="146"></rect>
+<text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="305" y="169">3.2 V / 20 Ah</text>
+<rect fill="#64b5f6" height="36" rx="8" stroke="#0d47a1" stroke-width="2" width="150" x="230" y="194"></rect>
+<text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="305" y="217">3.2 V / 20 Ah</text>
+<path d="M230 164 H175 V212 H230 M380 164 H435 V212 H380" fill="none" stroke="#e65100" stroke-width="4"></path>
+</svg>
+<figcaption>Fig 3: Series (Voltage adds) vs Parallel (Capacity Ah adds)</figcaption>
+</figure>
+<div class="scroll">
+<table>
+<tr><th>Connection / जोड़</th><th>Voltage / वोल्टेज</th><th>Ah</th><th>Energy / ऊर्जा</th></tr>
+<tr><td>Series / सीरीज़</td><td>Adds / जुड़ता है</td><td>Same / वही</td><td>Adds / जुड़ती है</td></tr>
+<tr><td>Parallel / पैरेलल</td><td>Same / वही</td><td>Adds / जुड़ता है</td><td>Adds / जुड़ती है</td></tr>
+</table>
+</div>
+</section>
+<!-- 6 -->
+<section id="s6">
+<h2 class="en">6. Battery Management System (BMS)</h2>
+<h2 class="hi" lang="hi">6. बैटरी मैनेजमेंट सिस्टम</h2>
+<figure>
+<svg aria-label="BMS Block Diagram" role="img" viewbox="0 0 660 220">
+<rect fill="#81c784" height="90" rx="10" stroke="#1b5e20" stroke-width="2.5" width="145" x="20" y="65"></rect>
+<text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="92" y="102">Battery Cells</text>
+<text fill="#e8f5e9" font-size="12" text-anchor="middle" x="92" y="124">V, I &amp; Temp Sensors</text>
+<rect fill="#fff59d" height="120" rx="12" stroke="#f57f17" stroke-width="2.5" width="165" x="245" y="50"></rect>
+<text fill="#14243a" font-size="19" font-weight="800" text-anchor="middle" x="327" y="96">BMS</text>
+<text fill="#37475c" font-size="12" font-weight="600" text-anchor="middle" x="327" y="118">Balancing • SOC • SOH</text>
+<text fill="#37475c" font-size="12" font-weight="600" text-anchor="middle" x="327" y="138">Protection &amp; Logs</text>
+<rect fill="#64b5f6" height="72" rx="10" stroke="#0d47a1" stroke-width="2" width="150" x="490" y="25"></rect>
+<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="565" y="58">Contactor / MOSFET</text>
+<text fill="#e3f2fd" font-size="11" text-anchor="middle" x="565" y="76">Safety Cut-off</text>
+<rect fill="#ce93d8" height="72" rx="10" stroke="#4a148c" stroke-width="2" width="150" x="490" y="122"></rect>
+<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="565" y="155">Display / CAN Bus</text>
+<text fill="#f3e5f5" font-size="11" text-anchor="middle" x="565" y="173">Data &amp; Fault Codes</text>
+<path class="flow-line" d="M165 110 H245" stroke="#e65100" stroke-width="4"></path>
+<path class="flow-line" d="M410 92 L490 61" stroke="#0d47a1" stroke-width="4"></path>
+<path class="flow-line" d="M410 128 L490 158" stroke="#6a1b9a" stroke-width="4"></path>
+</svg>
+<figcaption>Fig 4: BMS Monitoring, Protection &amp; Communication Signals</figcaption>
+</figure>
+<ul>
+<li><span class="en"><b>Monitoring:</b> cell voltages, pack current, temperature sensors.</span><span class="hi" lang="hi"><b>निगरानी:</b> हर सेल समूह का वोल्टेज, कुल करंट, तापमान सेंसर।</span></li>
+<li><span class="en"><b>Protection:</b> over-voltage, under-voltage, over-current, short circuit, over/under-temperature.</span><span class="hi" lang="hi"><b>सुरक्षा:</b> ओवर/अंडर-वोल्टेज, ओवर-करंट, शॉर्ट सर्किट, ओवर/अंडर-तापमान।</span></li>
+<li><span class="en"><b>Cell balancing:</b> passive (resistor) or active (energy transfer).</span><span class="hi" lang="hi"><b>सेल बैलेंसिंग:</b> पैसिव (रेज़िस्टर) या एक्टिव (ऊर्जा स्थानांतरण)।</span></li>
+<li><span class="en"><b>SOC &amp; SOH:</b> coulomb counting, fault logging &amp; CAN bus communication.</span><span class="hi" lang="hi"><b>SOC और SOH:</b> अनुमान, फ़ॉल्ट लॉगिंग और CAN बस संचार।</span></li>
+</ul>
+</section>
+<!-- 7 -->
+<section id="s7">
+<h2 class="en">7. Charging and C-rate</h2>
+<h2 class="hi" lang="hi">7. चार्जिंग और C-rate</h2>
+<p class="en"><b>1C</b> means current equal to the Ah rating. For 40 Ah, 0.5C = 20 A (~2 hours). Charging runs in <b>CC (Constant Current)</b> first, then <b>CV (Constant Voltage)</b>, so above ~80% it slows down to protect the battery.</p>
+<p class="hi" lang="hi"><b>1C</b> का मतलब Ah के बराबर करंट। 40 Ah के लिए 0.5C = 20 A (~2 घंटे)। चार्जिंग पहले <b>CC</b> फिर <b>CV</b> मोड में चलती है, इसलिए ~80% के बाद धीमी हो जाती है।</p>
+<figure>
+<svg aria-label="C-rate Charge Time Bar Chart" role="img" viewbox="0 0 640 200">
+<text fill="#003366" font-size="14" font-weight="700" x="20" y="26">40 Ah Pack – Approx. Charge Time by C-rate (कम समय = तेज़ चार्जिंग)</text>
+<!-- 0.2C -->
+<text fill="#14243a" font-size="13" font-weight="700" x="20" y="64">0.2C (8 A)</text>
+<rect fill="#90caf9" height="24" rx="6" width="440" x="130" y="46"></rect>
+<text fill="#0d47a1" font-size="13" font-weight="700" x="578" y="63">~5 hr</text>
+<!-- 0.5C -->
+<text fill="#14243a" font-size="13" font-weight="700" x="20" y="102">0.5C (20 A)</text>
+<rect fill="#66bb6a" height="24" rx="6" width="210" x="130" y="84"></rect>
+<text fill="#1b5e20" font-size="13" font-weight="700" x="348" y="101">~2 hr</text>
+<!-- 1C -->
+<text fill="#14243a" font-size="13" font-weight="700" x="20" y="140">1C (4</text></svg></figure></section></main></body></html></rect></svg></figure></section></main></body></html>
