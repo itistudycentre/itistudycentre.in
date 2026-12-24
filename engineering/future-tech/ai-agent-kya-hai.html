@@ -121,6 +121,7 @@
 </style>
 <style>span.lang-en{display:block;margin-top:3px}.lang-toggle{display:none}</style><style>span.lang-hi{display:block}</style></head>
 <body class="show-hi">
+<div id="header-placeholder"></div>
 <div class="site-header"><a class="logo" href="/">⚡ ITI Study Centre</a><div class="lang-toggle"><button class="active" id="btn-hi" onclick="setLang('hi')">हिंदी</button><button id="btn-en" onclick="setLang('en')">English</button></div></div>
 <div class="hero"><h1><span class="lang-en">What is an AI Agent? – Full Guide</span><span class="lang-hi">AI एजेंट क्या है? – पूरी गाइड</span></h1><p><span class="lang-en">The next step beyond chatbots—AI that plans and works on its own.</span><span class="lang-hi">चैटबॉट से आगे का कदम—AI जो खुद योजना बनाकर काम करता है।</span></p></div>
 <div class="container">
@@ -138,7 +139,7 @@
 <div class="related-topics"><h2><span class="lang-en">🔗 Related Topics</span><span class="lang-hi">🔗 आगे क्या पढ़ें?</span></h2><div class="related-grid"><a href="/engineering/future-tech/ai-kya-hai/"><span class="lang-en">What is AI?</span><span class="lang-hi">AI क्या है?</span></a><a href="/engineering/future-tech/machine-learning-kya-hai/"><span class="lang-en">What is Machine Learning?</span><span class="lang-hi">मशीन लर्निंग क्या है?</span></a><a href="/engineering/future-tech/deep-learning-kya-hai/"><span class="lang-en">What is Deep Learning?</span><span class="lang-hi">डीप लर्निंग क्या है?</span></a><a href="/engineering/future-tech/neural-network-kya-hai/"><span class="lang-en">What is a Neural Network?</span><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span></a><a href="/engineering/future-tech/generative-ai-kya-hai/"><span class="lang-en">What is Generative AI?</span><span class="lang-hi">जनरेटिव AI क्या है?</span></a><a href="/engineering/future-tech/nlp-kya-hai/"><span class="lang-en">What is NLP?</span><span class="lang-hi">NLP क्या है?</span></a></div></div>
 <div class="conclusion"><h2><span class="lang-en">✅ Conclusion</span><span class="lang-hi">✅ निष्कर्ष</span></h2><p><span class="lang-en">AI Agents are AI’s next big step—where AI doesn’t just answer, it does the work. This technology will revolutionize every field in the coming years.</span><span class="lang-hi">AI एजेंट AI का अगला बड़ा कदम है—जहाँ AI सिर्फ जवाब नहीं देगा, बल्कि काम भी करेगा। यह तकनीक आने वाले समय में हर क्षेत्र में क्रांति लाएगी।</span></p></div>
 </div>
-<footer class="site-footer"><p>© 2026 <a href="/">ITI Study Centre</a> — <span class="lang-en">All Rights Reserved</span><span class="lang-hi">सर्वाधिकार सुरक्षित</span></p></footer>
+
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 function setLang(l){document.body.classList.remove('show-hi','show-en');document.body.classList.add('show-'+l);document.documentElement.lang=l;document.getElementById('btn-hi').classList.toggle('active',l==='hi');document.getElementById('btn-en').classList.toggle('active',l==='en');try{localStorage.setItem('preferredLang',l)}catch(e){}}
@@ -151,5 +152,7 @@ window.addEventListener('scroll',function(){
 });
 </script>
 <script>if(new URLSearchParams(location.search).get('lang')==='en')setLang('en');</script>
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
 </body>
 </html>
