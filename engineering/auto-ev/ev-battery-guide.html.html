@@ -1,290 +1,598 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>What is an EV? Parts, Types &amp; Working Explained | EV क्या है? | ITI Study Centre</title>
-<meta content="Detailed guide to electric vehicles: EV types (BEV, HEV, PHEV, FCEV), battery pack &amp; BMS, motor, inverter, charging, DC-DC converter, cooling, safety and maintenance, explained in English and Hindi with diagrams." name="description"/>
-<link href="/images/favicon.png" rel="icon"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Battery Explained – Cells, Pack, BMS, Charging & Safety | EV बैटरी को समझें | ITI Study Centre</title>
+<meta name="description" content="Complete interactive guide to EV batteries: cell, module and pack, cell shapes, chemistry (LFP, NMC, sodium-ion), voltage, Ah, kWh, range calculation, series-parallel, BMS, C-rate, charging, cooling, thermal runaway, SOH, faults, safe checks and interview questions in English and Hindi.">
+<link rel="icon" href="/images/favicon.png">
 <style>
   :root{
-    --ink:#14243a; --muted:#37475c; --blue:#003366; --line:#c9d6ea;
-    --bg-soft:#f8fbff; --orange:#e65100; --green:#2e7d32; --red:#c62828;
+    --ink:#14243a; --muted:#3d4f66; --blue:#003366; --blue-light:#1565c0;
+    --line:#c9d6ea; --bg-soft:#f5f9ff; --card:#ffffff;
+    --orange:#e65100; --green:#2e7d32; --red:#c62828; --amber:#f59e0b;
+    --shadow:0 4px 16px rgba(0,51,102,0.07);
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,'Noto Sans Devanagari',sans-serif;background:#fff;color:var(--ink);line-height:1.75}
-  main{max-width:860px;margin:auto;padding:16px 18px 40px}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,'Segoe UI','Noto Sans Devanagari',sans-serif;background:#f9fbfe;color:var(--ink);line-height:1.75}
+  
+  /* Reading Progress Bar */
+  #progress-bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--orange),var(--blue-light));width:0%;z-index:1000;transition:width .1s}
+  
+  /* Sticky Toolbar */
+  .toolbar{position:sticky;top:0;z-index:990;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+  .toolbar .brand{font-weight:700;color:var(--blue);font-size:.95rem}
+  .lang-group{display:flex;gap:4px;background:#eef4fb;padding:3px;border-radius:8px;border:1px solid var(--line)}
+  .lang-btn{border:0;background:transparent;padding:4px 10px;border-radius:6px;font-size:.85rem;font-weight:600;color:var(--blue);cursor:pointer;transition:.2s}
+  .lang-btn.active{background:var(--blue);color:#fff}
+
+  body.mode-en .hi{display:none!important}
+  body.mode-hi .en{display:none!important}
+
+  main{max-width:900px;margin:auto;padding:18px 18px 60px;background:#fff;box-shadow:var(--shadow);border-radius:0 0 16px 16px}
   h1,h2,h3{color:var(--blue);line-height:1.3}
-  h1{margin:24px 0 6px;font-size:1.9rem}
-  h2{margin:34px 0 6px;font-size:1.45rem;border-bottom:2px solid var(--line);padding-bottom:4px}
-  h3{margin:22px 0 4px;font-size:1.15rem}
-  .hi{display:block;margin-top:0}
+  h1{margin:18px 0 4px;font-size:2rem}
+  h2{margin:38px 0 8px;font-size:1.45rem;border-bottom:2px solid var(--line);padding-bottom:6px;display:flex;align-items:center;gap:8px}
+  h3{margin:22px 0 6px;font-size:1.15rem;color:var(--blue-light)}
+  .hi{display:block;margin-top:2px}
   p.hi{color:var(--muted)}
-  h2+h2.hi,h1+h1.hi{font-size:1.2rem;margin-top:0;border:0;padding:0}
-  h1+h1.hi{font-size:1.35rem}
-  figure{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);padding:10px}
+  h1+h1.hi{font-size:1.4rem;color:var(--blue-light);margin-bottom:14px}
+  h2+h2.hi{font-size:1.18rem;margin-top:0;border:0;padding:0;color:var(--muted)}
+  
+  /* TOC Grid */
+  nav.toc{background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0}
+  nav.toc b{color:var(--blue);font-size:1.05rem;display:block;margin-bottom:10px}
+  nav.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+  nav.toc a{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--blue);text-decoration:none;font-size:.9rem;transition:.2s}
+  nav.toc a:hover{border-color:var(--blue-light);background:#eef4fb;transform:translateY(-1px)}
+
+  /* Figures & SVG Animations */
+  figure{margin:20px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft);padding:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
   svg{width:100%;height:auto;display:block}
-  figcaption{text-align:center;font-size:.9rem;color:var(--muted);margin-top:6px}
-  .warn{background:#fff3cd;border-left:6px solid var(--orange);padding:8px 16px;border-radius:0 8px 8px 0;margin:18px 0}
-  .note{background:#e8f4fd;border-left:6px solid #1565c0;padding:8px 16px;border-radius:0 8px 8px 0;margin:18px 0}
-  .tip{background:#e8f5e9;border-left:6px solid var(--green);padding:8px 16px;border-radius:0 8px 8px 0;margin:18px 0}
-  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
-  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-  th{background:#eef4fb;color:var(--blue)}
+  figcaption{text-align:center;font-size:.88rem;color:var(--muted);margin-top:8px;font-weight:500}
+  .flow{stroke-dasharray:8 6;animation:dash 1.2s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-28}}
+
+  /* Callouts */
+  .warn,.note,.tip,.danger{padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0;box-shadow:0 2px 6px rgba(0,0,0,0.03)}
+  .warn{background:#fff8e1;border-left:5px solid var(--orange)}
+  .note{background:#e8f4fd;border-left:5px solid var(--blue-light)}
+  .tip{background:#e8f5e9;border-left:5px solid var(--green)}
+  .danger{background:#fdecea;border-left:5px solid var(--red)}
+  .formula{background:#f0f6ff;border:1.5px dashed var(--blue-light);border-radius:10px;padding:10px 14px;margin:12px 0;font-weight:700;color:var(--blue);text-align:center}
+
+  /* Tables */
+  .scroll{overflow-x:auto;margin:14px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:.94rem;margin:0}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th:last-child,td:last-child{border-right:0}
+  tr:last-child td{border-bottom:0}
+  th{background:#eef4fb;color:var(--blue);font-weight:700}
+
+  /* Interactive Calculator Card */
+  .calc-box{background:linear-gradient(135deg,#f4f8ff,#eef5ff);border:1.5px solid var(--line);border-radius:14px;padding:18px;margin:20px 0}
+  .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+  .calc-field label{display:block;font-size:.85rem;font-weight:600;color:var(--blue);margin-bottom:4px}
+  .calc-field input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.95rem;background:#fff}
+  .calc-result{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+  .res-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+  .res-card .val{font-size:1.3rem;font-weight:800;color:var(--orange)}
+  .res-card .lbl{font-size:.8rem;color:var(--muted)}
+
+  /* Interactive Quiz */
+  .quiz-box{background:var(--bg-soft);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:20px 0}
+  .q-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+  .q-title{font-weight:700;color:var(--blue);margin-bottom:8px}
+  .q-opts{display:grid;gap:6px}
+  .q-btn{text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fafcff;cursor:pointer;font-size:.92rem;transition:.15s;color:var(--ink)}
+  .q-btn:hover:not(:disabled){background:#eef4fb;border-color:var(--blue-light)}
+  .q-btn.correct{background:#e8f5e9;border-color:var(--green);color:#1b5e20;font-weight:600}
+  .q-btn.wrong{background:#fdecea;border-color:var(--red);color:#b71c1c}
+  .q-exp{margin-top:6px;font-size:.86rem;color:var(--muted);display:none;background:#f8fbff;padding:6px 10px;border-radius:6px}
+
+  /* Back to top */
+  #topBtn{position:fixed;bottom:20px;right:20px;background:var(--blue);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.2);display:none;z-index:999}
+  #topBtn:hover{background:var(--orange)}
+
   ul,ol{padding-left:22px}
-  li{margin:4px 0}
-  .toc{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:10px 18px;margin:18px 0}
-  .toc a{color:var(--blue);text-decoration:none}
-  .toc a:hover{text-decoration:underline}
-  .badge{display:inline-block;background:#eef4fb;border:1px solid var(--line);border-radius:20px;padding:1px 10px;font-size:.8rem;color:var(--blue);margin-right:6px}
-  code{background:#eef4fb;padding:1px 5px;border-radius:4px;font-size:.9em}
-  @media(max-width:520px){h1{font-size:1.5rem}h2{font-size:1.22rem}main{padding:12px}}
+  li{margin:5px 0}
+  @media(max-width:560px){h1{font-size:1.55rem}h2{font-size:1.25rem}main{padding:14px}}
 </style>
 </head>
 <body>
-<div id="header-container"></div>
-<script defer="" src="/js/header-loader.js"></script>
-
+<div id="progress-bar"></div>
 <div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<div class="toolbar">
+  <span class="brand">⚡ ITI Study Centre • EV Battery Guide</span>
+  <div class="lang-group" role="group" aria-label="Language view toggle">
+    <button class="lang-btn active" onclick="setLang('both',this)">Both</button>
+    <button class="lang-btn" onclick="setLang('en',this)">English</button>
+    <button class="lang-btn" onclick="setLang('hi',this)">हिंदी</button>
+  </div>
+</div>
 
 <main>
-<h1>What is an EV? Parts &amp; Working of an Electric Vehicle</h1>
-<h1 class="hi" lang="hi">EV क्या है? इलेक्ट्रिक वाहन के पार्ट्स और कार्यप्रणाली</h1>
-<div class="toc">
-<b>Contents / विषय-सूची</b>
-<ol>
-<li><a href="#what">What is an EV? / EV क्या है?</a></li>
-<li><a href="#types">Types of EV / EV के प्रकार</a></li>
-<li><a href="#battery">Battery Pack &amp; BMS / बैटरी पैक और BMS</a></li>
-<li><a href="#motor">Electric Motor / इलेक्ट्रिक मोटर</a></li>
-<li><a href="#inverter">Inverter &amp; Controller / इन्वर्टर और कंट्रोलर</a></li>
-<li><a href="#charging">Charging / चार्जिंग</a></li>
-<li><a href="#dcdc">DC-DC Converter &amp; Cooling / DC-DC और कूलिंग</a></li>
-<li><a href="#braking">Regenerative Braking / रीजेनरेटिव ब्रेकिंग</a></li>
-<li><a href="#proscons">Advantages &amp; Limits / फ़ायदे और सीमाएँ</a></li>
-<li><a href="#safety">Safety / सुरक्षा</a></li>
-<li><a href="#maintenance">Maintenance / रखरखाव</a></li>
-</ol>
+  <h1 class="en">EV Battery Explained</h1>
+  <h1 class="hi" lang="hi">EV बैटरी को समझें</h1>
+
+  <nav class="toc">
+    <b>Contents / विषय-सूची</b>
+    <ol>
+      <li><a href="#s1">1. Cell, Module &amp; Pack / सेल, मॉड्यूल और पैक</a></li>
+      <li><a href="#s2">2. Cell Shapes / सेल के आकार</a></li>
+      <li><a href="#s3">3. Battery Chemistry / बैटरी के प्रकार</a></li>
+      <li><a href="#s4">4. Voltage, Ah, kWh &amp; Range / रेंज कैलकुलेटर</a></li>
+      <li><a href="#s5">5. Series &amp; Parallel / सीरीज़ और पैरेलल</a></li>
+      <li><a href="#s6">6. BMS / बैटरी मैनेजमेंट सिस्टम</a></li>
+      <li><a href="#s7">7. Charging &amp; C-rate / चार्जिंग और C-rate</a></li>
+      <li><a href="#s8">8. Heat, Cooling &amp; Fire Risk / गर्मी व सुरक्षा</a></li>
+      <li><a href="#s9">9. Health, Faults &amp; Checks / बैटरी हेल्थ व खराबी</a></li>
+      <li><a href="#s10">10. Maintenance / रखरखाव</a></li>
+      <li><a href="#s11">11. Interview Q&amp;A &amp; Quiz / इंटरव्यू व क्विज़</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="s1">
+    <h2 class="en">1. Cell, Module and Pack</h2>
+    <h2 class="hi" lang="hi">1. सेल, मॉड्यूल और पैक</h2>
+    <p class="en">A <b>cell</b> is the smallest unit that stores energy. Cells joined together form a <b>module</b>. Modules, wiring, BMS, cooling and a strong case form the <b>pack</b>. In <b>cell-to-pack</b> designs, cells go straight into the pack, saving space and weight.</p>
+    <p class="hi" lang="hi"><b>सेल</b> सबसे छोटी इकाई है जो ऊर्जा जमा करती है। कई सेल जुड़कर <b>मॉड्यूल</b> बनाते हैं। मॉड्यूल, वायरिंग, BMS, कूलिंग और मज़बूत डिब्बा मिलकर <b>पैक</b> बनाते हैं। <b>Cell-to-pack</b> डिज़ाइन में सेल सीधे पैक में लगते हैं, जिससे जगह और वज़न बचता है।</p>
+    
+    <figure>
+      <svg viewBox="0 0 680 210" role="img" aria-label="Cell to Module to Pack">
+        <defs>
+          <linearGradient id="gCell" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#81c784"/><stop offset="100%" stop-color="#43a047"/></linearGradient>
+          <linearGradient id="gMod" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8f5e9"/><stop offset="100%" stop-color="#c8e6c9"/></linearGradient>
+          <linearGradient id="gPack" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e3f2fd"/><stop offset="100%" stop-color="#bbdefb"/></linearGradient>
+        </defs>
+        <!-- Cell -->
+        <rect x="28" y="62" width="110" height="84" rx="12" fill="url(#gCell)" stroke="#14243a" stroke-width="2"/>
+        <rect x="63" y="50" width="40" height="12" rx="4" fill="#37474f"/>
+        <text x="83" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">CELL</text>
+        <text x="83" y="122" text-anchor="middle" font-size="12" fill="#e8f5e9">3.2–3.7 V</text>
+        
+        <path d="M148 104 H210" stroke="#e65100" stroke-width="5" class="flow"/>
+        <polygon points="210,96 226,104 210,112" fill="#e65100"/>
+
+        <!-- Module -->
+        <rect x="234" y="48" width="166" height="112" rx="14" fill="url(#gMod)" stroke="#14243a" stroke-width="2"/>
+        <rect x="250" y="64" width="28" height="62" rx="5" fill="#43a047" stroke="#14243a" stroke-width="1.5"/>
+        <rect x="286" y="64" width="28" height="62" rx="5" fill="#43a047" stroke="#14243a" stroke-width="1.5"/>
+        <rect x="322" y="64" width="28" height="62" rx="5" fill="#43a047" stroke="#14243a" stroke-width="1.5"/>
+        <rect x="358" y="64" width="28" height="62" rx="5" fill="#43a047" stroke="#14243a" stroke-width="1.5"/>
+        <text x="317" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">MODULE (मॉड्यूल)</text>
+
+        <path d="M408 104 H466" stroke="#e65100" stroke-width="5" class="flow"/>
+        <polygon points="466,96 482,104 466,112" fill="#e65100"/>
+
+        <!-- Pack -->
+        <rect x="490" y="24" width="168" height="160" rx="14" fill="url(#gPack)" stroke="#14243a" stroke-width="2.5"/>
+        <rect x="506" y="40" width="64" height="44" rx="6" fill="#66bb6a" stroke="#14243a" stroke-width="1.5"/>
+        <rect x="578" y="40" width="64" height="44" rx="6"आपके द्वारा भेजे गए `deepseek_html_20261224_8d63dc.html` (EV Battery Explained) कोड को बाकी पेजों की तरह आधुनिक, इंटरएक्टिव, द्विभाषी (English + हिंदी) और विज़ुअली आकर्षक बना दिया गया है[cite: 3]।
+
+### इस फ़ाइनल कोड में किए गए मुख्य सुधार:
+* **मॉडर्न द्विभाषी UI व टूल्स:** सबसे ऊपर **Reading Progress Bar**, **Both / English / हिंदी** लैंग्वेज टॉगल बार, ग्रिड आधारित **Contents / विषय-सूची**, और **Back to Top** बटन जोड़ा गया है।
+* **अपग्रेडेड एनिमेटेड Inline SVG डायग्राम्स:**
+  * **Cell → Module → Pack** फ्लो डायग्राम (ग्रेडिएंट और एनिमेटेड कनेक्टर के साथ)।
+  * **Cylindrical, Prismatic, Pouch** सेल आकारों का स्पष्ट 3D-स्टाइल तुलनात्मक चित्र।
+  * **Series बनाम Parallel** कनेक्शन का रंगीन और स्पष्ट सर्किट आरेख।
+  * **BMS सिग्नल और प्रोटेक्शन ब्लॉक डायग्राम** (वोल्टेज, करंट, तापमान सेंसर, कॉन्टैक्टर और CAN बस के साथ)।
+* **इंटरएक्टिव फ़ीचर्स (यूज़र एंगेजमेंट के लिए):**
+  * **Live Pack & Range Calculator:** यूज़र `Cell Voltage`, `Cell Ah`, `Series (S)`, `Parallel (P)` और `Wh/km` डालकर तुरंत कुल पैक वोल्टेज, Ah, kWh और अनुमानित रेंज देख सकते हैं।
+  * **C-Rate तुलनात्मक बार चार्ट (Inline SVG):** 0.2C, 0.5C, 1C और 2C के चार्ज समय की विज़ुअल तुलना।
+  * **Interactive Quiz:** इंटरव्यू और ITI परीक्षा की तैयारी के लिए तुरंत रिज़ल्ट और व्याख्या (Explanation) वाले सवाल।
+* **संरचना सुरक्षित:** आपके वेबसाइट का `#header-placeholder`, `/js/header-loader.js`, `#footer-placeholder`, `/js/main.js` और `index.html` लिंक पूरी तरह सुरक्षित रखे गए हैं[cite: 3]।
+
+---
+
+### पूरा कोड (`deepseek_html_20261224_8d63dc.html`)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Battery Explained – Cells, Pack, BMS, Charging & Safety | EV बैटरी को समझें | ITI Study Centre</title>
+<meta name="description" content="Complete interactive guide to EV batteries: cell, module and pack, cell shapes, chemistry (LFP, NMC, sodium-ion), voltage, Ah, kWh, range calculator, series-parallel, BMS, C-rate, charging, cooling, thermal runaway, SOH, faults, safe checks and interview quiz in English and Hindi.">
+<link rel="icon" href="/images/favicon.png">
+<style>
+  :root{
+    --ink:#14243a; --muted:#37475c; --blue:#003366; --blue-mid:#1565c0;
+    --line:#c9d6ea; --bg-soft:#f5f9ff; --card:#ffffff;
+    --orange:#e65100; --green:#2e7d32; --red:#c62828; --amber:#f59e0b;
+    --radius:12px; --shadow:0 4px 14px rgba(0,51,102,0.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,'Segoe UI','Noto Sans Devanagari',sans-serif;background:#f4f7fb;color:var(--ink);line-height:1.75}
+  
+  /* Reading Progress Bar */
+  #progress-bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--orange),var(--blue-mid),var(--green));width:0%;z-index:1000;transition:width .1s}
+
+  /* Sticky Language Toolbar */
+  .lang-bar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+  .lang-bar span{font-size:.9rem;font-weight:700;color:var(--blue)}
+  .lang-btn{border:1px solid var(--line);background:#eef4fb;color:var(--blue);padding:5px 14px;border-radius:20px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s}
+  .lang-btn:hover{background:#dce8f8}
+  .lang-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+  /* Language Modes */
+  body.mode-en .hi{display:none!important}
+  body.mode-hi .en{display:none!important}
+
+  main{max-width:920px;margin:20px auto;padding:24px 26px 48px;background:var(--card);border-radius:16px;box-shadow:var(--shadow)}
+  .hero{background:linear-gradient(135deg,#003366,#0d47a1);color:#fff;padding:28px 24px;border-radius:14px;margin-bottom:24px}
+  .hero h1{color:#fff;margin:0 0 8px;font-size:1.95rem;line-height:1.25}
+  .hero h1.hi{font-size:1.4rem;color:#e3f2fd;margin:0;font-weight:600}
+  .hero p{margin:10px 0 0;color:#dbeafe;font-size:.95rem}
+
+  h2{margin:36px 0 6px;font-size:1.45rem;color:var(--blue);border-bottom:2px solid var(--line);padding-bottom:6px;scroll-margin-top:64px}
+  h2.hi{font-size:1.2rem;margin:0 0 12px;border:0;padding:0;color:var(--blue-mid)}
+  h3{margin:20px 0 8px;font-size:1.12rem;color:var(--ink)}
+  .hi{display:block;margin-top:2px}
+  p.hi{color:var(--muted)}
+
+  /* TOC Grid */
+  nav.toc{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:20px 0}
+  nav.toc .toc-title{font-weight:700;color:var(--blue);margin-bottom:10px;font-size:1.05rem}
+  nav.toc ol{margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 20px}
+  nav.toc a{color:var(--blue-mid);text-decoration:none;font-size:.93rem;font-weight:500}
+  nav.toc a:hover{text-decoration:underline;color:var(--orange)}
+
+  /* Figures & Animated SVGs */
+  figure{margin:20px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);padding:14px;box-shadow:0 2px 6px rgba(0,0,0,0.03)}
+  svg{width:100%;height:auto;display:block;max-width:720px;margin:auto}
+  figcaption{text-align:center;font-size:.88rem;color:var(--muted);margin-top:10px;font-weight:500}
+  @keyframes flowDash{to{stroke-dashoffset:-28}}
+  .flow-line{stroke-dasharray:10 4;animation:flowDash 1.2s linear infinite}
+
+  /* Callouts */
+  .warn,.note,.tip,.danger{padding:12px 18px;border-radius:0 10px 10px 0;margin:18px 0;font-size:.96rem}
+  .warn{background:#fff8e1;border-left:6px solid var(--orange)}
+  .note{background:#e8f4fd;border-left:6px solid var(--blue-mid)}
+  .tip{background:#e8f5e9;border-left:6px solid var(--green)}
+  .danger{background:#fdecea;border-left:6px solid var(--red)}
+  .formula{background:#f0f6fc;border:2px dashed #90b4d8;border-radius:10px;padding:12px 16px;margin:14px 0;font-weight:700;color:var(--blue);text-align:center;font-size:1.05rem}
+
+  /* Tables */
+  .scroll{overflow-x:auto;margin:14px 0;border-radius:10px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:.94rem;background:#fff}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid #e6edf7;padding:10px 12px;text-align:left;vertical-align:top}
+  th:last-child,td:last-child{border-right:0}
+  tr:last-child td{border-bottom:0}
+  th{background:#eef4fb;color:var(--blue);font-weight:700}
+  tr:hover td{background:#f9fcff}
+
+  /* Interactive Calculator */
+  .calc-box{background:linear-gradient(135deg,#f0f7ff,#ffffff);border:1px solid #b6d0ee;border-radius:14px;padding:18px 20px;margin:20px 0;box-shadow:var(--shadow)}
+  .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .calc-field label{display:block;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:4px}
+  .calc-field input{width:100%;padding:8px 10px;border:1px solid #9ab8dc;border-radius:8px;font-size:.95rem;font-weight:600;color:var(--ink)}
+  .calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px;background:#003366;color:#fff;padding:14px;border-radius:10px;text-align:center}
+  .calc-res-item small{display:block;color:#bbdefb;font-size:.78rem}
+  .calc-res-item b{font-size:1.25rem;color:#ffeb3b}
+
+  /* Interactive Quiz */
+  .quiz-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .quiz-q{font-weight:700;color:var(--blue);margin-bottom:8px}
+  .quiz-opts{display:flex;flex-wrap:wrap;gap:8px}
+  .quiz-btn{border:1px solid #b0c4de;background:#fff;color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.9rem;transition:.15s}
+  .quiz-btn:hover{background:#e3f2fd}
+  .quiz-btn.correct{background:#2e7d32;color:#fff;border-color:#2e7d32}
+  .quiz-btn.wrong{background:#c62828;color:#fff;border-color:#c62828}
+  .quiz-fb{margin-top:8px;font-size:.88rem;font-weight:600}
+
+  ul,ol{padding-left:22px}
+  li{margin:6px 0}
+  .back-nav{display:inline-block;margin-top:28px;padding:8px 16px;background:#eef4fb;border:1px solid var(--line);border-radius:8px;color:var(--blue);text-decoration:none;font-weight:700}
+  .back-nav:hover{background:#dbe8f8}
+
+  #topBtn{position:fixed;bottom:20px;right:20px;background:var(--blue);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.25);display:none;z-index:950}
+  #topBtn:hover{background:var(--orange)}
+
+  @media(max-width:600px){
+    main{margin:10px;padding:16px 14px 36px}
+    .hero h1{font-size:1.5rem}
+    h2{font-size:1.25rem}
+  }
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<div class="lang-bar">
+  <span>Language / भाषा:</span>
+  <button class="lang-btn active" onclick="setLang('both', this)">Both (EN + हि)</button>
+  <button class="lang-btn" onclick="setLang('en', this)">English Only</button>
+  <button class="lang-btn" onclick="setLang('hi', this)">केवल हिंदी</button>
 </div>
-<!-- 1 -->
-<h2 id="what">1. What is an EV?</h2>
-<h2 class="hi" lang="hi">1. EV क्या है?</h2>
-<p>An <b>electric vehicle (EV)</b> is driven by an electric motor instead of (or in addition to) a petrol/diesel engine. The motor gets electricity from a battery pack or another on-board source such as a fuel cell. The main energy path is: <b>battery → inverter/controller → motor → wheels</b>. During braking, the motor can work in reverse as a generator and send some energy back to the battery.</p>
-<p class="hi" lang="hi">इलेक्ट्रिक वाहन (EV) पेट्रोल/डीज़ल इंजन की जगह (या उसके साथ) बिजली की मोटर से चलता है। मोटर को बिजली बैटरी पैक या गाड़ी के किसी दूसरे स्रोत (जैसे फ़्यूल सेल) से मिलती है। मुख्य ऊर्जा मार्ग है: <b>बैटरी → इन्वर्टर/कंट्रोलर → मोटर → पहिए</b>। ब्रेक लगाते समय मोटर उल्टी दिशा में जनरेटर बनकर कुछ ऊर्जा बैटरी में लौटा सकती है।</p>
-<figure>
-<svg aria-label="Main parts of a battery electric car" role="img" viewbox="0 0 600 320">
-<path d="M40 230 L60 170 L150 150 L220 80 L400 80 L480 150 L560 170 L570 230 Z" fill="none" stroke="#14243a" stroke-width="4"></path>
-<circle cx="140" cy="240" fill="#444" r="45" stroke="#14243a" stroke-width="2"></circle>
-<circle cx="470" cy="240" fill="#444" r="45" stroke="#14243a" stroke-width="2"></circle>
-<rect fill="#66bb6a" height="45" rx="10" stroke="#14243a" stroke-width="2" width="190" x="210" y="190"></rect>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="305" y="218">Battery</text>
-<circle cx="465" cy="185" fill="#ffb74d" r="30" stroke="#14243a" stroke-width="2"></circle>
-<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="465" y="191">Motor</text>
-<rect fill="#90caf9" height="28" rx="10" stroke="#14243a" stroke-width="2" width="80" x="390" y="130"></rect>
-<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="430" y="149">Inverter</text>
-<rect fill="#ce93d8" height="32" rx="10" stroke="#14243a" stroke-width="2" width="90" x="90" y="180"></rect>
-<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="135" y="201">Charger</text>
-<circle cx="70" cy="165" fill="#ffee58" r="12" stroke="#14243a" stroke-width="2"></circle>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="75" y="135">Port</text>
-<path d="M70 177 L90 195 M180 196 L210 210 M400 195 L430 158 L455 165" fill="none" stroke="#e65100" stroke-width="5"></path>
-</svg>
-<figcaption>Main parts of a battery electric car (simplified diagram / सरल रेखाचित्र)</figcaption>
-</figure>
-<!-- 2 -->
-<h2 id="types">2. Types of EV</h2>
-<h2 class="hi" lang="hi">2. EV के प्रकार</h2>
-<table>
-<tr><th>Type / प्रकार</th><th>Energy source / ऊर्जा स्रोत</th><th>Plug-in? / प्लग?</th><th>Example / उदाहरण</th></tr>
-<tr><td><b>BEV</b></td><td>Battery only / सिर्फ़ बैटरी</td><td>Yes / हाँ</td><td>Tata Nexon EV, MG ZS EV</td></tr>
-<tr><td><b>HEV</b></td><td>Engine + motor (no plug) / इंजन + मोटर, प्लग नहीं</td><td>No / नहीं</td><td>Toyota Hyryder, Honda City e:HEV</td></tr>
-<tr><td><b>PHEV</b></td><td>Engine + motor + bigger battery / इंजन + मोटर + बड़ी बैटरी</td><td>Yes / हाँ</td><td>Volvo XC40 Recharge PHEV</td></tr>
-<tr><td><b>FCEV</b></td><td>Hydrogen fuel cell / हाइड्रोजन फ़्यूल सेल</td><td>No (H₂ refill) / नहीं (H₂ भराई)</td><td>Toyota Mirai</td></tr>
-</table>
-<ul>
-<li><b>BEV</b>: battery only <span class="hi">सिर्फ़ बैटरी</span></li>
-<li><b>HEV</b>: engine plus motor, no plug <span class="hi">इंजन और मोटर, प्लग से चार्ज नहीं होती</span></li>
-<li><b>PHEV</b>: engine plus motor, can be plugged in <span class="hi">इंजन और मोटर, प्लग से चार्ज हो सकती है</span></li>
-<li><b>FCEV</b>: hydrogen fuel cell <span class="hi">हाइड्रोजन फ़्यूल सेल</span></li>
-</ul>
-<!-- 3 -->
-<h2 id="battery">3. Battery Pack and BMS</h2>
-<h2 class="hi" lang="hi">3. बैटरी पैक और BMS</h2>
-<figure>
-<svg aria-label="Battery pack" role="img" viewbox="0 0 600 320">
-<rect fill="#c8e6c9" height="180" rx="10" stroke="#14243a" stroke-width="2" width="90" x="40" y="70"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="52" y="85"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="52" y="125"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="52" y="165"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="52" y="205"></rect>
-<rect fill="#c8e6c9" height="180" rx="10" stroke="#14243a" stroke-width="2" width="90" x="145" y="70"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="157" y="85"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="157" y="125"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="157" y="165"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="157" y="205"></rect>
-<rect fill="#c8e6c9" height="180" rx="10" stroke="#14243a" stroke-width="2" width="90" x="250" y="70"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="262" y="85"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="262" y="125"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="262" y="165"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="262" y="205"></rect>
-<rect fill="#c8e6c9" height="180" rx="10" stroke="#14243a" stroke-width="2" width="90" x="355" y="70"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="367" y="85"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="367" y="125"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="367" y="165"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="367" y="205"></rect>
-<rect fill="#c8e6c9" height="180" rx="10" stroke="#14243a" stroke-width="2" width="90" x="460" y="70"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="472" y="85"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="472" y="125"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="472" y="165"></rect>
-<rect fill="#43a047" height="30" rx="15" stroke="#14243a" stroke-width="2" width="66" x="472" y="205"></rect>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="300" y="40">Cells → Modules → Battery Pack</text>
-<rect fill="#fff59d" height="35" rx="10" stroke="#14243a" stroke-width="2" width="300" x="150" y="270"></rect>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="300" y="294">BMS: voltage, current, temperature</text>
-</svg>
-<figcaption>Battery pack (simplified diagram / सरल रेखाचित्र)</figcaption>
-</figure>
-<p>The battery pack stores energy. Many cells make a module and modules make a pack; some newer packs skip modules (cell-to-pack). Lithium-ion types such as <b>LFP</b> (longer life, safer, lower cost) and <b>NMC</b> (higher energy density) are common. Nominal pack voltage in cars is often around <b>350–400 V</b> (some 800 V). The <b>BMS</b> (Battery Management System) watches cell voltage, current and temperature, balances cells, estimates state of charge (SoC) and state of health (SoH), and protects against overcharge, deep discharge and overheating.</p>
-<p class="hi" lang="hi">बैटरी पैक ऊर्जा जमा करता है। कई सेल से मॉड्यूल और मॉड्यूल से पैक बनता है; कुछ नए पैक में मॉड्यूल नहीं होते (cell-to-pack)। LFP (लंबी उम्र, सुरक्षित, कम खर्च) और NMC (ज़्यादा ऊर्जा घनत्व) जैसी लिथियम-आयन बैटरी आम हैं। कारों में पैक वोल्टेज अक्सर लगभग <b>350–400 V</b> (कुछ 800 V) होता है। <b>BMS</b> सेल का वोल्टेज, करंट और तापमान देखता है, सेल संतुलित करता है, चार्ज की स्थिति (SoC) और स्वास्थ्य (SoH) का अनुमान लगाता है, और ओवरचार्ज, गहरे डिस्चार्ज व ज़्यादा गर्मी से बचाता है।</p>
-<div class="note">
-<b>Note / ध्यान दें:</b> Battery capacity is measured in <b>kWh</b>. A 40 kWh pack running at 15 kWh/100 km gives roughly 250–270 km range (real range varies with speed, AC, load and temperature).<br/>
-<span class="hi">बैटरी क्षमता <b>kWh</b> में मापी जाती है। 40 kWh पैक, 15 kWh/100 km पर लगभग 250–270 km रेंज देता है (असली रेंज गति, AC, भार और तापमान पर बदलती है)।</span>
-</div>
-<!-- 4 -->
-<h2 id="motor">4. Electric Motor</h2>
-<h2 class="hi" lang="hi">4. इलेक्ट्रिक मोटर</h2>
-<figure>
-<svg aria-label="Electric motor cross-section" role="img" viewbox="0 0 600 320">
-<circle cx="300" cy="160" fill="#b0bec5" r="140" stroke="#14243a" stroke-width="2"></circle>
-<circle cx="300" cy="160" fill="#fff" r="110" stroke="#14243a" stroke-width="2"></circle>
-<g transform="rotate(0 300 160)"><rect fill="#ffb74d" height="35" rx="4" stroke="#14243a" stroke-width="2" width="40" x="280" y="55"></rect></g>
-<g transform="rotate(45 300 160)"><rect fill="#ffb74d" height="35" rx="4" stroke="#14243a" stroke-width="2" width="40" x="280" y="55"></rect></g>
-<g transform="rotate(90 300 160)"><rect fill="#ffb74d" height="35" rx="4" stroke="#14243a" stroke-width="2" width="40" x="280" y="55"></rect></g>
-<g transform="rotate(135 300 160)"><rect fill="#ffb74d" height="35" rx="4" stroke="#14243a" stroke-width="2" width="40" x="280" y="55"></rect></g>
-<g transform="rotate(180 300 160)"><rect fill="#ffb74d" height="35" rx="4" stroke="#14243a" stroke-width="2" width="40" x="280" y="55"></rect></g>
-<g transform="rotate(225 300 160)"><rect fill="#ffb74d" height="35" rx="4" stroke="#14243a" stroke-width="2" width="40" x="280" y="55"></rect></g>
-<g transform="rotate(270 300 160)"><rect fill="#ffb74d" height="35" rx="4" stroke="#14243a" stroke-width="2" width="40" x="280" y="55"></rect></g>
-<g transform="rotate(315 300 160)"><rect fill="#ffb74d" height="35" rx="4" stroke="#14243a" stroke-width="2" width="40" x="280" y="55"></rect></g>
-<circle cx="300" cy="160" fill="#90caf9" r="62" stroke="#14243a" stroke-width="2"></circle>
-<circle cx="300" cy="160" fill="#37474f" r="14" stroke="#14243a" stroke-width="2"></circle>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="300" y="128">Rotor</text>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="90" y="40">Stator</text>
-<path d="M120 45 L215 75" fill="none" stroke="#e65100" stroke-width="5"></path>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="510" y="290">Winding</text>
-<path d="M470 275 L385 240" fill="none" stroke="#e65100" stroke-width="5"></path>
-</svg>
-<figcaption>Electric motor cross-section (simplified diagram / सरल रेखाचित्र)</figcaption>
-</figure>
-<p>The motor turns electrical energy into motion. The <b>stator</b> stays still (windings on the outside) and the <b>rotor</b> spins inside. Common types are <b>PMSM</b> (permanent magnet synchronous), <b>BLDC</b> (brushless DC) and <b>induction</b> motors. Motors give full torque from zero speed, so EVs need no clutch or multi-speed gearbox (usually a single-speed reduction gear). While slowing down, the motor can work as a generator and return some energy to the battery (<b>regenerative braking</b>).</p>
-<p class="hi" lang="hi">मोटर बिजली को घुमाव में बदलती है। <b>स्टेटर</b> स्थिर रहता है (बाहर वाइंडिंग) और <b>रोटर</b> अंदर घूमता है। आम प्रकार हैं <b>PMSM</b>, <b>BLDC</b> और <b>इंडक्शन</b> मोटर। मोटर शून्य गति से ही पूरा टॉर्क देती है, इसलिए EV में क्लच या मल्टी-स्पीड गियरबॉक्स की ज़रूरत नहीं होती (आमतौर पर सिंगल-स्पीड रिडक्शन गियर)। गाड़ी धीमी करते समय मोटर जनरेटर बनकर कुछ ऊर्जा बैटरी में लौटा सकती है (<b>रीजेनरेटिव ब्रेकिंग</b>)।</p>
-<!-- 5 -->
-<h2 id="inverter">5. Inverter and Motor Controller</h2>
-<h2 class="hi" lang="hi">5. इन्वर्टर और मोटर कंट्रोलर</h2>
-<figure>
-<svg aria-label="Inverter" role="img" viewbox="0 0 600 320">
-<rect fill="#c8e6c9" height="100" rx="10" stroke="#14243a" stroke-width="2" width="130" x="40" y="110"></rect>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="105" y="155">Battery</text>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="105" y="182">DC</text>
-<rect fill="#90caf9" height="140" rx="10" stroke="#14243a" stroke-width="2" width="140" x="235" y="90"></rect>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="305" y="155">Inverter</text>
-<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="305" y="182">IGBT / SiC</text>
-<circle cx="490" cy="160" fill="#ffb74d" r="70" stroke="#14243a" stroke-width="2"></circle>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="490" y="166">Motor</text>
-<path d="M170 160 H235" fill="none" stroke="#e65100" stroke-width="5"></path>
-<path d="M375 135 H425" fill="none" stroke="#1565c0" stroke-width="4"></path>
-<path d="M375 160 H425" fill="none" stroke="#1565c0" stroke-width="4"></path>
-<path d="M375 185 H425" fill="none" stroke="#1565c0" stroke-width="4"></path>
-<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="400" y="115">3-phase AC</text>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="305" y="270">Accelerator → controller → motor speed</text>
-</svg>
-<figcaption>Inverter (simplified diagram / सरल रेखाचित्र)</figcaption>
-</figure>
-<p>The battery gives <b>DC</b>. For a three-phase motor, the <b>inverter</b> changes it into variable-frequency, variable-voltage <b>AC</b> using power switches (IGBT or SiC MOSFETs). The <b>controller</b> reads the accelerator pedal, motor position and temperature, and sets speed and torque. It also limits current and protects the system.</p>
-<p class="hi" lang="hi">बैटरी <b>DC</b> देती है। थ्री-फ़ेज़ मोटर के लिए <b>इन्वर्टर</b> उसे पावर स्विच (IGBT या SiC MOSFET) से बदलती फ़्रीक्वेंसी और वोल्टेज वाले <b>AC</b> में बदलता है। <b>कंट्रोलर</b> एक्सीलेटर पैडल, मोटर की स्थिति और तापमान पढ़कर गति और टॉर्क तय करता है। यह करंट सीमित करता है और सिस्टम की सुरक्षा करता है।</p>
-<!-- 6 -->
-<h2 id="charging">6. Charging Port and On-board Charger</h2>
-<h2 class="hi" lang="hi">6. चार्जिंग पोर्ट और ऑन-बोर्ड चार्जर</h2>
-<figure>
-<svg aria-label="Charging paths" role="img" viewbox="0 0 600 320">
-<rect fill="#eceff1" height="70" rx="10" stroke="#14243a" stroke-width="2" width="120" x="20" y="50"></rect>
-<text fill="#14243a" font-size="16" font-weight="700" text-anchor="middle" x="80" y="92">AC supply</text>
-<rect fill="#ce93d8" height="70" rx="10" stroke="#14243a" stroke-width="2" width="150" x="230" y="50"></rect>
-<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="305" y="92">On-board charger</text>
-<rect fill="#c8e6c9" height="220" rx="10" stroke="#14243a" stroke-width="2" width="120" x="460" y="50"></rect>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="520" y="165">Battery</text>
-<rect fill="#ffcc80" height="70" rx="10" stroke="#14243a" stroke-width="2" width="150" x="20" y="200"></rect>
-<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="95" y="242">DC fast charger</text>
-<path d="M140 85 H230 M380 85 H460" fill="none" stroke="#e65100" stroke-width="5"></path>
-<path d="M170 235 H460" fill="none" stroke="#c62828" stroke-width="8"></path>
-<text fill="#14243a" font-size="16" font-weight="700" text-anchor="middle" x="300" y="215">DC goes directly to battery</text>
-</svg>
-<figcaption>Charging paths (simplified diagram / सरल रेखाचित्र)</figcaption>
-</figure>
-<p>With <b>AC charging</b>, the on-board charger (OBC) changes AC into DC and feeds the battery. With <b>DC fast charging</b>, the charger does this conversion outside the vehicle and feeds DC directly to the battery, so it is faster. Charging speed depends on charger power (kW), battery size and the car's maximum acceptance rate; charging usually slows above ~80% SoC to protect the battery.</p>
-<p class="hi" lang="hi"><b>AC चार्जिंग</b> में ऑन-बोर्ड चार्जर (OBC) AC को DC में बदलकर बैटरी को देता है। <b>DC फ़ास्ट चार्जिंग</b> में चार्जर यह काम गाड़ी के बाहर करता है और सीधे बैटरी को DC देता है, इसलिए यह तेज़ है। चार्जिंग की गति चार्जर की पावर (kW), बैटरी के आकार और गाड़ी की अधिकतम स्वीकार दर पर निर्भर करती है; आमतौर पर ~80% SoC के ऊपर चार्जिंग धीमी हो जाती है ताकि बैटरी सुरक्षित रहे।</p>
-<table>
-<tr><th>Charging / चार्जिंग</th><th>Typical power / सामान्य पावर</th><th>Time (example 40 kWh) / समय</th></tr>
-<tr><td>AC slow (home) / AC स्लो</td><td>3.3–7.4 kW</td><td>6–12 hours / घंटे</td></tr>
-<tr><td>AC fast (public) / AC फ़ास्ट</td><td>11–22 kW</td><td>2–4 hours / घंटे</td></tr>
-<tr><td>DC fast / DC फ़ास्ट</td><td>50–150 kW</td><td>30–60 min (10–80%)</td></tr>
-</table>
-<!-- 7 -->
-<h2 id="dcdc">7. DC-DC Converter and Cooling</h2>
-<h2 class="hi" lang="hi">7. DC-DC कन्वर्टर और कूलिंग</h2>
-<figure>
-<svg aria-label="DC-DC converter" role="img" viewbox="0 0 600 320">
-<rect fill="#c8e6c9" height="100" rx="10" stroke="#14243a" stroke-width="2" width="150" x="30" y="110"></rect>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="105" y="155">HV battery</text>
-<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="105" y="182">400 V (example)</text>
-<rect fill="#fff59d" height="100" rx="10" stroke="#14243a" stroke-width="2" width="140" x="230" y="110"></rect>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="300" y="165">DC-DC</text>
-<rect fill="#90caf9" height="100" rx="10" stroke="#14243a" stroke-width="2" width="150" x="420" y="110"></rect>
-<text fill="#14243a" font-size="18" font-weight="700" text-anchor="middle" x="495" y="155">12 V system</text>
-<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="495" y="182">lights, horn</text>
-<path d="M180 160 H230 M370 160 H420" fill="none" stroke="#e65100" stroke-width="5"></path>
-</svg>
-<figcaption>DC-DC converter (simplified diagram / सरल रेखाचित्र)</figcaption>
-</figure>
-<p>The <b>DC-DC converter</b> lowers the high battery voltage (e.g. 400 V) to about <b>12 V</b> for lights, horn, screens, wipers and the low-voltage battery. It replaces the alternator of a petrol car. <b>Cooling</b> by air or liquid (water/glycol) keeps the battery, motor and power electronics at a safe temperature; battery thermal management is important for range and life.</p>
-<p class="hi" lang="hi"><b>DC-DC कन्वर्टर</b> बैटरी के ऊँचे वोल्टेज (जैसे 400 V) को लाइट, हॉर्न, स्क्रीन, वाइपर और लो-वोल्टेज बैटरी के लिए लगभग <b>12 V</b> कर देता है। यह पेट्रोल कार के अल्टरनेटर की जगह लेता है। हवा या लिक्विड (पानी/ग्लाइकॉल) <b>कूलिंग</b> बैटरी, मोटर और पावर इलेक्ट्रॉनिक्स को सुरक्षित तापमान पर रखती है; रेंज और उम्र के लिए बैटरी थर्मल मैनेजमेंट ज़रूरी है।</p>
-<!-- 8 -->
-<h2 id="braking">8. Regenerative Braking</h2>
-<h2 class="hi" lang="hi">8. रीजेनरेटिव ब्रेकिंग</h2>
-<p>When you lift the accelerator or brake, the motor is controlled to act as a generator. It converts the vehicle's motion into electricity, which is sent through the inverter back to the battery. This saves energy and reduces brake wear. Friction brakes are still used for hard stops and to hold the vehicle.</p>
-<p class="hi" lang="hi">एक्सीलेटर छोड़ने या ब्रेक लगाने पर मोटर को जनरेटर की तरह चलाया जाता है। यह गाड़ी की गति को बिजली में बदलकर इन्वर्टर से बैटरी में भेजता है। इससे ऊर्जा बचती है और ब्रेक घिसता कम है। तेज़ रुकने और गाड़ी रोककर रखने के लिए फ्रिक्शन ब्रेक फिर भी इस्तेमाल होते हैं।</p>
-<!-- 9 -->
-<h2 id="proscons">9. Advantages and Limits</h2>
-<h2 class="hi" lang="hi">9. फ़ायदे और सीमाएँ</h2>
-<p><b>Advantages:</b> no tailpipe smoke, quiet driving, fewer moving parts, instant torque, usually lower running cost and less maintenance. <b>Limits:</b> higher purchase price for many models, charging time, charger availability, range reduced by AC/heavy load/cold, and battery replacement cost after many years.</p>
-<p class="hi" lang="hi"><b>फ़ायदे:</b> धुएँ का पाइप नहीं, कम शोर, कम घूमने वाले पुर्ज़े, तुरंत टॉर्क, आमतौर पर चलाने का कम खर्च और कम रखरखाव। <b>सीमाएँ:</b> कई मॉडल महँगे, चार्जिंग में समय, हर जगह चार्जर न होना, AC/भारी लोड/ठंड में रेंज कम होना, और कई वर्षों बाद बैटरी बदलने का खर्च।</p>
-<div class="tip">
-<b>Running cost tip / चलाने की लागत:</b> Home AC charging is usually the cheapest per km. Use DC fast charging mainly on long trips.<br/>
-<span class="hi">घर पर AC चार्जिंग आमतौर पर प्रति km सबसे सस्ती होती है। DC फ़ास्ट चार्जिंग मुख्यतः लंबी यात्रा में करें।</span>
-</div>
-<!-- 10 -->
-<h2 id="safety">10. Safety</h2>
-<h2 class="hi" lang="hi">10. सुरक्षा</h2>
-<div class="warn">
-<p><b>Safety:</b> EV high-voltage parts can kill. Orange cables mark high voltage. Only trained technicians with proper PPE and the maker’s shutdown procedure should work on them.</p>
-<p class="hi" lang="hi"><b>सावधानी:</b> EV के हाई-वोल्टेज पार्ट से जान जा सकती है। नारंगी केबल हाई वोल्टेज की पहचान है। इन पर सिर्फ़ प्रशिक्षित टेक्नीशियन, सही PPE और कंपनी की shutdown प्रक्रिया के साथ काम करें।</p>
-</div>
-<ul>
-<li>Treat orange cables and connectors as live. <span class="hi">नारंगी केबल और कनेक्टर को लाइव मानें।</span></li>
-<li>Before work, follow the maker's shutdown procedure (service disconnect, wait time). <span class="hi">काम से पहले कंपनी की shutdown प्रक्रिया (सर्विस डिस्कनेक्ट, प्रतीक्षा समय) अपनाएँ।</span></li>
-<li>Use insulated tools and PPE (gloves, face shield, mats). <span class="hi">इंसुलेटेड औज़ार और PPE (दस्ताने, फेस शील्ड, मैट) पहनें।</span></li>
-<li>Never touch damaged battery or orange wiring after an accident. <span class="hi">दुर्घटना के बाद क्षतिग्रस्त बैटरी या नारंगी वायरिंग को न छुएँ।</span></li>
-</ul>
-<!-- 11 -->
-<h2 id="maintenance">11. Maintenance</h2>
-<h2 class="hi" lang="hi">11. रखरखाव</h2>
-<ul>
-<li>No engine oil or spark plugs; check tyres, brakes, coolant, cabin filter and 12 V battery. <span class="hi">इंजन ऑयल या स्पार्क प्लग नहीं; टायर, ब्रेक, कूलेंट, केबिन फ़िल्टर और 12 V बैटरी जाँचें।</span></li>
-<li>Keep charge between ~20% and 80% for daily use if possible. <span class="hi">रोज़ाना उपयोग में चार्ज ~20% से 80% के बीच रखें।</span></li>
-<li>Avoid frequent 100% DC fast charging if the maker advises so. <span class="hi">अगर कंपनी कहे तो बार-बार 100% DC फ़ास्ट चार्जिंग से बचें।</span></li>
-<li>Check software updates and BMS warnings. <span class="hi">सॉफ़्टवेयर अपडेट और BMS चेतावनियाँ देखें।</span></li>
-</ul>
-<p><a href="index.html">← Auto &amp; EV</a></p>
-</main>
-<div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
-</body>
-</html>
+
+<main>
+  <div class="hero">
+    <h1 class="en">EV Battery Explained</h1>
+    <h1 class="hi" lang="hi">EV बैटरी को समझें</h1>
+    <p class="en">Cells, Module &amp; Pack, Chemistry, BMS, C-rate, Range Calculator, Safety &amp; Interview Quiz</p>
+    <p class="hi" lang="hi">सेल, मॉड्यूल और पैक, केमिस्ट्री, BMS, C-rate, रेंज कैलकुलेटर, सुरक्षा और इंटरव्यू क्विज़</p>
+  </div>
+
+  <nav class="toc">
+    <div class="toc-title">Contents / विषय-सूची</div>
+    <ol>
+      <li><a href="#s1">Cell, Module &amp; Pack / सेल, मॉड्यूल और पैक</a></li>
+      <li><a href="#s2">Cell Shapes / सेल के आकार</a></li>
+      <li><a href="#s3">Battery Chemistry / बैटरी के प्रकार</a></li>
+      <li><a href="#s4">Voltage, Ah, kWh &amp; Range / वोल्टेज, Ah, kWh और रेंज</a></li>
+      <li><a href="#s5">Series &amp; Parallel / सीरीज़ और पैरेलल</a></li>
+      <li><a href="#s6">BMS (Management System) / बैटरी मैनेजमेंट सिस्टम</a></li>
+      <li><a href="#s7">Charging &amp; C-rate / चार्जिंग और C-rate</a></li>
+      <li><a href="#s8">Heat, Cooling &amp; Fire Risk / गर्मी, कूलिंग और आग का ख़तरा</a></li>
+      <li><a href="#s9">Health, Faults &amp; Checks / बैटरी हेल्थ, खराबी और जाँच</a></li>
+      <li><a href="#s10">Maintenance &amp; Best Practices / रखरखाव और सर्वोत्तम तरीके</a></li>
+      <li><a href="#s11">Interview Questions &amp; Quiz / इंटरव्यू सवाल और क्विज़</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="s1">
+    <h2 class="en">1. Cell, Module and Pack</h2>
+    <h2 class="hi" lang="hi">1. सेल, मॉड्यूल और पैक</h2>
+    <p class="en">A <b>cell</b> is the smallest unit that stores energy. Cells joined together form a <b>module</b>. Modules, wiring, BMS, cooling and a strong case form the <b>pack</b>. In <b>cell-to-pack</b> designs, cells go straight into the pack, saving space and weight.</p>
+    <p class="hi" lang="hi"><b>सेल</b> सबसे छोटी इकाई है जो ऊर्जा जमा करती है। कई सेल जुड़कर <b>मॉड्यूल</b> बनाते हैं। मॉड्यूल, वायरिंग, BMS, कूलिंग और मज़बूत डिब्बा मिलकर <b>पैक</b> बनाते हैं। <b>Cell-to-pack</b> डिज़ाइन में सेल सीधे पैक में लगते हैं, जिससे जगह और वज़न बचता है।</p>
+    
+    <figure>
+      <svg viewBox="0 0 680 210" role="img" aria-label="Cell to Module to Pack">
+        <defs>
+          <linearGradient id="gCell" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#81c784"/><stop offset="100%" stop-color="#43a047"/></linearGradient>
+          <linearGradient id="gMod" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64b5f6"/><stop offset="100%" stop-color="#1e88e5"/></linearGradient>
+          <linearGradient id="gPack" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#003366"/><stop offset="100%" stop-color="#1565c0"/></linearGradient>
+        </defs>
+        <!-- Cell -->
+        <rect x="25" y="65" width="90" height="80" rx="10" fill="url(#gCell)" stroke="#1b5e20" stroke-width="2.5"/>
+        <rect x="52" y="55" width="36" height="10" rx="3" fill="#ff9800" stroke="#1b5e20" stroke-width="1.5"/>
+        <text x="70" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">CELL</text>
+        <text x="70" y="168" text-anchor="middle" font-size="13" font-weight="600" fill="#14243a">3.2–3.7 V</text>
+
+        <!-- Arrow 1 -->
+        <path d="M125 105 H188" stroke="#e65100" stroke-width="5" class="flow-line"/>
+        <polygon points="185,96 202,105 185,114" fill="#e65100"/>
+
+        <!-- Module -->
+        <rect x="210" y="45" width="160" height="120" rx="12" fill="url(#gMod)" stroke="#0d47a1" stroke-width="2.5"/>
+        <rect x="224" y="60" width="28" height="75" rx="4" fill="url(#gCell)" stroke="#fff" stroke-width="1"/>
+        <rect x="258" y="60" width="28" height="75" rx="4" fill="url(#gCell)" stroke="#fff" stroke-width="1"/>
+        <rect x="292" y="60" width="28" height="75" rx="4" fill="url(#gCell)" stroke="#fff" stroke-width="1"/>
+        <rect x="326" y="60" width="28" height="75" rx="4" fill="url(#gCell)" stroke="#fff" stroke-width="1"/>
+        <text x="290" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">MODULE (कई सेल)</text>
+
+        <!-- Arrow 2 -->
+        <path d="M380 105 H442" stroke="#e65100" stroke-width="5" class="flow-line"/>
+        <polygon points="439,96 456,105 439,114" fill="#e65100"/>
+
+        <!-- Pack -->
+        <rect x="464" y="25" width="190" height="160" rx="14" fill="url(#gPack)" stroke="#0a1f38" stroke-width="3"/>
+        <rect x="480" y="42" width="74" height="50" rx="6" fill="url(#gMod)" stroke="#fff" stroke-width="1.2"/>
+        <rect x="564" y="42" width="74" height="50" rx="6" fill="url(#gMod)" stroke="#fff" stroke-width="1.2"/>
+        <rect x="480" y="102" width="158" height="28" rx="6" fill="#ffca28" stroke="#fff" stroke-width="1.2"/>
+        <text x="559" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">BMS + Cooling Plate</text>
+        <text x="559" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">BATTERY PACK</text>
+        <text x="559" y="180" text-anchor="middle" font-size="11" fill="#bbdefb">48 V – 800 V</text>
+      </svg>
+      <figcaption>Fig 1: EV Battery Hierarchy — Cell → Module → Pack / बैटरी संरचना</figcaption>
+    </figure>
+
+    <h3><span class="en">Inside a cell</span><span class="hi" lang="hi">सेल के अंदर</span></h3>
+    <ul>
+      <li><span class="en"><b>Cathode</b> (positive electrode)</span><span class="hi" lang="hi"><b>कैथोड</b> (धनात्मक इलेक्ट्रोड)</span></li>
+      <li><span class="en"><b>Anode</b> (negative electrode, often graphite)</span><span class="hi" lang="hi"><b>एनोड</b> (ऋणात्मक इलेक्ट्रोड, अक्सर ग्रेफ़ाइट)</span></li>
+      <li><span class="en"><b>Separator</b> – prevents short circuit, allows ions</span><span class="hi" lang="hi"><b>सेपरेटर</b> – शॉर्ट सर्किट रोकता है, आयन जाने देता है</span></li>
+      <li><span class="en"><b>Electrolyte</b> – carries ions between electrodes</span><span class="hi" lang="hi"><b>इलेक्ट्रोलाइट</b> – इलेक्ट्रोड के बीच आयन ले जाता है</span></li>
+      <li><span class="en"><b>Current collectors</b> – copper (anode), aluminium (cathode)</span><span class="hi" lang="hi"><b>करंट कलेक्टर</b> – तांबा (एनोड), एल्यूमिनियम (कैथोड)</span></li>
+    </ul>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <h2 class="en">2. Cell Shapes</h2>
+    <h2 class="hi" lang="hi">2. सेल के आकार</h2>
+    <figure>
+      <svg viewBox="0 0 660 220" role="img" aria-label="Cylindrical, Prismatic, Pouch">
+        <!-- Cylindrical -->
+        <rect x="75" y="38" width="84" height="132" rx="14" fill="#64b5f6" stroke="#0d47a1" stroke-width="2.5"/>
+        <ellipse cx="117" cy="38" rx="42" ry="12" fill="#bbdefb" stroke="#0d47a1" stroke-width="2.5"/>
+        <ellipse cx="117" cy="34" rx="16" ry="5" fill="#e65100"/>
+        <ellipse cx="117" cy="170" rx="42" ry="12" fill="#42a5f5" stroke="#0d47a1" stroke-width="2.5"/>
+        <text x="117" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">18650 / 21700</text>
+        <text x="117" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Cylindrical</text>
+
+        <!-- Prismatic -->
+        <rect x="260" y="42" width="136" height="128" rx="8" fill="#81c784" stroke="#1b5e20" stroke-width="2.5"/>
+        <rect x="278" y="30" width="24" height="12" rx="2" fill="#e65100"/>
+        <rect x="354" y="30" width="24" height="12" rx="2" fill="#37474f"/>
+        <text x="290" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#1b5e20">+</text>
+        <text x="366" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#1b5e20">−</text>
+        <text x="328" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Hard Case</text>
+        <text x="328" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Prismatic</text>
+
+        <!-- Pouch -->
+        <rect x="475" y="46" width="120" height="124" rx="14" fill="#ffb74d" stroke="#e65100" stroke-width="2.5"/>
+        <rect x="498" y="26" width="18" height="20" fill="#90a4ae" stroke="#37474f" stroke-width="1.5"/>
+        <rect x="554" y="26" width="18" height="20" fill="#d97706" stroke="#37474f" stroke-width="1.5"/>
+        <text x="535" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#7c2d12">Soft Foil</text>
+        <text x="535" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Pouch</text>
+      </svg>
+      <figcaption>Fig 2: Common EV Cell Formats — Cylindrical, Prismatic &amp; Pouch</figcaption>
+    </figure>
+    <ul>
+      <li><span class="en"><b>Cylindrical</b> (18650, 21700, 4680): strong metal can, good for mass production, many cells needed.</span><span class="hi" lang="hi"><b>सिलिंड्रिकल</b>: मज़बूत धातु का खोल, बड़े पैमाने पर उत्पादन के लिए अच्छा, बहुत सारे सेल लगते हैं।</span></li>
+      <li><span class="en"><b>Prismatic</b>: flat hard box, uses space well, common in cars.</span><span class="hi" lang="hi"><b>प्रिज़्मैटिक</b>: चपटा सख़्त डिब्बा, जगह का अच्छा उपयोग, कारों में आम।</span></li>
+      <li><span class="en"><b>Pouch</b>: light soft cover, high packing efficiency, needs support and room to swell.</span><span class="hi" lang="hi"><b>पाउच</b>: हल्का नरम कवर, अच्छी पैकिंग, सहारे और फूलने की जगह की ज़रूरत।</span></li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <h2 class="en">3. Battery Chemistry</h2>
+    <h2 class="hi" lang="hi">3. बैटरी के प्रकार</h2>
+    <p class="en">Figures below are approximate cell-level values and differ between makers.</p>
+    <p class="hi" lang="hi">नीचे के आँकड़े सेल के लगभग मान हैं और कंपनी के अनुसार बदलते हैं।</p>
+    <div class="scroll">
+      <table>
+        <tr><th>Type / प्रकार</th><th>Cell Voltage</th><th>Wh/kg</th><th>Cycle Life</th><th>Main Point / मुख्य बात</th></tr>
+        <tr><td><b>Lead-acid</b></td><td>2.0 V</td><td>30–50</td><td>~300–500</td><td><span class="en">Cheap, heavy</span><span class="hi">सस्ती, भारी</span></td></tr>
+        <tr><td><b>LFP</b></td><td>3.2 V</td><td>150–200</td><td>~3000–6000</td><td><span class="en">Long life, heat-stable, safer</span><span class="hi">लंबी उम्र, गर्मी में स्थिर, सुरक्षित</span></td></tr>
+        <tr><td><b>NMC</b></td><td>3.6–3.7 V</td><td>200–300</td><td>~1500–3000</td><td><span class="en">More range for the weight</span><span class="hi">कम वज़न में ज़्यादा रेंज</span></td></tr>
+        <tr><td><b>NCA</b></td><td>3.6–3.7 V</td><td>220–280</td><td>~1000–2000</td><td><span class="en">High energy, some cars</span><span class="hi">ज़्यादा ऊर्जा, कुछ कारों में</span></td></tr>
+        <tr><td><b>Sodium-ion</b></td><td>~3.1 V</td><td>100–175</td><td>~2000–4000</td><td><span class="en">No lithium, good in cold</span><span class="hi">लिथियम नहीं, ठंड में अच्छी</span></td></tr>
+      </table>
+    </div>
+    <div class="note">
+      <span class="en"><b>Note:</b> LFP is common in Indian EVs (e.g. many Tata models) because it is safer and cheaper. NMC gives more range in the same weight but is more sensitive to heat.</span>
+      <span class="hi" lang="hi"><b>ध्यान दें:</b> भारतीय EV (जैसे कई Tata मॉडल) में LFP आम है क्योंकि यह सुरक्षित और सस्ती है। NMC उसी वज़न में ज़्यादा रेंज देती है पर गर्मी के प्रति अधिक संवेदनशील है।</span>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <h2 class="en">4. Voltage, Ah, kWh and Range</h2>
+    <h2 class="hi" lang="hi">4. वोल्टेज, Ah, kWh और रेंज</h2>
+    <p class="en"><b>Voltage (V)</b> is electrical push. <b>Ah</b> is charge capacity. <b>Energy (Wh) = V × Ah</b>. 1000 Wh = 1 kWh.</p>
+    <p class="hi" lang="hi"><b>वोल्टेज (V)</b> बिजली का दबाव है। <b>Ah</b> चार्ज क्षमता है। <b>ऊर्जा (Wh) = V × Ah</b>। 1000 Wh = 1 kWh।</p>
+    <div class="formula">Energy (Wh) = Voltage (V) × Capacity (Ah) &nbsp;|&nbsp; Pack kWh = (V × Ah) ÷ 1000</div>
+    <p class="en"><b>Example:</b> 72 V × 40 Ah = 2880 Wh = 2.88 kWh. If 90% is usable and a scooter uses 30 Wh/km, range = 2880 × 0.9 ÷ 30 ≈ 86 km.</p>
+    <p class="hi" lang="hi"><b>उदाहरण:</b> 72 V × 40 Ah = 2880 Wh = 2.88 kWh। अगर 90% ऊर्जा काम आए और स्कूटर 30 Wh प्रति km ले, तो रेंज = 2880 × 0.9 ÷ 30 ≈ 86 km।</p>
+
+    <!-- Interactive Calculator -->
+    <div class="calc-box">
+      <h3 style="margin:0 0 6px;color:var(--blue)">Interactive EV Battery Pack &amp; Range Calculator / इंटरएक्टिव पैक कैलकुलेटर</h3>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label>Cell Voltage (V)</label>
+          <input type="number" id="cV" value="3.2" step="0.1" oninput="calcPack()">
+        </div>
+        <div class="calc-field">
+          <label>Cell Capacity (Ah)</label>
+          <input type="number" id="cAh" value="20" step="1" oninput="calcPack()">
+        </div>
+        <div class="calc-field">
+          <label>Series (S)</label>
+          <input type="number" id="cS" value="16" step="1" oninput="calcPack()">
+        </div>
+        <div class="calc-field">
+          <label>Parallel (P)</label>
+          <input type="number" id="cP" value="2" step="1" oninput="calcPack()">
+        </div>
+        <div class="calc-field">
+          <label>Usage (Wh/km)</label>
+          <input type="number" id="cUse" value="30" step="1" oninput="calcPack()">
+        </div>
+      </div>
+      <div class="calc-results">
+        <div class="calc-res-item"><small>Pack Voltage</small><b id="rV">51.2 V</b></div>
+        <div class="calc-res-item"><small>Pack Capacity</small><b id="rAh">40 Ah</b></div>
+        <div class="calc-res-item"><small>Total Energy</small><b id="rKwh">2.05 kWh</b></div>
+        <div class="calc-res-item"><small>Est. Range (90%)</small><b id="rKm">61 km</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <h2 class="en">5. Series and Parallel</h2>
+    <h2 class="hi" lang="hi">5. सीरीज़ और पैरेलल</h2>
+    <p class="en"><b>Series (S)</b> adds voltage. <b>Parallel (P)</b> adds Ah. 16S2P with 3.2 V, 20 Ah cells gives 51.2 V and 40 Ah, about 2.05 kWh.</p>
+    <p class="hi" lang="hi"><b>सीरीज़ (S)</b> में वोल्टेज जुड़ता है। <b>पैरेलल (P)</b> में Ah जुड़ता है। 3.2 V, 20 Ah सेल का 16S2P पैक 51.2 V और 40 Ah यानी लगभग 2.05 kWh देता है।</p>
+    <figure>
+      <svg viewBox="0 0 640 240" role="img" aria-label="Series and Parallel">
+        <!-- Series -->
+        <text x="20" y="34" font-size="14" font-weight="700" fill="#1b5e20">SERIES (V adds): 3.2 + 3.2 + 3.2 = 9.6 V</text>
+        <rect x="70" y="48" width="110" height="44" rx="8" fill="#81c784" stroke="#1b5e20" stroke-width="2"/>
+        <text x="125" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3.2 V / 20 Ah</text>
+        <rect x="240" y="48" width="110" height="44" rx="8" fill="#81c784" stroke="#1b5e20" stroke-width="2"/>
+        <text x="295" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3.2 V / 20 Ah</text>
+        <rect x="410" y="48" width="110" height="44" rx="8" fill="#81c784" stroke="#1b5e20" stroke-width="2"/>
+        <text x="465" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3.2 V / 20 Ah</text>
+        <path d="M180 70 H240 M350 70 H410" stroke="#e65100" stroke-width="4" class="flow-line"/>
+
+        <!-- Parallel -->
+        <text x="20" y="132" font-size="14" font-weight="700" fill="#0d47a1">PARALLEL (Ah adds): 20 + 20 = 40 Ah (3.2 V)</text>
+        <rect x="230" y="146" width="150" height="36" rx="8" fill="#64b5f6" stroke="#0d47a1" stroke-width="2"/>
+        <text x="305" y="169" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3.2 V / 20 Ah</text>
+        <rect x="230" y="194" width="150" height="36" rx="8" fill="#64b5f6" stroke="#0d47a1" stroke-width="2"/>
+        <text x="305" y="217" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3.2 V / 20 Ah</text>
+        <path d="M230 164 H175 V212 H230 M380 164 H435 V212 H380" fill="none" stroke="#e65100" stroke-width="4"/>
+      </svg>
+      <figcaption>Fig 3: Series (Voltage adds) vs Parallel (Capacity Ah adds)</figcaption>
+    </figure>
+    <div class="scroll">
+      <table>
+        <tr><th>Connection / जोड़</th><th>Voltage / वोल्टेज</th><th>Ah</th><th>Energy / ऊर्जा</th></tr>
+        <tr><td>Series / सीरीज़</td><td>Adds / जुड़ता है</td><td>Same / वही</td><td>Adds / जुड़ती है</td></tr>
+        <tr><td>Parallel / पैरेलल</td><td>Same / वही</td><td>Adds / जुड़ता है</td><td>Adds / जुड़ती है</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <h2 class="en">6. Battery Management System (BMS)</h2>
+    <h2 class="hi" lang="hi">6. बैटरी मैनेजमेंट सिस्टम</h2>
+    <figure>
+      <svg viewBox="0 0 660 220" role="img" aria-label="BMS Block Diagram">
+        <rect x="20" y="65" width="145" height="90" rx="10" fill="#81c784" stroke="#1b5e20" stroke-width="2.5"/>
+        <text x="92" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Battery Cells</text>
+        <text x="92" y="124" text-anchor="middle" font-size="12" fill="#e8f5e9">V, I &amp; Temp Sensors</text>
+
+        <rect x="245" y="50" width="165" height="120" rx="12" fill="#fff59d" stroke="#f57f17" stroke-width="2.5"/>
+        <text x="327" y="96" text-anchor="middle" font-size="19" font-weight="800" fill="#14243a">BMS</text>
+        <text x="327" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#37475c">Balancing • SOC • SOH</text>
+        <text x="327" y="138" text-anchor="middle" font-size="12" font-weight="600" fill="#37475c">Protection &amp; Logs</text>
+
+        <rect x="490" y="25" width="150" height="72" rx="10" fill="#64b5f6" stroke="#0d47a1" stroke-width="2"/>
+        <text x="565" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Contactor / MOSFET</text>
+        <text x="565" y="76" text-anchor="middle" font-size="11" fill="#e3f2fd">Safety Cut-off</text>
+
+        <rect x="490" y="122" width="150" height="72" rx="10" fill="#ce93d8" stroke="#4a148c" stroke-width="2"/>
+        <text x="565" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Display / CAN Bus</text>
+        <text x="565" y="173" text-anchor="middle" font-size="11" fill="#f3e5f5">Data &amp; Fault Codes</text>
+
+        <path d="M165 110 H245" stroke="#e65100" stroke-width="4" class="flow-line"/>
+        <path d="M410 92 L490 61" stroke="#0d47a1" stroke-width="4" class="flow-line"/>
+        <path d="M410 128 L490 158" stroke="#6a1b9a" stroke-width="4" class="flow-line"/>
+      </svg>
+      <figcaption>Fig 4: BMS Monitoring, Protection &amp; Communication Signals</figcaption>
+    </figure>
+    <ul>
+      <li><span class="en"><b>Monitoring:</b> cell voltages, pack current, temperature sensors.</span><span class="hi" lang="hi"><b>निगरानी:</b> हर सेल समूह का वोल्टेज, कुल करंट, तापमान सेंसर।</span></li>
+      <li><span class="en"><b>Protection:</b> over-voltage, under-voltage, over-current, short circuit, over/under-temperature.</span><span class="hi" lang="hi"><b>सुरक्षा:</b> ओवर/अंडर-वोल्टेज, ओवर-करंट, शॉर्ट सर्किट, ओवर/अंडर-तापमान।</span></li>
+      <li><span class="en"><b>Cell balancing:</b> passive (resistor) or active (energy transfer).</span><span class="hi" lang="hi"><b>सेल बैलेंसिंग:</b> पैसिव (रेज़िस्टर) या एक्टिव (ऊर्जा स्थानांतरण)।</span></li>
+      <li><span class="en"><b>SOC &amp; SOH:</b> coulomb counting, fault logging &amp; CAN bus communication.</span><span class="hi" lang="hi"><b>SOC और SOH:</b> अनुमान, फ़ॉल्ट लॉगिंग और CAN बस संचार।</span></li>
+    </ul>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <h2 class="en">7. Charging and C-rate</h2>
+    <h2 class="hi" lang="hi">7. चार्जिंग और C-rate</h2>
+    <p class="en"><b>1C</b> means current equal to the Ah rating. For 40 Ah, 0.5C = 20 A (~2 hours). Charging runs in <b>CC (Constant Current)</b> first, then <b>CV (Constant Voltage)</b>, so above ~80% it slows down to protect the battery.</p>
+    <p class="hi" lang="hi"><b>1C</b> का मतलब Ah के बराबर करंट। 40 Ah के लिए 0.5C = 20 A (~2 घंटे)। चार्जिंग पहले <b>CC</b> फिर <b>CV</b> मोड में चलती है, इसलिए ~80% के बाद धीमी हो जाती है।</p>
+    
+    <figure>
+      <svg viewBox="0 0 640 200" role="img" aria-label="C-rate Charge Time Bar Chart">
+        <text x="20" y="26" font-size="14" font-weight="700" fill="#003366">40 Ah Pack – Approx. Charge Time by C-rate (कम समय = तेज़ चार्जिंग)</text>
+        <!-- 0.2C -->
+        <text x="20" y="64" font-size="13" font-weight="700" fill="#14243a">0.2C (8 A)</text>
+        <rect x="130" y="46" width="440" height="24" rx="6" fill="#90caf9"/>
+        <text x="578" y="63" font-size="13" font-weight="700" fill="#0d47a1">~5 hr</text>
+        <!-- 0.5C -->
+        <text x="20" y="102" font-size="13" font-weight="700" fill="#14243a">0.5C (20 A)</text>
+        <rect x="130" y="84" width="210" height="24" rx="6" fill="#66bb6a"/>
+        <text x="348" y="101" font-size="13" font-weight="700" fill="#1b5e20">~2 hr</text>
+        <!-- 1C -->
+        <text x="20" y="140" font-size="13" font-weight="700" fill="#14243a">1C (4
