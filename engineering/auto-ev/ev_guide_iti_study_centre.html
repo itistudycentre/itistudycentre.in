@@ -1,14 +1,15 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>What is an EV? Parts, Types & Working Explained | EV क्या है? | ITI Study Centre</title>
-<meta name="description" content="Detailed bilingual guide to electric vehicles (EV): BEV, HEV, PHEV, FCEV, battery pack & BMS, motor, inverter, AC/DC charging, DC-DC converter, cooling, regenerative braking, safety and maintenance with engineering diagrams for ITI students.">
-<link rel="icon" href="/images/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>What is an EV? Parts, Types &amp; Working Explained | EV क्या है? | ITI Study Centre</title>
+<meta content="Detailed bilingual guide to electric vehicles (EV): BEV, HEV, PHEV, FCEV, battery pack &amp; BMS, motor, inverter, AC/DC charging, DC-DC converter, cooling, regenerative braking, safety and maintenance with engineering diagrams for ITI students." name="description"/>
+<link href="/images/favicon.png" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
   :root {
     --ink: #0f172a;
@@ -552,778 +553,690 @@
 </style>
 </head>
 <body>
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
-<script defer src="/js/header-loader.js"></script>
 
 <main>
-  <!-- Hero Section -->
-  
-
-  <!-- Sticky Toolbar: Back Link & Language Switcher -->
-  <div class="toolbar">
-    <a href="index.html" class="back-link">← Auto &amp; EV Home</a>
-    <div class="lang-group" role="group" aria-label="Language view toggle">
-      <button type="button" class="lang-btn active" data-mode="both">Both / दोनों</button>
-      <button type="button" class="lang-btn" data-mode="en">English</button>
-      <button type="button" class="lang-btn" data-mode="hi">हिंदी</button>
-    </div>
-  </div>
-
-  <!-- Table of Contents -->
-  <nav class="toc" aria-label="Table of contents">
-    <div class="toc-title">📑 Contents <span class="hi" lang="hi">/ विषय-सूची</span></div>
-    <ol class="toc-grid">
-      <li><a href="#what"><span class="toc-num">1</span><span><span class="en-only">What is an EV?</span><span class="hi-inline" lang="hi">EV क्या है?</span></span></a></li>
-      <li><a href="#types"><span class="toc-num">2</span><span><span class="en-only">Types of EV</span><span class="hi-inline" lang="hi">EV के प्रकार</span></span></a></li>
-      <li><a href="#battery"><span class="toc-num">3</span><span><span class="en-only">Battery Pack &amp; BMS</span><span class="hi-inline" lang="hi">बैटरी पैक और BMS</span></span></a></li>
-      <li><a href="#motor"><span class="toc-num">4</span><span><span class="en-only">Electric Motor</span><span class="hi-inline" lang="hi">इलेक्ट्रिक मोटर</span></span></a></li>
-      <li><a href="#inverter"><span class="toc-num">5</span><span><span class="en-only">Inverter &amp; Controller</span><span class="hi-inline" lang="hi">इन्वर्टर और कंट्रोलर</span></span></a></li>
-      <li><a href="#charging"><span class="toc-num">6</span><span><span class="en-only">Charging Systems</span><span class="hi-inline" lang="hi">चार्जिंग सिस्टम</span></span></a></li>
-      <li><a href="#dcdc"><span class="toc-num">7</span><span><span class="en-only">DC-DC &amp; Cooling</span><span class="hi-inline" lang="hi">DC-DC और कूलिंग</span></span></a></li>
-      <li><a href="#braking"><span class="toc-num">8</span><span><span class="en-only">Regenerative Braking</span><span class="hi-inline" lang="hi">रीजेनरेटिव ब्रेकिंग</span></span></a></li>
-      <li><a href="#proscons"><span class="toc-num">9</span><span><span class="en-only">Advantages &amp; Limits</span><span class="hi-inline" lang="hi">फ़ायदे और सीमाएँ</span></span></a></li>
-      <li><a href="#safety"><span class="toc-num">10</span><span><span class="en-only">High-Voltage Safety</span><span class="hi-inline" lang="hi">हाई-वोल्टेज सुरक्षा</span></span></a></li>
-      <li><a href="#maintenance"><span class="toc-num">11</span><span><span class="en-only">Maintenance Guide</span><span class="hi-inline" lang="hi">रखरखाव</span></span></a></li>
-      <li><a href="#revision"><span class="toc-num">★</span><span><span class="en-only">Quick Revision Q&amp;A</span><span class="hi-inline" lang="hi">परीक्षा उपयोगी प्रश्न</span></span></a></li>
-    </ol>
-  </nav>
-
-  <!-- SECTION 1: WHAT IS AN EV? -->
-  <section class="card" id="what">
-    <div class="sec-head">
-      <h2><span class="sec-num">1</span><span class="en-only">What is an EV? (EV Architecture)</span></h2>
-      <span class="hi-sub hi" lang="hi">EV क्या है? और इसकी संरचना</span>
-    </div>
-    <p class="en-only">An <b>Electric Vehicle (EV)</b> is driven by one or more electric motors instead of (or in addition to) a petrol/diesel internal combustion (IC) engine. Electricity comes from a rechargeable <b>high-voltage battery pack</b> (or a hydrogen fuel cell). The main power flow during driving is: <b>Battery (DC) → Inverter / Controller (3-Phase AC) → Electric Motor → Single-Speed Reduction Gear → Wheels</b>. EVs have far fewer moving parts than IC engine vehicles, produce zero tailpipe emissions, and deliver instant torque.</p>
-    <p class="hi" lang="hi"><b>इलेक्ट्रिक वाहन (EV)</b> पेट्रोल/डीज़ल इंजन की जगह (या उसके साथ) एक या अधिक इलेक्ट्रिक मोटर से चलता है। मोटर को बिजली रिचार्जेबल <b>हाई-वोल्टेज बैटरी पैक</b> (या हाइड्रोजन फ़्यूल सेल) से मिलती है। गाड़ी चलाते समय ऊर्जा प्रवाह का मुख्य मार्ग है: <b>बैटरी (DC) → इन्वर्टर / कंट्रोलर (3-फ़ेज़ AC) → इलेक्ट्रिक मोटर → सिंगल-स्पीड रिडक्शन गियर → पहिए</b>। पेट्रोल कारों की तुलना में EV में घूमने वाले पुर्ज़े बहुत कम होते हैं और धुआँ बिल्कुल नहीं निकलता।</p>
-
-    <figure>
-      <!-- DIAGRAM 1: EV ARCHITECTURE -->
-      <svg class="diagram" viewBox="0 0 820 380" role="img" aria-label="Main parts of a battery electric car">
-        <defs>
-          <linearGradient id="evBody" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e0f2fe"/>
-            <stop offset="55%" stop-color="#bae6fd"/>
-            <stop offset="100%" stop-color="#93c5fd"/>
-          </linearGradient>
-          <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1e293b" stop-opacity="0.85"/>
-            <stop offset="100%" stop-color="#334155" stop-opacity="0.6"/>
-          </linearGradient>
-          <linearGradient id="battGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#16a34a"/>
-            <stop offset="100%" stop-color="#4ade80"/>
-          </linearGradient>
-          <linearGradient id="motorGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f59e0b"/>
-            <stop offset="100%" stop-color="#d97706"/>
-          </linearGradient>
-          <linearGradient id="invGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3b82f6"/>
-            <stop offset="100%" stop-color="#1d4ed8"/>
-          </linearGradient>
-          <linearGradient id="obcGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#a855f7"/>
-            <stop offset="100%" stop-color="#7e22ce"/>
-          </linearGradient>
-          <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.16"/>
-          </filter>
-        </defs>
-
-        <!-- Ground road line -->
-        <rect x="20" y="302" width="780" height="8" rx="4" fill="#cbd5e1"/>
-        <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#003366">Battery Electric Vehicle (BEV) Architecture / EV की आंतरिक संरचना</text>
-
-        <!-- Car Chassis Silhouette -->
-        <g filter="url(#softShadow)">
-          <path d="M 85 245 C 85 205, 105 182, 165 170 L 255 110 C 295 88, 445 86, 520 112 L 605 168 L 710 185 C 735 192, 745 212, 745 245 L 745 256 C 745 264, 738 268, 730 268 L 100 268 C 90 268, 85 262, 85 245 Z"
-                fill="url(#evBody)" stroke="#0f172a" stroke-width="3"/>
-          <!-- Side Windows -->
-          <path d="M 272 119 L 405 110 L 405 166 L 205 166 Z" fill="url(#glassGrad)" stroke="#0f172a" stroke-width="2"/>
-          <path d="M 418 110 L 508 119 L 580 166 L 418 166 Z" fill="url(#glassGrad)" stroke="#0f172a" stroke-width="2"/>
-          <!-- Headlight & Taillight -->
-          <path d="M 720 198 L 742 206 L 738 220 L 712 214 Z" fill="#fef08a" stroke="#0f172a" stroke-width="1.5"/>
-          <rect x="86" y="198" width="14" height="22" rx="4" fill="#ef4444" stroke="#0f172a" stroke-width="1.5"/>
-        </g>
-
-        <!-- Floor Battery Pack -->
-        <g filter="url(#softShadow)">
-          <rect x="260" y="218" width="295" height="38" rx="8" fill="url(#battGrad)" stroke="#0f172a" stroke-width="2.5"/>
-          <!-- Module dividers -->
-          <line x1="319" y1="221" x2="319" y2="253" stroke="#14532d" stroke-width="2"/>
-          <line x1="378" y1="221" x2="378" y2="253" stroke="#14532d" stroke-width="2"/>
-          <line x1="437" y1="221" x2="437" y2="253" stroke="#14532d" stroke-width="2"/>
-          <line x1="496" y1="221" x2="496" y2="253" stroke="#14532d" stroke-width="2"/>
-          <text x="407" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#052e16">HV Battery Pack (Li-ion • 350–400V)</text>
-        </g>
-
-        <!-- On-Board Charger (OBC) -->
-        <rect x="148" y="185" width="76" height="34" rx="7" fill="url(#obcGrad)" stroke="#0f172a" stroke-width="2"/>
-        <text x="186" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">OBC</text>
-
-        <!-- Charging Port -->
-        <circle cx="116" cy="195" r="12" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
-        <text x="116" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">⚡</text>
-
-        <!-- Inverter / Controller -->
-        <rect x="572" y="182" width="76" height="34" rx="7" fill="url(#invGrad)" stroke="#0f172a" stroke-width="2"/>
-        <text x="610" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Inverter</text>
-
-        <!-- Electric Motor & Gear -->
-        <circle cx="628" cy="242" r="24" fill="url(#motorGrad)" stroke="#0f172a" stroke-width="2.5"/>
-        <circle cx="628" cy="242" r="9" fill="#fef3c7" stroke="#0f172a" stroke-width="1.5"/>
-        <text x="628" y="246" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">M</text>
-
-        <!-- HV Orange Cable Routing (Animated Dash) -->
-        <path d="M 128 195 L 148 195 M 224 202 L 245 202 L 245 236 L 260 236" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round" class="flow-dash"/>
-        <path d="M 555 236 L 564 236 L 564 199 L 572 199" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round" class="flow-dash"/>
-        <path d="M 610 216 L 620 222" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
-
-        <!-- Rear Wheel -->
-        <g transform="translate(205, 265)">
-          <circle r="39" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
-          <circle r="24" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/>
-          <circle r="9" fill="#334155"/>
-          <line x1="0" y1="-24" x2="0" y2="24" stroke="#334155" stroke-width="3"/>
-          <line x1="-24" y1="0" x2="24" y2="0" stroke="#334155" stroke-width="3"/>
-        </g>
-
-        <!-- Front Wheel -->
-        <g transform="translate(628, 265)">
-          <circle r="39" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
-          <circle r="24" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/>
-          <circle r="9" fill="#334155"/>
-          <line x1="0" y1="-24" x2="0" y2="24" stroke="#334155" stroke-width="3"/>
-          <line x1="-24" y1="0" x2="24" y2="0" stroke="#334155" stroke-width="3"/>
-        </g>
-
-        <!-- Leader Callout Labels -->
-        <!-- Charge Port -->
-        <line x1="112" y1="183" x2="78" y2="122" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <circle cx="78" cy="122" r="3" fill="#475569"/>
-        <text x="72" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Charge Port</text>
-        <text x="72" y="116" text-anchor="middle" font-size="11" fill="#475569">चार्जिंग पोर्ट</text>
-
-        <!-- OBC -->
-        <line x1="186" y1="185" x2="180" y2="108" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <text x="180" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">On-Board Charger</text>
-        <text x="180" y="102" text-anchor="middle" font-size="11" fill="#475569">ऑन-बोर्ड चार्जर (AC→DC)</text>
-
-        <!-- Inverter -->
-        <line x1="610" y1="182" x2="645" y2="112" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <text x="645" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Inverter &amp; Controller</text>
-        <text x="645" y="106" text-anchor="middle" font-size="11" fill="#475569">इन्वर्टर (DC→3φ AC)</text>
-
-        <!-- Motor -->
-        <line x1="652" y1="238" x2="732" y2="152" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <text x="742" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Electric Motor</text>
-        <text x="742" y="149" text-anchor="middle" font-size="11" fill="#475569">इलेक्ट्रिक मोटर</text>
-
-        <!-- Battery Label bottom -->
-        <text x="407" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Energy Flow: Orange Dashed = High-Voltage DC Cables (हाई-वोल्टेज केबल)</text>
-        <text x="407" y="358" text-anchor="middle" font-size="11" fill="#475569">Low center of gravity (battery in floor) gives better vehicle stability and cornering.</text>
-      </svg>
-      <figcaption>Fig 1: Main parts &amp; energy flow of a Battery Electric Vehicle (BEV) / बैटरी इलेक्ट्रिक कार के मुख्य भाग व ऊर्जा प्रवाह</figcaption>
-    </figure>
-  </section>
-
-  <!-- SECTION 2: TYPES OF EV -->
-  <section class="card" id="types">
-    <div class="sec-head">
-      <h2><span class="sec-num">2</span><span class="en-only">Types of Electric Vehicles (EV)</span></h2>
-      <span class="hi-sub hi" lang="hi">इलेक्ट्रिक वाहन (EV) के प्रकार</span>
-    </div>
-    <p class="en-only">Electric vehicles are classified into four main categories based on how they store and use energy to drive the wheels.</p>
-    <p class="hi" lang="hi">ऊर्जा जमा करने और पहियों को चलाने के तरीके के आधार पर इलेक्ट्रिक वाहनों को मुख्य रूप से चार श्रेणियों में बाँटा जाता है।</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Type / प्रकार</th>
-            <th>Full Form</th>
-            <th>Energy Source / ऊर्जा स्रोत</th>
-            <th>Plug-in? / प्लग चार्ज?</th>
-            <th>Examples / उदाहरण</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>BEV</strong></td>
-            <td>Battery Electric Vehicle</td>
-            <td>Battery + Motor only<span class="hi-inline" lang="hi">सिर्फ़ बैटरी और मोटर (इंजन नहीं)</span></td>
-            <td><strong style="color:var(--green)">Yes / हाँ</strong></td>
-            <td>Tata Nexon EV, MG ZS EV, Tiago EV</td>
-          </tr>
-          <tr>
-            <td><strong>HEV</strong></td>
-            <td>Hybrid Electric Vehicle</td>
-            <td>Petrol Engine + Motor (self-charging)<span class="hi-inline" lang="hi">इंजन + मोटर (ब्रेकिंग से चार्ज)</span></td>
-            <td><strong style="color:var(--red)">No / नहीं</strong></td>
-            <td>Toyota Hyryder, Honda City e:HEV</td>
-          </tr>
-          <tr>
-            <td><strong>PHEV</strong></td>
-            <td>Plug-in Hybrid EV</td>
-            <td>Engine + Motor + Bigger Battery<span class="hi-inline" lang="hi">इंजन + मोटर + बड़ी बैटरी</span></td>
-            <td><strong style="color:var(--green)">Yes / हाँ</strong></td>
-            <td>Volvo XC40 PHEV, Toyota Prius Prime</td>
-          </tr>
-          <tr>
-            <td><strong>FCEV</strong></td>
-            <td>Fuel Cell Electric Vehicle</td>
-            <td>Hydrogen Fuel Cell → Electricity<span class="hi-inline" lang="hi">हाइड्रोजन गैस → फ़्यूल सेल से बिजली</span></td>
-            <td><strong style="color:var(--muted)">H₂ Refill</strong></td>
-            <td>Toyota Mirai, Hyundai Nexo</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- SECTION 3: BATTERY PACK & BMS -->
-  <section class="card" id="battery">
-    <div class="sec-head">
-      <h2><span class="sec-num">3</span><span class="en-only">Battery Pack &amp; BMS (Battery Management System)</span></h2>
-      <span class="hi-sub hi" lang="hi">बैटरी पैक और BMS (बैटरी मैनेजमेंट सिस्टम)</span>
-    </div>
-    <p class="en-only">The battery pack is the heart of an EV. Individual lithium-ion <b>cells</b> are joined in series (to increase voltage) and parallel (to increase capacity/Ah) to form <b>modules</b>. Multiple modules sit inside a sealed metal enclosure with a cooling plate to create the <b>Battery Pack</b>. Newer designs also use <i>Cell-to-Pack (CTP)</i> construction to save space and weight.</p>
-    <p class="hi" lang="hi">बैटरी पैक EV का सबसे महत्वपूर्ण भाग है। कई लिथियम-आयन <b>सेल</b> को सीरीज़ (वोल्टेज बढ़ाने के लिए) और पैरेलल (क्षमता/Ah बढ़ाने के लिए) जोड़कर <b>मॉड्यूल</b> बनाए जाते हैं। कई मॉड्यूल मिलकर एक सुरक्षित मेटल बॉक्स में <b>बैटरी पैक</b> बनाते हैं। आजकल <i>Cell-to-Pack (CTP)</i> तकनीक से वजन कम किया जाता है।</p>
-
-    <div class="chip-grid">
-      <div class="chip-card">
-        <div class="label">LFP Chemistry</div>
-        <div class="val">LiFePO₄</div>
-        <div class="desc">Safer, longer life, lower cost, stable in Indian heat.</div>
-      </div>
-      <div class="chip-card">
-        <div class="label">NMC Chemistry</div>
-        <div class="val">Ni-Mn-Co</div>
-        <div class="desc">Higher energy density, lighter weight, longer range.</div>
-      </div>
-      <div class="chip-card">
-        <div class="label">Nominal Voltage</div>
-        <div class="val">350–400 V</div>
-        <div class="desc">High-end EVs use 800 V for ultra-fast charging.</div>
-      </div>
-      <div class="chip-card">
-        <div class="label">IP Rating</div>
-        <div class="val">IP67 / IP68</div>
-        <div class="desc">Dust-tight &amp; water-resistant sealed pack enclosure.</div>
-      </div>
-    </div>
-
-    <figure>
-      <!-- DIAGRAM 2: BATTERY PACK & BMS HIERARCHY -->
-      <svg class="diagram" viewBox="0 0 820 330" role="img" aria-label="Battery pack hierarchy from Cell to Module to Pack with BMS">
-        <defs>
-          <linearGradient id="cellCyl" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#15803d"/>
-            <stop offset="40%" stop-color="#4ade80"/>
-            <stop offset="100%" stop-color="#166534"/>
-          </linearGradient>
-          <linearGradient id="modBox" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#dcfce7"/>
-            <stop offset="100%" stop-color="#bbf7d0"/>
-          </linearGradient>
-          <linearGradient id="bmsBox" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="100%" stop-color="#facc15"/>
-          </linearGradient>
-        </defs>
-
-        <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#003366">Battery Architecture: Cell → Module → Pack + BMS / बैटरी पैक संरचना</text>
-
-        <!-- 1. Single Cell -->
-        <g transform="translate(55, 78)">
-          <rect x="0" y="0" width="56" height="106" rx="8" fill="url(#cellCyl)" stroke="#0f172a" stroke-width="2.5"/>
-          <rect x="16" y="-8" width="24" height="8" rx="2" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
-          <text x="28" y="45" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">+</text>
-          <text x="28" y="88" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">−</text>
-          <text x="28" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1 Cell</text>
-          <text x="28" y="146" text-anchor="middle" font-size="11" fill="#475569">3.2–3.7 V</text>
-        </g>
-
-        <!-- Arrow 1 -->
-        <path d="M 135 130 L 185 130" stroke="#003366" stroke-width="3.5" fill="none"/>
-        <polygon points="185,123 199,130 185,137" fill="#003366"/>
-        <text x="166" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#003366">Series/Parallel</text>
-
-        <!-- 2. Module -->
-        <g transform="translate(215, 70)">
-          <rect x="0" y="0" width="150" height="122" rx="10" fill="url(#modBox)" stroke="#166534" stroke-width="2.5"/>
-          <!-- Busbar top -->
-          <rect x="12" y="10" width="126" height="10" rx="3" fill="#94a3b8" stroke="#0f172a" stroke-width="1"/>
-          <!-- Mini cells -->
-          <rect x="16" y="24" width="22" height="84" rx="4" fill="url(#cellCyl)" stroke="#0f172a" stroke-width="1.5"/>
-          <rect x="44" y="24" width="22" height="84" rx="4" fill="url(#cellCyl)" stroke="#0f172a" stroke-width="1.5"/>
-          <rect x="72" y="24" width="22" height="84" rx="4" fill="url(#cellCyl)" stroke="#0f172a" stroke-width="1.5"/>
-          <rect x="100" y="24" width="22" height="84" rx="4" fill="url(#cellCyl)" stroke="#0f172a" stroke-width="1.5"/>
-          <text x="75" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Module (मॉड्यूल)</text>
-          <text x="75" y="158" text-anchor="middle" font-size="11" fill="#475569">Busbar connected</text>
-        </g>
-
-        <!-- Arrow 2 -->
-        <path d="M 382 130 L 425 130" stroke="#003366" stroke-width="3.5" fill="none"/>
-        <polygon points="425,123 439,130 425,137" fill="#003366"/>
-
-        <!-- 3. Complete Battery Pack -->
-        <g transform="translate(455, 62)">
-          <rect x="0" y="0" width="320" height="140" rx="12" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
-          <text x="160" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Sealed Battery Pack Enclosure (IP67)</text>
-          <!-- 4 modules inside -->
-          <rect x="14" y="28" width="66" height="82" rx="6" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
-          <text x="47" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Mod 1</text>
-          <rect x="89" y="28" width="66" height="82" rx="6" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
-          <text x="122" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Mod 2</text>
-          <rect x="164" y="28" width="66" height="82" rx="6" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
-          <text x="197" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Mod 3</text>
-          <rect x="239" y="28" width="66" height="82" rx="6" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
-          <text x="272" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Mod 4</text>
-          <!-- Liquid Cooling Plate -->
-          <rect x="14" y="116" width="291" height="16" rx="5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
-          <text x="160" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">❄ Liquid Cooling Plate (कूलिंग प्लेट)</text>
-        </g>
-
-        <!-- BMS Brain Block -->
-        <g transform="translate(170, 244)">
-          <rect x="0" y="0" width="540" height="62" rx="12" fill="url(#bmsBox)" stroke="#854d0e" stroke-width="2.5"/>
-          <text x="270" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#422006">BMS — Battery Management System (बैटरी का दिमाग)</text>
-          <text x="270" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#713f12">Cell Voltage • Current • Temperature • Cell Balancing • SoC (%) • SoH (%) • Protection</text>
-        </g>
-
-        <!-- Monitoring Sensor Lines -->
-        <path d="M 502 202 L 502 244 M 577 202 L 577 244 M 652 202 L 652 244" stroke="#b45309" stroke-width="2.5" stroke-dasharray="5 4"/>
-      </svg>
-      <figcaption>Fig 2: Battery Pack Hierarchy &amp; BMS Monitoring / सेल से बैटरी पैक और BMS का कार्य</figcaption>
-    </figure>
-
-    <div class="formula">
-      <div class="callout-title">📐 Range Estimation Formula / रेंज निकालने का सरल सूत्र</div>
-      <code>Range (km) = [Battery Capacity (kWh) ÷ Energy Consumption (kWh/km)]</code><br>
+<!-- Hero Section -->
+<!-- Sticky Toolbar: Back Link & Language Switcher -->
+<div class="toolbar">
+<a class="back-link" href="index.html">← Auto &amp; EV Home</a>
+<div aria-label="Language view toggle" class="lang-group" role="group">
+<button class="lang-btn active" data-mode="both" type="button">Both / दोनों</button>
+<button class="lang-btn" data-mode="en" type="button">English</button>
+<button class="lang-btn" data-mode="hi" type="button">हिंदी</button>
+</div>
+</div>
+<!-- Table of Contents -->
+<nav aria-label="Table of contents" class="toc">
+<div class="toc-title">📑 Contents <span class="hi" lang="hi">/ विषय-सूची</span></div>
+<ol class="toc-grid">
+<li><a href="#what"><span class="toc-num">1</span><span><span class="en-only">What is an EV?</span><span class="hi-inline" lang="hi">EV क्या है?</span></span></a></li>
+<li><a href="#types"><span class="toc-num">2</span><span><span class="en-only">Types of EV</span><span class="hi-inline" lang="hi">EV के प्रकार</span></span></a></li>
+<li><a href="#battery"><span class="toc-num">3</span><span><span class="en-only">Battery Pack &amp; BMS</span><span class="hi-inline" lang="hi">बैटरी पैक और BMS</span></span></a></li>
+<li><a href="#motor"><span class="toc-num">4</span><span><span class="en-only">Electric Motor</span><span class="hi-inline" lang="hi">इलेक्ट्रिक मोटर</span></span></a></li>
+<li><a href="#inverter"><span class="toc-num">5</span><span><span class="en-only">Inverter &amp; Controller</span><span class="hi-inline" lang="hi">इन्वर्टर और कंट्रोलर</span></span></a></li>
+<li><a href="#charging"><span class="toc-num">6</span><span><span class="en-only">Charging Systems</span><span class="hi-inline" lang="hi">चार्जिंग सिस्टम</span></span></a></li>
+<li><a href="#dcdc"><span class="toc-num">7</span><span><span class="en-only">DC-DC &amp; Cooling</span><span class="hi-inline" lang="hi">DC-DC और कूलिंग</span></span></a></li>
+<li><a href="#braking"><span class="toc-num">8</span><span><span class="en-only">Regenerative Braking</span><span class="hi-inline" lang="hi">रीजेनरेटिव ब्रेकिंग</span></span></a></li>
+<li><a href="#proscons"><span class="toc-num">9</span><span><span class="en-only">Advantages &amp; Limits</span><span class="hi-inline" lang="hi">फ़ायदे और सीमाएँ</span></span></a></li>
+<li><a href="#safety"><span class="toc-num">10</span><span><span class="en-only">High-Voltage Safety</span><span class="hi-inline" lang="hi">हाई-वोल्टेज सुरक्षा</span></span></a></li>
+<li><a href="#maintenance"><span class="toc-num">11</span><span><span class="en-only">Maintenance Guide</span><span class="hi-inline" lang="hi">रखरखाव</span></span></a></li>
+<li><a href="#revision"><span class="toc-num">★</span><span><span class="en-only">Quick Revision Q&amp;A</span><span class="hi-inline" lang="hi">परीक्षा उपयोगी प्रश्न</span></span></a></li>
+</ol>
+</nav>
+<!-- SECTION 1: WHAT IS AN EV? -->
+<section class="card" id="what">
+<div class="sec-head">
+<h2><span class="sec-num">1</span><span class="en-only">What is an EV? (EV Architecture)</span></h2>
+<span class="hi-sub hi" lang="hi">EV क्या है? और इसकी संरचना</span>
+</div>
+<p class="en-only">An <b>Electric Vehicle (EV)</b> is driven by one or more electric motors instead of (or in addition to) a petrol/diesel internal combustion (IC) engine. Electricity comes from a rechargeable <b>high-voltage battery pack</b> (or a hydrogen fuel cell). The main power flow during driving is: <b>Battery (DC) → Inverter / Controller (3-Phase AC) → Electric Motor → Single-Speed Reduction Gear → Wheels</b>. EVs have far fewer moving parts than IC engine vehicles, produce zero tailpipe emissions, and deliver instant torque.</p>
+<p class="hi" lang="hi"><b>इलेक्ट्रिक वाहन (EV)</b> पेट्रोल/डीज़ल इंजन की जगह (या उसके साथ) एक या अधिक इलेक्ट्रिक मोटर से चलता है। मोटर को बिजली रिचार्जेबल <b>हाई-वोल्टेज बैटरी पैक</b> (या हाइड्रोजन फ़्यूल सेल) से मिलती है। गाड़ी चलाते समय ऊर्जा प्रवाह का मुख्य मार्ग है: <b>बैटरी (DC) → इन्वर्टर / कंट्रोलर (3-फ़ेज़ AC) → इलेक्ट्रिक मोटर → सिंगल-स्पीड रिडक्शन गियर → पहिए</b>। पेट्रोल कारों की तुलना में EV में घूमने वाले पुर्ज़े बहुत कम होते हैं और धुआँ बिल्कुल नहीं निकलता।</p>
+<figure>
+<!-- DIAGRAM 1: EV ARCHITECTURE -->
+<svg aria-label="Main parts of a battery electric car" class="diagram" role="img" viewbox="0 0 820 380">
+<defs>
+<lineargradient id="evBody" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#e0f2fe"></stop>
+<stop offset="55%" stop-color="#bae6fd"></stop>
+<stop offset="100%" stop-color="#93c5fd"></stop>
+</lineargradient>
+<lineargradient id="glassGrad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#1e293b" stop-opacity="0.85"></stop>
+<stop offset="100%" stop-color="#334155" stop-opacity="0.6"></stop>
+</lineargradient>
+<lineargradient id="battGrad" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#16a34a"></stop>
+<stop offset="100%" stop-color="#4ade80"></stop>
+</lineargradient>
+<lineargradient id="motorGrad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#f59e0b"></stop>
+<stop offset="100%" stop-color="#d97706"></stop>
+</lineargradient>
+<lineargradient id="invGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#3b82f6"></stop>
+<stop offset="100%" stop-color="#1d4ed8"></stop>
+</lineargradient>
+<lineargradient id="obcGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#a855f7"></stop>
+<stop offset="100%" stop-color="#7e22ce"></stop>
+</lineargradient>
+<filter height="120%" id="softShadow" width="120%" x="-10%" y="-10%">
+<fedropshadow dx="0" dy="3" flood-color="#0f172a" flood-opacity="0.16" stddeviation="3"></fedropshadow>
+</filter>
+</defs>
+<!-- Ground road line -->
+<rect fill="#cbd5e1" height="8" rx="4" width="780" x="20" y="302"></rect>
+<text fill="#003366" font-size="16" font-weight="700" text-anchor="middle" x="410" y="28">Battery Electric Vehicle (BEV) Architecture / EV की आंतरिक संरचना</text>
+<!-- Car Chassis Silhouette -->
+<g filter="url(#softShadow)">
+<path d="M 85 245 C 85 205, 105 182, 165 170 L 255 110 C 295 88, 445 86, 520 112 L 605 168 L 710 185 C 735 192, 745 212, 745 245 L 745 256 C 745 264, 738 268, 730 268 L 100 268 C 90 268, 85 262, 85 245 Z" fill="url(#evBody)" stroke="#0f172a" stroke-width="3"></path>
+<!-- Side Windows -->
+<path d="M 272 119 L 405 110 L 405 166 L 205 166 Z" fill="url(#glassGrad)" stroke="#0f172a" stroke-width="2"></path>
+<path d="M 418 110 L 508 119 L 580 166 L 418 166 Z" fill="url(#glassGrad)" stroke="#0f172a" stroke-width="2"></path>
+<!-- Headlight & Taillight -->
+<path d="M 720 198 L 742 206 L 738 220 L 712 214 Z" fill="#fef08a" stroke="#0f172a" stroke-width="1.5"></path>
+<rect fill="#ef4444" height="22" rx="4" stroke="#0f172a" stroke-width="1.5" width="14" x="86" y="198"></rect>
+</g>
+<!-- Floor Battery Pack -->
+<g filter="url(#softShadow)">
+<rect fill="url(#battGrad)" height="38" rx="8" stroke="#0f172a" stroke-width="2.5" width="295" x="260" y="218"></rect>
+<!-- Module dividers -->
+<line stroke="#14532d" stroke-width="2" x1="319" x2="319" y1="221" y2="253"></line>
+<line stroke="#14532d" stroke-width="2" x1="378" x2="378" y1="221" y2="253"></line>
+<line stroke="#14532d" stroke-width="2" x1="437" x2="437" y1="221" y2="253"></line>
+<line stroke="#14532d" stroke-width="2" x1="496" x2="496" y1="221" y2="253"></line>
+<text fill="#052e16" font-size="13" font-weight="700" text-anchor="middle" x="407" y="242">HV Battery Pack (Li-ion • 350–400V)</text>
+</g>
+<!-- On-Board Charger (OBC) -->
+<rect fill="url(#obcGrad)" height="34" rx="7" stroke="#0f172a" stroke-width="2" width="76" x="148" y="185"></rect>
+<text fill="#fff" font-size="12" font-weight="700" text-anchor="middle" x="186" y="206">OBC</text>
+<!-- Charging Port -->
+<circle cx="116" cy="195" fill="#facc15" r="12" stroke="#0f172a" stroke-width="2"></circle>
+<text fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle" x="116" y="199">⚡</text>
+<!-- Inverter / Controller -->
+<rect fill="url(#invGrad)" height="34" rx="7" stroke="#0f172a" stroke-width="2" width="76" x="572" y="182"></rect>
+<text fill="#fff" font-size="12" font-weight="700" text-anchor="middle" x="610" y="203">Inverter</text>
+<!-- Electric Motor & Gear -->
+<circle cx="628" cy="242" fill="url(#motorGrad)" r="24" stroke="#0f172a" stroke-width="2.5"></circle>
+<circle cx="628" cy="242" fill="#fef3c7" r="9" stroke="#0f172a" stroke-width="1.5"></circle>
+<text fill="#0f172a" font-size="10" font-weight="800" text-anchor="middle" x="628" y="246">M</text>
+<!-- HV Orange Cable Routing (Animated Dash) -->
+<path class="flow-dash" d="M 128 195 L 148 195 M 224 202 L 245 202 L 245 236 L 260 236" fill="none" stroke="#ea580c" stroke-linecap="round" stroke-width="5"></path>
+<path class="flow-dash" d="M 555 236 L 564 236 L 564 199 L 572 199" fill="none" stroke="#ea580c" stroke-linecap="round" stroke-width="5"></path>
+<path d="M 610 216 L 620 222" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-width="5"></path>
+<!-- Rear Wheel -->
+<g transform="translate(205, 265)">
+<circle fill="#1e293b" r="39" stroke="#0f172a" stroke-width="3"></circle>
+<circle fill="#94a3b8" r="24" stroke="#e2e8f0" stroke-width="2"></circle>
+<circle fill="#334155" r="9"></circle>
+<line stroke="#334155" stroke-width="3" x1="0" x2="0" y1="-24" y2="24"></line>
+<line stroke="#334155" stroke-width="3" x1="-24" x2="24" y1="0" y2="0"></line>
+</g>
+<!-- Front Wheel -->
+<g transform="translate(628, 265)">
+<circle fill="#1e293b" r="39" stroke="#0f172a" stroke-width="3"></circle>
+<circle fill="#94a3b8" r="24" stroke="#e2e8f0" stroke-width="2"></circle>
+<circle fill="#334155" r="9"></circle>
+<line stroke="#334155" stroke-width="3" x1="0" x2="0" y1="-24" y2="24"></line>
+<line stroke="#334155" stroke-width="3" x1="-24" x2="24" y1="0" y2="0"></line>
+</g>
+<!-- Leader Callout Labels -->
+<!-- Charge Port -->
+<line stroke="#475569" stroke-dasharray="4 3" stroke-width="1.5" x1="112" x2="78" y1="183" y2="122"></line>
+<circle cx="78" cy="122" fill="#475569" r="3"></circle>
+<text fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle" x="72" y="102">Charge Port</text>
+<text fill="#475569" font-size="11" text-anchor="middle" x="72" y="116">चार्जिंग पोर्ट</text>
+<!-- OBC -->
+<line stroke="#475569" stroke-dasharray="4 3" stroke-width="1.5" x1="186" x2="180" y1="185" y2="108"></line>
+<text fill="#6b21a8" font-size="12" font-weight="700" text-anchor="middle" x="180" y="88">On-Board Charger</text>
+<text fill="#475569" font-size="11" text-anchor="middle" x="180" y="102">ऑन-बोर्ड चार्जर (AC→DC)</text>
+<!-- Inverter -->
+<line stroke="#475569" stroke-dasharray="4 3" stroke-width="1.5" x1="610" x2="645" y1="182" y2="112"></line>
+<text fill="#1d4ed8" font-size="12" font-weight="700" text-anchor="middle" x="645" y="92">Inverter &amp; Controller</text>
+<text fill="#475569" font-size="11" text-anchor="middle" x="645" y="106">इन्वर्टर (DC→3φ AC)</text>
+<!-- Motor -->
+<line stroke="#475569" stroke-dasharray="4 3" stroke-width="1.5" x1="652" x2="732" y1="238" y2="152"></line>
+<text fill="#b45309" font-size="12" font-weight="700" text-anchor="middle" x="742" y="135">Electric Motor</text>
+<text fill="#475569" font-size="11" text-anchor="middle" x="742" y="149">इलेक्ट्रिक मोटर</text>
+<!-- Battery Label bottom -->
+<text fill="#15803d" font-size="12" font-weight="700" text-anchor="middle" x="407" y="340">Energy Flow: Orange Dashed = High-Voltage DC Cables (हाई-वोल्टेज केबल)</text>
+<text fill="#475569" font-size="11" text-anchor="middle" x="407" y="358">Low center of gravity (battery in floor) gives better vehicle stability and cornering.</text>
+</svg>
+<figcaption>Fig 1: Main parts &amp; energy flow of a Battery Electric Vehicle (BEV) / बैटरी इलेक्ट्रिक कार के मुख्य भाग व ऊर्जा प्रवाह</figcaption>
+</figure>
+</section>
+<!-- SECTION 2: TYPES OF EV -->
+<section class="card" id="types">
+<div class="sec-head">
+<h2><span class="sec-num">2</span><span class="en-only">Types of Electric Vehicles (EV)</span></h2>
+<span class="hi-sub hi" lang="hi">इलेक्ट्रिक वाहन (EV) के प्रकार</span>
+</div>
+<p class="en-only">Electric vehicles are classified into four main categories based on how they store and use energy to drive the wheels.</p>
+<p class="hi" lang="hi">ऊर्जा जमा करने और पहियों को चलाने के तरीके के आधार पर इलेक्ट्रिक वाहनों को मुख्य रूप से चार श्रेणियों में बाँटा जाता है।</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Type / प्रकार</th>
+<th>Full Form</th>
+<th>Energy Source / ऊर्जा स्रोत</th>
+<th>Plug-in? / प्लग चार्ज?</th>
+<th>Examples / उदाहरण</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BEV</strong></td>
+<td>Battery Electric Vehicle</td>
+<td>Battery + Motor only<span class="hi-inline" lang="hi">सिर्फ़ बैटरी और मोटर (इंजन नहीं)</span></td>
+<td><strong style="color:var(--green)">Yes / हाँ</strong></td>
+<td>Tata Nexon EV, MG ZS EV, Tiago EV</td>
+</tr>
+<tr>
+<td><strong>HEV</strong></td>
+<td>Hybrid Electric Vehicle</td>
+<td>Petrol Engine + Motor (self-charging)<span class="hi-inline" lang="hi">इंजन + मोटर (ब्रेकिंग से चार्ज)</span></td>
+<td><strong style="color:var(--red)">No / नहीं</strong></td>
+<td>Toyota Hyryder, Honda City e:HEV</td>
+</tr>
+<tr>
+<td><strong>PHEV</strong></td>
+<td>Plug-in Hybrid EV</td>
+<td>Engine + Motor + Bigger Battery<span class="hi-inline" lang="hi">इंजन + मोटर + बड़ी बैटरी</span></td>
+<td><strong style="color:var(--green)">Yes / हाँ</strong></td>
+<td>Volvo XC40 PHEV, Toyota Prius Prime</td>
+</tr>
+<tr>
+<td><strong>FCEV</strong></td>
+<td>Fuel Cell Electric Vehicle</td>
+<td>Hydrogen Fuel Cell → Electricity<span class="hi-inline" lang="hi">हाइड्रोजन गैस → फ़्यूल सेल से बिजली</span></td>
+<td><strong style="color:var(--muted)">H₂ Refill</strong></td>
+<td>Toyota Mirai, Hyundai Nexo</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- SECTION 3: BATTERY PACK & BMS -->
+<section class="card" id="battery">
+<div class="sec-head">
+<h2><span class="sec-num">3</span><span class="en-only">Battery Pack &amp; BMS (Battery Management System)</span></h2>
+<span class="hi-sub hi" lang="hi">बैटरी पैक और BMS (बैटरी मैनेजमेंट सिस्टम)</span>
+</div>
+<p class="en-only">The battery pack is the heart of an EV. Individual lithium-ion <b>cells</b> are joined in series (to increase voltage) and parallel (to increase capacity/Ah) to form <b>modules</b>. Multiple modules sit inside a sealed metal enclosure with a cooling plate to create the <b>Battery Pack</b>. Newer designs also use <i>Cell-to-Pack (CTP)</i> construction to save space and weight.</p>
+<p class="hi" lang="hi">बैटरी पैक EV का सबसे महत्वपूर्ण भाग है। कई लिथियम-आयन <b>सेल</b> को सीरीज़ (वोल्टेज बढ़ाने के लिए) और पैरेलल (क्षमता/Ah बढ़ाने के लिए) जोड़कर <b>मॉड्यूल</b> बनाए जाते हैं। कई मॉड्यूल मिलकर एक सुरक्षित मेटल बॉक्स में <b>बैटरी पैक</b> बनाते हैं। आजकल <i>Cell-to-Pack (CTP)</i> तकनीक से वजन कम किया जाता है।</p>
+<div class="chip-grid">
+<div class="chip-card">
+<div class="label">LFP Chemistry</div>
+<div class="val">LiFePO₄</div>
+<div class="desc">Safer, longer life, lower cost, stable in Indian heat.</div>
+</div>
+<div class="chip-card">
+<div class="label">NMC Chemistry</div>
+<div class="val">Ni-Mn-Co</div>
+<div class="desc">Higher energy density, lighter weight, longer range.</div>
+</div>
+<div class="chip-card">
+<div class="label">Nominal Voltage</div>
+<div class="val">350–400 V</div>
+<div class="desc">High-end EVs use 800 V for ultra-fast charging.</div>
+</div>
+<div class="chip-card">
+<div class="label">IP Rating</div>
+<div class="val">IP67 / IP68</div>
+<div class="desc">Dust-tight &amp; water-resistant sealed pack enclosure.</div>
+</div>
+</div>
+<figure>
+<!-- DIAGRAM 2: BATTERY PACK & BMS HIERARCHY -->
+<svg aria-label="Battery pack hierarchy from Cell to Module to Pack with BMS" class="diagram" role="img" viewbox="0 0 820 330">
+<defs>
+<lineargradient id="cellCyl" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#15803d"></stop>
+<stop offset="40%" stop-color="#4ade80"></stop>
+<stop offset="100%" stop-color="#166534"></stop>
+</lineargradient>
+<lineargradient id="modBox" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#dcfce7"></stop>
+<stop offset="100%" stop-color="#bbf7d0"></stop>
+</lineargradient>
+<lineargradient id="bmsBox" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#fef08a"></stop>
+<stop offset="100%" stop-color="#facc15"></stop>
+</lineargradient>
+</defs>
+<text fill="#003366" font-size="16" font-weight="700" text-anchor="middle" x="410" y="28">Battery Architecture: Cell → Module → Pack + BMS / बैटरी पैक संरचना</text>
+<!-- 1. Single Cell -->
+<g transform="translate(55, 78)">
+<rect fill="url(#cellCyl)" height="106" rx="8" stroke="#0f172a" stroke-width="2.5" width="56" x="0" y="0"></rect>
+<rect fill="#cbd5e1" height="8" rx="2" stroke="#0f172a" stroke-width="2" width="24" x="16" y="-8"></rect>
+<text fill="#fff" font-size="18" font-weight="800" text-anchor="middle" x="28" y="45">+</text>
+<text fill="#fff" font-size="18" font-weight="800" text-anchor="middle" x="28" y="88">−</text>
+<text fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle" x="28" y="130">1 Cell</text>
+<text fill="#475569" font-size="11" text-anchor="middle" x="28" y="146">3.2–3.7 V</text>
+</g>
+<!-- Arrow 1 -->
+<path d="M 135 130 L 185 130" fill="none" stroke="#003366" stroke-width="3.5"></path>
+<polygon fill="#003366" points="185,123 199,130 185,137"></polygon>
+<text fill="#003366" font-size="10" font-weight="700" text-anchor="middle" x="166" y="118">Series/Parallel</text>
+<!-- 2. Module -->
+<g transform="translate(215, 70)">
+<rect fill="url(#modBox)" height="122" rx="10" stroke="#166534" stroke-width="2.5" width="150" x="0" y="0"></rect>
+<!-- Busbar top -->
+<rect fill="#94a3b8" height="10" rx="3" stroke="#0f172a" stroke-width="1" width="126" x="12" y="10"></rect>
+<!-- Mini cells -->
+<rect fill="url(#cellCyl)" height="84" rx="4" stroke="#0f172a" stroke-width="1.5" width="22" x="16" y="24"></rect>
+<rect fill="url(#cellCyl)" height="84" rx="4" stroke="#0f172a" stroke-width="1.5" width="22" x="44" y="24"></rect>
+<rect fill="url(#cellCyl)" height="84" rx="4" stroke="#0f172a" stroke-width="1.5" width="22" x="72" y="24"></rect>
+<rect fill="url(#cellCyl)" height="84" rx="4" stroke="#0f172a" stroke-width="1.5" width="22" x="100" y="24"></rect>
+<text fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle" x="75" y="142">Module (मॉड्यूल)</text>
+<text fill="#475569" font-size="11" text-anchor="middle" x="75" y="158">Busbar connected</text>
+</g>
+<!-- Arrow 2 -->
+<path d="M 382 130 L 425 130" fill="none" stroke="#003366" stroke-width="3.5"></path>
+<polygon fill="#003366" points="425,123 439,130 425,137"></polygon>
+<!-- 3. Complete Battery Pack -->
+<g transform="translate(455, 62)">
+<rect fill="#e2e8f0" height="140" rx="12" stroke="#0f172a" stroke-width="3" width="320" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle" x="160" y="19">Sealed Battery Pack Enclosure (IP67)</text>
+<!-- 4 modules inside -->
+<rect fill="#22c55e" height="82" rx="6" stroke="#14532d" stroke-width="2" width="66" x="14" y="28"></rect>
+<text fill="#fff" font-size="11" font-weight="700" text-anchor="middle" x="47" y="73">Mod 1</text>
+<rect fill="#22c55e" height="82" rx="6" stroke="#14532d" stroke-width="2" width="66" x="89" y="28"></rect>
+<text fill="#fff" font-size="11" font-weight="700" text-anchor="middle" x="122" y="73">Mod 2</text>
+<rect fill="#22c55e" height="82" rx="6" stroke="#14532d" stroke-width="2" width="66" x="164" y="28"></rect>
+<text fill="#fff" font-size="11" font-weight="700" text-anchor="middle" x="197" y="73">Mod 3</text>
+<rect fill="#22c55e" height="82" rx="6" stroke="#14532d" stroke-width="2" width="66" x="239" y="28"></rect>
+<text fill="#fff" font-size="11" font-weight="700" text-anchor="middle" x="272" y="73">Mod 4</text>
+<!-- Liquid Cooling Plate -->
+<rect fill="#38bdf8" height="16" rx="5" stroke="#0369a1" stroke-width="1.5" width="291" x="14" y="116"></rect>
+<text fill="#0c4a6e" font-size="10" font-weight="700" text-anchor="middle" x="160" y="128">❄ Liquid Cooling Plate (कूलिंग प्लेट)</text>
+</g>
+<!-- BMS Brain Block -->
+<g transform="translate(170, 244)">
+<rect fill="url(#bmsBox)" height="62" rx="12" stroke="#854d0e" stroke-width="2.5" width="540" x="0" y="0"></rect>
+<text fill="#422006" font-size="14" font-weight="800" text-anchor="middle" x="270" y="24">BMS — Battery Management System (बैटरी का दिमाग)</text>
+<text fill="#713f12" font-size="12" font-weight="600" text-anchor="middle" x="270" y="46">Cell Voltage • Current • Temperature • Cell Balancing • SoC (%) • SoH (%) • Protection</text>
+</g>
+<!-- Monitoring Sensor Lines -->
+<path d="M 502 202 L 502 244 M 577 202 L 577 244 M 652 202 L 652 244" stroke="#b45309" stroke-dasharray="5 4" stroke-width="2.5"></path>
+</svg>
+<figcaption>Fig 2: Battery Pack Hierarchy &amp; BMS Monitoring / सेल से बैटरी पैक और BMS का कार्य</figcaption>
+</figure>
+<div class="formula">
+<div class="callout-title">📐 Range Estimation Formula / रेंज निकालने का सरल सूत्र</div>
+<code>Range (km) = [Battery Capacity (kWh) ÷ Energy Consumption (kWh/km)]</code><br/>
       Example: A <b>40 kWh</b> battery pack consuming <b>15 kWh per 100 km</b> (0.15 kWh/km) gives roughly <b>266 km</b> range (real-world range depends on speed, AC usage, passenger load, tyre pressure &amp; temperature).
       <span class="hi-inline" lang="hi">उदाहरण: <b>40 kWh</b> पैक, <b>15 kWh/100 km</b> की खपत पर लगभग <b>266 km</b> की रेंज देता है (असली रेंज गति, AC, लोड, टायर प्रेशर और तापमान पर निर्भर करती है)।</span>
-    </div>
-  </section>
-
-  <!-- SECTION 4: ELECTRIC MOTOR -->
-  <section class="card" id="motor">
-    <div class="sec-head">
-      <h2><span class="sec-num">4</span><span class="en-only">Electric Motor (Stator &amp; Rotor)</span></h2>
-      <span class="hi-sub hi" lang="hi">इलेक्ट्रिक मोटर (स्टेटर और रोटर)</span>
-    </div>
-    <p class="en-only">The traction motor converts electrical energy into mechanical rotation. The outer stationary part with copper coils is the <b>Stator</b>, and the inner rotating part is the <b>Rotor</b>. Because an electric motor produces <b>maximum torque from zero RPM</b>, EVs do not need a clutch or multi-speed gearbox—only a simple <b>single-speed reduction gear</b>.</p>
-    <p class="hi" lang="hi">ट्रैक्शन मोटर विद्युत ऊर्जा को यांत्रिक घुमाव में बदलती है। बाहर का स्थिर हिस्सा जिसमें तांबे की वाइंडिंग होती है <b>स्टेटर</b> कहलाता है, और अंदर घूमने वाला हिस्सा <b>रोटर</b> कहलाता है। मोटर <b>शून्य RPM से ही पूरा टॉर्क</b> देती है, इसलिए EV में क्लच या मल्टी-स्पीड गियरबॉक्स नहीं होता—सिर्फ़ एक <b>सिंगल-स्पीड रिडक्शन गियर</b> होता है।</p>
-
-    <figure>
-      <!-- DIAGRAM 3: PRECISION ELECTRIC MOTOR CROSS SECTION -->
-      <svg class="diagram" viewBox="0 0 820 350" role="img" aria-label="Electric motor cross-section showing stator, windings, rotor, magnets and shaft">
-        <defs>
-          <radialGradient id="housingGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="80%" stop-color="#64748b"/>
-            <stop offset="100%" stop-color="#334155"/>
-          </radialGradient>
-          <linearGradient id="copperGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fb923c"/>
-            <stop offset="50%" stop-color="#ea580c"/>
-            <stop offset="100%" stop-color="#9a3412"/>
-          </linearGradient>
-          <radialGradient id="rotorGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#bae6fd"/>
-            <stop offset="100%" stop-color="#0284c7"/>
-          </radialGradient>
-        </defs>
-
-        <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#003366">PMSM / Traction Motor Cross-Section / इलेक्ट्रिक मोटर अनुप्रस्थ काट</text>
-
-        <g transform="translate(410, 188)">
-          <!-- Cooling Fins (Outer Housing) -->
-          <circle r="136" fill="url(#housingGrad)" stroke="#0f172a" stroke-width="3"/>
-          <!-- Laminated Stator Core -->
-          <circle r="118" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
-          <!-- Inner Air cavity -->
-          <circle r="86" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
-
-          <!-- 8 Copper Windings -->
-          <g transform="rotate(0)"><rect x="-18" y="-114" width="36" height="28" rx="6" fill="url(#copperGrad)" stroke="#431407" stroke-width="1.5"/></g>
-          <g transform="rotate(45)"><rect x="-18" y="-114" width="36" height="28" rx="6" fill="url(#copperGrad)" stroke="#431407" stroke-width="1.5"/></g>
-          <g transform="rotate(90)"><rect x="-18" y="-114" width="36" height="28" rx="6" fill="url(#copperGrad)" stroke="#431407" stroke-width="1.5"/></g>
-          <g transform="rotate(135)"><rect x="-18" y="-114" width="36" height="28" rx="6" fill="url(#copperGrad)" stroke="#431407" stroke-width="1.5"/></g>
-          <g transform="rotate(180)"><rect x="-18" y="-114" width="36" height="28" rx="6" fill="url(#copperGrad)" stroke="#431407" stroke-width="1.5"/></g>
-          <g transform="rotate(225)"><rect x="-18" y="-114" width="36" height="28" rx="6" fill="url(#copperGrad)" stroke="#431407" stroke-width="1.5"/></g>
-          <g transform="rotate(270)"><rect x="-18" y="-114" width="36" height="28" rx="6" fill="url(#copperGrad)" stroke="#431407" stroke-width="1.5"/></g>
-          <g transform="rotate(315)"><rect x="-18" y="-114" width="36" height="28" rx="6" fill="url(#copperGrad)" stroke="#431407" stroke-width="1.5"/></g>
-
-          <!-- Rotor -->
-          <circle r="72" fill="url(#rotorGrad)" stroke="#0f172a" stroke-width="2.5"/>
-          <!-- Permanent Magnet Slots (N/S) -->
-          <rect x="-24" y="-58" width="48" height="10" rx="2" fill="#ef4444" stroke="#0f172a" stroke-width="1"/>
-          <rect x="-24" y="48" width="48" height="10" rx="2" fill="#1e3a8a" stroke="#0f172a" stroke-width="1"/>
-          <rect x="-58" y="-24" width="10" height="48" rx="2" fill="#ef4444" stroke="#0f172a" stroke-width="1"/>
-          <rect x="48" y="-24" width="10" height="48" rx="2" fill="#1e3a8a" stroke="#0f172a" stroke-width="1"/>
-
-          <!-- Central Steel Shaft -->
-          <circle r="20" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
-          <circle r="7" fill="#475569"/>
-        </g>
-
-        <!-- Leader Callouts (Left) -->
-        <line x1="274" y1="145" x2="185" y2="95" stroke="#334155" stroke-width="1.8"/>
-        <text x="175" y="90" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Outer Housing</text>
-        <text x="175" y="106" text-anchor="end" font-size="11" fill="#475569">बाहरी बॉडी (Cooling Fins)</text>
-
-        <line x1="305" y1="188" x2="185" y2="188" stroke="#ea580c" stroke-width="1.8"/>
-        <text x="175" y="184" text-anchor="end" font-size="13" font-weight="700" fill="#c2410c">Stator Windings</text>
-        <text x="175" y="200" text-anchor="end" font-size="11" fill="#475569">तांबे की वाइंडिंग (स्थिर)</text>
-
-        <line x1="330" y1="240" x2="185" y2="280" stroke="#0284c7" stroke-width="1.8"/>
-        <text x="175" y="276" text-anchor="end" font-size="13" font-weight="700" fill="#0369a1">Rotor (Rotating)</text>
-        <text x="175" y="292" text-anchor="end" font-size="11" fill="#475569">रोटर (घूमने वाला भाग)</text>
-
-        <!-- Leader Callouts (Right) -->
-        <line x1="410" y1="188" x2="625" y2="112" stroke="#334155" stroke-width="1.8"/>
-        <text x="635" y="108" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Steel Shaft</text>
-        <text x="635" y="124" text-anchor="start" font-size="11" fill="#475569">सेंट्रल शाफ़्ट → पहियों तक</text>
-
-        <line x1="468" y1="190" x2="625" y2="195" stroke="#dc2626" stroke-width="1.8"/>
-        <text x="635" y="191" text-anchor="start" font-size="13" font-weight="700" fill="#b91c1c">Permanent Magnets</text>
-        <text x="635" y="207" text-anchor="start" font-size="11" fill="#475569">स्थायी चुंबक (N / S)</text>
-
-        <line x1="490" y1="245" x2="625" y2="280" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3"/>
-        <text x="635" y="276" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Small Air Gap</text>
-        <text x="635" y="292" text-anchor="start" font-size="11" fill="#475569">एयर गैप (स्टेटर व रोटर के बीच)</text>
-      </svg>
-      <figcaption>Fig 3: Cross-section of a Permanent Magnet Synchronous Motor (PMSM) / इलेक्ट्रिक मोटर के मुख्य आंतरिक भाग</figcaption>
-    </figure>
-
-    <ul class="clean">
-      <li><b>PMSM (Permanent Magnet Synchronous Motor):</b> High efficiency &amp; compact; most popular in modern electric cars.</li>
-      <li><b>BLDC (Brushless DC Motor):</b> Commonly used in electric scooters, bikes &amp; e-rickshaws.</li>
-      <li><b>Induction Motor (AC):</b> No permanent magnets, rugged &amp; reliable at high speeds.</li>
-    </ul>
-  </section>
-
-  <!-- SECTION 5: INVERTER & CONTROLLER -->
-  <section class="card" id="inverter">
-    <div class="sec-head">
-      <h2><span class="sec-num">5</span><span class="en-only">Inverter &amp; Motor Controller</span></h2>
-      <span class="hi-sub hi" lang="hi">इन्वर्टर और मोटर कंट्रोलर</span>
-    </div>
-    <p class="en-only">The battery stores and supplies <b>Direct Current (DC)</b>, while most car traction motors run on <b>Three-Phase Alternating Current (3-Phase AC)</b>. The <b>Inverter</b> converts HV DC into variable-voltage, variable-frequency AC using high-speed electronic switches (<b>IGBT</b> or <b>SiC MOSFETs</b>). The <b>Controller</b> reads the accelerator pedal, motor speed &amp; temperature to precisely control torque and speed.</p>
-    <p class="hi" lang="hi">बैटरी <b>DC करंट</b> देती है, जबकि अधिकतर इलेक्ट्रिक कारों की मोटर <b>3-फ़ेज़ AC</b> पर चलती है। <b>इन्वर्टर</b> हाई-स्पीड स्विच (<b>IGBT</b> या <b>SiC MOSFET</b>) की मदद से DC को बदलती फ़्रीक्वेंसी वाले AC में बदलता है। <b>कंट्रोलर</b> एक्सीलेटर पैडल और सेंसर सिग्नल पढ़कर गति और टॉर्क नियंत्रित करता है।</p>
-
-    <figure>
-      <!-- DIAGRAM 4: INVERTER & CONTROLLER -->
-      <svg class="diagram" viewBox="0 0 820 300" role="img" aria-label="Inverter converting DC from battery to 3-phase AC for motor">
-        <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#003366">Inverter &amp; Motor Controller Working / इन्वर्टर और कंट्रोलर कार्यप्रणाली</text>
-
-        <!-- Battery DC Box -->
-        <rect x="35" y="92" width="155" height="106" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
-        <text x="112" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">HV Battery</text>
-        <text x="112" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">DC Supply</text>
-        <text x="112" y="176" text-anchor="middle" font-size="11" fill="#166534">(350–400 V)</text>
-
-        <!-- HV DC Wires -->
-        <line x1="190" y1="125" x2="290" y2="125" stroke="#dc2626" stroke-width="4" class="flow-dash"/>
-        <text x="240" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">+ HV DC</text>
-        <line x1="190" y1="165" x2="290" y2="165" stroke="#1e293b" stroke-width="4"/>
-        <text x="240" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">− HV DC</text>
-
-        <!-- Inverter Box -->
-        <rect x="290" y="75" width="215" height="140" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
-        <text x="397" y="106" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">Inverter Bridge</text>
-        <rect x="315" y="120" width="165" height="44" rx="8" fill="#1d4ed8"/>
-        <text x="397" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">IGBT / SiC MOSFETs</text>
-        <text x="397" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a">PWM Switching Control</text>
-
-        <!-- 3-Phase AC Output -->
-        <path d="M 505 118 Q 520 103 535 118 T 565 118 T 595 118 T 625 118" fill="none" stroke="#dc2626" stroke-width="3.5"/>
-        <text x="565" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">U (Phase R)</text>
-        <path d="M 505 145 Q 520 160 535 145 T 565 145 T 595 145 T 625 145" fill="none" stroke="#d97706" stroke-width="3.5"/>
-        <text x="565" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">V (Phase Y)</text>
-        <path d="M 505 172 Q 520 157 535 172 T 565 172 T 595 172 T 625 172" fill="none" stroke="#2563eb" stroke-width="3.5"/>
-        <text x="565" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">W (Phase B)</text>
-
-        <!-- Motor Circle -->
-        <circle cx="702" cy="145" r="68" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
-        <text x="702" y="138" text-anchor="middle" font-size="16" font-weight="800" fill="#92400e">3φ AC</text>
-        <text x="702" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">Motor</text>
-
-        <!-- Accelerator Pedal Feedback -->
-        <rect x="275" y="242" width="245" height="38" rx="9" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
-        <text x="397" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Accelerator Pedal → Speed Signal</text>
-        <path d="M 397 242 L 397 215" stroke="#475569" stroke-width="2.5" stroke-dasharray="4 3"/>
-        <polygon points="391,222 397,212 403,222" fill="#475569"/>
-      </svg>
-      <figcaption>Fig 4: DC to 3-Phase AC conversion via Inverter / इन्वर्टर द्वारा DC को 3-फ़ेज़ AC में बदलना</figcaption>
-    </figure>
-  </section>
-
-  <!-- SECTION 6: CHARGING -->
-  <section class="card" id="charging">
-    <div class="sec-head">
-      <h2><span class="sec-num">6</span><span class="en-only">Charging Systems (AC vs DC Fast Charging)</span></h2>
-      <span class="hi-sub hi" lang="hi">चार्जिंग सिस्टम (AC और DC फ़ास्ट चार्जिंग)</span>
-    </div>
-    <p class="en-only">In <b>AC Charging</b> (home or slow public chargers), AC electricity enters the car and is converted to DC by the <b>On-Board Charger (OBC)</b>. In <b>DC Fast Charging</b>, the large charger station converts AC to DC <i>outside</i> the car and sends high-power DC directly to the battery—bypassing the OBC for much faster charging.</p>
-    <p class="hi" lang="hi"><b>AC चार्जिंग</b> (घर या सामान्य चार्जर) में AC बिजली कार के अंदर लगी <b>ऑन-बोर्ड चार्जर (OBC)</b> यूनिट द्वारा DC में बदलकर बैटरी को दी जाती है। <b>DC फ़ास्ट चार्जिंग</b> में यह काम बाहर मौजूद बड़े चार्जर में होता है और सीधे बैटरी को DC सप्लाई मिलती है, इसलिए चार्जिंग बहुत तेज़ होती है।</p>
-
-    <figure>
-      <!-- DIAGRAM 5: AC vs DC CHARGING PATHS -->
-      <svg class="diagram" viewBox="0 0 820 310" role="img" aria-label="AC Charging vs DC Fast Charging paths">
-        <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#003366">AC Slow Charging vs DC Fast Charging / चार्जिंग के दोनों मार्ग</text>
-
-        <!-- AC Path (Top) -->
-        <rect x="35" y="65" width="175" height="76" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
-        <text x="122" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">AC Wallbox / Socket</text>
-        <text x="122" y="118" text-anchor="middle" font-size="12" fill="#475569">3.3 – 22 kW (AC)</text>
-
-        <path d="M 210 103 L 280 103" stroke="#7e22ce" stroke-width="4" class="flow-dash"/>
-        <polygon points="278,96 292,103 278,110" fill="#7e22ce"/>
-
-        <rect x="292" y="65" width="215" height="76" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.5"/>
-        <text x="400" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#581c87">On-Board Charger (OBC)</text>
-        <text x="400" y="118" text-anchor="middle" font-size="12" fill="#6b21a8">Converts AC → DC inside car</text>
-
-        <path d="M 507 103 L 580 103" stroke="#15803d" stroke-width="4" class="flow-dash"/>
-        <polygon points="578,96 592,103 578,110" fill="#15803d"/>
-
-        <!-- DC Fast Path (Bottom) -->
-        <rect x="35" y="185" width="215" height="76" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
-        <text x="142" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">DC Fast Charger Station</text>
-        <text x="142" y="238" text-anchor="middle" font-size="12" fill="#c2410c">50 – 150+ kW (Direct DC)</text>
-
-        <path d="M 250 223 L 580 223" stroke="#ea580c" stroke-width="7" class="flow-dash-slow"/>
-        <polygon points="576,213 595,223 576,233" fill="#ea580c"/>
-        <text x="415" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">Direct High-Power DC (OBC को बायपास करता है)</text>
-
-        <!-- Shared Battery Block -->
-        <rect x="595" y="65" width="185" height="196" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
-        <text x="687" y="148" text-anchor="middle" font-size="17" font-weight="800" fill="#14532d">EV Battery</text>
-        <text x="687" y="172" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Pack (DC)</text>
-        <rect x="620" y="192" width="135" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
-        <text x="687" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e">Slows above ~80%</text>
-        <text x="687" y="227" text-anchor="middle" font-size="10" fill="#a16207">to protect cells</text>
-      </svg>
-      <figcaption>Fig 5: AC On-Board Charging vs DC Fast Charging paths / AC और DC फ़ास्ट चार्जिंग की तुलना</figcaption>
-    </figure>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Charging Type / प्रकार</th>
-            <th>Typical Power / पावर</th>
-            <th>Approx. Time (40 kWh Pack)</th>
-            <th>Best Use / उपयोग</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><b>AC Slow (Home Socket)</b></td><td>3.3 – 7.4 kW</td><td>6 – 12 Hours / घंटे</td><td>Daily overnight home charging</td></tr>
-          <tr><td><b>AC Fast (Public/Mall)</b></td><td>11 – 22 kW</td><td>2 – 4 Hours / घंटे</td><td>Office / Mall parking</td></tr>
-          <tr><td><b>DC Fast (Highway)</b></td><td>50 – 150+ kW</td><td>30 – 60 Min (10–80%)</td><td>Long highway trips</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- SECTION 7: DC-DC & COOLING -->
-  <section class="card" id="dcdc">
-    <div class="sec-head">
-      <h2><span class="sec-num">7</span><span class="en-only">DC-DC Converter &amp; Thermal Cooling System</span></h2>
-      <span class="hi-sub hi" lang="hi">DC-DC कन्वर्टर और कूलिंग सिस्टम</span>
-    </div>
-    <p class="en-only">EVs have no alternator. Instead, a <b>DC-DC Converter</b> steps down the high battery voltage (350–400 V DC) to <b>12 V DC</b> to power headlights, horn, wipers, infotainment screen, airbags &amp; the auxiliary 12 V battery. Meanwhile, a <b>Thermal Cooling System</b> (air or liquid glycol coolant) keeps the battery, inverter &amp; motor within safe temperature limits.</p>
-    <p class="hi" lang="hi">EV में अल्टरनेटर नहीं होता। उसकी जगह <b>DC-DC कन्वर्टर</b> बैटरी के हाई वोल्टेज (350–400 V) को घटाकर <b>12 V DC</b> कर देता है, जिससे लाइट, हॉर्न, वाइपर, स्क्रीन और छोटी 12 V बैटरी चलती है। <b>कूलिंग सिस्टम</b> (हवा या लिक्विड कूलेंट) बैटरी और मोटर को ज़्यादा गर्म होने से बचाता है।</p>
-
-    <figure>
-      <!-- DIAGRAM 6: DC-DC CONVERTER & COOLING -->
-      <svg class="diagram" viewBox="0 0 820 270" role="img" aria-label="DC-DC converter and liquid cooling loop">
-        <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#003366">DC-DC Converter (12V) &amp; Thermal Cooling Loop / DC-DC व कूलिंग सिस्टम</text>
-
-        <!-- HV Battery -->
-        <rect x="40" y="75" width="175" height="90" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
-        <text x="127" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">HV Battery Pack</text>
-        <text x="127" y="138" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">350–400 V DC</text>
-
-        <!-- Arrow to DC-DC -->
-        <path d="M 215 120 L 295 120" stroke="#ea580c" stroke-width="5" class="flow-dash"/>
-        <polygon points="292,113 306,120 292,127" fill="#ea580c"/>
-
-        <!-- DC-DC Converter -->
-        <rect x="308" y="75" width="190" height="90" rx="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
-        <text x="403" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#713f12">DC-DC Converter</text>
-        <text x="403" y="135" text-anchor="middle" font-size="12" fill="#854d0e">Steps down HV → 12V</text>
-
-        <!-- Arrow to 12V -->
-        <path d="M 498 120 L 580 120" stroke="#2563eb" stroke-width="5" class="flow-dash"/>
-        <polygon points="576,113 590,120 576,127" fill="#2563eb"/>
-
-        <!-- 12V System -->
-        <rect x="592" y="75" width="190" height="90" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
-        <text x="687" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">12 V Auxiliary</text>
-        <text x="687" y="130" text-anchor="middle" font-size="11.5" fill="#1d4ed8">Lights • Horn • Wipers</text>
-        <text x="687" y="148" text-anchor="middle" font-size="11.5" fill="#1d4ed8">Screens • ECU • Airbags</text>
-
-        <!-- Liquid Cooling Loop Bar -->
-        <rect x="40" y="196" width="742" height="50" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-        <text x="410" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#0c4a6e">❄ Thermal Management / Liquid Cooling Loop (कूलिंग सिस्टम)</text>
-        <text x="410" y="236" text-anchor="middle" font-size="11.5" fill="#0369a1">Radiator → Electric Coolant Pump → Battery Cooling Plate → Inverter → Motor Jacket</text>
-      </svg>
-      <figcaption>Fig 6: DC-DC step-down power supply &amp; cooling loop / हाई वोल्टेज से 12V सप्लाई और कूलिंग व्यवस्था</figcaption>
-    </figure>
-  </section>
-
-  <!-- SECTION 8: REGENERATIVE BRAKING -->
-  <section class="card" id="braking">
-    <div class="sec-head">
-      <h2><span class="sec-num">8</span><span class="en-only">Regenerative Braking System</span></h2>
-      <span class="hi-sub hi" lang="hi">रीजेनरेटिव ब्रेकिंग सिस्टम</span>
-    </div>
-    <p class="en-only">When the driver lifts off the accelerator or presses the brake pedal, the EV motor reverses its role and acts as an <b>electric generator</b>. The kinetic energy of the rolling wheels turns the rotor, producing electricity that flows back through the inverter to recharge the battery—extending driving range and reducing brake-pad wear.</p>
-    <p class="hi" lang="hi">जब ड्राइवर एक्सीलेटर छोड़ता है या ब्रेक लगाता है, तो इलेक्ट्रिक मोटर उल्टा काम करके <b>जनरेटर</b> बन जाती है। घूमते पहियों की गतिज ऊर्जा बिजली में बदलकर इन्वर्टर के रास्ते वापस बैटरी को चार्ज करती है। इससे रेंज बढ़ती है और ब्रेक पैड कम घिसते हैं।</p>
-
-    <figure>
-      <!-- DIAGRAM 7 (NEW): REGENERATIVE BRAKING -->
-      <svg class="diagram" viewBox="0 0 820 230" role="img" aria-label="Normal driving vs regenerative braking flow">
-        <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#003366">Normal Driving vs Regenerative Braking / सामान्य ड्राइव बनाम रीजेनरेटिव ब्रेकिंग</text>
-
-        <!-- Row 1: Normal Drive -->
-        <text x="38" y="72" font-size="12" font-weight="800" fill="#15803d">NORMAL DRIVE (गाड़ी चलाते समय) →</text>
-        <rect x="38" y="82" width="160" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-        <text x="118" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Battery Pack</text>
-        <path d="M 198 104 L 258 104" stroke="#15803d" stroke-width="4" class="flow-dash"/>
-        <rect x="260" y="82" width="150" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
-        <text x="335" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Inverter</text>
-        <path d="M 410 104 L 470 104" stroke="#15803d" stroke-width="4" class="flow-dash"/>
-        <rect x="472" y="82" width="155" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-        <text x="549" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Motor (Drive)</text>
-        <path d="M 627 104 L 680 104" stroke="#15803d" stroke-width="4" class="flow-dash"/>
-        <rect x="682" y="82" width="102" height="44" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-        <text x="733" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Wheels</text>
-
-        <!-- Row 2: Regen Braking -->
-        <text x="38" y="160" font-size="12" font-weight="800" fill="#ea580c">← REGEN BRAKING (ब्रेक लगाते समय — ऊर्जा बैटरी में लौटती है)</text>
-        <rect x="38" y="170" width="160" height="44" rx="8" fill="#dcfce7" stroke="#ea580c" stroke-width="2.5"/>
-        <text x="118" y="197" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">Battery Recharges</text>
-        <path d="M 198 192 L 258 192" stroke="#ea580c" stroke-width="4" class="flow-dash-rev"/>
-        <rect x="260" y="170" width="150" height="44" rx="8" fill="#dbeafe" stroke="#ea580c" stroke-width="2"/>
-        <text x="335" y="197" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Inverter (AC→DC)</text>
-        <path d="M 410 192 L 470 192" stroke="#ea580c" stroke-width="4" class="flow-dash-rev"/>
-        <rect x="472" y="170" width="155" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
-        <text x="549" y="197" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">Motor as Generator</text>
-        <path d="M 627 192 L 680 192" stroke="#ea580c" stroke-width="4" class="flow-dash-rev"/>
-        <rect x="682" y="170" width="102" height="44" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-        <text x="733" y="197" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Wheels</text>
-      </svg>
-      <figcaption>Fig 7: Bi-directional energy flow during driving and regenerative braking / सामान्य ड्राइव व रीजेनरेटिव ब्रेकिंग</figcaption>
-    </figure>
-  </section>
-
-  <!-- SECTION 9: ADVANTAGES & LIMITS -->
-  <section class="card" id="proscons">
-    <div class="sec-head">
-      <h2><span class="sec-num">9</span><span class="en-only">Advantages &amp; Limitations</span></h2>
-      <span class="hi-sub hi" lang="hi">फ़ायदे और सीमाएँ</span>
-    </div>
-
-    <div class="pros-cons">
-      <div class="pc-box pros">
-        <h3>✅ Advantages / फ़ायदे</h3>
-        <ul>
-          <li>Zero tailpipe pollution <span class="hi-inline" lang="hi">धुआँ और स्थानीय प्रदूषण नहीं</span></li>
-          <li>Instant torque &amp; smooth quiet drive <span class="hi-inline" lang="hi">तुरंत टॉर्क और शांत ड्राइव</span></li>
-          <li>Lower running &amp; maintenance cost <span class="hi-inline" lang="hi">चलाने और रखरखाव का कम खर्च</span></li>
-          <li>Fewer moving parts (no engine oil/clutch) <span class="hi-inline" lang="hi">कम घूमने वाले पुर्ज़े</span></li>
-        </ul>
-      </div>
-      <div class="pc-box cons">
-        <h3>⚠️ Limitations / सीमाएँ</h3>
-        <ul>
-          <li>Higher initial purchase price <span class="hi-inline" lang="hi">खरीदने की कीमत अधिक</span></li>
-          <li>Charging takes longer than refueling <span class="hi-inline" lang="hi">पेट्रोल भरने की तुलना में अधिक समय</span></li>
-          <li>Limited highway charging stations <span class="hi-inline" lang="hi">हर जगह चार्जर उपलब्ध न होना</span></li>
-          <li>Range drops with AC, heavy load &amp; extreme cold <span class="hi-inline" lang="hi">AC/लोड/ठंड में रेंज घटना</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="tip">
-      <div class="callout-title">💡 Running Cost Tip / बचत टिप</div>
+</div>
+</section>
+<!-- SECTION 4: ELECTRIC MOTOR -->
+<section class="card" id="motor">
+<div class="sec-head">
+<h2><span class="sec-num">4</span><span class="en-only">Electric Motor (Stator &amp; Rotor)</span></h2>
+<span class="hi-sub hi" lang="hi">इलेक्ट्रिक मोटर (स्टेटर और रोटर)</span>
+</div>
+<p class="en-only">The traction motor converts electrical energy into mechanical rotation. The outer stationary part with copper coils is the <b>Stator</b>, and the inner rotating part is the <b>Rotor</b>. Because an electric motor produces <b>maximum torque from zero RPM</b>, EVs do not need a clutch or multi-speed gearbox—only a simple <b>single-speed reduction gear</b>.</p>
+<p class="hi" lang="hi">ट्रैक्शन मोटर विद्युत ऊर्जा को यांत्रिक घुमाव में बदलती है। बाहर का स्थिर हिस्सा जिसमें तांबे की वाइंडिंग होती है <b>स्टेटर</b> कहलाता है, और अंदर घूमने वाला हिस्सा <b>रोटर</b> कहलाता है। मोटर <b>शून्य RPM से ही पूरा टॉर्क</b> देती है, इसलिए EV में क्लच या मल्टी-स्पीड गियरबॉक्स नहीं होता—सिर्फ़ एक <b>सिंगल-स्पीड रिडक्शन गियर</b> होता है।</p>
+<figure>
+<!-- DIAGRAM 3: PRECISION ELECTRIC MOTOR CROSS SECTION -->
+<svg aria-label="Electric motor cross-section showing stator, windings, rotor, magnets and shaft" class="diagram" role="img" viewbox="0 0 820 350">
+<defs>
+<radialgradient cx="50%" cy="50%" id="housingGrad" r="50%">
+<stop offset="80%" stop-color="#64748b"></stop>
+<stop offset="100%" stop-color="#334155"></stop>
+</radialgradient>
+<lineargradient id="copperGrad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#fb923c"></stop>
+<stop offset="50%" stop-color="#ea580c"></stop>
+<stop offset="100%" stop-color="#9a3412"></stop>
+</lineargradient>
+<radialgradient cx="50%" cy="50%" id="rotorGrad" r="50%">
+<stop offset="0%" stop-color="#bae6fd"></stop>
+<stop offset="100%" stop-color="#0284c7"></stop>
+</radialgradient>
+</defs>
+<text fill="#003366" font-size="16" font-weight="700" text-anchor="middle" x="410" y="28">PMSM / Traction Motor Cross-Section / इलेक्ट्रिक मोटर अनुप्रस्थ काट</text>
+<g transform="translate(410, 188)">
+<!-- Cooling Fins (Outer Housing) -->
+<circle fill="url(#housingGrad)" r="136" stroke="#0f172a" stroke-width="3"></circle>
+<!-- Laminated Stator Core -->
+<circle fill="#cbd5e1" r="118" stroke="#334155" stroke-width="2"></circle>
+<!-- Inner Air cavity -->
+<circle fill="#f8fafc" r="86" stroke="#475569" stroke-width="1.5"></circle>
+<!-- 8 Copper Windings -->
+<g transform="rotate(0)"><rect fill="url(#copperGrad)" height="28" rx="6" stroke="#431407" stroke-width="1.5" width="36" x="-18" y="-114"></rect></g>
+<g transform="rotate(45)"><rect fill="url(#copperGrad)" height="28" rx="6" stroke="#431407" stroke-width="1.5" width="36" x="-18" y="-114"></rect></g>
+<g transform="rotate(90)"><rect fill="url(#copperGrad)" height="28" rx="6" stroke="#431407" stroke-width="1.5" width="36" x="-18" y="-114"></rect></g>
+<g transform="rotate(135)"><rect fill="url(#copperGrad)" height="28" rx="6" stroke="#431407" stroke-width="1.5" width="36" x="-18" y="-114"></rect></g>
+<g transform="rotate(180)"><rect fill="url(#copperGrad)" height="28" rx="6" stroke="#431407" stroke-width="1.5" width="36" x="-18" y="-114"></rect></g>
+<g transform="rotate(225)"><rect fill="url(#copperGrad)" height="28" rx="6" stroke="#431407" stroke-width="1.5" width="36" x="-18" y="-114"></rect></g>
+<g transform="rotate(270)"><rect fill="url(#copperGrad)" height="28" rx="6" stroke="#431407" stroke-width="1.5" width="36" x="-18" y="-114"></rect></g>
+<g transform="rotate(315)"><rect fill="url(#copperGrad)" height="28" rx="6" stroke="#431407" stroke-width="1.5" width="36" x="-18" y="-114"></rect></g>
+<!-- Rotor -->
+<circle fill="url(#rotorGrad)" r="72" stroke="#0f172a" stroke-width="2.5"></circle>
+<!-- Permanent Magnet Slots (N/S) -->
+<rect fill="#ef4444" height="10" rx="2" stroke="#0f172a" stroke-width="1" width="48" x="-24" y="-58"></rect>
+<rect fill="#1e3a8a" height="10" rx="2" stroke="#0f172a" stroke-width="1" width="48" x="-24" y="48"></rect>
+<rect fill="#ef4444" height="48" rx="2" stroke="#0f172a" stroke-width="1" width="10" x="-58" y="-24"></rect>
+<rect fill="#1e3a8a" height="48" rx="2" stroke="#0f172a" stroke-width="1" width="10" x="48" y="-24"></rect>
+<!-- Central Steel Shaft -->
+<circle fill="#e2e8f0" r="20" stroke="#0f172a" stroke-width="3"></circle>
+<circle fill="#475569" r="7"></circle>
+</g>
+<!-- Leader Callouts (Left) -->
+<line stroke="#334155" stroke-width="1.8" x1="274" x2="185" y1="145" y2="95"></line>
+<text fill="#0f172a" font-size="13" font-weight="700" text-anchor="end" x="175" y="90">Outer Housing</text>
+<text fill="#475569" font-size="11" text-anchor="end" x="175" y="106">बाहरी बॉडी (Cooling Fins)</text>
+<line stroke="#ea580c" stroke-width="1.8" x1="305" x2="185" y1="188" y2="188"></line>
+<text fill="#c2410c" font-size="13" font-weight="700" text-anchor="end" x="175" y="184">Stator Windings</text>
+<text fill="#475569" font-size="11" text-anchor="end" x="175" y="200">तांबे की वाइंडिंग (स्थिर)</text>
+<line stroke="#0284c7" stroke-width="1.8" x1="330" x2="185" y1="240" y2="280"></line>
+<text fill="#0369a1" font-size="13" font-weight="700" text-anchor="end" x="175" y="276">Rotor (Rotating)</text>
+<text fill="#475569" font-size="11" text-anchor="end" x="175" y="292">रोटर (घूमने वाला भाग)</text>
+<!-- Leader Callouts (Right) -->
+<line stroke="#334155" stroke-width="1.8" x1="410" x2="625" y1="188" y2="112"></line>
+<text fill="#0f172a" font-size="13" font-weight="700" text-anchor="start" x="635" y="108">Steel Shaft</text>
+<text fill="#475569" font-size="11" text-anchor="start" x="635" y="124">सेंट्रल शाफ़्ट → पहियों तक</text>
+<line stroke="#dc2626" stroke-width="1.8" x1="468" x2="625" y1="190" y2="195"></line>
+<text fill="#b91c1c" font-size="13" font-weight="700" text-anchor="start" x="635" y="191">Permanent Magnets</text>
+<text fill="#475569" font-size="11" text-anchor="start" x="635" y="207">स्थायी चुंबक (N / S)</text>
+<line stroke="#475569" stroke-dasharray="4 3" stroke-width="1.8" x1="490" x2="625" y1="245" y2="280"></line>
+<text fill="#0f172a" font-size="13" font-weight="700" text-anchor="start" x="635" y="276">Small Air Gap</text>
+<text fill="#475569" font-size="11" text-anchor="start" x="635" y="292">एयर गैप (स्टेटर व रोटर के बीच)</text>
+</svg>
+<figcaption>Fig 3: Cross-section of a Permanent Magnet Synchronous Motor (PMSM) / इलेक्ट्रिक मोटर के मुख्य आंतरिक भाग</figcaption>
+</figure>
+<ul class="clean">
+<li><b>PMSM (Permanent Magnet Synchronous Motor):</b> High efficiency &amp; compact; most popular in modern electric cars.</li>
+<li><b>BLDC (Brushless DC Motor):</b> Commonly used in electric scooters, bikes &amp; e-rickshaws.</li>
+<li><b>Induction Motor (AC):</b> No permanent magnets, rugged &amp; reliable at high speeds.</li>
+</ul>
+</section>
+<!-- SECTION 5: INVERTER & CONTROLLER -->
+<section class="card" id="inverter">
+<div class="sec-head">
+<h2><span class="sec-num">5</span><span class="en-only">Inverter &amp; Motor Controller</span></h2>
+<span class="hi-sub hi" lang="hi">इन्वर्टर और मोटर कंट्रोलर</span>
+</div>
+<p class="en-only">The battery stores and supplies <b>Direct Current (DC)</b>, while most car traction motors run on <b>Three-Phase Alternating Current (3-Phase AC)</b>. The <b>Inverter</b> converts HV DC into variable-voltage, variable-frequency AC using high-speed electronic switches (<b>IGBT</b> or <b>SiC MOSFETs</b>). The <b>Controller</b> reads the accelerator pedal, motor speed &amp; temperature to precisely control torque and speed.</p>
+<p class="hi" lang="hi">बैटरी <b>DC करंट</b> देती है, जबकि अधिकतर इलेक्ट्रिक कारों की मोटर <b>3-फ़ेज़ AC</b> पर चलती है। <b>इन्वर्टर</b> हाई-स्पीड स्विच (<b>IGBT</b> या <b>SiC MOSFET</b>) की मदद से DC को बदलती फ़्रीक्वेंसी वाले AC में बदलता है। <b>कंट्रोलर</b> एक्सीलेटर पैडल और सेंसर सिग्नल पढ़कर गति और टॉर्क नियंत्रित करता है।</p>
+<figure>
+<!-- DIAGRAM 4: INVERTER & CONTROLLER -->
+<svg aria-label="Inverter converting DC from battery to 3-phase AC for motor" class="diagram" role="img" viewbox="0 0 820 300">
+<text fill="#003366" font-size="16" font-weight="700" text-anchor="middle" x="410" y="28">Inverter &amp; Motor Controller Working / इन्वर्टर और कंट्रोलर कार्यप्रणाली</text>
+<!-- Battery DC Box -->
+<rect fill="#dcfce7" height="106" rx="12" stroke="#15803d" stroke-width="2.5" width="155" x="35" y="92"></rect>
+<text fill="#14532d" font-size="15" font-weight="700" text-anchor="middle" x="112" y="132">HV Battery</text>
+<text fill="#15803d" font-size="14" font-weight="700" text-anchor="middle" x="112" y="155">DC Supply</text>
+<text fill="#166534" font-size="11" text-anchor="middle" x="112" y="176">(350–400 V)</text>
+<!-- HV DC Wires -->
+<line class="flow-dash" stroke="#dc2626" stroke-width="4" x1="190" x2="290" y1="125" y2="125"></line>
+<text fill="#dc2626" font-size="11" font-weight="700" text-anchor="middle" x="240" y="117">+ HV DC</text>
+<line stroke="#1e293b" stroke-width="4" x1="190" x2="290" y1="165" y2="165"></line>
+<text fill="#1e293b" font-size="11" font-weight="700" text-anchor="middle" x="240" y="182">− HV DC</text>
+<!-- Inverter Box -->
+<rect fill="#dbeafe" height="140" rx="14" stroke="#1d4ed8" stroke-width="3" width="215" x="290" y="75"></rect>
+<text fill="#1e3a8a" font-size="15" font-weight="800" text-anchor="middle" x="397" y="106">Inverter Bridge</text>
+<rect fill="#1d4ed8" height="44" rx="8" width="165" x="315" y="120"></rect>
+<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="397" y="146">IGBT / SiC MOSFETs</text>
+<text fill="#1e3a8a" font-size="11" font-weight="600" text-anchor="middle" x="397" y="190">PWM Switching Control</text>
+<!-- 3-Phase AC Output -->
+<path d="M 505 118 Q 520 103 535 118 T 565 118 T 595 118 T 625 118" fill="none" stroke="#dc2626" stroke-width="3.5"></path>
+<text fill="#dc2626" font-size="11" font-weight="700" text-anchor="middle" x="565" y="100">U (Phase R)</text>
+<path d="M 505 145 Q 520 160 535 145 T 565 145 T 595 145 T 625 145" fill="none" stroke="#d97706" stroke-width="3.5"></path>
+<text fill="#b45309" font-size="11" font-weight="700" text-anchor="middle" x="565" y="138">V (Phase Y)</text>
+<path d="M 505 172 Q 520 157 535 172 T 565 172 T 595 172 T 625 172" fill="none" stroke="#2563eb" stroke-width="3.5"></path>
+<text fill="#1d4ed8" font-size="11" font-weight="700" text-anchor="middle" x="565" y="194">W (Phase B)</text>
+<!-- Motor Circle -->
+<circle cx="702" cy="145" fill="#fef3c7" r="68" stroke="#d97706" stroke-width="3"></circle>
+<text fill="#92400e" font-size="16" font-weight="800" text-anchor="middle" x="702" y="138">3φ AC</text>
+<text fill="#b45309" font-size="15" font-weight="700" text-anchor="middle" x="702" y="160">Motor</text>
+<!-- Accelerator Pedal Feedback -->
+<rect fill="#f1f5f9" height="38" rx="9" stroke="#475569" stroke-width="2" width="245" x="275" y="242"></rect>
+<text fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle" x="397" y="266">Accelerator Pedal → Speed Signal</text>
+<path d="M 397 242 L 397 215" stroke="#475569" stroke-dasharray="4 3" stroke-width="2.5"></path>
+<polygon fill="#475569" points="391,222 397,212 403,222"></polygon>
+</svg>
+<figcaption>Fig 4: DC to 3-Phase AC conversion via Inverter / इन्वर्टर द्वारा DC को 3-फ़ेज़ AC में बदलना</figcaption>
+</figure>
+</section>
+<!-- SECTION 6: CHARGING -->
+<section class="card" id="charging">
+<div class="sec-head">
+<h2><span class="sec-num">6</span><span class="en-only">Charging Systems (AC vs DC Fast Charging)</span></h2>
+<span class="hi-sub hi" lang="hi">चार्जिंग सिस्टम (AC और DC फ़ास्ट चार्जिंग)</span>
+</div>
+<p class="en-only">In <b>AC Charging</b> (home or slow public chargers), AC electricity enters the car and is converted to DC by the <b>On-Board Charger (OBC)</b>. In <b>DC Fast Charging</b>, the large charger station converts AC to DC <i>outside</i> the car and sends high-power DC directly to the battery—bypassing the OBC for much faster charging.</p>
+<p class="hi" lang="hi"><b>AC चार्जिंग</b> (घर या सामान्य चार्जर) में AC बिजली कार के अंदर लगी <b>ऑन-बोर्ड चार्जर (OBC)</b> यूनिट द्वारा DC में बदलकर बैटरी को दी जाती है। <b>DC फ़ास्ट चार्जिंग</b> में यह काम बाहर मौजूद बड़े चार्जर में होता है और सीधे बैटरी को DC सप्लाई मिलती है, इसलिए चार्जिंग बहुत तेज़ होती है।</p>
+<figure>
+<!-- DIAGRAM 5: AC vs DC CHARGING PATHS -->
+<svg aria-label="AC Charging vs DC Fast Charging paths" class="diagram" role="img" viewbox="0 0 820 310">
+<text fill="#003366" font-size="16" font-weight="700" text-anchor="middle" x="410" y="28">AC Slow Charging vs DC Fast Charging / चार्जिंग के दोनों मार्ग</text>
+<!-- AC Path (Top) -->
+<rect fill="#f1f5f9" height="76" rx="10" stroke="#334155" stroke-width="2" width="175" x="35" y="65"></rect>
+<text fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle" x="122" y="96">AC Wallbox / Socket</text>
+<text fill="#475569" font-size="12" text-anchor="middle" x="122" y="118">3.3 – 22 kW (AC)</text>
+<path class="flow-dash" d="M 210 103 L 280 103" stroke="#7e22ce" stroke-width="4"></path>
+<polygon fill="#7e22ce" points="278,96 292,103 278,110"></polygon>
+<rect fill="#f3e8ff" height="76" rx="10" stroke="#7e22ce" stroke-width="2.5" width="215" x="292" y="65"></rect>
+<text fill="#581c87" font-size="14" font-weight="700" text-anchor="middle" x="400" y="96">On-Board Charger (OBC)</text>
+<text fill="#6b21a8" font-size="12" text-anchor="middle" x="400" y="118">Converts AC → DC inside car</text>
+<path class="flow-dash" d="M 507 103 L 580 103" stroke="#15803d" stroke-width="4"></path>
+<polygon fill="#15803d" points="578,96 592,103 578,110"></polygon>
+<!-- DC Fast Path (Bottom) -->
+<rect fill="#ffedd5" height="76" rx="10" stroke="#ea580c" stroke-width="2.5" width="215" x="35" y="185"></rect>
+<text fill="#9a3412" font-size="14" font-weight="700" text-anchor="middle" x="142" y="216">DC Fast Charger Station</text>
+<text fill="#c2410c" font-size="12" text-anchor="middle" x="142" y="238">50 – 150+ kW (Direct DC)</text>
+<path class="flow-dash-slow" d="M 250 223 L 580 223" stroke="#ea580c" stroke-width="7"></path>
+<polygon fill="#ea580c" points="576,213 595,223 576,233"></polygon>
+<text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="415" y="210">Direct High-Power DC (OBC को बायपास करता है)</text>
+<!-- Shared Battery Block -->
+<rect fill="#dcfce7" height="196" rx="14" stroke="#15803d" stroke-width="3" width="185" x="595" y="65"></rect>
+<text fill="#14532d" font-size="17" font-weight="800" text-anchor="middle" x="687" y="148">EV Battery</text>
+<text fill="#166534" font-size="13" font-weight="600" text-anchor="middle" x="687" y="172">Pack (DC)</text>
+<rect fill="#fef9c3" height="44" rx="8" stroke="#ca8a04" stroke-width="1.5" width="135" x="620" y="192"></rect>
+<text fill="#854d0e" font-size="11" font-weight="700" text-anchor="middle" x="687" y="212">Slows above ~80%</text>
+<text fill="#a16207" font-size="10" text-anchor="middle" x="687" y="227">to protect cells</text>
+</svg>
+<figcaption>Fig 5: AC On-Board Charging vs DC Fast Charging paths / AC और DC फ़ास्ट चार्जिंग की तुलना</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Charging Type / प्रकार</th>
+<th>Typical Power / पावर</th>
+<th>Approx. Time (40 kWh Pack)</th>
+<th>Best Use / उपयोग</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><b>AC Slow (Home Socket)</b></td><td>3.3 – 7.4 kW</td><td>6 – 12 Hours / घंटे</td><td>Daily overnight home charging</td></tr>
+<tr><td><b>AC Fast (Public/Mall)</b></td><td>11 – 22 kW</td><td>2 – 4 Hours / घंटे</td><td>Office / Mall parking</td></tr>
+<tr><td><b>DC Fast (Highway)</b></td><td>50 – 150+ kW</td><td>30 – 60 Min (10–80%)</td><td>Long highway trips</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- SECTION 7: DC-DC & COOLING -->
+<section class="card" id="dcdc">
+<div class="sec-head">
+<h2><span class="sec-num">7</span><span class="en-only">DC-DC Converter &amp; Thermal Cooling System</span></h2>
+<span class="hi-sub hi" lang="hi">DC-DC कन्वर्टर और कूलिंग सिस्टम</span>
+</div>
+<p class="en-only">EVs have no alternator. Instead, a <b>DC-DC Converter</b> steps down the high battery voltage (350–400 V DC) to <b>12 V DC</b> to power headlights, horn, wipers, infotainment screen, airbags &amp; the auxiliary 12 V battery. Meanwhile, a <b>Thermal Cooling System</b> (air or liquid glycol coolant) keeps the battery, inverter &amp; motor within safe temperature limits.</p>
+<p class="hi" lang="hi">EV में अल्टरनेटर नहीं होता। उसकी जगह <b>DC-DC कन्वर्टर</b> बैटरी के हाई वोल्टेज (350–400 V) को घटाकर <b>12 V DC</b> कर देता है, जिससे लाइट, हॉर्न, वाइपर, स्क्रीन और छोटी 12 V बैटरी चलती है। <b>कूलिंग सिस्टम</b> (हवा या लिक्विड कूलेंट) बैटरी और मोटर को ज़्यादा गर्म होने से बचाता है।</p>
+<figure>
+<!-- DIAGRAM 6: DC-DC CONVERTER & COOLING -->
+<svg aria-label="DC-DC converter and liquid cooling loop" class="diagram" role="img" viewbox="0 0 820 270">
+<text fill="#003366" font-size="16" font-weight="700" text-anchor="middle" x="410" y="28">DC-DC Converter (12V) &amp; Thermal Cooling Loop / DC-DC व कूलिंग सिस्टम</text>
+<!-- HV Battery -->
+<rect fill="#dcfce7" height="90" rx="12" stroke="#15803d" stroke-width="2.5" width="175" x="40" y="75"></rect>
+<text fill="#14532d" font-size="15" font-weight="700" text-anchor="middle" x="127" y="114">HV Battery Pack</text>
+<text fill="#166534" font-size="12" font-weight="600" text-anchor="middle" x="127" y="138">350–400 V DC</text>
+<!-- Arrow to DC-DC -->
+<path class="flow-dash" d="M 215 120 L 295 120" stroke="#ea580c" stroke-width="5"></path>
+<polygon fill="#ea580c" points="292,113 306,120 292,127"></polygon>
+<!-- DC-DC Converter -->
+<rect fill="#fef08a" height="90" rx="12" stroke="#ca8a04" stroke-width="2.5" width="190" x="308" y="75"></rect>
+<text fill="#713f12" font-size="15" font-weight="800" text-anchor="middle" x="403" y="112">DC-DC Converter</text>
+<text fill="#854d0e" font-size="12" text-anchor="middle" x="403" y="135">Steps down HV → 12V</text>
+<!-- Arrow to 12V -->
+<path class="flow-dash" d="M 498 120 L 580 120" stroke="#2563eb" stroke-width="5"></path>
+<polygon fill="#2563eb" points="576,113 590,120 576,127"></polygon>
+<!-- 12V System -->
+<rect fill="#dbeafe" height="90" rx="12" stroke="#1d4ed8" stroke-width="2.5" width="190" x="592" y="75"></rect>
+<text fill="#1e3a8a" font-size="15" font-weight="700" text-anchor="middle" x="687" y="108">12 V Auxiliary</text>
+<text fill="#1d4ed8" font-size="11.5" text-anchor="middle" x="687" y="130">Lights • Horn • Wipers</text>
+<text fill="#1d4ed8" font-size="11.5" text-anchor="middle" x="687" y="148">Screens • ECU • Airbags</text>
+<!-- Liquid Cooling Loop Bar -->
+<rect fill="#e0f2fe" height="50" rx="10" stroke="#0284c7" stroke-width="2" width="742" x="40" y="196"></rect>
+<text fill="#0c4a6e" font-size="13" font-weight="700" text-anchor="middle" x="410" y="218">❄ Thermal Management / Liquid Cooling Loop (कूलिंग सिस्टम)</text>
+<text fill="#0369a1" font-size="11.5" text-anchor="middle" x="410" y="236">Radiator → Electric Coolant Pump → Battery Cooling Plate → Inverter → Motor Jacket</text>
+</svg>
+<figcaption>Fig 6: DC-DC step-down power supply &amp; cooling loop / हाई वोल्टेज से 12V सप्लाई और कूलिंग व्यवस्था</figcaption>
+</figure>
+</section>
+<!-- SECTION 8: REGENERATIVE BRAKING -->
+<section class="card" id="braking">
+<div class="sec-head">
+<h2><span class="sec-num">8</span><span class="en-only">Regenerative Braking System</span></h2>
+<span class="hi-sub hi" lang="hi">रीजेनरेटिव ब्रेकिंग सिस्टम</span>
+</div>
+<p class="en-only">When the driver lifts off the accelerator or presses the brake pedal, the EV motor reverses its role and acts as an <b>electric generator</b>. The kinetic energy of the rolling wheels turns the rotor, producing electricity that flows back through the inverter to recharge the battery—extending driving range and reducing brake-pad wear.</p>
+<p class="hi" lang="hi">जब ड्राइवर एक्सीलेटर छोड़ता है या ब्रेक लगाता है, तो इलेक्ट्रिक मोटर उल्टा काम करके <b>जनरेटर</b> बन जाती है। घूमते पहियों की गतिज ऊर्जा बिजली में बदलकर इन्वर्टर के रास्ते वापस बैटरी को चार्ज करती है। इससे रेंज बढ़ती है और ब्रेक पैड कम घिसते हैं।</p>
+<figure>
+<!-- DIAGRAM 7 (NEW): REGENERATIVE BRAKING -->
+<svg aria-label="Normal driving vs regenerative braking flow" class="diagram" role="img" viewbox="0 0 820 230">
+<text fill="#003366" font-size="16" font-weight="700" text-anchor="middle" x="410" y="28">Normal Driving vs Regenerative Braking / सामान्य ड्राइव बनाम रीजेनरेटिव ब्रेकिंग</text>
+<!-- Row 1: Normal Drive -->
+<text fill="#15803d" font-size="12" font-weight="800" x="38" y="72">NORMAL DRIVE (गाड़ी चलाते समय) →</text>
+<rect fill="#dcfce7" height="44" rx="8" stroke="#15803d" stroke-width="2" width="160" x="38" y="82"></rect>
+<text fill="#14532d" font-size="13" font-weight="700" text-anchor="middle" x="118" y="109">Battery Pack</text>
+<path class="flow-dash" d="M 198 104 L 258 104" stroke="#15803d" stroke-width="4"></path>
+<rect fill="#dbeafe" height="44" rx="8" stroke="#1d4ed8" stroke-width="2" width="150" x="260" y="82"></rect>
+<text fill="#1e3a8a" font-size="13" font-weight="700" text-anchor="middle" x="335" y="109">Inverter</text>
+<path class="flow-dash" d="M 410 104 L 470 104" stroke="#15803d" stroke-width="4"></path>
+<rect fill="#fef3c7" height="44" rx="8" stroke="#d97706" stroke-width="2" width="155" x="472" y="82"></rect>
+<text fill="#92400e" font-size="13" font-weight="700" text-anchor="middle" x="549" y="109">Motor (Drive)</text>
+<path class="flow-dash" d="M 627 104 L 680 104" stroke="#15803d" stroke-width="4"></path>
+<rect fill="#e2e8f0" height="44" rx="8" stroke="#334155" stroke-width="2" width="102" x="682" y="82"></rect>
+<text fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle" x="733" y="109">Wheels</text>
+<!-- Row 2: Regen Braking -->
+<text fill="#ea580c" font-size="12" font-weight="800" x="38" y="160">← REGEN BRAKING (ब्रेक लगाते समय — ऊर्जा बैटरी में लौटती है)</text>
+<rect fill="#dcfce7" height="44" rx="8" stroke="#ea580c" stroke-width="2.5" width="160" x="38" y="170"></rect>
+<text fill="#9a3412" font-size="13" font-weight="700" text-anchor="middle" x="118" y="197">Battery Recharges</text>
+<path class="flow-dash-rev" d="M 198 192 L 258 192" stroke="#ea580c" stroke-width="4"></path>
+<rect fill="#dbeafe" height="44" rx="8" stroke="#ea580c" stroke-width="2" width="150" x="260" y="170"></rect>
+<text fill="#1e3a8a" font-size="13" font-weight="700" text-anchor="middle" x="335" y="197">Inverter (AC→DC)</text>
+<path class="flow-dash-rev" d="M 410 192 L 470 192" stroke="#ea580c" stroke-width="4"></path>
+<rect fill="#ffedd5" height="44" rx="8" stroke="#ea580c" stroke-width="2.5" width="155" x="472" y="170"></rect>
+<text fill="#9a3412" font-size="13" font-weight="700" text-anchor="middle" x="549" y="197">Motor as Generator</text>
+<path class="flow-dash-rev" d="M 627 192 L 680 192" stroke="#ea580c" stroke-width="4"></path>
+<rect fill="#e2e8f0" height="44" rx="8" stroke="#334155" stroke-width="2" width="102" x="682" y="170"></rect>
+<text fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle" x="733" y="197">Wheels</text>
+</svg>
+<figcaption>Fig 7: Bi-directional energy flow during driving and regenerative braking / सामान्य ड्राइव व रीजेनरेटिव ब्रेकिंग</figcaption>
+</figure>
+</section>
+<!-- SECTION 9: ADVANTAGES & LIMITS -->
+<section class="card" id="proscons">
+<div class="sec-head">
+<h2><span class="sec-num">9</span><span class="en-only">Advantages &amp; Limitations</span></h2>
+<span class="hi-sub hi" lang="hi">फ़ायदे और सीमाएँ</span>
+</div>
+<div class="pros-cons">
+<div class="pc-box pros">
+<h3>✅ Advantages / फ़ायदे</h3>
+<ul>
+<li>Zero tailpipe pollution <span class="hi-inline" lang="hi">धुआँ और स्थानीय प्रदूषण नहीं</span></li>
+<li>Instant torque &amp; smooth quiet drive <span class="hi-inline" lang="hi">तुरंत टॉर्क और शांत ड्राइव</span></li>
+<li>Lower running &amp; maintenance cost <span class="hi-inline" lang="hi">चलाने और रखरखाव का कम खर्च</span></li>
+<li>Fewer moving parts (no engine oil/clutch) <span class="hi-inline" lang="hi">कम घूमने वाले पुर्ज़े</span></li>
+</ul>
+</div>
+<div class="pc-box cons">
+<h3>⚠️ Limitations / सीमाएँ</h3>
+<ul>
+<li>Higher initial purchase price <span class="hi-inline" lang="hi">खरीदने की कीमत अधिक</span></li>
+<li>Charging takes longer than refueling <span class="hi-inline" lang="hi">पेट्रोल भरने की तुलना में अधिक समय</span></li>
+<li>Limited highway charging stations <span class="hi-inline" lang="hi">हर जगह चार्जर उपलब्ध न होना</span></li>
+<li>Range drops with AC, heavy load &amp; extreme cold <span class="hi-inline" lang="hi">AC/लोड/ठंड में रेंज घटना</span></li>
+</ul>
+</div>
+</div>
+<div class="tip">
+<div class="callout-title">💡 Running Cost Tip / बचत टिप</div>
       Home AC charging is usually the cheapest per km. Use DC fast charging primarily during long highway journeys to keep the battery healthy.
       <span class="hi-inline" lang="hi">घर पर AC चार्जिंग प्रति km सबसे सस्ती होती है। बैटरी की लंबी उम्र के लिए DC फ़ास्ट चार्जिंग मुख्यतः लंबी यात्रा पर करें।</span>
-    </div>
-  </section>
-
-  <!-- SECTION 10: SAFETY -->
-  <section class="card" id="safety">
-    <div class="sec-head">
-      <h2><span class="sec-num">10</span><span class="en-only">High-Voltage Safety (Very Important)</span></h2>
-      <span class="hi-sub hi" lang="hi">हाई-वोल्टेज सुरक्षा (अत्यंत महत्वपूर्ण)</span>
-    </div>
-
-    <div class="warn">
-      <div class="callout-title">⚠️ DANGER / ख़तरा: High-Voltage Shock Hazard!</div>
+</div>
+</section>
+<!-- SECTION 10: SAFETY -->
+<section class="card" id="safety">
+<div class="sec-head">
+<h2><span class="sec-num">10</span><span class="en-only">High-Voltage Safety (Very Important)</span></h2>
+<span class="hi-sub hi" lang="hi">हाई-वोल्टेज सुरक्षा (अत्यंत महत्वपूर्ण)</span>
+</div>
+<div class="warn">
+<div class="callout-title">⚠️ DANGER / ख़तरा: High-Voltage Shock Hazard!</div>
       EV high-voltage systems (350–800 V DC) can cause fatal electric shock or arc-flash burns. <b>Bright Orange cables</b> always indicate high voltage. Only trained technicians using proper PPE and the manufacturer's shutdown procedure should service them.
       <span class="hi-inline" lang="hi">EV के हाई-वोल्टेज भाग (350–800 V DC) जानलेवा हो सकते हैं। <b>चमकीली नारंगी केबल</b> हाई वोल्टेज की पहचान हैं। इन पर केवल प्रशिक्षित टेक्नीशियन ही सही सुरक्षा उपकरणों (PPE) के साथ काम करें।</span>
-    </div>
-
-    <ul class="clean">
-      <li>Treat all <b>orange cables &amp; connectors</b> as live until verified dead.<span class="hi-inline" lang="hi">सभी नारंगी केबलों को तब तक लाइव मानें जब तक जाँच न हो जाए।</span></li>
-      <li>Always pull the <b>Service Disconnect Plug (MSD)</b> and wait 5–10 minutes for capacitors to discharge.<span class="hi-inline" lang="hi">काम से पहले सर्विस डिस्कनेक्ट प्लग निकालें और कैपेसिटर डिस्चार्ज होने के लिए 5–10 मिनट प्रतीक्षा करें।</span></li>
-      <li>Wear Class-0 insulated rubber gloves, face shield, insulated shoes &amp; use insulated tools.<span class="hi-inline" lang="hi">इंसुलेटेड दस्ताने, फेस शील्ड, सेफ़्टी शूज़ और इंसुलेटेड औज़ारों का ही उपयोग करें।</span></li>
-      <li>Never touch a damaged battery pack or orange wiring after a road accident.<span class="hi-inline" lang="hi">दुर्घटना के बाद क्षतिग्रस्त बैटरी या नारंगी वायरिंग को कभी न छुएँ।</span></li>
-    </ul>
-  </section>
-
-  <!-- SECTION 11: MAINTENANCE -->
-  <section class="card" id="maintenance">
-    <div class="sec-head">
-      <h2><span class="sec-num">11</span><span class="en-only">EV Maintenance Checklist</span></h2>
-      <span class="hi-sub hi" lang="hi">EV रखरखाव चेकलिस्ट</span>
-    </div>
-    <ul class="clean">
-      <li>No engine oil, oil filter, spark plugs or clutch plates to change.<span class="hi-inline" lang="hi">इंजन ऑयल, स्पार्क प्लग या क्लच प्लेट बदलने की ज़रूरत नहीं होती।</span></li>
-      <li>Regularly inspect <b>tyre pressure, brake fluid, coolant level, cabin AC filter &amp; 12 V auxiliary battery</b>.<span class="hi-inline" lang="hi">नियमित रूप से टायर प्रेशर, ब्रेक फ़्लुइड, कूलेंट, AC फ़िल्टर और 12 V बैटरी की जाँच करें।</span></li>
-      <li>For daily use, try to keep battery charge between <b>20% and 80%</b> for longer life.<span class="hi-inline" lang="hi">रोज़ाना उपयोग में बैटरी चार्ज 20% से 80% के बीच रखने से बैटरी की उम्र बढ़ती है।</span></li>
-      <li>Keep software updated and watch dashboard BMS warning lights.<span class="hi-inline" lang="hi">सॉफ़्टवेयर अपडेट रखें और डैशबोर्ड पर BMS चेतावनियों पर ध्यान दें।</span></li>
-    </ul>
-  </section>
-
-  <!-- QUICK REVISION / EXAM KEY POINTS -->
-  <section class="revision-box" id="revision">
-    <h2>★ Quick Revision / ITI Exam Key Points <span class="hi" lang="hi" style="font-size:1rem;color:#1d4ed8;">(परीक्षा उपयोगी प्रश्नोत्तर)</span></h2>
-    <div class="qa-item">
-      <div class="qa-q">Q1. What colour identifies High-Voltage (HV) cables in an EV?</div>
-      <div class="qa-a"><b>Bright Orange</b> / चमकीला नारंगी रंग।</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q2. Which unit converts Battery DC into 3-Phase AC for the motor?</div>
-      <div class="qa-a"><b>Inverter</b> (using IGBT / SiC MOSFET switches) / इन्वर्टर।</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q3. Which component replaces the petrol car's alternator in an EV?</div>
-      <div class="qa-a"><b>DC-DC Converter</b> (steps down HV to 12 V DC) / DC-DC कन्वर्टर।</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q4. What are SoC and SoH in a BMS?</div>
-      <div class="qa-a"><b>SoC</b> = State of Charge (चार्ज प्रतिशत) • <b>SoH</b> = State of Health (बैटरी का स्वास्थ्य)।</div>
-    </div>
-    <div class="qa-item">
-      <div class="qa-q">Q5. In which charging method is the On-Board Charger (OBC) bypassed?</div>
-      <div class="qa-a"><b>DC Fast Charging</b> / DC फ़ास्ट चार्जिंग।</div>
-    </div>
-  </section>
-
-  <p style="text-align:center;margin-top:20px;">
-    <a href="index.html" class="back-link" style="font-size:0.95rem;padding:10px 20px;">← Back to Auto &amp; EV Index / वापस मुख्य पृष्ठ पर</a>
-  </p>
+</div>
+<ul class="clean">
+<li>Treat all <b>orange cables &amp; connectors</b> as live until verified dead.<span class="hi-inline" lang="hi">सभी नारंगी केबलों को तब तक लाइव मानें जब तक जाँच न हो जाए।</span></li>
+<li>Always pull the <b>Service Disconnect Plug (MSD)</b> and wait 5–10 minutes for capacitors to discharge.<span class="hi-inline" lang="hi">काम से पहले सर्विस डिस्कनेक्ट प्लग निकालें और कैपेसिटर डिस्चार्ज होने के लिए 5–10 मिनट प्रतीक्षा करें।</span></li>
+<li>Wear Class-0 insulated rubber gloves, face shield, insulated shoes &amp; use insulated tools.<span class="hi-inline" lang="hi">इंसुलेटेड दस्ताने, फेस शील्ड, सेफ़्टी शूज़ और इंसुलेटेड औज़ारों का ही उपयोग करें।</span></li>
+<li>Never touch a damaged battery pack or orange wiring after a road accident.<span class="hi-inline" lang="hi">दुर्घटना के बाद क्षतिग्रस्त बैटरी या नारंगी वायरिंग को कभी न छुएँ।</span></li>
+</ul>
+</section>
+<!-- SECTION 11: MAINTENANCE -->
+<section class="card" id="maintenance">
+<div class="sec-head">
+<h2><span class="sec-num">11</span><span class="en-only">EV Maintenance Checklist</span></h2>
+<span class="hi-sub hi" lang="hi">EV रखरखाव चेकलिस्ट</span>
+</div>
+<ul class="clean">
+<li>No engine oil, oil filter, spark plugs or clutch plates to change.<span class="hi-inline" lang="hi">इंजन ऑयल, स्पार्क प्लग या क्लच प्लेट बदलने की ज़रूरत नहीं होती।</span></li>
+<li>Regularly inspect <b>tyre pressure, brake fluid, coolant level, cabin AC filter &amp; 12 V auxiliary battery</b>.<span class="hi-inline" lang="hi">नियमित रूप से टायर प्रेशर, ब्रेक फ़्लुइड, कूलेंट, AC फ़िल्टर और 12 V बैटरी की जाँच करें।</span></li>
+<li>For daily use, try to keep battery charge between <b>20% and 80%</b> for longer life.<span class="hi-inline" lang="hi">रोज़ाना उपयोग में बैटरी चार्ज 20% से 80% के बीच रखने से बैटरी की उम्र बढ़ती है।</span></li>
+<li>Keep software updated and watch dashboard BMS warning lights.<span class="hi-inline" lang="hi">सॉफ़्टवेयर अपडेट रखें और डैशबोर्ड पर BMS चेतावनियों पर ध्यान दें।</span></li>
+</ul>
+</section>
+<!-- QUICK REVISION / EXAM KEY POINTS -->
+<section class="revision-box" id="revision">
+<h2>★ Quick Revision / ITI Exam Key Points <span class="hi" lang="hi" style="font-size:1rem;color:#1d4ed8;">(परीक्षा उपयोगी प्रश्नोत्तर)</span></h2>
+<div class="qa-item">
+<div class="qa-q">Q1. What colour identifies High-Voltage (HV) cables in an EV?</div>
+<div class="qa-a"><b>Bright Orange</b> / चमकीला नारंगी रंग।</div>
+</div>
+<div class="qa-item">
+<div class="qa-q">Q2. Which unit converts Battery DC into 3-Phase AC for the motor?</div>
+<div class="qa-a"><b>Inverter</b> (using IGBT / SiC MOSFET switches) / इन्वर्टर।</div>
+</div>
+<div class="qa-item">
+<div class="qa-q">Q3. Which component replaces the petrol car's alternator in an EV?</div>
+<div class="qa-a"><b>DC-DC Converter</b> (steps down HV to 12 V DC) / DC-DC कन्वर्टर।</div>
+</div>
+<div class="qa-item">
+<div class="qa-q">Q4. What are SoC and SoH in a BMS?</div>
+<div class="qa-a"><b>SoC</b> = State of Charge (चार्ज प्रतिशत) • <b>SoH</b> = State of Health (बैटरी का स्वास्थ्य)।</div>
+</div>
+<div class="qa-item">
+<div class="qa-q">Q5. In which charging method is the On-Board Charger (OBC) bypassed?</div>
+<div class="qa-a"><b>DC Fast Charging</b> / DC फ़ास्ट चार्जिंग।</div>
+</div>
+</section>
+<p style="text-align:center;margin-top:20px;">
+<a class="back-link" href="index.html" style="font-size:0.95rem;padding:10px 20px;">← Back to Auto &amp; EV Index / वापस मुख्य पृष्ठ पर</a>
+</p>
 </main>
-
 <!-- Back to Top Floating Button -->
-<button id="backToTop" type="button" title="Back to top / ऊपर जाएँ" aria-label="Back to top">↑</button>
-
+<button aria-label="Back to top" id="backToTop" title="Back to top / ऊपर जाएँ" type="button">↑</button>
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>
 <script>

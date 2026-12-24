@@ -400,6 +400,9 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 </style>
 <style>span.lang-en{display:block;margin-top:3px}.lang-toggle{display:none}</style><style>span.lang-hi{display:block}</style></head>
 <body class="show-hi">
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
 <div class="site-header">
@@ -411,16 +414,12 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 </div>
 <div class="hero">
 <span class="badge lang-en">📊 Future Technology Guide</span><span class="badge lang-hi">📊 फ्यूचर टेक्नोलॉजी गाइड</span>
-
 <h1 class="lang-en">What is Machine Learning? – Simple &amp; Complete Guide</h1><h1 class="lang-hi">मशीन लर्निंग क्या है? – आसान और पूरी गाइड</h1>
-
 <p class="lang-en">From ML basics to types, algorithms, charts, pipeline, and real-life examples—all in simple language.</p><p class="lang-hi">ML की बुनियादी बातों से लेकर प्रकार, एल्गोरिदम, चार्ट, प्रक्रिया और रोज़मर्रा के उदाहरणों तक—सब कुछ सरल भाषा में।</p>
-
 </div>
 <div class="container">
 <nav class="toc">
 <h2 class="lang-en">📖 Table of Contents</h2><h2 class="lang-hi">📖 विषय-सूची (Table of Contents)</h2>
-
 <ol>
 <li><a href="#sec-what"><span class="lang-en">What is ML?</span><span class="lang-hi">ML क्या है?</span></a></li>
 <li><a href="#sec-history"><span class="lang-en">History of ML</span><span class="lang-hi">ML का इतिहास</span></a></li>
@@ -450,7 +449,6 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 <details class="more"><summary>📖 <span class="lang-en">Read more</span><span class="lang-hi">विस्तार से पढ़ें</span></summary><p><strong>मशीन लर्निंग (Machine Learning / ML)</strong> आर्टिफिशियल इंटेलिजेंस (AI) की एक महत्वपूर्ण शाखा है, जिसमें कंप्यूटर <strong>डेटा और उदाहरणों से सीखता है</strong>। पारंपरिक प्रोग्रामिंग में इंसान हर नियम लिखता है, जबकि ML में हम मशीन को डेटा और सही जवाब देते हैं और वह खुद पैटर्न खोजकर मॉडल तैयार करती है।</p></details>
 <div class="highlight-box">💡 <strong>एक लाइन में:</strong> ML = मशीनों को पुराने डेटा से सीखकर नया अनुमान लगाने की तकनीक।</div>
 </div>
-
 <div class="table-wrap">
 <table>
 <thead>
@@ -486,7 +484,6 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 </div><div class="lang-hi">
 <p><strong>डेटा</strong> ML की किताबें हैं, <strong>ट्रेनिंग</strong> पढ़ाई है, <strong>मॉडल</strong> तैयार समझ है, और <strong>भविष्यवाणी</strong> परीक्षा का उत्तर है।</p>
 </div>
-
 <figure class="chart"><svg aria-label="price rises with area" role="img" viewbox="0 0 300 180"><path d="M30 10V155H290" fill="none" stroke="currentColor" stroke-width="2"></path><circle cx="60" cy="132" fill="#1a73e8" r="6"></circle><circle cx="95" cy="118" fill="#1a73e8" r="6"></circle><circle cx="130" cy="108" fill="#1a73e8" r="6"></circle><circle cx="165" cy="86" fill="#1a73e8" r="6"></circle><circle cx="200" cy="74" fill="#1a73e8" r="6"></circle><circle cx="240" cy="52" fill="#1a73e8" r="6"></circle><circle cx="270" cy="42" fill="#1a73e8" r="6"></circle><path d="M45 140L285 32" stroke="#ff6b35" stroke-width="4"></path></svg><div class="ax"><span class="lang-en">Across: house area → | Up: price ↑</span><span class="lang-hi">आड़ा: मकान का क्षेत्रफल → | खड़ा: कीमत ↑</span></div><figcaption><span class="lang-en">Linear Regression: dots are past data, the line estimates a new price</span><span class="lang-hi">Linear Regression: बिंदु पुराना डेटा हैं, रेखा से नई कीमत का अनुमान</span><br/><small><span class="lang-en">Illustrative numbers, for explanation only</span><span class="lang-hi">समझाने के लिए काल्पनिक आँकड़े</span></small></figcaption></figure><figure class="chart"><div class="pie"></div><div class="ax">🔵 <span class="lang-en">80% training</span><span class="lang-hi">80% ट्रेनिंग</span>   🟠 <span class="lang-en">20% testing</span><span class="lang-hi">20% जाँच</span></div><figcaption><span class="lang-en">Splitting the data</span><span class="lang-hi">डेटा का बँटवारा</span><br/><small><span class="lang-en">Illustrative numbers, for explanation only</span><span class="lang-hi">समझाने के लिए काल्पनिक आँकड़े</span></small></figcaption></figure><figure class="chart"><div class="br"><span><span class="lang-en">100 emails</span><span class="lang-hi">100 ईमेल</span></span><div><i class="c5" style="width:60%">60%</i></div></div><div class="br"><span><span class="lang-en">1,000 emails</span><span class="lang-hi">1,000 ईमेल</span></span><div><i class="c3" style="width:80%">80%</i></div></div><div class="br"><span><span class="lang-en">10,000 emails</span><span class="lang-hi">10,000 ईमेल</span></span><div><i class="c4" style="width:95%">95%</i></div></div><figcaption><span class="lang-en">More good data usually means better accuracy</span><span class="lang-hi">ज़्यादा अच्छा डेटा, आम तौर पर बेहतर सटीकता</span><br/><small><span class="lang-en">Illustrative numbers, for explanation only</span><span class="lang-hi">समझाने के लिए काल्पनिक आँकड़े</span></small></figcaption></figure></section>
 <!-- 4. TYPES OF ML + BAR GRAPH -->
 <section id="sec-types">
@@ -544,7 +541,6 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 <section id="sec-vs">
 <h2><span class="lang-en">6. ML vs AI vs DL</span><span class="lang-hi">6. ML vs AI vs DL</span></h2>
 <figure class="chart"><div class="ring c1"><b>AI</b><small><span class="lang-en">Making machines intelligent</span><span class="lang-hi">मशीनों को समझदार बनाना</span></small><div class="ring c2"><b>ML</b><small><span class="lang-en">Learning from data</span><span class="lang-hi">डेटा से सीखना</span></small><div class="ring c3"><b>Deep Learning</b><small><span class="lang-en">Many-layered neural networks</span><span class="lang-hi">कई परतों वाले न्यूरल नेटवर्क</span></small></div></div></div><figcaption><span class="lang-en">DL sits inside ML, and ML inside AI</span><span class="lang-hi">DL, ML के अंदर है और ML, AI के अंदर</span></figcaption></figure><div class="highlight-box lang-en">🏢 <strong>Analogy:</strong> AI = whole building, ML = one floor, DL = one room on that floor.</div><div class="highlight-box lang-hi">🏢 <strong>आसान तुलना:</strong> AI = पूरी इमारत, ML = एक मंज़िल, DL = उस मंज़िल का एक कमरा।</div>
-
 </section>
 <!-- 7. PIPELINE -->
 <section id="sec-process">
@@ -575,7 +571,6 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 <li><strong>बैंकिंग:</strong> संदिग्ध कार्ड लेन-देन रोकना।</li>
 </ul>
 </div>
-
 <figure class="chart"><div class="pics"><div class="bx c1"><em>📧</em><b><span class="lang-en">Spam filter</span><span class="lang-hi">स्पैम पहचान</span></b></div><div class="bx c2"><em>🎬</em><b><span class="lang-en">Video suggestions</span><span class="lang-hi">वीडियो सुझाव</span></b></div><div class="bx c3"><em>🏦</em><b><span class="lang-en">Fraud detection</span><span class="lang-hi">धोखाधड़ी पकड़ना</span></b></div><div class="bx c4"><em>🗺️</em><b><span class="lang-en">Travel time</span><span class="lang-hi">रास्ते का समय</span></b></div><div class="bx c5"><em>📷</em><b><span class="lang-en">Face recognition</span><span class="lang-hi">चेहरा पहचान</span></b></div><div class="bx c1"><em>🩺</em><b><span class="lang-en">Medical screening</span><span class="lang-hi">बीमारी जाँच में मदद</span></b></div></div><figcaption><span class="lang-en">ML in daily life</span><span class="lang-hi">रोज़ की ज़िंदगी में ML</span></figcaption></figure></section>
 <!-- 9 & 10 -->
 <section id="sec-advantages">
@@ -589,7 +584,6 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 <li>दोहराव वाले कामों का ऑटोमेशन।</li>
 <li>नए डेटा से दोबारा ट्रेन करके सुधार।</li>
 </ul>
-
 </section>
 <section id="sec-limitations">
 <h2><span class="lang-en">10. Limitations</span><span class="lang-hi">10. सीमाएँ</span></h2>
@@ -602,7 +596,6 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 <li>डेटा बायस और Overfitting का खतरा।</li>
 <li>ब्लैक-बॉक्स व्याख्या की कमी।</li>
 </ul>
-
 </section>
 <section id="sec-myths">
 <h2><span class="lang-en">11. Common Myths</span><span class="lang-hi">11. आम गलतफहमियाँ</span></h2>
@@ -611,7 +604,6 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 </ul><ul class="styled myth lang-hi">
 <li><strong>मिथक:</strong> ML बिना डेटा या बिना किसी नियम के जादू करता है। <br/><strong>सच:</strong> यह गणित और साफ़ डेटा पर चलता है।</li>
 </ul>
-
 </section>
 <!-- 12. FUTURE + ROADMAP CHART -->
 <section id="sec-future">
@@ -642,7 +634,6 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 <div class="faq-body">Python—क्योंकि इसमें Scikit-learn, PyTorch और TensorFlow का मजबूत इकोसिस्टम है।</div>
 </details>
 <details class="faq-item"><summary>Q3. क्या ML के लिए बहुत ज़्यादा गणित चाहिए?</summary><div class="faq-body">शुरुआत के लिए प्रतिशत, औसत, ग्राफ़ और बेसिक बीजगणित काफ़ी हैं। आगे गहराई बढ़ती है।</div></details><details class="faq-item"><summary>Q4. क्या मोबाइल से सीख सकते हैं?</summary><div class="faq-body">कॉन्सेप्ट पढ़ सकते हैं, पर अभ्यास के लिए कंप्यूटर बेहतर है।</div></details></div>
-
 </section>
 <div class="related-topics">
 <h2><span class="lang-en">🔗 Related Topics</span><span class="lang-hi">🔗 आगे क्या पढ़ें?</span></h2>
@@ -654,12 +645,9 @@ table,details.faq-item[open],.related-grid a,.pipeline-step{background:var(--bg-
 </div>
 <div class="conclusion">
 <h2 class="lang-en">✅ Conclusion</h2><h2 class="lang-hi">✅ निष्कर्ष</h2>
-
 <p class="lang-en">ML powers modern software and careers—clean data, sound algorithms, and consistent practice make it accessible.</p><p class="lang-hi">ML आज के सॉफ़्टवेयर, उद्योग और करियर का अहम हिस्सा है—साफ़ डेटा, सही एल्गोरिदम और अभ्यास से इसे आसानी से सीखा जा सकता है।</p>
-
 </div>
 </div>
-
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
   function setLang(lang) {

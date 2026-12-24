@@ -121,6 +121,9 @@
 </style>
 <style>span.lang-en{display:block;margin-top:3px}.lang-toggle{display:none}</style><style>span.lang-hi{display:block}</style></head>
 <body class="show-hi">
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
 <div class="site-header">
@@ -132,16 +135,12 @@
 </div>
 <div class="hero">
 <span class="badge lang-en">✨ Future Tech Series</span><span class="badge lang-hi">✨ Future Tech सीरीज</span>
-
 <h1 class="lang-en">What is Generative AI? – Complete Guide (With Charts &amp; Diagrams)</h1><h1 class="lang-hi">जनरेटिव AI क्या है? – पूरी गाइड (चार्ट और डायग्राम सहित)</h1>
-
 <p class="lang-en">ChatGPT, Gemini, Claude, Midjourney—the complete story of LLMs, Diffusion, RAG, and Prompt Engineering in simple language.</p><p class="lang-hi">ChatGPT, Gemini, Claude, Midjourney—LLM, Diffusion, RAG और Prompt Engineering की पूरी कहानी सरल भाषा में।</p>
-
 </div>
 <div class="container">
 <nav class="toc">
 <h2 class="lang-en">📖 Table of Contents</h2><h2 class="lang-hi">📖 विषय-सूची (Table of Contents)</h2>
-
 <ol>
 <li><a href="#sec-what"><span class="lang-en">1. What is Generative AI?</span><span class="lang-hi">1. जनरेटिव AI क्या है?</span></a></li>
 <li><a href="#sec-vs"><span class="lang-en">2. Traditional vs Generative AI (Diagram)</span><span class="lang-hi">2. Traditional vs Generative AI (डायग्राम)</span></a></li>
@@ -166,7 +165,6 @@
 <p><strong>जनरेटिव AI (Generative AI / GenAI)</strong> आर्टिफिशियल इंटेलिजेंस की वह शाखा है जो <strong>नया कंटेंट पैदा (generate)</strong> करती है—जैसे टेक्स्ट, इमेज, ऑडियो, वीडियो और कंप्यूटर कोड।</p>
 <div class="highlight-box">💡 <strong>एक लाइन में:</strong> जनरेटिव AI = वह AI जो सिर्फ पहचानता या वर्गीकृत नहीं करता, बल्कि खुद नया कंटेंट <em>बनाता</em> है।</div>
 </div>
-
 </section>
 <!-- 2. TRADITIONAL VS GENERATIVE AI (SVG) -->
 <section id="sec-vs">
@@ -182,7 +180,6 @@
 <section id="sec-rag">
 <h2><span class="lang-en">4. What is RAG?</span><span class="lang-hi">4. RAG (Retrieval-Augmented Generation) क्या है?</span></h2>
 <p class="lang-en"><strong>RAG</strong> connects an LLM to external databases or documents so it retrieves up-to-date facts before generating an answer, helping to reduce hallucinations.</p><p class="lang-hi"><strong>RAG</strong> तकनीक LLM को बाहरी डेटाबेस या दस्तावेज़ों से जोड़ती है, ताकि AI ताज़ा और सटीक जवाब दे सके और <em>Hallucination</em> (गलत जानकारी) कम हो।</p>
-
 <figure class="chart"><div class="bx c1"><em>🙋</em><b><span class="lang-en">Your question</span><span class="lang-hi">आपका सवाल</span></b></div><i class="ar">▼</i><div class="bx c3"><em>🗂️</em><b><span class="lang-en">Search your documents</span><span class="lang-hi">दस्तावेज़ों में खोज</span></b></div><i class="ar">▼</i><div class="bx c2"><em>🤖</em><b><span class="lang-en">LLM reads question + findings</span><span class="lang-hi">LLM सवाल + मिली जानकारी पढ़ता है</span></b></div><i class="ar">▼</i><div class="bx c4"><em>✅</em><b><span class="lang-en">Grounded answer</span><span class="lang-hi">आधार वाला जवाब</span></b></div><figcaption><span class="lang-en">RAG: retrieve first, then answer</span><span class="lang-hi">RAG: पहले खोजो, फिर जवाब दो</span></figcaption></figure>
 </section>
 <!-- 5. TYPES + BAR CHART -->
@@ -229,7 +226,6 @@
 <li><strong>कोडिंग:</strong> तेज़ प्रोटोटाइप, डिबगिंग और डॉक्यूमेंटेशन।</li>
 <li><strong>मार्केटिंग व डिज़ाइन:</strong> सोशल मीडिया पोस्ट, विज्ञापन और ग्राफ़िक्स।</li>
 </ul>
-
 <figure class="chart"><div class="pics"><div class="bx c1"><em>🎓</em><b><span class="lang-en">Education</span><span class="lang-hi">पढ़ाई</span></b></div><div class="bx c4"><em>💻</em><b><span class="lang-en">Coding</span><span class="lang-hi">कोडिंग</span></b></div><div class="bx c3"><em>📣</em><b><span class="lang-en">Marketing and design</span><span class="lang-hi">मार्केटिंग और डिज़ाइन</span></b></div></div><figcaption><span class="lang-en">Main uses</span><span class="lang-hi">मुख्य उपयोग</span></figcaption></figure></section>
 <!-- 9. PROS & CONS -->
 <section id="sec-pros-cons">
@@ -238,12 +234,10 @@
 <div>
 <h3 class="lang-en">Advantages</h3><h3 class="lang-hi">फायदे</h3>
 <ul class="styled lang-en"><li>Rapid content creation &amp; ideation.</li><li>Lower time and production costs.</li></ul><ul class="styled lang-hi"><li>तेज़ कंटेंट निर्माण और क्रिएटिविटी।</li><li>समय और लागत की बचत।</li></ul>
-
 </div>
 <div>
 <h3 class="lang-en">Limitations</h3><h3 class="lang-hi">सीमाएँ</h3>
 <ul class="styled warning lang-en"><li>Hallucinations (confident mistakes).</li><li>Training bias and copyright questions.</li></ul><ul class="styled warning lang-hi"><li>Hallucination (गलत/मनगढ़ंत तथ्य)।</li><li>डेटा बायस और कॉपीराइट विवाद।</li></ul>
-
 </div>
 </div>
 </section>
@@ -259,7 +253,6 @@
 <li><strong>गोपनीयता (Privacy):</strong> संवेदनशील या व्यक्तिगत डेटा पब्लिक टूल में साझा न करें।</li>
 <li><strong>जवाबदेही:</strong> महत्वपूर्ण निर्णयों में इंसानी समीक्षा (Human-in-the-loop) ज़रूरी है।</li>
 </ul>
-
 </section>
 <!-- 11. FAQ -->
 <section id="sec-faq">
@@ -271,7 +264,6 @@
 <details class="faq-item" open=""><summary>Q1. जनरेटिव AI और पारंपरिक AI में क्या अंतर है?</summary><div class="faq-body">पारंपरिक AI लेबल/अनुमान देता है; जनरेटिव AI नया टेक्स्ट, इमेज, ऑडियो या कोड बनाता है।</div></details>
 <details class="faq-item"><summary>Q2. क्या GenAI का हर जवाब सही होता है?</summary><div class="faq-body">नहीं—कभी-कभी AI गलत जानकारी दे सकता है (Hallucination), इसलिए महत्वपूर्ण तथ्यों को जाँच लें।</div></details>
 </div>
-
 </section>
 <div class="related-topics">
 <h2><span class="lang-en">🔗 Related Topics</span><span class="lang-hi">🔗 आगे क्या पढ़ें?</span></h2>
@@ -284,12 +276,9 @@
 </div>
 <div class="conclusion">
 <h2 class="lang-en">✅ Conclusion</h2><h2 class="lang-hi">✅ निष्कर्ष</h2>
-
 <p class="lang-en">Generative AI accelerates creativity and productivity—best used with strong prompting, grounded RAG context, and human verification.</p><p class="lang-hi">जनरेटिव AI रचनात्मकता और उत्पादकता को नई रफ़्तार देता है—सही प्रॉम्प्टिंग, RAG और मानवीय सत्यापन के साथ इसका सबसे सुरक्षित और असरदार उपयोग होता है।</p>
-
 </div>
 </div>
-
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 function setLang(l){document.body.classList.remove('show-hi','show-en');document.body.classList.add('show-'+l);document.documentElement.lang=l;document.getElementById('btn-hi').classList.toggle('active',l==='hi');document.getElementById('btn-en').classList.toggle('active',l==='en');try{localStorage.setItem('preferredLang',l)}catch(e){}}
