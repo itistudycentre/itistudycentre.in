@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Motor, ESC and Propeller / ड्रोन मोटर, ESC और प्रोपेलर | ITI Study Centre</title>
+<meta name="description" content="BLDC motor construction, motor sizes, KV rating, ESC ratings and protocols, propeller diameter and pitch, CW/CCW matching, fault finding and safety — with calculators, quiz and exam questions in English and Hindi.">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* ================= Drone motor / ESC / propeller page (scoped to .dr) ================= */
+.dr{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --warn:#b45309;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.72;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.dr *{box-sizing:border-box}
+.dr [lang="hi"]{
+  display:block;
+  color:var(--muted);
+  font-size:.94em;
+  font-weight:400;
+  margin-top:2px;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- Hero ---------- */
+.dr .dr-hero{
+  background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.dr .dr-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(21,101,192,.12),transparent 70%);
+  pointer-events:none;
+}
+.dr .dr-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+.dr h1{
+  font-size:clamp(1.4rem,3.4vw,2.05rem);
+  line-height:1.25;
+  margin:.1em 0 .25em;
+  color:var(--ink);
+}
+.dr h1 [lang="hi"]{font-size:.76em;font-weight:600;margin-top:.3em;color:#2c4362}
+.dr .dr-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem;max-width:74ch}
+.dr .dr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dr .dr-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2);
+  box-shadow:0 1px 2px rgba(20,36,58,.04);
+}
+
+/* ---------- Sticky Table of contents ---------- */
+.dr .dr-toc-wrap{
+  position:sticky;top:6px;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+  margin:0 0 18px;
+  box-shadow:0 3px 10px rgba(20,36,58,.06);
+}
+.dr .dr-toc{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin;padding-bottom:2px;
+}
+.dr .dr-toc a{
+  flex:0 0 auto;display:inline-block;text-decoration:none;
+  color:var(--accent-2);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;
+  transition:all .15s ease;white-space:nowrap;
+}
+.dr .dr-toc a:hover,.dr .dr-toc a:focus{
+  background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);
+}
+
+/* ---------- Sections ---------- */
+.dr section{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.dr section > :last-child{margin-bottom:0}
+.dr h2{
+  font-size:clamp(1.1rem,2.4vw,1.35rem);
+  margin:0 0 .85em;
+  padding-bottom:.45em;
+  border-bottom:2px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+}
+.dr h2 [lang="hi"]{font-size:.82em;font-weight:600;color:var(--accent);margin-top:0}
+.dr h3{font-size:1.02rem;margin:1.25em 0 .5em;color:var(--accent-2)}
+
+/* ---------- Tables ---------- */
+.dr .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.dr table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:480px;background:#fff}
+.dr th{
+  background:var(--accent-soft);color:var(--accent-2);
+  font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;padding:11px 13px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
+}
+.dr td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.dr tbody tr:nth-child(even){background:#f9fbff}
+.dr tbody tr:hover{background:#eef5fd}
+.dr td:first-child{font-weight:600;color:var(--accent-2)}
+
+/* ---------- Lists ---------- */
+.dr ul{margin:0 0 14px;padding-left:1.25em}
+.dr li{margin:.35em 0}
+.dr .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .checks li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;
+}
+.dr .checks li::before{
+  content:"✓";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+
+/* ---------- Steps ---------- */
+.dr ol.steps{margin:0 0 14px;padding-left:1.3em}
+.dr ol.steps li{margin:.55em 0;padding-left:.25em}
+.dr ol.steps li b{color:var(--accent-2)}
+
+/* ---------- Figures ---------- */
+.dr figure{margin:0 0 16px}
+.dr svg{
+  width:100%;height:auto;display:block;
+  background:#fcfdff;border:1px solid var(--line);border-radius:12px;
+}
+.dr figcaption{
+  margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center;line-height:1.6;
+}
+.dr .badge-key{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;
+  background:#14243a;color:#fff;font-size:12px;font-weight:700;
+  vertical-align:middle;margin:0 2px;
+}
+
+/* ---------- Formula box ---------- */
+.dr .formula{
+  background:var(--accent-soft);border:1px solid #b9d4f1;border-radius:12px;
+  padding:13px 16px;margin:0 0 14px;text-align:center;
+  font-size:1.06rem;font-weight:700;color:var(--accent-2);
+  font-family:"Cambria Math","Georgia",serif;
+}
+.dr .formula small{
+  display:block;font-family:system-ui,-apple-system,sans-serif;font-weight:400;
+  font-size:.82rem;color:var(--muted);margin-top:4px;
+}
+
+/* ---------- Cards ---------- */
+.dr .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:0 0 14px}
+.dr .card{
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.dr .card:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(20,36,58,.08)}
+.dr .card .ico{font-size:1.4rem;display:block;margin-bottom:4px}
+.dr .card b{display:block;color:var(--accent-2);margin-bottom:2px}
+.dr .card span[lang="hi"]{font-size:.88em}
+
+/* ---------- Notes ---------- */
+.dr .note{
+  background:#fff9e6;border-left:4px solid #f59e0b;
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #fde68a;border-right:1px solid #fde68a;border-bottom:1px solid #fde68a;
+}
+.dr .note b{color:var(--warn)}
+.dr .note.info{background:#e8f1fd;border-left-color:var(--accent);border-top-color:#c5daf3;border-right-color:#c5daf3;border-bottom-color:#c5daf3}
+.dr .note.info b{color:var(--accent-2)}
+.dr .note.danger{background:#ffebee;border-left-color:var(--bad);border-top-color:#ffcdd2;border-right-color:#ffcdd2;border-bottom-color:#ffcdd2}
+.dr .note.danger b{color:#b71c1c}
+
+/* ---------- Calculators ---------- */
+.dr .calc-box{
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:15px;margin:0 0 14px;
+}
+.dr .calc-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;
+  margin-bottom:10px;
+}
+.dr .calc-field label{
+  display:block;font-size:.82rem;font-weight:600;color:var(--accent-2);margin-bottom:4px;
+}
+.dr .calc-field input,.dr .calc-field select{
+  width:100%;padding:8px 10px;border:1px solid #b9cde6;border-radius:8px;
+  background:#fff;color:var(--ink);font-size:.92rem;
+}
+.dr .calc-out{
+  background:#fff;border:1px solid #c5daf3;border-radius:10px;
+  padding:10px 14px;font-size:.94rem;color:var(--ink);
+}
+.dr .calc-out strong{color:var(--accent-2)}
+
+/* ---------- Quick Quiz ---------- */
+.dr .quiz-q{
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:14px;margin-bottom:10px;
+}
+.dr .quiz-q p{margin:0 0 8px;font-weight:600}
+.dr .quiz-opts{display:flex;flex-wrap:wrap;gap:8px}
+.dr .quiz-btn{
+  background:#fff;border:1px solid #b9cde6;border-radius:8px;
+  padding:6px 12px;font-size:.88rem;color:var(--ink);cursor:pointer;
+  transition:.15s;
+}
+.dr .quiz-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.dr .quiz-btn.right{background:#e8f5e9;border-color:var(--ok);color:var(--ok);font-weight:700}
+.dr .quiz-btn.wrong{background:#ffebee;border-color:var(--bad);color:var(--bad)}
+.dr .quiz-msg{font-size:.86rem;margin-top:6px;min-height:1.2em;font-weight:600}
+
+/* ---------- FAQ / details ---------- */
+.dr details{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;margin:0 0 9px;transition:.15s;
+}
+.dr details[open]{background:#fff;border-color:#b6cceb;box-shadow:0 2px 6px rgba(20,36,58,.05)}
+.dr summary{cursor:pointer;font-weight:600;color:var(--accent-2);list-style:none}
+.dr summary::-webkit-details-marker{display:none}
+.dr summary::before{content:"＋ ";color:var(--accent);font-weight:700}
+.dr details[open] summary::before{content:"－ "}
+.dr details[open] summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* ---------- Footer Actions ---------- */
+.dr .dr-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.dr .back,.dr .print-btn{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  color:var(--accent-2);font-weight:600;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:8px 15px;
+  cursor:pointer;font-size:.9rem;transition:.15s;
+}
+.dr .back:hover,.dr .print-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+@media (max-width:560px){
+  .dr{padding:12px 10px 40px}
+  .dr section{padding:16px 13px;border-radius:12px}
+  .dr .dr-hero{padding:18px 15px}
+  .dr table{font-size:.88rem}
+  .dr .formula{font-size:.98rem}
+  .dr .checks{grid-template-columns:1fr}
+}
+@media print{
+  .dr section{box-shadow:none;break-inside:avoid}
+  .dr .dr-toc-wrap,.dr .dr-actions,.dr #quiz,.dr .calc-box{display:none !important}
+}
+</style>
+</head>
+
+<body>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<main class="dr">
+
+  <!-- ================= HERO ================= -->
+  <header class="dr-hero">
+    <span class="dr-kicker">ITI Study Centre · Visual Guide</span>
+    <h1>Drone Motor, ESC and Propeller
+      <span lang="hi">ड्रोन मोटर, ESC और प्रोपेलर</span>
+    </h1>
+    <p class="dr-sub">How a brushless motor works, what motor size numbers and KV mean, how an ESC controls the motor, how to choose a propeller, how to match all three, and how to find faults — in English and Hindi.
+      <span lang="hi">ब्रशलेस मोटर कैसे काम करती है, मोटर साइज़ के नंबर और KV का मतलब क्या है, ESC मोटर को कैसे नियंत्रित करता है, प्रोपेलर कैसे चुनें, तीनों को कैसे मिलाएँ और खराबी कैसे पकड़ें — अंग्रेज़ी और हिंदी में।</span>
+    </p>
+    <div class="dr-chips">
+      <span class="dr-chip">BLDC motor</span>
+      <span class="dr-chip">KV rating</span>
+      <span class="dr-chip">ESC</span>
+      <span class="dr-chip">DShot / PWM</span>
+      <span class="dr-chip">Propeller size</span>
+      <span class="dr-chip">Fault finding</span>
+      <span class="dr-chip">Calculators &amp; Quiz</span>
+    </div>
+  </header>
+
+  <!-- ================= STICKY TOC ================= -->
+  <div class="dr-toc-wrap">
+    <nav class="dr-toc" aria-label="Page sections">
+      <a href="#bldc">BLDC motor</a>
+      <a href="#size">Motor size</a>
+      <a href="#kv">KV rating</a>
+      <a href="#esc">ESC</a>
+      <a href="#protocols">Protocols</a>
+      <a href="#propeller">Propeller</a>
+      <a href="#matching">Matching</a>
+      <a href="#faults">Fault finding</a>
+      <a href="#safety">Safety</a>
+      <a href="#terms">Key terms</a>
+      <a href="#quiz">Quick Quiz</a>
+      <a href="#exam">Exam Q&amp;A</a>
+    </nav>
+  </div>
+
+  <!-- ================= OVERVIEW CARDS ================= -->
+  <section id="overview">
+    <h2>Propulsion system at a glance <span lang="hi">एक नज़र में प्रोपल्शन सिस्टम</span></h2>
+    <div class="cards">
+      <div class="card"><span class="ico">⚙️</span><b>BLDC Motor</b>Converts electrical power into spinning motion<span lang="hi">बिजली को घूमने की गति में बदलती है</span></div>
+      <div class="card"><span class="ico">🎛️</span><b>ESC</b>Controls motor speed and direction via 3 phases<span lang="hi">3 फ़ेज़ से मोटर की गति व दिशा नियंत्रित करता है</span></div>
+      <div class="card"><span class="ico">🌀</span><b>Propeller</b>Pushes air down to create lift/thrust<span lang="hi">हवा को नीचे धकेलकर थ्रस्ट बनाता है</span></div>
+    </div>
+  </section>
+
+  <!-- ================= BLDC MOTOR ================= -->
+  <section id="bldc">
+    <h2>BLDC motor <span lang="hi">BLDC मोटर</span></h2>
+
+    <p>Most drones use a brushless DC (BLDC) motor. There are no carbon brushes; instead, the ESC switches current through three phases in a rotating sequence. This makes the motor efficient, quiet and long-lasting.
+      <span lang="hi">ज़्यादातर ड्रोन में ब्रशलेस DC (BLDC) मोटर लगती है। इसमें कार्बन ब्रश नहीं होते; इसके बजाय ESC तीन फ़ेज़ में करंट को बारी-बारी से बदलता है। इससे मोटर कुशल, शांत और लंबे समय तक चलने वाली बनती है।</span>
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 640 400" role="img" aria-labelledby="bl-title bl-desc">
+        <title id="bl-title">Outrunner BLDC motor, top view</title>
+        <desc id="bl-desc">Top view of an outrunner motor: outer bell with twelve magnets, inner stator with twelve windings and a central shaft.</desc>
+
+        <!-- outer bell -->
+        <circle cx="320" cy="190" r="140" fill="#e8f4fd" stroke="#1565c0" stroke-width="3"/>
+
+        <!-- 12 magnets -->
+        <g fill="#90caf9" stroke="#1565c0" stroke-width="1.5">
+          <rect x="311" y="54" width="18" height="24" rx="3"/>
+          <rect x="311" y="54" width="18" height="24" rx="3" transform="rotate(30 320 190)"/>
+          <rect x="311" y="54" width="18" height="24" rx="3" transform="rotate(60 320 190)"/>
+          <rect x="311" y="54" width="18" height="24" rx="3" transform="rotate(90 320 190)"/>
+          <rect x="311" y="54" width="18" height="24" rx="3" transform="rotate(120 320 190)"/>
+          <rect x="311" y="54" width="18" height="24" rx="3" transform="rotate(150 320 190)"/>
+          <rect x="311" y="54" width="18" height="24" rx="3" transform="rotate(180 320 190)"/>
+          <rect x="311" y="54" width="18" height="24" rx="3" transform="rotate(210 320 190)"/>
+          <rect x="311" y="54" width="18" height="24" rx="3" transform="rotate(240 320 190)"/>
+          <rect x="311" y="54" width="18" height="24" rx="3" transform="rotate(270 320 190)"/>
+          <rect x="311" y="54" width="18" height="24" rx="3" transform="rotate(300 320 190)"/>
+          <rect x="311" y="54" width="18" height="24" rx="3" transform="rotate(330 320 190)"/>
+        </g>
+
+        <!-- stator -->
+        <circle cx="320" cy="190" r="95" fill="#ffffff" stroke="#37474f" stroke-width="3"/>
+
+        <!-- 12 windings -->
+        <g fill="#ffcc80" stroke="#ef6c00" stroke-width="1.5">
+          <rect x="302" y="98" width="36" height="16" rx="5"/>
+          <rect x="302" y="98" width="36" height="16" rx="5" transform="rotate(30 320 190)"/>
+          <rect x="302" y="98" width="36" height="16" rx="5" transform="rotate(60 320 190)"/>
+          <rect x="302" y="98" width="36" height="16" rx="5" transform="rotate(90 320 190)"/>
+          <rect x="302" y="98" width="36" height="16" rx="5" transform="rotate(120 320 190)"/>
+          <rect x="302" y="98" width="36" height="16" rx="5" transform="rotate(150 320 190)"/>
+          <rect x="302" y="98" width="36" height="16" rx="5" transform="rotate(180 320 190)"/>
+          <rect x="302" y="98" width="36" height="16" rx="5" transform="rotate(210 320 190)"/>
+          <rect x="302" y="98" width="36" height="16" rx="5" transform="rotate(240 320 190)"/>
+          <rect x="302" y="98" width="36" height="16" rx="5" transform="rotate(270 320 190)"/>
+          <rect x="302" y="98" width="36" height="16" rx="5" transform="rotate(300 320 190)"/>
+          <rect x="302" y="98" width="36" height="16" rx="5" transform="rotate(330 320 190)"/>
+        </g>
+
+        <!-- shaft -->
+        <circle cx="320" cy="190" r="22" fill="#37474f"/>
+        <circle cx="320" cy="190" r="9" fill="#90a4ae"/>
+
+        <!-- badge 1: bell + magnets -->
+        <circle cx="320" cy="28" r="14" fill="#14243a"/>
+        <text x="320" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1</text>
+        <line x1="320" y1="42" x2="320" y2="54" stroke="#14243a" stroke-width="2"/>
+
+        <!-- badge 2: stator + windings -->
+        <circle cx="148" cy="190" r="14" fill="#14243a"/>
+        <text x="148" y="195" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">2</text>
+        <line x1="162" y1="190" x2="228" y2="190" stroke="#14243a" stroke-width="2"/>
+
+        <!-- badge 3: shaft -->
+        <circle cx="372" cy="236" r="14" fill="#14243a"/>
+        <text x="372" y="241" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3</text>
+        <line x1="362" y1="228" x2="338" y2="206" stroke="#14243a" stroke-width="2"/>
+      </svg>
+      <figcaption>
+        <span class="badge-key">1</span> Outer bell with magnets (आउटर बेल और चुंबक) ·
+        <span class="badge-key">2</span> Stator with windings (स्टेटर और वाइंडिंग) ·
+        <span class="badge-key">3</span> Shaft and bearing (शाफ़्ट और बेयरिंग)
+        <span lang="hi">आउटरनर मोटर में बाहरी बेल घूमती है और भीतर का स्टेटर स्थिर रहता है।</span>
+      </figcaption>
+    </figure>
+
+    <h3>Main parts <span lang="hi">मुख्य पार्ट</span></h3>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Part / पार्ट</th>
+            <th scope="col">Work / काम</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Stator<span lang="hi">स्टेटर</span></td>
+            <td>Fixed part with copper windings; makes the magnetic field<span lang="hi">स्थिर हिस्सा जिसमें तांबे की वाइंडिंग है; चुंबकीय क्षेत्र बनाता है</span></td>
+          </tr>
+          <tr>
+            <td>Outer bell (rotor)<span lang="hi">बाहरी बेल (रोटर)</span></td>
+            <td>Rotating part with magnets fixed inside<span lang="hi">घूमने वाला हिस्सा जिसके अंदर चुंबक लगे हैं</span></td>
+          </tr>
+          <tr>
+            <td>Magnets<span lang="hi">चुंबक</span></td>
+            <td>Strong neodymium magnets that follow the stator field<span lang="hi">मज़बूत नियोडिमियम चुंबक जो स्टेटर के क्षेत्र का अनुसरण करते हैं</span></td>
+          </tr>
+          <tr>
+            <td>Shaft<span lang="hi">शाफ़्ट</span></td>
+            <td>Holds the propeller and transfers rotation<span lang="hi">प्रोपेलर थामता है और घुमाव पहुँचाता है</span></td>
+          </tr>
+          <tr>
+            <td>Bearings<span lang="hi">बेयरिंग</span></td>
+            <td>Let the shaft spin smoothly with little friction<span lang="hi">शाफ़्ट को कम घर्षण से आसानी से घुमाते हैं</span></td>
+          </tr>
+          <tr>
+            <td>Three phase wires<span lang="hi">तीन फ़ेज़ तार</span></td>
+            <td>Carry current from the ESC to the windings<span lang="hi">ESC से वाइंडिंग तक करंट पहुँचाते हैं</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Why brushless? <span lang="hi">ब्रशलेस क्यों?</span></h3>
+    <ul class="checks">
+      <li>No brushes to wear out — much longer life<span lang="hi">घिसने वाले ब्रश नहीं — बहुत लंबी उम्र</span></li>
+      <li>Higher efficiency — more flight time from the same battery<span lang="hi">ज़्यादा कुशलता — उसी बैटरी से ज़्यादा उड़ान समय</span></li>
+      <li>Less heat and less electrical noise<span lang="hi">कम गरमी और कम बिजली का शोर</span></li>
+      <li>Needs an ESC — it cannot run directly from a battery<span lang="hi">ESC चाहिए — यह सीधे बैटरी से नहीं चल सकती</span></li>
+    </ul>
+
+    <h3>Outrunner and inrunner <span lang="hi">आउटरनर और इनरनर</span></h3>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Type / प्रकार</th>
+            <th scope="col">Which part turns / कौन सा हिस्सा घूमता है</th>
+            <th scope="col">Use / उपयोग</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Outrunner<span lang="hi">आउटरनर</span></td>
+            <td>The outer bell turns around the fixed stator<span lang="hi">बाहरी बेल स्थिर स्टेटर के चारों ओर घूमती है</span></td>
+            <td>Almost all drones — high torque at low RPM<span lang="hi">लगभग सभी ड्रोन — कम RPM पर ज़्यादा टॉर्क</span></td>
+          </tr>
+          <tr>
+            <td>Inrunner<span lang="hi">इनरनर</span></td>
+            <td>The inner rotor turns inside the stator<span lang="hi">भीतर का रोटर स्टेटर के अंदर घूमता है</span></td>
+            <td>High RPM applications, ducts and EDFs<span lang="hi">ज़्यादा RPM वाले काम, डक्ट और EDF</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= MOTOR SIZE ================= -->
+  <section id="size">
+    <h2>Motor size numbers <span lang="hi">मोटर साइज़ के नंबर</span></h2>
+
+    <p>A motor marked <b>2212</b> usually means a stator diameter of 22 mm and a stator height of 12 mm. A <b>2814</b> would be 28 mm wide and 14 mm tall. However, different makers may measure in slightly different ways, so always check the maker’s data sheet.
+      <span lang="hi"><b>2212</b> लिखी मोटर का आम मतलब 22 mm स्टेटर व्यास और 12 mm स्टेटर ऊँचाई है। <b>2814</b> का मतलब 28 mm चौड़ाई और 14 mm ऊँचाई। पर अलग-अलग कंपनियाँ अलग तरीके से नाप सकती हैं, इसलिए हमेशा कंपनी की data sheet देखें।</span>
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="ms-title ms-desc">
+        <title id="ms-title">Motor size 2212 meaning</title>
+        <desc id="ms-desc">Side view of a motor stator showing 22 mm diameter across the top and 12 mm height at the side.</desc>
+
+        <!-- stator cylinder (side view) -->
+        <rect x="200" y="70" width="220" height="110" rx="10" fill="#fff59d" stroke="#14243a" stroke-width="3"/>
+        <!-- winding lines -->
+        <g stroke="#ef6c00" stroke-width="4" stroke-linecap="round">
+          <line x1="228" y1="88" x2="228" y2="162"/>
+          <line x1="262" y1="88" x2="262" y2="162"/>
+          <line x1="296" y1="88" x2="296" y2="162"/>
+          <line x1="330" y1="88" x2="330" y2="162"/>
+          <line x1="364" y1="88" x2="364" y2="162"/>
+          <line x1="398" y1="88" x2="398" y2="162"/>
+        </g>
+
+        <!-- diameter dimension -->
+        <line x1="200" y1="46" x2="420" y2="46" stroke="#1565c0" stroke-width="2.5"/>
+        <line x1="200" y1="38" x2="200" y2="62" stroke="#1565c0" stroke-width="2.5"/>
+        <line x1="420" y1="38" x2="420" y2="62" stroke="#1565c0" stroke-width="2.5"/>
+        <text x="310" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#1565c0">22 mm — diameter (व्यास)</text>
+
+        <!-- height dimension -->
+        <line x1="470" y1="70" x2="470" y2="180" stroke="#2e7d32" stroke-width="2.5"/>
+        <line x1="458" y1="70" x2="482" y2="70" stroke="#2e7d32" stroke-width="2.5"/>
+        <line x1="458" y1="180" x2="482" y2="180" stroke="#2e7d32" stroke-width="2.5"/>
+        <text x="560" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#2e7d32">12 mm —</text>
+        <text x="560" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#2e7d32">height (ऊँचाई)</text>
+
+        <!-- shaft -->
+        <line x1="310" y1="70" x2="310" y2="30" stroke="#37474f" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="310" cy="24" r="10" fill="#37474f"/>
+
+        <text x="310" y="230" text-anchor="middle" font-size="18" font-weight="700" fill="#14243a">Motor 2212</text>
+      </svg>
+      <figcaption>
+        Motor size 2212 = 22 mm stator diameter × 12 mm stator height.
+        <span lang="hi">मोटर साइज़ 2212 = 22 mm स्टेटर व्यास × 12 mm स्टेटर ऊँचाई।</span>
+      </figcaption>
+    </figure>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Size / साइज़</th>
+            <th scope="col">Stator / स्टेटर</th>
+            <th scope="col">Typical propeller / आम प्रोपेलर</th>
+            <th scope="col">Use / उपयोग</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1104 / 1106</td><td>11 × 4 / 6 mm</td><td>2–3 inch</td>
+              <td>Micro drones, indoor<span lang="hi">माइक्रो ड्रोन, घर के अंदर</span></td></tr>
+          <tr><td>1806 / 2204</td><td>18 × 6 / 22 × 4 mm</td><td>5 inch</td>
+              <td>Light 5-inch, racing<span lang="hi">हल्का 5-इंच, रेसिंग</span></td></tr>
+          <tr><td>2207 / 2306</td><td>22 × 7 / 23 × 6 mm</td><td>5–6 inch</td>
+              <td>Freestyle, racing<span lang="hi">फ़्रीस्टाइल, रेसिंग</span></td></tr>
+          <tr><td>2212</td><td>22 × 12 mm</td><td>8–10 inch</td>
+              <td>General camera, training<span lang="hi">आम कैमरा, ट्रेनिंग</span></td></tr>
+          <tr><td>2814</td><td>28 × 14 mm</td><td>12–14 inch</td>
+              <td>Large multirotor, survey<span lang="hi">बड़ा मल्टीरोटर, सर्वे</span></td></tr>
+          <tr><td>4114 / 5010</td><td>41 × 14 / 50 × 10 mm</td><td>15–17 inch</td>
+              <td>Heavy lift, spraying<span lang="hi">भारी भार, छिड़काव</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note info">
+      <b>Remember:</b> A bigger stator means more torque and more thrust, but also more weight, more current and a bigger ESC.
+      <span lang="hi"><b>याद रखें:</b> बड़ा स्टेटर ज़्यादा टॉर्क और ज़्यादा थ्रस्ट देता है, पर वज़न, करंट और ESC का साइज़ भी बढ़ाता है।</span>
+    </div>
+  </section>
+
+  <!-- ================= KV RATING ================= -->
+  <section id="kv">
+    <h2>KV rating <span lang="hi">KV रेटिंग</span></h2>
+
+    <p>KV is the approximate no-load speed of the motor per volt — that is, RPM per volt. It is <b>not</b> kilovolt. A 1000 KV motor on 11.1 V turns about 11,100 RPM with no propeller. With a propeller fitted, the real speed is lower because of the load.
+      <span lang="hi">KV का मतलब मोटर की बिना लोड प्रति वोल्ट लगभग गति है — यानी RPM प्रति वोल्ट। यह kilovolt <b>नहीं</b> है। 1000 KV मोटर 11.1 V पर बिना प्रोपेलर लगभग 11,100 RPM घूमती है। प्रोपेलर लगने पर भार के कारण असली गति कम होती है।</span>
+    </p>
+
+    <div class="formula">
+      No-load RPM ≈ KV × Battery voltage
+      <small>बिना लोड RPM ≈ KV × बैटरी वोल्टेज · With propeller: real RPM ≈ 60% to 75% of no-load RPM</small>
+    </div>
+
+    <div class="calc-box" aria-label="KV and RPM calculator">
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="kv-val">Motor KV</label>
+          <input id="kv-val" type="number" step="10" value="920">
+        </div>
+        <div class="calc-field">
+          <label for="kv-cells">Battery cells (S)</label>
+          <select id="kv-cells">
+            <option value="7.4">2S (7.4 V nominal)</option>
+            <option value="11.1" selected>3S (11.1 V nominal)</option>
+            <option value="14.8">4S (14.8 V nominal)</option>
+            <option value="22.2">6S (22.2 V nominal)</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-out" id="kv-out">No-load RPM: <strong>10,212 RPM</strong> · Est. with propeller (60–75%): <strong>6,127 – 7,659 RPM</strong></div>
+    </div>
+
+    <ol class="steps">
+      <li><b>Example motor:</b> 920 KV, battery 3S = 11.1 V.<span lang="hi">मोटर: 920 KV, बैटरी 3S = 11.1 V।</span></li>
+      <li><b>No-load RPM:</b> 920 × 11.1 ≈ <b>10,212 RPM</b>.<span lang="hi">बिना लोड RPM: 920 × 11.1 ≈ 10,212 RPM।</span></li>
+      <li><b>With a 1045 propeller:</b> real speed is roughly 60–75% of that, about <b>6,100–7,600 RPM</b>.<span lang="hi">1045 प्रोपेलर के साथ: असली गति लगभग 60–75%, यानी 6,100–7,600 RPM।</span></li>
+    </ol>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Motor KV / मोटर KV</th>
+            <th scope="col">Usual propeller / आम प्रोपेलर</th>
+            <th scope="col">Character / स्वभाव</th>
+            <th scope="col">Use / उपयोग</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>800 – 1000</td>
+            <td>10 – 12 inch</td>
+            <td>High torque, efficient lifting<span lang="hi">ज़्यादा टॉर्क, भार उठाने में कुशल</span></td>
+            <td>Survey, heavy lift, long flight<span lang="hi">सर्वे, भारी भार, लंबी उड़ान</span></td>
+          </tr>
+          <tr>
+            <td>1400 – 1800</td>
+            <td>8 inch</td>
+            <td>Balanced<span lang="hi">संतुलित</span></td>
+            <td>General camera drones<span lang="hi">आम कैमरा ड्रोन</span></td>
+          </tr>
+          <tr>
+            <td>2000 – 2300</td>
+            <td>5 – 6 inch</td>
+            <td>Fast response<span lang="hi">तेज़ प्रतिक्रिया</span></td>
+            <td>Racing, freestyle<span lang="hi">रेसिंग, फ़्रीस्टाइल</span></td>
+          </tr>
+          <tr>
+            <td>2500 and above</td>
+            <td>3 – 4 inch</td>
+            <td>Very high RPM, low torque<span lang="hi">बहुत ज़्यादा RPM, कम टॉर्क</span></td>
+            <td>Micro drones, toothpick builds<span lang="hi">माइक्रो ड्रोन</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>Rule:</b> Higher KV → smaller propeller → faster but less efficient. Lower KV → larger propeller → slower but more efficient and more lifting power.
+      <span lang="hi"><b>नियम:</b> ज़्यादा KV → छोटा प्रोपेलर → तेज़ पर कम कुशल। कम KV → बड़ा प्रोपेलर → धीमा पर ज़्यादा कुशल और ज़्यादा भार उठाने वाला।</span>
+    </div>
+  </section>
+
+  <!-- ================= ESC ================= -->
+  <section id="esc">
+    <h2>Electronic Speed Controller (ESC) <span lang="hi">इलेक्ट्रॉनिक स्पीड कंट्रोलर</span></h2>
+
+    <p>The ESC sits between the battery, the flight controller and the motor. It takes the control signal from the flight controller and switches the three motor phases in the correct order to control speed and direction.
+      <span lang="hi">ESC बैटरी, फ़्लाइट कंट्रोलर और मोटर के बीच रहता है। यह फ़्लाइट कंट्रोलर से कंट्रोल सिग्नल लेता है और मोटर के तीन फ़ेज़ को सही क्रम में बदलकर गति और दिशा नियंत्रित करता है।</span>
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 720 340" role="img" aria-labelledby="esc-title esc-desc">
+        <title id="esc-title">ESC wiring diagram</title>
+        <desc id="esc-desc">Battery connects to the ESC with two DC wires, the flight controller connects with three signal wires, and the ESC connects to the motor with three phase wires.</desc>
+        <defs>
+          <marker id="esc-arrow" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#c62828"/>
+          </marker>
+          <marker id="esc-arrow2" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#1565c0"/>
+          </marker>
+        </defs>
+
+        <!-- battery -->
+        <rect x="24" y="140" width="136" height="66" rx="10" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
+        <text x="92" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Battery</text>
+        <text x="92" y="187" text-anchor="middle" font-size="12" fill="#52647d">LiPo 3S / 4S</text>
+
+        <!-- ESC -->
+        <rect x="292" y="140" width="136" height="66" rx="10" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
+        <text x="360" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">ESC</text>
+        <text x="360" y="187" text-anchor="middle" font-size="12" fill="#52647d">30 A</text>
+
+        <!-- Motor -->
+        <rect x="552" y="140" width="136" height="66" rx="10" fill="#90caf9" stroke="#1565c0" stroke-width="2"/>
+        <text x="620" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Motor</text>
+        <text x="620" y="187" text-anchor="middle" font-size="12" fill="#52647d">BLDC 3-phase</text>
+
+        <!-- FC -->
+        <rect x="292" y="26" width="136" height="66" rx="10" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>
+        <text x="360" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">FC</text>
+        <text x="360" y="73" text-anchor="middle" font-size="12" fill="#52647d">Flight controller</text>
+
+        <!-- battery to ESC: two wires -->
+        <line x1="162" y1="160" x2="286" y2="160" stroke="#c62828" stroke-width="4" marker-end="url(#esc-arrow)"/>
+        <line x1="162" y1="188" x2="286" y2="188" stroke="#37474f" stroke-width="4" marker-end="url(#esc-arrow)"/>
+        <text x="224" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#c62828">+ red</text>
+        <text x="224" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#37474f">− black</text>
+        <text x="224" y="232" text-anchor="middle" font-size="11" fill="#52647d">DC power / बिजली</text>
+
+        <!-- FC to ESC: three signal wires -->
+        <line x1="322" y1="94" x2="322" y2="136" stroke="#1565c0" stroke-width="2.5" marker-end="url(#esc-arrow2)"/>
+        <line x1="360" y1="94" x2="360" y2="136" stroke="#1565c0" stroke-width="2.5" marker-end="url(#esc-arrow2)"/>
+        <line x1="398" y1="94" x2="398" y2="136" stroke="#1565c0" stroke-width="2.5" marker-end="url(#esc-arrow2)"/>
+        <text x="470" y="106" text-anchor="middle" font-size="11" fill="#52647d">Signal · 5V · GND</text>
+        <text x="470" y="124" text-anchor="middle" font-size="11" fill="#52647d">सिग्नल · 5V · GND</text>
+        <line x1="404" y1="112" x2="436" y2="112" stroke="#52647d" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- ESC to motor: three phase wires -->
+        <line x1="430" y1="158" x2="546" y2="158" stroke="#1565c0" stroke-width="4" marker-end="url(#esc-arrow2)"/>
+        <line x1="430" y1="174" x2="546" y2="174" stroke="#1565c0" stroke-width="4" marker-end="url(#esc-arrow2)"/>
+        <line x1="430" y1="190" x2="546" y2="190" stroke="#1565c0" stroke-width="4" marker-end="url(#esc-arrow2)"/>
+        <text x="488" y="228" text-anchor="middle" font-size="11" fill="#52647d">3 phases / 3 फ़ेज़</text>
+        <text x="488" y="246" text-anchor="middle" font-size="11" fill="#52647d">Swap any two to reverse</text>
+        <text x="488" y="262" text-anchor="middle" font-size="11" fill="#52647d">कोई दो बदलने से दिशा उलटे</text>
+
+        <text x="360" y="320" text-anchor="middle" font-size="12" fill="#52647d">
+          Battery → ESC (DC power) · FC → ESC (control signal) · ESC → Motor (3 phases)
+        </text>
+      </svg>
+      <figcaption>
+        ESC connections / ESC के कनेक्शन — two DC wires from the battery, three signal wires from the flight controller, three phase wires to the motor.
+        <span lang="hi">बैटरी से दो DC तार, फ़्लाइट कंट्रोलर से तीन सिग्नल तार, मोटर तक तीन फ़ेज़ तार।</span>
+      </figcaption>
+    </figure>
+
+    <h3>Choosing the ESC rating <span lang="hi">ESC रेटिंग चुनना</span></h3>
+
+    <div class="note info">
+      <b>Rule:</b> Pick an ESC whose continuous current rating is at least 1.5 times the motor’s maximum current with that propeller.
+      <span lang="hi"><b>नियम:</b> ऐसा ESC चुनें जिसकी लगातार करंट रेटिंग उस प्रोपेलर के साथ मोटर के अधिकतम करंट की कम से कम 1.5 गुनी हो।</span>
+    </div>
+
+    <div class="calc-box" aria-label="ESC and battery current calculator">
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="esc-max">Max current per motor (A)</label>
+          <input id="esc-max" type="number" step="1" value="15">
+        </div>
+        <div class="calc-field">
+          <label for="esc-motors">Number of motors</label>
+          <select id="esc-motors">
+            <option value="4" selected>4 (Quadcopter)</option>
+            <option value="6">6 (Hexacopter)</option>
+            <option value="8">8 (Octocopter)</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-out" id="esc-out">Recommended ESC: <strong>≥ 22.5 A</strong> (pick <strong>25 A or 30 A</strong>) · Total full-throttle draw: <strong>60 A</strong></div>
+    </div>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Spec / स्पेक</th>
+            <th scope="col">Meaning / मतलब</th>
+            <th scope="col">Example / उदाहरण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Continuous current<span lang="hi">लगातार करंट</span></td>
+            <td>Current it can carry all the time<span lang="hi">जितना करंट हमेशा झेल सकता है</span></td>
+            <td>30 A</td>
+          </tr>
+          <tr>
+            <td>Burst current<span lang="hi">बर्स्ट करंट</span></td>
+            <td>Short-time maximum (a few seconds)<span lang="hi">थोड़े समय का अधिकतम (कुछ सेकंड)</span></td>
+            <td>40 A for 10 s</td>
+          </tr>
+          <tr>
+            <td>Voltage range<span lang="hi">वोल्टेज रेंज</span></td>
+            <td>How many cells it supports<span lang="hi">कितने सेल झेल सकता है</span></td>
+            <td>2S – 4S (7.4 – 14.8 V)</td>
+          </tr>
+          <tr>
+            <td>BEC output<span lang="hi">BEC आउटपुट</span></td>
+            <td>Low voltage for the receiver<span lang="hi">रिसीवर के लिए कम वोल्टेज</span></td>
+            <td>5 V, 2 A</td>
+          </tr>
+          <tr>
+            <td>Firmware<span lang="hi">फ़र्मवेयर</span></td>
+            <td>Software inside the ESC<span lang="hi">ESC के अंदर का सॉफ़्टवेयर</span></td>
+            <td>BLHeli_S, BLHeli_32, AM32</td>
+          </tr>
+          <tr>
+            <td>4-in-1 ESC<span lang="hi">4-इन-1 ESC</span></td>
+            <td>Four ESCs on one board<span lang="hi">एक बोर्ड पर चार ESC</span></td>
+            <td>Common in racing drones<span lang="hi">रेसिंग ड्रोन में आम</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note danger">
+      <b>Never do this:</b> Do not use an ESC rated below the motor’s maximum current. The FETs will overheat and burn. Also check the voltage rating — a 2S-only ESC on a 4S battery will be destroyed.
+      <span lang="hi"><b>यह कभी न करें:</b> मोटर के अधिकतम करंट से कम रेटिंग का ESC न लगाएँ। FET गरम होकर जल जाएँगे। वोल्टेज रेटिंग भी जाँचें — 2S के लिए बना ESC 4S बैटरी पर नष्ट हो जाएगा।</span>
+    </div>
+  </section>
+
+  <!-- ================= PROTOCOLS ================= -->
+  <section id="protocols">
+    <h2>Control signals and protocols <span lang="hi">कंट्रोल सिग्नल और प्रोटोकॉल</span></h2>
+
+    <p>The flight controller tells the ESC how fast to run the motor using a digital or analogue signal. Both the flight controller and the ESC must support the same protocol.
+      <span lang="hi">फ़्लाइट कंट्रोलर ESC को बताता है कि मोटर कितनी तेज़ चलानी है — डिजिटल या एनालॉग सिग्नल से। फ़्लाइट कंट्रोलर और ESC दोनों में एक ही प्रोटोकॉल होना चाहिए।</span>
+    </p>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Protocol</th>
+            <th scope="col">Type</th>
+            <th scope="col">Feature / ख़ासियत</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PWM</td>
+            <td>Analogue pulse<span lang="hi">एनालॉग पल्स</span></td>
+            <td>Old and simple; 50–490 Hz; slower response<span lang="hi">पुराना और आसान; 50–490 Hz; धीमी प्रतिक्रिया</span></td>
+          </tr>
+          <tr>
+            <td>OneShot125 / 42</td>
+            <td>Analogue pulse<span lang="hi">एनालॉग पल्स</span></td>
+            <td>Faster than PWM<span lang="hi">PWM से तेज़</span></td>
+          </tr>
+          <tr>
+            <td>Multishot</td>
+            <td>Analogue pulse<span lang="hi">एनालॉग पल्स</span></td>
+            <td>Even faster update<span lang="hi">और तेज़ अपडेट</span></td>
+          </tr>
+          <tr>
+            <td>DShot 150 / 300 / 600</td>
+            <td>Digital<span lang="hi">डिजिटल</span></td>
+            <td>No calibration needed; accurate; numbers show speed<span lang="hi">कैलिब्रेशन नहीं चाहिए; सटीक; नंबर गति बताते हैं</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note info">
+      <b>Tip:</b> DShot is preferred in modern drones because it is digital, does not need throttle calibration, and gives better control.
+      <span lang="hi"><b>सलाह:</b> आधुनिक ड्रोन में DShot पसंद किया जाता है क्योंकि यह डिजिटल है, थ्रॉटल कैलिब्रेशन नहीं चाहिए और बेहतर नियंत्रण देता है।</span>
+    </div>
+  </section>
+
+  <!-- ================= PROPELLER ================= -->
+  <section id="propeller">
+    <h2>Propeller <span lang="hi">प्रोपेलर</span></h2>
+
+    <p>A propeller has two main numbers: <b>diameter</b> and <b>pitch</b>. A marking of <b>1045</b> means 10 inch diameter and 4.5 inch pitch. Pitch is the forward distance the blade would cover in one turn, in theory.
+      <span lang="hi">प्रोपेलर के दो मुख्य नंबर होते हैं: <b>व्यास</b> और <b>pitch</b>। <b>1045</b> का मतलब 10 इंच व्यास और 4.5 इंच pitch। Pitch वह आगे की दूरी है जो ब्लेड सैद्धांतिक रूप से एक चक्कर में तय करेगा।</span>
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 640 280" role="img" aria-labelledby="pr-title pr-desc">
+        <title id="pr-title">CW and CCW propellers</title>
+        <desc id="pr-desc">Two propellers side by side: the left one rotates clockwise and the right one anticlockwise. Blades are curved in the direction of rotation.</desc>
+        <defs>
+          <marker id="pr-arrow" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#1565c0"/>
+          </marker>
+          <marker id="pr-arrow2" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#ef6c00"/>
+          </marker>
+        </defs>
+
+        <!-- LEFT: CW -->
+        <circle cx="160" cy="130" r="82" fill="none" stroke="#c5d7f0" stroke-width="2" stroke-dasharray="6 5"/>
+        <g transform="rotate(30 160 130)">
+          <rect x="154" y="52" width="12" height="78" rx="6" fill="#90caf9" stroke="#1565c0" stroke-width="1.5"/>
+        </g>
+        <g transform="rotate(210 160 130)">
+          <rect x="154" y="52" width="12" height="78" rx="6" fill="#90caf9" stroke="#1565c0" stroke-width="1.5"/>
+        </g>
+        <circle cx="160" cy="130" r="14" fill="#ef6c00" stroke="#14243a" stroke-width="2"/>
+        <!-- rotation arrow -->
+        <path d="M92 78 A82 82 0 0 1 228 78" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#pr-arrow)"/>
+        <text x="160" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#1565c0">CW</text>
+        <text x="160" y="260" text-anchor="middle" font-size="12" fill="#52647d">घड़ी की दिशा</text>
+
+        <!-- RIGHT: CCW -->
+        <circle cx="480" cy="130" r="82" fill="none" stroke="#f0d5b5" stroke-width="2" stroke-dasharray="6 5"/>
+        <g transform="rotate(-30 480 130)">
+          <rect x="474" y="52" width="12" height="78" rx="6" fill="#ffcc80" stroke="#ef6c00" stroke-width="1.5"/>
+        </g>
+        <g transform="rotate(150 480 130)">
+          <rect x="474" y="52" width="12" height="78" rx="6" fill="#ffcc80" stroke="#ef6c00" stroke-width="1.5"/>
+        </g>
+        <circle cx="480" cy="130" r="14" fill="#ef6c00" stroke="#14243a" stroke-width="2"/>
+        <path d="M548 78 A82 82 0 0 0 412 78" fill="none" stroke="#ef6c00" stroke-width="3" marker-end="url(#pr-arrow2)"/>
+        <text x="480" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ef6c00">CCW</text>
+        <text x="480" y="260" text-anchor="middle" font-size="12" fill="#52647d">उल्टी दिशा</text>
+      </svg>
+      <figcaption>
+        CW and CCW propellers are mirror images. The CW propeller goes on a motor that turns clockwise.
+        <span lang="hi">CW और CCW प्रोपेलर एक-दूसरे के दर्पण होते हैं। CW प्रोपेलर उसी मोटर पर लगता है जो घड़ी की दिशा में घूमती है।</span>
+      </figcaption>
+    </figure>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Choice / विकल्प</th>
+            <th scope="col">Effect / असर</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Larger diameter<span lang="hi">बड़ा व्यास</span></td>
+            <td>More thrust, but more load on the motor and higher current<span lang="hi">ज़्यादा थ्रस्ट, पर मोटर पर ज़्यादा लोड और ज़्यादा करंट</span></td>
+          </tr>
+          <tr>
+            <td>Higher pitch<span lang="hi">ज़्यादा pitch</span></td>
+            <td>More speed potential, but higher current and less efficiency<span lang="hi">ज़्यादा गति की क्षमता, पर ज़्यादा करंट और कम कुशलता</span></td>
+          </tr>
+          <tr>
+            <td>More blades (3 or 4)<span lang="hi">ज़्यादा ब्लेड (3 या 4)</span></td>
+            <td>More thrust in a smaller size, but less efficient<span lang="hi">छोटे साइज़ में ज़्यादा थ्रस्ट, पर कम कुशल</span></td>
+          </tr>
+          <tr>
+            <td>Plastic<span lang="hi">प्लास्टिक</span></td>
+            <td>Cheap, flexible, absorbs small hits<span lang="hi">सस्ता, लचीला, छोटी चोट झेल लेता है</span></td>
+          </tr>
+          <tr>
+            <td>Carbon fibre<span lang="hi">कार्बन फ़ाइबर</span></td>
+            <td>Stiff, sharp edges, costlier<span lang="hi">सख़्त, तेज़ धार, महँगा</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Marking / निशान</th>
+            <th scope="col">Diameter / व्यास</th>
+            <th scope="col">Pitch / पिच</th>
+            <th scope="col">Typical motor / आम मोटर</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>5045</td><td>5.0 in</td><td>4.5 in</td><td>2205 / 2207</td></tr>
+          <tr><td>6045</td><td>6.0 in</td><td>4.5 in</td><td>2306 / 2207</td></tr>
+          <tr><td>8045</td><td>8.0 in</td><td>4.5 in</td><td>2212 / 2814</td></tr>
+          <tr><td>1045</td><td>10 in</td><td>4.5 in</td><td>2212 920 KV</td></tr>
+          <tr><td>1245</td><td>12 in</td><td>4.5 in</td><td>2814</td></tr>
+          <tr><td>1555</td><td>15 in</td><td>5.5 in</td><td>4114 / 5010</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>Matching CW and CCW:</b> A quadcopter needs two CW and two CCW propellers in the correct positions. Putting a CW propeller on a CCW motor will make the drone flip on take-off.
+      <span lang="hi"><b>CW और CCW मिलाना:</b> क्वाडकॉप्टर में सही जगह पर दो CW और दो CCW प्रोपेलर चाहिए। CCW मोटर पर CW प्रोपेलर लगाने से ड्रोन उड़ते ही पलट जाएगा।</span>
+    </div>
+  </section>
+
+  <!-- ================= MATCHING ================= -->
+  <section id="matching">
+    <h2>Matching motor, ESC and propeller <span lang="hi">मोटर, ESC और प्रोपेलर का मिलान</span></h2>
+
+    <div class="note info">
+      <b>Example build:</b> 2212 920 KV motor + 1045 propeller + 30 A ESC + 3S 2200 mAh battery.
+      <span lang="hi"><b>उदाहरण:</b> 2212 920 KV मोटर + 1045 प्रोपेलर + 30 A ESC + 3S 2200 mAh बैटरी।</span>
+    </div>
+
+    <ol class="steps">
+      <li><b>Battery voltage:</b> 3S = 11.1 V nominal, 12.6 V full.<span lang="hi">बैटरी वोल्टेज: 3S = 11.1 V सामान्य, 12.6 V भरा।</span></li>
+      <li><b>No-load RPM:</b> 920 × 11.1 = <b>10,212 RPM</b>.<span lang="hi">बिना लोड RPM: 920 × 11.1 = 10,212 RPM।</span></li>
+      <li><b>With 1045 propeller:</b> real speed about <b>6,500–7,500 RPM</b>.<span lang="hi">1045 प्रोपेलर के साथ: असली गति लगभग 6,500–7,500 RPM।</span></li>
+      <li><b>Motor current with 1045 on 3S:</b> about <b>10–15 A</b> at full throttle.<span lang="hi">3S पर 1045 के साथ मोटर करंट: पूरे थ्रॉटल पर लगभग 10–15 A।</span></li>
+      <li><b>ESC choice:</b> 15 A × 1.5 = 22.5 A, so a <b>30 A ESC</b> gives a safe margin.<span lang="hi">ESC चुनाव: 15 A × 1.5 = 22.5 A, इसलिए 30 A ESC सुरक्षित मार्जिन देता है।</span></li>
+      <li><b>Battery current check:</b> 4 motors × 15 A = 60 A at full throttle. A 2200 mAh 30C battery can give 2.2 × 30 = 66 A, so it is just enough for short bursts.<span lang="hi">बैटरी करंट जाँच: 4 मोटर × 15 A = 60 A पूरे थ्रॉटल पर। 2200 mAh 30C बैटरी 2.2 × 30 = 66 A दे सकती है, यानी छोटे बर्स्ट के लिए ठीक।</span></li>
+    </ol>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Part / पार्ट</th>
+            <th scope="col">Chosen / चुना</th>
+            <th scope="col">Why / क्यों</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Motor<span lang="hi">मोटर</span></td>
+            <td>2212 920 KV</td>
+            <td>Good torque for a 10-inch propeller on 3S<span lang="hi">3S पर 10-इंच प्रोपेलर के लिए अच्छा टॉर्क</span></td>
+          </tr>
+          <tr>
+            <td>Propeller<span lang="hi">प्रोपेलर</span></td>
+            <td>1045 (10 × 4.5 in)</td>
+            <td>Matches the motor KV and battery voltage<span lang="hi">मोटर KV और बैटरी वोल्टेज से मेल</span></td>
+          </tr>
+          <tr>
+            <td>ESC<span lang="hi">ESC</span></td>
+            <td>30 A, 2S–4S</td>
+            <td>Gives 1.5× margin over 15 A maximum<span lang="hi">15 A अधिकतम पर 1.5 गुना मार्जिन</span></td>
+          </tr>
+          <tr>
+            <td>Battery<span lang="hi">बैटरी</span></td>
+            <td>3S 2200 mAh 30C</td>
+            <td>Voltage matches; C rating covers short bursts<span lang="hi">वोल्टेज मेल; C रेटिंग छोटे बर्स्ट के लिए ठीक</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>Quick check:</b> If the motor gets hot after one minute, the propeller is too big or the pitch is too high. If the drone feels weak, the propeller is too small for the motor.
+      <span lang="hi"><b>झटपट जाँच:</b> एक मिनट बाद मोटर गरम हो तो प्रोपेलर बहुत बड़ा है या pitch ज़्यादा है। ड्रोन कमज़ोर लगे तो प्रोपेलर मोटर के लिए बहुत छोटा है।</span>
+    </div>
+  </section>
+
+  <!-- ================= FAULTS ================= -->
+  <section id="faults">
+    <h2>Fault finding <span lang="hi">खराबी की पहचान</span></h2>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Symptom / लक्षण</th>
+            <th scope="col">Possible cause / संभावित कारण</th>
+            <th scope="col">Check / क्या जाँचें</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Motor does not start<span lang="hi">मोटर चालू नहीं</span></td>
+            <td>Loose wire, wrong ESC setup, not armed<span lang="hi">ढीला तार, गलत ESC सेटअप, arm नहीं हुआ</span></td>
+            <td>Wiring, bullet connectors, ESC calibration, arming sequence<span lang="hi">तार, बुलेट कनेक्टर, ESC कैलिब्रेशन, arming क्रम</span></td>
+          </tr>
+          <tr>
+            <td>Motor spins the wrong way<span lang="hi">मोटर उल्टी दिशा में घूमती है</span></td>
+            <td>Two motor wires swapped<span lang="hi">मोटर के दो तार बदले हुए</span></td>
+            <td>Swap any two of the three motor wires<span lang="hi">तीन में से कोई दो तार बदलें</span></td>
+          </tr>
+          <tr>
+            <td>Vibration<span lang="hi">कंपन</span></td>
+            <td>Bent shaft, damaged or unbalanced propeller<span lang="hi">टेढ़ी शाफ़्ट, खराब या असंतुलित प्रोपेलर</span></td>
+            <td>Propeller balance, shaft straightness, motor mount screws<span lang="hi">प्रोपेलर बैलेंस, शाफ़्ट सीधी है या नहीं, मोटर माउंट स्क्रू</span></td>
+          </tr>
+          <tr>
+            <td>Motor very hot<span lang="hi">मोटर बहुत गर्म</span></td>
+            <td>Propeller too large, bearing worn, ESC timing wrong<span lang="hi">प्रोपेलर बहुत बड़ा, बेयरिंग घिसी, ESC timing गलत</span></td>
+            <td>Smaller propeller, check bearing, check motor timing<span lang="hi">छोटा प्रोपेलर, बेयरिंग जाँचें, मोटर timing जाँचें</span></td>
+          </tr>
+          <tr>
+            <td>ESC very hot or burnt<span lang="hi">ESC बहुत गर्म या जला</span></td>
+            <td>ESC rating too low, short circuit, propeller too big<span lang="hi">ESC रेटिंग कम, शॉर्ट सर्किट, प्रोपेलर बहुत बड़ा</span></td>
+            <td>Higher rated ESC, check for shorts, smaller propeller<span lang="hi">ज़्यादा रेटिंग का ESC, शॉर्ट जाँचें, छोटा प्रोपेलर</span></td>
+          </tr>
+          <tr>
+            <td>Drone flips on take-off<span lang="hi">उड़ते ही पलटना</span></td>
+            <td>Motor order wrong, motor direction wrong, propeller in wrong place<span lang="hi">मोटर क्रम गलत, मोटर दिशा गलत, प्रोपेलर गलत जगह</span></td>
+            <td>Check motor numbering and CW/CCW positions in the flight controller software<span lang="hi">फ़्लाइट कंट्रोलर सॉफ़्टवेयर में मोटर नंबर और CW/CCW जगह जाँचें</span></td>
+          </tr>
+          <tr>
+            <td>Short flight time<span lang="hi">उड़ान समय कम</span></td>
+            <td>Old battery, heavy load, inefficient propeller<span lang="hi">पुरानी बैटरी, भारी भार, कम कुशल प्रोपेलर</span></td>
+            <td>Battery voltage, payload weight, propeller efficiency<span lang="hi">बैटरी वोल्टेज, पेलोड वज़न, प्रोपेलर की कुशलता</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= SAFETY ================= -->
+  <section id="safety">
+    <h2>Safety rules <span lang="hi">सुरक्षा नियम</span></h2>
+
+    <ul class="checks">
+      <li>Always remove the propellers before testing motors on the bench<span lang="hi">बेंच पर मोटर जाँचने से पहले हमेशा प्रोपेलर निकाल दें</span></li>
+      <li>Keep hands, clothes and loose wires away from spinning propellers<span lang="hi">घूमते प्रोपेलर से हाथ, कपड़े और ढीले तार दूर रखें</span></li>
+      <li>Use a smoke stopper (a small fuse or bulb in series) for the first power-up after any repair<span lang="hi">किसी भी मरम्मत के बाद पहली बार बिजली देने से पहले smoke stopper (सीरीज़ में छोटा फ़्यूज़ या बल्ब) लगाएँ</span></li>
+      <li>Check motor mount screws for tightness before every flight<span lang="hi">हर उड़ान से पहले मोटर माउंट स्क्रू कसे हुए जाँचें</span></li>
+      <li>Do not touch a motor or ESC right after flight — they can be very hot<span lang="hi">उड़ान के तुरंत बाद मोटर या ESC को न छुएँ — वे बहुत गरम हो सकते हैं</span></li>
+      <li>Replace any chipped, cracked or bent propeller immediately<span lang="hi">चिपका, फटा या मुड़ा प्रोपेलर तुरंत बदलें</span></li>
+      <li>Never exceed the ESC current or voltage rating<span lang="hi">ESC की करंट या वोल्टेज रेटिंग से कभी ऊपर न जाएँ</span></li>
+    </ul>
+
+    <div class="note danger">
+      <b>Propeller danger:</b> A spinning propeller can cut skin badly. A carbon fibre propeller is especially sharp. Always treat a connected drone as live.
+      <span lang="hi"><b>प्रोपेलर का ख़तरा:</b> घूमता प्रोपेलर त्वचा को गहरा काट सकता है। कार्बन फ़ाइबर प्रोपेलर ख़ास तौर पर तेज़ होता है। जुड़े ड्रोन को हमेशा चालू मानें।</span>
+    </div>
+  </section>
+
+  <!-- ================= KEY TERMS ================= -->
+  <section id="terms">
+    <h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Term / शब्द</th>
+            <th scope="col">Meaning / मतलब</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>BLDC<span lang="hi">बीएलडीसी</span></td><td>Brushless DC motor<span lang="hi">ब्रशलेस DC मोटर</span></td></tr>
+          <tr><td>Stator<span lang="hi">स्टेटर</span></td><td>Fixed part with windings<span lang="hi">वाइंडिंग वाला स्थिर हिस्सा</span></td></tr>
+          <tr><td>Rotor / bell<span lang="hi">रोटर / बेल</span></td><td>Rotating part with magnets<span lang="hi">चुंबक वाला घूमने वाला हिस्सा</span></td></tr>
+          <tr><td>KV rating<span lang="hi">KV रेटिंग</span></td><td>No-load RPM per volt<span lang="hi">प्रति वोल्ट बिना लोड RPM</span></td></tr>
+          <tr><td>ESC<span lang="hi">ESC</span></td><td>Electronic Speed Controller<span lang="hi">इलेक्ट्रॉनिक स्पीड कंट्रोलर</span></td></tr>
+          <tr><td>BEC<span lang="hi">BEC</span></td><td>Battery Eliminator Circuit — makes 5 V for electronics<span lang="hi">बैटरी एलिमिनेटर सर्किट — इलेक्ट्रॉनिक्स के लिए 5 V बनाता है</span></td></tr>
+          <tr><td>PWM<span lang="hi">PWM</span></td><td>Pulse Width Modulation — an older control signal<span lang="hi">पल्स चौड़ाई मॉड्यूलेशन — पुराना कंट्रोल सिग्नल</span></td></tr>
+          <tr><td>DShot<span lang="hi">DShot</span></td><td>Digital ESC protocol, no calibration needed<span lang="hi">डिजिटल ESC प्रोटोकॉल, कैलिब्रेशन नहीं चाहिए</span></td></tr>
+          <tr><td>Diameter<span lang="hi">व्यास</span></td><td>Full width of the spinning propeller circle<span lang="hi">घूमते प्रोपेलर घेरे की पूरी चौड़ाई</span></td></tr>
+          <tr><td>Pitch<span lang="hi">पिच</span></td><td>Forward distance in one turn (in theory)<span lang="hi">एक चक्कर में आगे की दूरी (सैद्धांतिक)</span></td></tr>
+          <tr><td>CW / CCW<span lang="hi">CW / CCW</span></td><td>Clockwise / anticlockwise rotation<span lang="hi">घड़ी की दिशा / उल्टी दिशा</span></td></tr>
+          <tr><td>Torque<span lang="hi">टॉर्क</span></td><td>Turning force of the motor<span lang="hi">मोटर का घुमाने वाला बल</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= QUICK QUIZ ================= -->
+  <section id="quiz">
+    <h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
+
+    <div class="quiz-q" data-ans="1">
+      <p>1. What does a 2212 motor marking usually mean? <span lang="hi">2212 लिखी मोटर का आम मतलब क्या है?</span></p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">2212 KV speed</button>
+        <button class="quiz-btn" type="button">22 mm diameter × 12 mm height</button>
+        <button class="quiz-btn" type="button">22 V and 12 A</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+
+    <div class="quiz-q" data-ans="0">
+      <p>2. How do you reverse a BLDC motor's direction? <span lang="hi">BLDC मोटर की दिशा कैसे उलटें?</span></p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">Swap any two motor wires</button>
+        <button class="quiz-btn" type="button">Reverse battery polarity</button>
+        <button class="quiz-btn" type="button">Use a smaller propeller</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+
+    <div class="quiz-q" data-ans="2">
+      <p>3. Which ESC protocol is digital and needs no throttle calibration? <span lang="hi">कौन सा ESC प्रोटोकॉल डिजिटल है और उसमें कैलिब्रेशन नहीं चाहिए?</span></p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">PWM</button>
+        <button class="quiz-btn" type="button">OneShot125</button>
+        <button class="quiz-btn" type="button">DShot</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section id="exam">
+    <h2>Exam questions <span lang="hi">परीक्षा के सवाल</span></h2>
+
+    <details>
+      <summary>What does a motor marked 2212 mean?<span lang="hi">2212 लिखी मोटर का क्या मतलब है?</span></summary>
+      <p>Usually a 22 mm stator diameter and a 12 mm stator height.<span lang="hi">आमतौर पर 22 mm स्टेटर व्यास और 12 mm स्टेटर ऊँचाई।</span></p>
+    </details>
+
+    <details>
+      <summary>What is KV rating? Is it kilovolt?<span lang="hi">KV रेटिंग क्या है? क्या यह kilovolt है?</span></summary>
+      <p>KV is the no-load RPM per volt. It is not kilovolt.<span lang="hi">KV प्रति वोल्ट बिना लोड RPM है। यह kilovolt नहीं है।</span></p>
+    </details>
+
+    <details>
+      <summary>A 1400 KV motor runs on 4S (14.8 V). What is the no-load RPM?<span lang="hi">1400 KV मोटर 4S (14.8 V) पर चले तो बिना लोड RPM कितना है?</span></summary>
+      <p>1400 × 14.8 = <b>20,720 RPM</b>. With a propeller it will be lower.<span lang="hi">1400 × 14.8 = 20,720 RPM। प्रोपेलर के साथ यह कम होगा।</span></p>
+    </details>
+
+    <details>
+      <summary>Why is a 30 A ESC used when the motor draws 15 A?<span lang="hi">मोटर 15 A लेती है तो 30 A ESC क्यों लगाते हैं?</span></summary>
+      <p>To keep a safety margin of about 1.5×. This prevents overheating during bursts of current and in hot weather.<span lang="hi">लगभग 1.5 गुना सुरक्षा मार्जिन रखने के लिए। इससे करंट के झटकों और गर्म मौसम में गरमी नहीं होती।</span></p>
+    </details>
+
+    <details>
+      <summary>How do you reverse a brushless motor’s direction?<span lang="hi">ब्रशलेस मोटर की दिशा कैसे उलटें?</span></summary>
+      <p>Swap any two of the three motor wires.<span lang="hi">मोटर के तीन तारों में से कोई दो बदल दें।</span></p>
+    </details>
+
+    <details>
+      <summary>Which propeller would you use with a 2212 920 KV motor on 3S?<span lang="hi">3S पर 2212 920 KV मोटर के साथ कौन सा प्रोपेलर लगाएँगे?</span></summary>
+      <p>An 8–10 inch propeller, commonly a 1045 (10 inch × 4.5 inch pitch).<span lang="hi">8–10 इंच प्रोपेलर, आम तौर पर 1045 (10 इंच × 4.5 इंच पिच)।</span></p>
+    </details>
+
+    <details>
+      <summary>What is the difference between CW and CCW propellers?<span lang="hi">CW और CCW प्रोपेलर में क्या अंतर है?</span></summary>
+      <p>They are mirror images. A CW propeller is meant for a motor that turns clockwise; a CCW propeller for a motor that turns anticlockwise.<span lang="hi">वे एक-दूसरे के दर्पण हैं। CW प्रोपेलर घड़ी की दिशा में घूमने वाली मोटर के लिए है; CCW प्रोपेलर उल्टी दिशा वाली मोटर के लिए।</span></p>
+    </details>
+
+    <details>
+      <summary>What is DShot and why is it preferred?<span lang="hi">DShot क्या है और इसे क्यों पसंद किया जाता है?</span></summary>
+      <p>DShot is a digital ESC protocol. It does not need throttle calibration and gives faster, more accurate control than PWM.<span lang="hi">DShot एक डिजिटल ESC प्रोटोकॉल है। इसे थ्रॉटल कैलिब्रेशन नहीं चाहिए और यह PWM से तेज़, ज़्यादा सटीक नियंत्रण देता है।</span></p>
+    </details>
+
+    <details>
+      <summary>A motor becomes very hot after one minute of flight. What could be wrong?<span lang="hi">एक मिनट की उड़ान के बाद मोटर बहुत गरम हो जाती है। क्या गलत हो सकता है?</span></summary>
+      <p>The propeller may be too large or the pitch too high, the bearing may be worn, or the ESC timing may be wrong. Check each one.<span lang="hi">प्रोपेलर बहुत बड़ा हो सकता है या pitch ज़्यादा, बेयरिंग घिसी हो सकती है, या ESC timing गलत हो सकता है। सब जाँचें।</span></p>
+    </details>
+
+    <details>
+      <summary>The drone flips as soon as it takes off. What should you check?<span lang="hi">ड्रोन उड़ते ही पलट जाता है। क्या जाँचें?</span></summary>
+      <p>Check motor numbering and rotation direction in the flight controller software, and make sure CW and CCW propellers are in the correct positions.<span lang="hi">फ़्लाइट कंट्रोलर सॉफ़्टवेयर में मोटर नंबर और घूमने की दिशा जाँचें, और पक्का करें कि CW और CCW प्रोपेलर सही जगह पर हैं।</span></p>
+    </details>
+  </section>
+
+  <!-- ================= REVISION ================= -->
+  <section id="revision">
+    <h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
+    <ul class="checks">
+      <li>BLDC motor: stator with windings, outer bell with magnets, shaft with bearings<span lang="hi">BLDC मोटर: वाइंडिंग वाला स्टेटर, चुंबक वाली बेल, बेयरिंग वाली शाफ़्ट</span></li>
+      <li>Motor 2212 = 22 mm stator diameter × 12 mm height<span lang="hi">मोटर 2212 = 22 mm स्टेटर व्यास × 12 mm ऊँचाई</span></li>
+      <li>KV = RPM per volt (no load); RPM ≈ KV × voltage<span lang="hi">KV = प्रति वोल्ट RPM (बिना लोड); RPM ≈ KV × वोल्टेज</span></li>
+      <li>ESC: 2 DC wires in, 3 signal wires from FC, 3 phase wires to motor<span lang="hi">ESC: 2 DC तार अंदर, FC से 3 सिग्नल तार, मोटर तक 3 फ़ेज़ तार</span></li>
+      <li>ESC current rating ≥ 1.5 × motor maximum current<span lang="hi">ESC करंट रेटिंग ≥ 1.5 × मोटर का अधिकतम करंट</span></li>
+      <li>Propeller 1045 = 10 inch diameter, 4.5 inch pitch<span lang="hi">प्रोपेलर 1045 = 10 इंच व्यास, 4.5 इंच पिच</span></li>
+      <li>Swap any two motor wires to reverse rotation<span lang="hi">घुमाव उलटने के लिए मोटर के कोई दो तार बदलें</span></li>
+      <li>Always remove propellers before bench testing<span lang="hi">बेंच पर जाँच से पहले हमेशा प्रोपेलर निकालें</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= ACTIONS ================= -->
+  <div class="dr-actions">
+    <a class="back" href="drone-electronics-and-measurement.html">← Previous: Electronics</a>
+    <a class="back" href="drone-aerodynamics.html">← Aerodynamics</a>
+    <a class="back" href="drone-technology.html">← Drone Technology</a>
+    <a class="back" href="index.html">← Other</a>
+    <button class="print-btn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+(function(){
+  var kvEl = document.getElementById('kv-val');
+  var cellsEl = document.getElementById('kv-cells');
+  var kvOut = document.getElementById('kv-out');
+  function calcKV(){
+    var kv = parseFloat(kvEl.value);
+    var v = parseFloat(cellsEl.value);
+    if(!isFinite(kv) || kv <= 0){
+      kvOut.innerHTML = 'Enter a valid KV (&gt; 0) / सही KV (&gt; 0) दर्ज करें';
+      return;
+    }
+    var noload = kv * v;
+    var low = noload * 0.60;
+    var high = noload * 0.75;
+    kvOut.innerHTML = 'No-load RPM: <strong>' + Math.round(noload).toLocaleString() + ' RPM</strong> · Est. with propeller (60–75%): <strong>' + Math.round(low).toLocaleString() + ' – ' + Math.round(high).toLocaleString() + ' RPM</strong>';
+  }
+  kvEl.addEventListener('input', calcKV);
+  cellsEl.addEventListener('change', calcKV);
+
+  var escMax = document.getElementById('esc-max');
+  var escMotors = document.getElementById('esc-motors');
+  var escOut = document.getElementById('esc-out');
+  function calcESC(){
+    var maxI = parseFloat(escMax.value);
+    var n = parseInt(escMotors.value, 10);
+    if(!isFinite(maxI) || maxI <= 0){
+      escOut.innerHTML = 'Enter valid motor current (&gt; 0) / सही मोटर करंट (&gt; 0) दर्ज करें';
+      return;
+    }
+    var rec = maxI * 1.5;
+    var total = maxI * n;
+    escOut.innerHTML = 'Recommended ESC: <strong>≥ ' + rec.toFixed(1) + ' A</strong> · Total full-throttle draw: <strong>' + total.toFixed(0) + ' A</strong>';
+  }
+  escMax.addEventListener('input', calcESC);
+  escMotors.addEventListener('change', calcESC);
+})();
+
+document.querySelectorAll('.quiz-q').forEach(function(box){
+  var ans = Number(box.getAttribute('data-ans'));
+  var btns = box.querySelectorAll('.quiz-btn');
+  var msg = box.querySelector('.quiz-msg');
+  btns.forEach(function(btn, idx){
+    btn.addEventListener('click', function(){
+      btns.forEach(function(b){ b.classList.remove('right','wrong'); });
+      if(idx === ans){
+        btn.classList.add('right');
+        msg.textContent = '✓ Correct! / सही जवाब!';
+        msg.style.color = '#2e7d32';
+      } else {
+        btn.classList.add('wrong');
+        msg.textContent = '✗ Try again / फिर से कोशिश करें';
+        msg.style.color = '#c62828';
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
