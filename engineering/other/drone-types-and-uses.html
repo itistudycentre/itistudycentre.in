@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Types and Uses of Drones / ड्रोन के प्रकार और उपयोग | ITI Study Centre</title>
+<meta name="description" content="Types of drones by design, rotor count, weight, control and power source, with detailed comparison, uses, how to choose, diagrams, quiz and exam questions in English and Hindi.">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* ================= Drone types page (scoped to .dr) ================= */
+.dr{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --warn:#b45309;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.72;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.dr *{box-sizing:border-box}
+.dr [lang="hi"]{
+  display:block;
+  color:var(--muted);
+  font-size:.94em;
+  font-weight:400;
+  margin-top:2px;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- Hero ---------- */
+.dr .dr-hero{
+  background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.dr .dr-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(21,101,192,.12),transparent 70%);
+  pointer-events:none;
+}
+.dr .dr-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+.dr h1{
+  font-size:clamp(1.4rem,3.4vw,2.05rem);
+  line-height:1.25;
+  margin:.1em 0 .25em;
+  color:var(--ink);
+}
+.dr h1 [lang="hi"]{font-size:.76em;font-weight:600;margin-top:.3em;color:#2c4362}
+.dr .dr-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem;max-width:74ch}
+.dr .dr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dr .dr-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2);
+  box-shadow:0 1px 2px rgba(20,36,58,.04);
+}
+
+/* ---------- Sticky Table of contents ---------- */
+.dr .dr-toc-wrap{
+  position:sticky;top:6px;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+  margin:0 0 18px;
+  box-shadow:0 3px 10px rgba(20,36,58,.06);
+}
+.dr .dr-toc{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin;padding-bottom:2px;
+}
+.dr .dr-toc a{
+  flex:0 0 auto;display:inline-block;text-decoration:none;
+  color:var(--accent-2);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;
+  transition:all .15s ease;white-space:nowrap;
+}
+.dr .dr-toc a:hover,.dr .dr-toc a:focus{
+  background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);
+}
+
+/* ---------- Sections ---------- */
+.dr section{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.dr section > :last-child{margin-bottom:0}
+.dr h2{
+  font-size:clamp(1.1rem,2.4vw,1.35rem);
+  margin:0 0 .85em;
+  padding-bottom:.45em;
+  border-bottom:2px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+}
+.dr h2 [lang="hi"]{font-size:.82em;font-weight:600;color:var(--accent);margin-top:0}
+.dr h3{font-size:1.02rem;margin:1.25em 0 .5em;color:var(--accent-2)}
+
+/* ---------- Tables ---------- */
+.dr .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.dr table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:480px;background:#fff}
+.dr th{
+  background:var(--accent-soft);color:var(--accent-2);
+  font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;padding:11px 13px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
+}
+.dr td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.dr tbody tr:nth-child(even){background:#f9fbff}
+.dr tbody tr:hover{background:#eef5fd}
+.dr td:first-child{font-weight:600;color:var(--accent-2)}
+
+/* ---------- Lists ---------- */
+.dr ul{margin:0 0 14px;padding-left:1.25em}
+.dr li{margin:.35em 0}
+.dr .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .checks li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;
+}
+.dr .checks li::before{
+  content:"✓";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+
+/* ---------- Figures ---------- */
+.dr figure{margin:0 0 16px}
+.dr svg{
+  width:100%;height:auto;display:block;
+  background:#fcfdff;border:1px solid var(--line);border-radius:12px;
+}
+.dr figcaption{
+  margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center;line-height:1.6;
+}
+
+/* ---------- Cards ---------- */
+.dr .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:0 0 14px}
+.dr .card{
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.dr .card:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(20,36,58,.08)}
+.dr .card .ico{font-size:1.4rem;display:block;margin-bottom:4px}
+.dr .card b{display:block;color:var(--accent-2);margin-bottom:2px}
+.dr .card span[lang="hi"]{font-size:.88em}
+
+/* ---------- Notes ---------- */
+.dr .note{
+  background:#fff9e6;border-left:4px solid #f59e0b;
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #fde68a;border-right:1px solid #fde68a;border-bottom:1px solid #fde68a;
+}
+.dr .note b{color:var(--warn)}
+.dr .note.info{background:#e8f1fd;border-left-color:var(--accent);border-top-color:#c5daf3;border-right-color:#c5daf3;border-bottom-color:#c5daf3}
+.dr .note.info b{color:var(--accent-2)}
+
+/* ---------- Quick Quiz ---------- */
+.dr .quiz-q{
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:14px;margin-bottom:10px;
+}
+.dr .quiz-q p{margin:0 0 8px;font-weight:600}
+.dr .quiz-opts{display:flex;flex-wrap:wrap;gap:8px}
+.dr .quiz-btn{
+  background:#fff;border:1px solid #b9cde6;border-radius:8px;
+  padding:6px 12px;font-size:.88rem;color:var(--ink);cursor:pointer;
+  transition:.15s;
+}
+.dr .quiz-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.dr .quiz-btn.right{background:#e8f5e9;border-color:var(--ok);color:var(--ok);font-weight:700}
+.dr .quiz-btn.wrong{background:#ffebee;border-color:var(--bad);color:var(--bad)}
+.dr .quiz-msg{font-size:.86rem;margin-top:6px;min-height:1.2em;font-weight:600}
+
+/* ---------- FAQ / details ---------- */
+.dr details{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;margin:0 0 9px;transition:.15s;
+}
+.dr details[open]{background:#fff;border-color:#b6cceb;box-shadow:0 2px 6px rgba(20,36,58,.05)}
+.dr summary{cursor:pointer;font-weight:600;color:var(--accent-2);list-style:none}
+.dr summary::-webkit-details-marker{display:none}
+.dr summary::before{content:"＋ ";color:var(--accent);font-weight:700}
+.dr details[open] summary::before{content:"－ "}
+.dr details[open] summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* ---------- Footer Actions ---------- */
+.dr .dr-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.dr .back,.dr .print-btn{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  color:var(--accent-2);font-weight:600;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:8px 15px;
+  cursor:pointer;font-size:.9rem;transition:.15s;
+}
+.dr .back:hover,.dr .print-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+@media (max-width:560px){
+  .dr{padding:12px 10px 40px}
+  .dr section{padding:16px 13px;border-radius:12px}
+  .dr .dr-hero{padding:18px 15px}
+  .dr table{font-size:.88rem}
+  .dr .checks{grid-template-columns:1fr}
+}
+@media print{
+  .dr section{box-shadow:none;break-inside:avoid}
+  .dr .dr-toc-wrap,.dr .dr-actions,.dr #quiz{display:none !important}
+}
+</style>
+</head>
+
+<body>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<main class="dr">
+
+  <!-- ================= HERO ================= -->
+  <header class="dr-hero">
+    <span class="dr-kicker">ITI Study Centre · Visual Guide</span>
+    <h1>Types and Uses of Drones
+      <span lang="hi">ड्रोन के प्रकार और उपयोग</span>
+    </h1>
+    <p class="dr-sub">Drones are grouped by design, by number of rotors, by weight, by control and by power source. This page explains each group with diagrams, compares them, and shows which one suits which job.
+      <span lang="hi">ड्रोन को बनावट, रोटर की संख्या, वज़न, नियंत्रण और बिजली के स्रोत के आधार पर बाँटा जाता है। यह पेज हर समूह को चित्रों सहित समझाता है, तुलना करता है और बताता है कि कौन सा ड्रोन किस काम के लिए सही है।</span>
+    </p>
+    <div class="dr-chips">
+      <span class="dr-chip">By design</span>
+      <span class="dr-chip">By rotors</span>
+      <span class="dr-chip">By weight</span>
+      <span class="dr-chip">By control</span>
+      <span class="dr-chip">By power</span>
+      <span class="dr-chip">Quiz &amp; Exam Q&amp;A</span>
+    </div>
+  </header>
+
+  <!-- ================= STICKY TOC ================= -->
+  <div class="dr-toc-wrap">
+    <nav class="dr-toc" aria-label="Page sections">
+      <a href="#glance">At a glance</a>
+      <a href="#design">By design</a>
+      <a href="#rotors">By rotors</a>
+      <a href="#weight">By weight</a>
+      <a href="#control">By control</a>
+      <a href="#power">By power</a>
+      <a href="#uses">Uses</a>
+      <a href="#choose">How to choose</a>
+      <a href="#proscons">Pros &amp; cons</a>
+      <a href="#terms">Key terms</a>
+      <a href="#quiz">Quick Quiz</a>
+      <a href="#exam">Exam questions</a>
+    </nav>
+  </div>
+
+  <!-- ================= AT A GLANCE ================= -->
+  <section id="glance">
+    <h2>At a glance <span lang="hi">एक नज़र में</span></h2>
+    <div class="cards">
+      <div class="card"><span class="ico">🛸</span><b>Multirotor</b>Hovers, easy to fly, short flight time<span lang="hi">ठहरता है, उड़ाना आसान, कम उड़ान समय</span></div>
+      <div class="card"><span class="ico">✈️</span><b>Fixed-wing</b>Long range and long time, cannot hover<span lang="hi">लंबी दूरी और समय, ठहर नहीं सकता</span></div>
+      <div class="card"><span class="ico">🚁</span><b>Single rotor</b>Heavy lift, helicopter-like, complex<span lang="hi">भारी भार, हेलिकॉप्टर जैसा, जटिल</span></div>
+      <div class="card"><span class="ico">🔀</span><b>VTOL hybrid</b>Vertical take-off plus wing flight<span lang="hi">सीधी उड़ान और पंखों से आगे</span></div>
+    </div>
+    <div class="note info">
+      <b>Remember:</b> A quadcopter has 4 rotors, a hexacopter 6 and an octocopter 8. More rotors usually mean more lifting power and more safety, but also more cost, weight and power use.
+      <span lang="hi"><b>याद रखें:</b> क्वाडकॉप्टर में 4 रोटर, हेक्साकॉप्टर में 6 और ऑक्टोकॉप्टर में 8 होते हैं। ज़्यादा रोटर आमतौर पर ज़्यादा भार उठाने की ताकत और सुरक्षा देते हैं, पर लागत, वज़न और बिजली की खपत भी बढ़ाते हैं।</span>
+    </div>
+  </section>
+
+  <!-- ================= BY DESIGN ================= -->
+  <section id="design">
+    <h2>Types by design <span lang="hi">बनावट के आधार पर</span></h2>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="mr-title mr-desc">
+        <title id="mr-title">Multirotor family: quadcopter, hexacopter, octocopter</title>
+        <desc id="mr-desc">Top view of a quadcopter with 4 arms, a hexacopter with 6 arms and an octocopter with 8 arms, each with a central body.</desc>
+
+        <!-- Quadcopter -->
+        <path d="M110 110 L154 154 M110 110 L66 154 M110 110 L66 66 M110 110 L154 66"
+              stroke="#37474f" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="154" cy="154" r="18" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="66"  cy="154" r="18" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="66"  cy="66"  r="18" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="154" cy="66"  r="18" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="110" cy="110" r="15" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>
+
+        <!-- Hexacopter -->
+        <path d="M320 110 L386 110 M320 110 L353 53 M320 110 L287 53 M320 110 L254 110 M320 110 L287 167 M320 110 L353 167"
+              stroke="#37474f" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="386" cy="110" r="17" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="353" cy="53"  r="17" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="287" cy="53"  r="17" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="254" cy="110" r="17" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="287" cy="167" r="17" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="353" cy="167" r="17" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="320" cy="110" r="15" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>
+
+        <!-- Octocopter -->
+        <path d="M530 110 L594 110 M530 110 L575 65 M530 110 L530 46 M530 110 L485 65 M530 110 L466 110 M530 110 L485 155 M530 110 L530 174 M530 110 L575 155"
+              stroke="#37474f" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="594" cy="110" r="13" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="575" cy="65"  r="13" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="530" cy="46"  r="13" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="485" cy="65"  r="13" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="466" cy="110" r="13" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="485" cy="155" r="13" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="530" cy="174" r="13" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="575" cy="155" r="13" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="530" cy="110" r="15" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>
+
+        <!-- labels -->
+        <text x="110" y="212" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Quadcopter (4)</text>
+        <text x="320" y="212" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Hexacopter (6)</text>
+        <text x="530" y="212" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Octocopter (8)</text>
+      </svg>
+      <figcaption>
+        Multirotor family / मल्टीरोटर परिवार — blue circles are rotors, yellow is the body and flight controller.
+        <span lang="hi">नीले घेरे रोटर हैं, पीला हिस्सा बॉडी और फ़्लाइट कंट्रोलर है।</span>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 640 240" role="img" aria-labelledby="fw-title fw-desc">
+        <title id="fw-title">Fixed-wing drone</title>
+        <desc id="fw-desc">Top view of a fixed-wing drone with swept wings, tail and a propeller at the nose.</desc>
+        <polygon points="170,112 120,66 100,66 140,112" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2.5"/>
+        <polygon points="170,128 120,174 100,174 140,128" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2.5"/>
+        <polygon points="380,108 270,36 240,36 340,108" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2.5"/>
+        <polygon points="380,132 270,204 240,204 340,132" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2.5"/>
+        <ellipse cx="330" cy="120" rx="200" ry="13" fill="#cfd8dc" stroke="#37474f" stroke-width="2"/>
+        <circle cx="540" cy="120" r="13" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
+        <text x="310" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">Wing</text>
+        <text x="122" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">Tail</text>
+        <text x="540" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#ef6c00">Propeller</text>
+        <text x="320" y="230" text-anchor="middle" font-size="16" font-weight="700" fill="#14243a">Fixed-wing</text>
+      </svg>
+      <figcaption>
+        Fixed-wing drone / स्थिर पंख वाला ड्रोन — air flows over the wings to make lift, so it must keep moving forward.
+        <span lang="hi">पंखों पर हवा चलकर बल बनता है, इसलिए इसे लगातार आगे चलना पड़ता है।</span>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 640 240" role="img" aria-labelledby="sr-title sr-desc">
+        <title id="sr-title">Single rotor drone</title>
+        <desc id="sr-desc">Top view of a single rotor drone with a large main rotor, a body and a small tail rotor.</desc>
+        <line x1="250" y1="120" x2="115" y2="120" stroke="#37474f" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="100" cy="120" r="22" fill="#e3f2fd" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="330" cy="120" r="95" fill="#e8f4fd" stroke="#1565c0" stroke-width="2"/>
+        <rect x="235" y="112" width="190" height="16" rx="8" fill="#90caf9" stroke="#1565c0" stroke-width="1.5" transform="rotate(25 330 120)"/>
+        <ellipse cx="330" cy="120" rx="52" ry="26" fill="#ffcc80" stroke="#ef6c00" stroke-width="2.5"/>
+        <text x="330" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">Main rotor</text>
+        <text x="100" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">Tail rotor</text>
+        <text x="330" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#ef6c00">Body</text>
+        <text x="320" y="232" text-anchor="middle" font-size="16" font-weight="700" fill="#14243a">Single rotor</text>
+      </svg>
+      <figcaption>
+        Single rotor / एक रोटर — like a helicopter; the big blade lifts and the small tail rotor stops the body from turning.
+        <span lang="hi">हेलिकॉप्टर जैसा; बड़ा ब्लेड उठाता है और छोटा टेल रोटर बॉडी को घूमने से रोकता है।</span>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="vt-title vt-desc">
+        <title id="vt-title">VTOL hybrid drone</title>
+        <desc id="vt-desc">Top view of a VTOL hybrid with lift rotors on two booms, a wing and a pusher propeller at the rear.</desc>
+        <line x1="230" y1="70" x2="450" y2="70" stroke="#37474f" stroke-width="8" stroke-linecap="round"/>
+        <line x1="230" y1="170" x2="450" y2="170" stroke="#37474f" stroke-width="8" stroke-linecap="round"/>
+        <polygon points="400,110 320,46 292,46 360,110" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2.5"/>
+        <polygon points="400,130 320,194 292,194 360,130" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2.5"/>
+        <ellipse cx="340" cy="120" rx="170" ry="12" fill="#cfd8dc" stroke="#37474f" stroke-width="2"/>
+        <circle cx="245" cy="70"  r="19" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="435" cy="70"  r="19" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="245" cy="170" r="19" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="435" cy="170" r="19" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <circle cx="155" cy="120" r="14" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
+        <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">Lift rotors</text>
+        <text x="120" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#ef6c00">Pusher</text>
+        <text x="320" y="240" text-anchor="middle" font-size="16" font-weight="700" fill="#14243a">VTOL hybrid</text>
+      </svg>
+      <figcaption>
+        VTOL hybrid / VTOL हाइब्रिड — takes off straight up on its rotors, then flies forward on its wings.
+        <span lang="hi">रोटर से सीधा ऊपर उठता है, फिर पंखों पर आगे उड़ता है।</span>
+      </figcaption>
+    </figure>
+
+    <h3>Detailed comparison <span lang="hi">विस्तृत तुलना</span></h3>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Feature / ख़ासियत</th>
+            <th scope="col">Multirotor<span lang="hi">मल्टीरोटर</span></th>
+            <th scope="col">Fixed-wing<span lang="hi">स्थिर पंख</span></th>
+            <th scope="col">Single rotor<span lang="hi">एक रोटर</span></th>
+            <th scope="col">VTOL hybrid<span lang="hi">VTOL हाइब्रिड</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Hover in one place<span lang="hi">एक जगह ठहरना</span></td><td>Yes / हाँ</td><td>No / नहीं</td><td>Yes / हाँ</td><td>Yes, in rotor mode / हाँ, रोटर मोड में</td></tr>
+          <tr><td>Take-off space<span lang="hi">उड़ान के लिए जगह</span></td><td>Very small / बहुत कम</td><td>Needs runway or launcher / रनवे या लॉन्चर</td><td>Small / कम</td><td>Very small / बहुत कम</td></tr>
+          <tr><td>Range<span lang="hi">दूरी</span></td><td>Short to medium / कम से मध्यम</td><td>Long / लंबी</td><td>Medium / मध्यम</td><td>Long / लंबी</td></tr>
+          <tr><td>Flight time (typical)<span lang="hi">उड़ान समय (आम)</span></td><td>15–40 min</td><td>1–3+ hours</td><td>30–90 min</td><td>1–2 hours</td></tr>
+          <tr><td>Payload<span lang="hi">भार उठाना</span></td><td>Light to medium / हल्का से मध्यम</td><td>Light / हल्का</td><td>Heavy / भारी</td><td>Medium / मध्यम</td></tr>
+          <tr><td>Speed<span lang="hi">गति</span></td><td>Medium / मध्यम</td><td>High / तेज़</td><td>Medium / मध्यम</td><td>High in wing mode / पंख मोड में तेज़</td></tr>
+          <tr><td>Cost<span lang="hi">लागत</span></td><td>Low to medium / कम से मध्यम</td><td>Medium / मध्यम</td><td>High / ज़्यादा</td><td>High / ज़्यादा</td></tr>
+          <tr><td>Skill needed<span lang="hi">हुनर</span></td><td>Low to medium / कम से मध्यम</td><td>Medium to high / मध्यम से ज़्यादा</td><td>High / ज़्यादा</td><td>High / ज़्यादा</td></tr>
+          <tr><td>Best for<span lang="hi">सबसे अच्छा किसलिए</span></td><td>Camera, inspection, spraying<span lang="hi">कैमरा, निरीक्षण, छिड़काव</span></td><td>Survey, mapping, long patrol<span lang="hi">सर्वे, मैपिंग, लंबी गश्त</span></td><td>Heavy lift<span lang="hi">भारी भार</span></td><td>Survey where there is no runway<span lang="hi">बिना रनवे सर्वे</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>Note:</b> Flight times above are common examples only. Real time depends on battery, payload, wind and flying style.
+      <span lang="hi"><b>ध्यान दें:</b> ऊपर दिए उड़ान समय केवल आम उदाहरण हैं। असली समय बैटरी, भार, हवा और उड़ान के तरीके पर निर्भर करता है।</span>
+    </div>
+  </section>
+
+  <!-- ================= BY ROTORS ================= -->
+  <section id="rotors">
+    <h2>Types by number of rotors <span lang="hi">रोटर की संख्या के आधार पर</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Name / नाम</th>
+            <th scope="col">Rotors / रोटर</th>
+            <th scope="col">Layout / बनावट</th>
+            <th scope="col">Common use / आम उपयोग</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Tricopter<span lang="hi">ट्राइकॉप्टर</span></td><td>3</td><td>Y-shape; one rotor at the back<span lang="hi">Y आकार; पीछे एक रोटर</span></td><td>Hobby, simple experiments<span lang="hi">शौक, आसान प्रयोग</span></td></tr>
+          <tr><td>Quadcopter<span lang="hi">क्वाडकॉप्टर</span></td><td>4</td><td>2 CW + 2 CCW<span lang="hi">2 CW + 2 CCW</span></td><td>Camera, training, delivery tests<span lang="hi">कैमरा, ट्रेनिंग, डिलीवरी टेस्ट</span></td></tr>
+          <tr><td>Hexacopter<span lang="hi">हेक्साकॉप्टर</span></td><td>6</td><td>Three pairs<span lang="hi">तीन जोड़ियाँ</span></td><td>Survey, heavier camera<span lang="hi">सर्वे, भारी कैमरा</span></td></tr>
+          <tr><td>Octocopter<span lang="hi">ऑक्टोकॉप्टर</span></td><td>8</td><td>Four pairs<span lang="hi">चार जोड़ियाँ</span></td><td>Heavy payload, professional film<span lang="hi">भारी पेलोड, प्रोफ़ेशनल फ़िल्म</span></td></tr>
+          <tr><td>Coaxial (X8)<span lang="hi">कोएक्सियल (X8)</span></td><td>8 on 4 arms<span lang="hi">4 आर्म पर 8</span></td><td>Two rotors stacked on one arm<span lang="hi">एक आर्म पर दो रोटर</span></td><td>Compact heavy lift<span lang="hi">कम जगह में भारी भार</span></td></tr>
+          <tr><td>Dodecacopter<span lang="hi">डोडेकाकॉप्टर</span></td><td>12</td><td>Six pairs<span lang="hi">छह जोड़ियाँ</span></td><td>Very heavy payload<span lang="hi">बहुत भारी पेलोड</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Why more rotors? <span lang="hi">ज़्यादा रोटर क्यों?</span></h3>
+    <ul class="checks">
+      <li>More lift — extra rotors can carry a heavier camera or sprayer<span lang="hi">ज़्यादा बल — अतिरिक्त रोटर भारी कैमरा या स्प्रेयर उठा सकते हैं</span></li>
+      <li>Redundancy — if one motor fails, a hexacopter can often still land safely<span lang="hi">बैकअप — एक मोटर खराब होने पर हेक्साकॉप्टर अक्सर सुरक्षित उतर सकता है</span></li>
+      <li>But — more cost, more weight, more power use and more parts to maintain<span lang="hi">लेकिन — ज़्यादा लागत, वज़न, बिजली की खपत और मेंटेनेंस</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= BY WEIGHT ================= -->
+  <section id="weight">
+    <h2>Types by weight (India) <span lang="hi">वज़न के आधार पर (भारत)</span></h2>
+    <p>In India, drones are classed by total weight including payload. This decides the rules that apply to you.
+      <span lang="hi">भारत में ड्रोन को पेलोड सहित कुल वज़न से श्रेणी दी जाती है। इसी से तय होता है कि आप पर कौन से नियम लागू होंगे।</span>
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 720 175" role="img" aria-labelledby="wt-title wt-desc">
+        <title id="wt-title">India Drone Weight Classes Visual Scale</title>
+        <desc id="wt-desc">Bar scale showing Nano up to 250g, Micro 250g-2kg, Small 2-25kg, Medium 25-150kg, and Large over 150kg.</desc>
+
+        <rect x="20" y="102" width="110" height="32" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/>
+        <text x="75" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">Nano</text>
+        <text x="75" y="154" text-anchor="middle" font-size="11.5" fill="#52647d">≤ 250 g</text>
+
+        <rect x="142" y="86" width="124" height="48" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+        <text x="204" y="115" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">Micro</text>
+        <text x="204" y="154" text-anchor="middle" font-size="11.5" fill="#52647d">250 g – 2 kg</text>
+
+        <rect x="278" y="66" width="136" height="68" rx="6" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5"/>
+        <text x="346" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">Small</text>
+        <text x="346" y="154" text-anchor="middle" font-size="11.5" fill="#52647d">2 – 25 kg</text>
+
+        <rect x="426" y="44" width="136" height="90" rx="6" fill="#e1bee7" stroke="#6a1b9a" stroke-width="1.5"/>
+        <text x="494" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#6a1b9a">Medium</text>
+        <text x="494" y="154" text-anchor="middle" font-size="11.5" fill="#52647d">25 – 150 kg</text>
+
+        <rect x="574" y="22" width="126" height="112" rx="6" fill="#ffcdd2" stroke="#c62828" stroke-width="1.5"/>
+        <text x="637" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#c62828">Large</text>
+        <text x="637" y="154" text-anchor="middle" font-size="11.5" fill="#52647d">&gt; 150 kg</text>
+      </svg>
+      <figcaption>Weight classes in India (with payload) / भारत में पेलोड सहित वज़न श्रेणियाँ</figcaption>
+    </figure>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Class / श्रेणी</th>
+            <th scope="col">Weight with payload / कुल वज़न</th>
+            <th scope="col">Typical use / आम उपयोग</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Nano<span lang="hi">नैनो</span></td><td>Up to 250 g<span lang="hi">250 g तक</span></td><td>Hobby, indoor flying, small photos<span lang="hi">शौक, घर के अंदर, छोटी फ़ोटो</span></td></tr>
+          <tr><td>Micro<span lang="hi">माइक्रो</span></td><td>Over 250 g to 2 kg<span lang="hi">250 g से ज़्यादा, 2 kg तक</span></td><td>Camera, training, small survey<span lang="hi">कैमरा, ट्रेनिंग, छोटा सर्वे</span></td></tr>
+          <tr><td>Small<span lang="hi">स्मॉल</span></td><td>Over 2 kg to 25 kg<span lang="hi">2 kg से ज़्यादा, 25 kg तक</span></td><td>Spraying, mapping, inspection<span lang="hi">छिड़काव, मैपिंग, निरीक्षण</span></td></tr>
+          <tr><td>Medium<span lang="hi">मीडियम</span></td><td>Over 25 kg to 150 kg<span lang="hi">25 kg से ज़्यादा, 150 kg तक</span></td><td>Heavy cargo, large sprayer<span lang="hi">भारी सामान, बड़ा स्प्रेयर</span></td></tr>
+          <tr><td>Large<span lang="hi">लार्ज</span></td><td>Over 150 kg<span lang="hi">150 kg से ज़्यादा</span></td><td>Industrial and specialised work<span lang="hi">औद्योगिक और ख़ास काम</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Registration and pilot certificate rules differ by class. See the rules section on the <a href="drone-technology.html#rules">Drone Technology</a> page.
+      <span lang="hi">पंजीकरण और पायलट प्रमाणपत्र के नियम श्रेणी के अनुसार अलग होते हैं। नियम <a href="drone-technology.html#rules">ड्रोन टेक्नोलॉजी</a> पेज पर देखें।</span>
+    </p>
+  </section>
+
+  <!-- ================= BY CONTROL ================= -->
+  <section id="control">
+    <h2>Types by control <span lang="hi">नियंत्रण के आधार पर</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Type / प्रकार</th>
+            <th scope="col">Meaning / मतलब</th>
+            <th scope="col">Example / उदाहरण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Remote piloted<span lang="hi">रिमोट से संचालित</span></td><td>A pilot controls every move<span lang="hi">पायलट हर हरकत चलाता है</span></td><td>Training flights, FPV racing<span lang="hi">ट्रेनिंग उड़ान, FPV रेसिंग</span></td></tr>
+          <tr><td>Semi-autonomous<span lang="hi">अर्ध-स्वचालित</span></td><td>Pilot gives commands; drone assists with stabilisation and GPS hold<span lang="hi">पायलट निर्देश देता है; ड्रोन स्थिरता और GPS होल्ड में मदद करता है</span></td><td>Camera drones, inspection<span lang="hi">कैमरा ड्रोन, निरीक्षण</span></td></tr>
+          <tr><td>Autonomous<span lang="hi">स्वचालित</span></td><td>Follows a programmed mission by itself<span lang="hi">तय मिशन पर खुद चलता है</span></td><td>Mapping missions, crop survey<span lang="hi">मैपिंग मिशन, फ़सल सर्वे</span></td></tr>
+          <tr><td>FPV (First Person View)<span lang="hi">FPV (पहले व्यक्ति का नज़ारा)</span></td><td>Pilot sees live video through goggles<span lang="hi">पायलट चश्मे से लाइव वीडियो देखता है</span></td><td>Racing, cinematic shots<span lang="hi">रेसिंग, सिनेमाई शॉट</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note info">
+      <b>Important:</b> Even an autonomous drone needs a trained person to plan the mission, watch the flight and take over in an emergency.
+      <span lang="hi"><b>ज़रूरी:</b> स्वचालित ड्रोन के लिए भी प्रशिक्षित व्यक्ति चाहिए जो मिशन की योजना बनाए, उड़ान देखे और ज़रूरत पर नियंत्रण ले।</span>
+    </div>
+  </section>
+
+  <!-- ================= BY POWER ================= -->
+  <section id="power">
+    <h2>Types by power source <span lang="hi">बिजली के स्रोत के आधार पर</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Source / स्रोत</th>
+            <th scope="col">Good points / अच्छी बातें</th>
+            <th scope="col">Limits / सीमाएँ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>LiPo battery<span lang="hi">LiPo बैटरी</span></td><td>Light, gives high power quickly, easy to swap<span lang="hi">हल्की, जल्दी ज़्यादा बिजली, आसानी से बदलें</span></td><td>Short flight time; needs careful charging and storage<span lang="hi">कम उड़ान समय; सावधानी से चार्ज और रखना पड़ता है</span></td></tr>
+          <tr><td>Li-ion battery<span lang="hi">Li-ion बैटरी</span></td><td>More energy for longer flights<span lang="hi">लंबी उड़ान के लिए ज़्यादा ऊर्जा</span></td><td>Heavier; lower peak power<span lang="hi">भारी; कम पीक पावर</span></td></tr>
+          <tr><td>Petrol / gas engine<span lang="hi">पेट्रोल / गैस इंजन</span></td><td>Long endurance for big fixed-wing drones<span lang="hi">बड़े स्थिर-पंख ड्रोन के लिए लंबा समय</span></td><td>Noisy, more maintenance, vibration<span lang="hi">शोर, ज़्यादा मेंटेनेंस, कंपन</span></td></tr>
+          <tr><td>Hybrid (engine + battery)<span lang="hi">हाइब्रिड (इंजन + बैटरी)</span></td><td>Long time plus electric take-off<span lang="hi">लंबा समय और बिजली से उड़ान</span></td><td>Complex and costly<span lang="hi">जटिल और महँगा</span></td></tr>
+          <tr><td>Solar<span lang="hi">सौर</span></td><td>Very long flights in good sunlight<span lang="hi">अच्छी धूप में बहुत लंबी उड़ान</span></td><td>Large wings needed; depends on weather<span lang="hi">बड़े पंख चाहिए; मौसम पर निर्भर</span></td></tr>
+          <tr><td>Tethered<span lang="hi">तार से जुड़ा</span></td><td>Power from the ground; can stay up for hours<span lang="hi">ज़मीन से बिजली; घंटों ऊपर रह सकता है</span></td><td>Limited height and area; cable is a risk<span lang="hi">सीमित ऊँचाई और क्षेत्र; तार ख़तरा है</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= USES ================= -->
+  <section id="uses">
+    <h2>Uses of drones <span lang="hi">ड्रोन के उपयोग</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Field / क्षेत्र</th>
+            <th scope="col">Work / काम</th>
+            <th scope="col">Usual type / आम प्रकार</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Agriculture<span lang="hi">खेती</span></td><td>Spraying, crop health monitoring, field mapping<span lang="hi">छिड़काव, फ़सल निगरानी, खेत की मैपिंग</span></td><td>Multirotor (sprayer)<span lang="hi">मल्टीरोटर (स्प्रेयर)</span></td></tr>
+          <tr><td>Survey and mapping<span lang="hi">सर्वे और मैपिंग</span></td><td>Land records, mines, construction progress<span lang="hi">ज़मीन के रिकॉर्ड, खदान, निर्माण की प्रगति</span></td><td>Fixed-wing, VTOL<span lang="hi">स्थिर पंख, VTOL</span></td></tr>
+          <tr><td>Inspection<span lang="hi">निरीक्षण</span></td><td>Towers, power lines, pipelines, bridges, solar panels<span lang="hi">टावर, बिजली लाइन, पाइप, पुल, सोलर पैनल</span></td><td>Multirotor<span lang="hi">मल्टीरोटर</span></td></tr>
+          <tr><td>Media<span lang="hi">मीडिया</span></td><td>Photos, video, news coverage, films<span lang="hi">फ़ोटो, वीडियो, समाचार, फ़िल्म</span></td><td>Quadcopter<span lang="hi">क्वाडकॉप्टर</span></td></tr>
+          <tr><td>Disaster relief<span lang="hi">आपदा राहत</span></td><td>Search, damage assessment, delivering medicine<span lang="hi">खोज, नुकसान का आकलन, दवा पहुँचाना</span></td><td>Depends on task<span lang="hi">काम के अनुसार</span></td></tr>
+          <tr><td>Security and police<span lang="hi">सुरक्षा और पुलिस</span></td><td>Patrol, crowd watch, traffic study<span lang="hi">गश्त, भीड़ पर नज़र, ट्रैफ़िक अध्ययन</span></td><td>Multirotor<span lang="hi">मल्टीरोटर</span></td></tr>
+          <tr><td>Logistics<span lang="hi">लॉजिस्टिक्स</span></td><td>Small parcel and medical delivery tests<span lang="hi">छोटे पार्सल और दवा डिलीवरी के टेस्ट</span></td><td>Multirotor, VTOL<span lang="hi">मल्टीरोटर, VTOL</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Before any commercial use, check the Drone Rules and the Digital Sky map. Many uses need registration and a pilot certificate.
+      <span lang="hi">किसी भी व्यावसायिक उपयोग से पहले Drone Rules और Digital Sky मानचित्र जाँचें। कई उपयोगों के लिए पंजीकरण और पायलट प्रमाणपत्र ज़रूरी है।</span>
+    </p>
+  </section>
+
+  <!-- ================= HOW TO CHOOSE ================= -->
+  <section id="choose">
+    <h2>Which one to choose? <span lang="hi">कौन सा चुनें?</span></h2>
+
+    <figure>
+      <svg viewBox="0 0 700 280" role="img" aria-labelledby="dg-title dg-desc">
+        <title id="dg-title">Decision guide for choosing a drone</title>
+        <desc id="dg-desc">Flowchart: if the job needs hovering choose a multirotor; if it needs long range and a large area choose a fixed-wing; if it needs a large area but there is no runway choose a VTOL hybrid.</desc>
+        <defs>
+          <marker id="dg-arrow" viewBox="0 0 10 10" refX="10" refY="5"
+                  markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#ef6c00"/>
+          </marker>
+        </defs>
+
+        <rect x="250" y="14" width="200" height="52" rx="10" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>
+        <text x="350" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">What is the job?</text>
+        <text x="350" y="54" text-anchor="middle" font-size="12" fill="#52647d">काम क्या है?</text>
+
+        <line x1="350" y1="66" x2="350" y2="84" stroke="#ef6c00" stroke-width="4" marker-end="url(#dg-arrow)"/>
+        <line x1="120" y1="88" x2="580" y2="88" stroke="#ef6c00" stroke-width="4"/>
+        <line x1="120" y1="88" x2="120" y2="106" stroke="#ef6c00" stroke-width="4" marker-end="url(#dg-arrow)"/>
+        <line x1="350" y1="88" x2="350" y2="106" stroke="#ef6c00" stroke-width="4" marker-end="url(#dg-arrow)"/>
+        <line x1="580" y1="88" x2="580" y2="106" stroke="#ef6c00" stroke-width="4" marker-end="url(#dg-arrow)"/>
+
+        <rect x="25" y="110" width="190" height="150" rx="12" fill="#e8f1fd" stroke="#1565c0" stroke-width="2"/>
+        <text x="120" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Need to hover</text>
+        <text x="120" y="160" text-anchor="middle" font-size="12" fill="#52647d">एक जगह रुकना है</text>
+        <line x1="55" y1="176" x2="185" y2="176" stroke="#c5d7f0" stroke-width="2"/>
+        <text x="120" y="204" text-anchor="middle" font-size="15" font-weight="700" fill="#0d47a1">Multirotor</text>
+        <text x="120" y="226" text-anchor="middle" font-size="12" fill="#52647d">Quad / Hexa / Octo</text>
+        <text x="120" y="244" text-anchor="middle" font-size="12" fill="#52647d">क्वाड / हेक्सा / ऑक्टो</text>
+
+        <rect x="255" y="110" width="190" height="150" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+        <text x="350" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Long range, big area</text>
+        <text x="350" y="160" text-anchor="middle" font-size="12" fill="#52647d">लंबी दूरी, बड़ा क्षेत्र</text>
+        <line x1="285" y1="176" x2="415" y2="176" stroke="#ecdca8" stroke-width="2"/>
+        <text x="350" y="204" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">Fixed-wing</text>
+        <text x="350" y="226" text-anchor="middle" font-size="12" fill="#52647d">Needs runway</text>
+        <text x="350" y="244" text-anchor="middle" font-size="12" fill="#52647d">रनवे चाहिए</text>
+
+        <rect x="485" y="110" width="190" height="150" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+        <text x="580" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">No runway available</text>
+        <text x="580" y="160" text-anchor="middle" font-size="12" fill="#52647d">रनवे नहीं है</text>
+        <line x1="515" y1="176" x2="645" y2="176" stroke="#bcdcbe" stroke-width="2"/>
+        <text x="580" y="204" text-anchor="middle" font-size="15" font-weight="700" fill="#2e7d32">VTOL hybrid</text>
+        <text x="580" y="226" text-anchor="middle" font-size="12" fill="#52647d">Lift + wing flight</text>
+        <text x="580" y="244" text-anchor="middle" font-size="12" fill="#52647d">रोटर + पंख</text>
+      </svg>
+      <figcaption>Decision guide / चुनने का तरीका — match the job to the design.</figcaption>
+    </figure>
+
+    <ul class="checks">
+      <li>Need to stay in one place, take close photos or spray: <b>multirotor</b><span lang="hi">एक जगह रुकना, पास की फ़ोटो या छिड़काव: <b>मल्टीरोटर</b></span></li>
+      <li>Need to cover a very large area quickly: <b>fixed-wing</b><span lang="hi">बहुत बड़ा क्षेत्र जल्दी कवर करना: <b>स्थिर पंख</b></span></li>
+      <li>Large area but no runway or launcher: <b>VTOL hybrid</b><span lang="hi">बड़ा क्षेत्र, पर रनवे या लॉन्चर नहीं: <b>VTOL हाइब्रिड</b></span></li>
+      <li>Very heavy payload: <b>single rotor</b> or a large <b>octocopter</b><span lang="hi">बहुत भारी पेलोड: <b>एक रोटर</b> या बड़ा <b>ऑक्टोकॉप्टर</b></span></li>
+      <li>Low budget and easy learning: <b>small quadcopter</b><span lang="hi">कम बजट और आसान सीखना: <b>छोटा क्वाडकॉप्टर</b></span></li>
+    </ul>
+  </section>
+
+  <!-- ================= PROS & CONS ================= -->
+  <section id="proscons">
+    <h2>Advantages and limitations <span lang="hi">फ़ायदे और सीमाएँ</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Advantages / फ़ायदे</th>
+            <th scope="col">Limitations / सीमाएँ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Reach places that are hard or unsafe for people<span lang="hi">जहाँ इंसान के लिए जाना कठिन या ख़तरनाक है, वहाँ पहुँच</span></td><td>Short flight time on most battery drones<span lang="hi">ज़्यादातर बैटरी ड्रोन का उड़ान समय कम</span></td></tr>
+          <tr><td>Fast data collection over large areas<span lang="hi">बड़े क्षेत्र से जल्दी जानकारी</span></td><td>Wind, rain and heat affect flying<span lang="hi">हवा, बारिश और गर्मी उड़ान को प्रभावित करते हैं</span></td></tr>
+          <tr><td>Saves time and cost compared with manual survey<span lang="hi">हाथ से सर्वे की तुलना में समय और पैसा बचता है</span></td><td>Needs training, registration and airspace checks<span lang="hi">ट्रेनिंग, पंजीकरण और हवाई क्षेत्र की जाँच ज़रूरी</span></td></tr>
+          <tr><td>Good photos and video from angles not possible on the ground<span lang="hi">ज़मीन से न मिलने वाले कोणों से अच्छी फ़ोटो और वीडियो</span></td><td>Battery safety and charging need care<span lang="hi">बैटरी की सुरक्षा और चार्जिंग में सावधानी</span></td></tr>
+          <tr><td>Useful in disaster relief and emergency medicine delivery<span lang="hi">आपदा राहत और आपात दवा पहुँचाने में उपयोगी</span></td><td>Privacy and safety rules must be respected<span lang="hi">निजता और सुरक्षा के नियमों का पालन ज़रूरी</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= KEY TERMS ================= -->
+  <section id="terms">
+    <h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Term / शब्द</th>
+            <th scope="col">Meaning / मतलब</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Rotor<span lang="hi">रोटर</span></td><td>Motor plus propeller that makes lift<span lang="hi">मोटर और प्रोपेलर जो बल बनाते हैं</span></td></tr>
+          <tr><td>Payload<span lang="hi">पेलोड</span></td><td>Extra load the drone carries — camera, sprayer or parcel<span lang="hi">ड्रोन जो अतिरिक्त भार उठाता है — कैमरा, स्प्रेयर या पार्सल</span></td></tr>
+          <tr><td>Endurance<span lang="hi">एंड्योरेंस</span></td><td>How long the drone can stay in the air<span lang="hi">ड्रोन कितनी देर हवा में रह सकता है</span></td></tr>
+          <tr><td>VTOL<span lang="hi">VTOL</span></td><td>Vertical Take-Off and Landing<span lang="hi">सीधे ऊपर उड़ना और सीधे उतरना</span></td></tr>
+          <tr><td>FPV<span lang="hi">FPV</span></td><td>First Person View — flying by live video<span lang="hi">पहले व्यक्ति का नज़ारा — लाइव वीडियो से उड़ान</span></td></tr>
+          <tr><td>Gimbal<span lang="hi">गिम्बल</span></td><td>Motorised mount that keeps the camera steady<span lang="hi">कैमरे को स्थिर रखने वाला मोटरयुक्त माउंट</span></td></tr>
+          <tr><td>BVLOS<span lang="hi">BVLOS</span></td><td>Beyond Visual Line of Sight — flying out of sight<span lang="hi">देखने की सीमा से बाहर उड़ान</span></td></tr>
+          <tr><td>Coaxial<span lang="hi">कोएक्सियल</span></td><td>Two rotors stacked on one arm<span lang="hi">एक आर्म पर दो रोटर ऊपर-नीचे</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= QUICK QUIZ ================= -->
+  <section id="quiz">
+    <h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
+
+    <div class="quiz-q" data-ans="1">
+      <p>1. Which drone type cannot normally hover in one place? <span lang="hi">कौन सा ड्रोन आमतौर पर एक जगह ठहर नहीं सकता?</span></p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">Quadcopter</button>
+        <button class="quiz-btn" type="button">Fixed-wing</button>
+        <button class="quiz-btn" type="button">Single rotor</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+
+    <div class="quiz-q" data-ans="2">
+      <p>2. How many rotors does an Octocopter have? <span lang="hi">ऑक्टोकॉप्टर में कितने रोटर होते हैं?</span></p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">4</button>
+        <button class="quiz-btn" type="button">6</button>
+        <button class="quiz-btn" type="button">8</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+
+    <div class="quiz-q" data-ans="0">
+      <p>3. Which drone is best for a large survey area with no runway? <span lang="hi">बिना रनवे वाले बड़े सर्वे क्षेत्र के लिए कौन सा ड्रोन सबसे अच्छा है?</span></p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">VTOL hybrid</button>
+        <button class="quiz-btn" type="button">Tricopter</button>
+        <button class="quiz-btn" type="button">Nano drone</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section id="exam">
+    <h2>Exam questions <span lang="hi">परीक्षा के सवाल</span></h2>
+
+    <details>
+      <summary>How many rotors does a hexacopter have?<span lang="hi">हेक्साकॉप्टर में कितने रोटर होते हैं?</span></summary>
+      <p>Six rotors.<span lang="hi">छह रोटर।</span></p>
+    </details>
+
+    <details>
+      <summary>Which type cannot normally hover?<span lang="hi">कौन सा प्रकार आमतौर पर ठहर नहीं सकता?</span></summary>
+      <p>Fixed-wing, because it needs forward speed for air to flow over its wings.
+        <span lang="hi">स्थिर पंख वाला, क्योंकि पंखों पर हवा चलने के लिए उसे आगे चलना पड़ता है।</span>
+      </p>
+    </details>
+
+    <details>
+      <summary>What does VTOL mean?<span lang="hi">VTOL का मतलब क्या है?</span></summary>
+      <p>Vertical Take-Off and Landing — going straight up and coming straight down.
+        <span lang="hi">वर्टिकल टेक-ऑफ़ एंड लैंडिंग — सीधे ऊपर उड़ना और सीधे नीचे उतरना।</span>
+      </p>
+    </details>
+
+    <details>
+      <summary>Why does a quadcopter have two CW and two CCW motors?<span lang="hi">क्वाडकॉप्टर में दो CW और दो CCW मोटर क्यों होती हैं?</span></summary>
+      <p>Each propeller pushes the body in the opposite direction. Two CW and two CCW cancel this turning force, so the drone stays steady instead of spinning.
+        <span lang="hi">हर प्रोपेलर बॉडी को उल्टी दिशा में धकेलता है। दो CW और दो CCW इस घुमाव को काट देती हैं, इसलिए ड्रोन घूमता नहीं, स्थिर रहता है।</span>
+      </p>
+    </details>
+
+    <details>
+      <summary>What is the advantage of a hexacopter over a quadcopter?<span lang="hi">क्वाडकॉप्टर की तुलना में हेक्साकॉप्टर का क्या फ़ायदा है?</span></summary>
+      <p>More lift and redundancy. If one motor fails, a hexacopter can often still land safely.
+        <span lang="hi">ज़्यादा बल और बैकअप। एक मोटर खराब होने पर हेक्साकॉप्टर अक्सर सुरक्षित उतर सकता है।</span>
+      </p>
+    </details>
+
+    <details>
+      <summary>Which drone class is up to 250 g in India?<span lang="hi">भारत में 250 g तक का ड्रोन कौन सी श्रेणी है?</span></summary>
+      <p>Nano.<span lang="hi">नैनो।</span></p>
+    </details>
+
+    <details>
+      <summary>What is the difference between semi-autonomous and autonomous?<span lang="hi">अर्ध-स्वचालित और स्वचालित में क्या अंतर है?</span></summary>
+      <p>In semi-autonomous flight the pilot gives commands and the drone assists with stability. In autonomous flight the drone follows a programmed mission by itself.
+        <span lang="hi">अर्ध-स्वचालित में पायलट निर्देश देता है और ड्रोन स्थिरता में मदद करता है। स्वचालित में ड्रोन तय मिशन पर खुद चलता है।</span>
+      </p>
+    </details>
+
+    <details>
+      <summary>Name two uses of drones in agriculture.<span lang="hi">खेती में ड्रोन के दो उपयोग बताइए।</span></summary>
+      <p>Spraying pesticides and fertiliser, and monitoring crop health.
+        <span lang="hi">कीटनाशक और खाद का छिड़काव, और फ़सल की सेहत की निगरानी।</span>
+      </p>
+    </details>
+  </section>
+
+  <!-- ================= QUICK REVISION ================= -->
+  <section id="revision">
+    <h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
+    <ul class="checks">
+      <li>Design types: multirotor, fixed-wing, single rotor, VTOL hybrid<span lang="hi">बनावट: मल्टीरोटर, स्थिर पंख, एक रोटर, VTOL हाइब्रिड</span></li>
+      <li>Rotor count: tri 3, quad 4, hexa 6, octo 8<span lang="hi">रोटर: ट्राई 3, क्वाड 4, हेक्सा 6, ऑक्टो 8</span></li>
+      <li>Weight classes: nano, micro, small, medium, large<span lang="hi">वज़न श्रेणी: नैनो, माइक्रो, स्मॉल, मीडियम, लार्ज</span></li>
+      <li>Control types: remote piloted, semi-autonomous, autonomous, FPV<span lang="hi">नियंत्रण: रिमोट, अर्ध-स्वचालित, स्वचालित, FPV</span></li>
+      <li>Choose: hover → multirotor, long range → fixed-wing, no runway → VTOL<span lang="hi">चुनें: ठहरना → मल्टीरोटर, लंबी दूरी → स्थिर पंख, रनवे नहीं → VTOL</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= ACTIONS ================= -->
+  <div class="dr-actions">
+    <a class="back" href="drone-technology.html">← Drone Technology</a>
+    <a class="back" href="index.html">← Other</a>
+    <button class="print-btn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+document.querySelectorAll('.quiz-q').forEach(function(box){
+  var ans = Number(box.getAttribute('data-ans'));
+  var btns = box.querySelectorAll('.quiz-btn');
+  var msg = box.querySelector('.quiz-msg');
+  btns.forEach(function(btn, idx){
+    btn.addEventListener('click', function(){
+      btns.forEach(function(b){ b.classList.remove('right','wrong'); });
+      if(idx === ans){
+        btn.classList.add('right');
+        msg.textContent = '✓ Correct! / सही जवाब!';
+        msg.style.color = '#2e7d32';
+      } else {
+        btn.classList.add('wrong');
+        msg.textContent = '✗ Try again / फिर से कोशिश करें';
+        msg.style.color = '#c62828';
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
