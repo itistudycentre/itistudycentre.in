@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Flight Planning and India Rules / ड्रोन उड़ान योजना और भारत के नियम | ITI Study Centre</title>
+<meta name="description" content="Drone flight planning, weather limits, pre-flight checklist, basic flying practice, emergencies, India airspace zones (green, yellow, red), Digital Sky, UIN registration and Remote Pilot Certificate — in English and Hindi.">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* ================= Drone flight planning page (scoped to .dr) ================= */
+.dr{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --warn:#b45309;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.72;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.dr *{box-sizing:border-box}
+.dr [lang="hi"]{
+  display:block;
+  color:var(--muted);
+  font-size:.94em;
+  font-weight:400;
+  margin-top:2px;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- Hero ---------- */
+.dr .dr-hero{
+  background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.dr .dr-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(21,101,192,.12),transparent 70%);
+  pointer-events:none;
+}
+.dr .dr-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+.dr h1{
+  font-size:clamp(1.38rem,3.3vw,2rem);
+  line-height:1.25;
+  margin:.1em 0 .25em;
+  color:var(--ink);
+}
+.dr h1 [lang="hi"]{font-size:.76em;font-weight:600;margin-top:.3em;color:#2c4362}
+.dr .dr-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem;max-width:74ch}
+.dr .dr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dr .dr-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2);
+  box-shadow:0 1px 2px rgba(20,36,58,.04);
+}
+
+/* ---------- Sticky TOC ---------- */
+.dr .dr-toc-wrap{
+  position:sticky;top:6px;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+  margin:0 0 18px;
+  box-shadow:0 3px 10px rgba(20,36,58,.06);
+}
+.dr .dr-toc{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin;padding-bottom:2px;
+}
+.dr .dr-toc a{
+  flex:0 0 auto;display:inline-block;text-decoration:none;
+  color:var(--accent-2);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;
+  transition:all .15s ease;white-space:nowrap;
+}
+.dr .dr-toc a:hover,.dr .dr-toc a:focus{
+  background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);
+}
+
+/* ---------- Sections ---------- */
+.dr section{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.dr section > :last-child{margin-bottom:0}
+.dr h2{
+  font-size:clamp(1.08rem,2.3vw,1.33rem);
+  margin:0 0 .85em;
+  padding-bottom:.45em;
+  border-bottom:2px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+}
+.dr h2 [lang="hi"]{font-size:.82em;font-weight:600;color:var(--accent);margin-top:0}
+.dr h3{font-size:1.02rem;margin:1.25em 0 .5em;color:var(--accent-2)}
+
+/* ---------- Tables ---------- */
+.dr .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.dr table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:480px;background:#fff}
+.dr th{
+  background:var(--accent-soft);color:var(--accent-2);
+  font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;padding:11px 13px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
+}
+.dr td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.dr tbody tr:nth-child(even){background:#f9fbff}
+.dr tbody tr:hover{background:#eef5fd}
+.dr td:first-child{font-weight:600;color:var(--accent-2)}
+
+/* ---------- Lists ---------- */
+.dr ul{margin:0 0 14px;padding-left:1.25em}
+.dr li{margin:.35em 0}
+.dr .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .checks li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;
+}
+.dr .checks li::before{
+  content:"✓";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+.dr .donts{list-style:none;padding:0;display:grid;gap:8px;margin:0 0 14px}
+.dr .donts li{
+  position:relative;margin:0;padding:10px 12px 10px 38px;
+  background:#ffebee;border:1px solid #ffcdd2;border-radius:10px;
+}
+.dr .donts li::before{
+  content:"✕";position:absolute;left:12px;top:11px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--bad);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+
+/* ---------- Figures ---------- */
+.dr figure{margin:0 0 16px}
+.dr svg{
+  width:100%;height:auto;display:block;
+  background:#fcfdff;border:1px solid var(--line);border-radius:12px;
+}
+.dr figcaption{
+  margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center;line-height:1.65;
+}
+
+/* ---------- Steps ---------- */
+.dr ol.steps{margin:0 0 14px;padding-left:1.3em}
+.dr ol.steps li{margin:.55em 0;padding-left:.25em}
+.dr ol.steps li b{color:var(--accent-2)}
+
+/* ---------- Callouts ---------- */
+.dr .note{
+  background:#fff9e6;border-left:4px solid #f59e0b;
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #fde68a;border-right:1px solid #fde68a;border-bottom:1px solid #fde68a;
+}
+.dr .note b{color:var(--warn)}
+.dr .note.info{background:#e8f1fd;border-left-color:var(--accent);border-top-color:#c5daf3;border-right-color:#c5daf3;border-bottom-color:#c5daf3}
+.dr .note.info b{color:var(--accent-2)}
+.dr .note.danger{background:#ffebee;border-left-color:var(--bad);border-top-color:#ffcdd2;border-right-color:#ffcdd2;border-bottom-color:#ffcdd2}
+.dr .note.danger b{color:#b71c1c}
+.dr .note.ok{background:#e8f5e9;border-left-color:var(--ok);border-top-color:#c8e6c9;border-right-color:#c8e6c9;border-bottom-color:#c8e6c9}
+.dr .note.ok b{color:#1b5e20}
+
+/* ---------- FAQ ---------- */
+.dr details{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;margin:0 0 9px;transition:.15s;
+}
+.dr details[open]{background:#fff;border-color:#b6cceb;box-shadow:0 2px 6px rgba(20,36,58,.05)}
+.dr summary{cursor:pointer;font-weight:600;color:var(--accent-2);list-style:none}
+.dr summary::-webkit-details-marker{display:none}
+.dr summary::before{content:"＋ ";color:var(--accent);font-weight:700}
+.dr details[open] summary::before{content:"－ "}
+.dr details[open] summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* ---------- Interactive Checklist ---------- */
+.dr .prog-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:11px 14px;margin:0 0 12px;font-size:.9rem;font-weight:600;color:var(--accent-2);
+}
+.dr .chk-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.dr .chk-item{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;padding:10px 12px;
+}
+.dr .chk-item input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:0 0 auto;cursor:pointer}
+.dr .chk-item.done{background:#eef7f0;border-color:#bfe3c7;opacity:.88}
+.dr .reset-btn{
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 11px;
+  font-size:.82rem;font-weight:600;color:var(--accent-2);cursor:pointer;
+}
+.dr .reset-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ---------- Filter & Quiz ---------- */
+.dr .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.dr .filter-inp{
+  flex:1 1 220px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;
+  font-size:.92rem;color:var(--ink);background:#fff;
+}
+.dr .quiz-q{
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:14px;margin-bottom:10px;
+}
+.dr .quiz-q p{margin:0 0 8px;font-weight:600}
+.dr .quiz-opts{display:flex;flex-wrap:wrap;gap:8px}
+.dr .quiz-btn{
+  background:#fff;border:1px solid #b9cde6;border-radius:8px;
+  padding:6px 12px;font-size:.88rem;color:var(--ink);cursor:pointer;transition:.15s;
+}
+.dr .quiz-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.dr .quiz-btn.right{background:#e8f5e9;border-color:var(--ok);color:var(--ok);font-weight:700}
+.dr .quiz-btn.wrong{background:#ffebee;border-color:var(--bad);color:var(--bad)}
+.dr .quiz-msg{font-size:.86rem;margin-top:6px;min-height:1.2em;font-weight:600}
+
+/* ---------- Footer Actions ---------- */
+.dr .dr-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.dr .back,.dr .print-btn{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  color:var(--accent-2);font-weight:600;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:8px 15px;
+  cursor:pointer;font-size:.9rem;transition:.15s;
+}
+.dr .back:hover,.dr .print-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+@media (max-width:560px){
+  .dr{padding:12px 10px 40px}
+  .dr section{padding:16px 13px;border-radius:12px}
+  .dr .dr-hero{padding:18px 15px}
+  .dr table{font-size:.88rem}
+  .dr .checks{grid-template-columns:1fr}
+}
+@media print{
+  .dr section{box-shadow:none;break-inside:avoid}
+  .dr .dr-toc-wrap,.dr .dr-actions,.dr #quiz,.dr .filter-row,.dr .reset-btn{display:none !important}
+}
+</style>
+</head>
+
+<body>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<main class="dr">
+
+  <!-- ================= HERO ================= -->
+  <header class="dr-hero">
+    <span class="dr-kicker">ITI Study Centre · Final Guide</span>
+    <h1>Drone Flight Planning, Flying and India Rules
+      <span lang="hi">ड्रोन उड़ान योजना, उड़ान और भारत के नियम</span>
+    </h1>
+    <p class="dr-sub">How to plan a flight, weather and wind limits, the pre-flight checklist, a safe flying-practice ladder, what to do in an emergency, the Digital Sky green/yellow/red zones, registration on eGCA, and the Remote Pilot Certificate — in English and Hindi.
+      <span lang="hi">उड़ान की योजना कैसे बनाएँ, मौसम और हवा की सीमा, उड़ान से पहले जाँच, सुरक्षित अभ्यास का क्रम, आपात स्थिति में क्या करें, Digital Sky के हरे/पीले/लाल ज़ोन, eGCA पर पंजीकरण, और Remote Pilot Certificate — अंग्रेज़ी और हिंदी में।</span>
+    </p>
+    <div class="dr-chips">
+      <span class="dr-chip">Flight planning</span>
+      <span class="dr-chip">Weather limits</span>
+      <span class="dr-chip">Checklist</span>
+      <span class="dr-chip">Emergencies</span>
+      <span class="dr-chip">Digital Sky</span>
+      <span class="dr-chip">RPC</span>
+    </div>
+  </header>
+
+  <!-- ================= STICKY TOC ================= -->
+  <div class="dr-toc-wrap">
+    <nav class="dr-toc" aria-label="Page sections">
+      <a href="#plan">Plan the flight</a>
+      <a href="#weather">Weather &amp; wind</a>
+      <a href="#checklist">Pre-flight checklist</a>
+      <a href="#practice">Flying practice</a>
+      <a href="#emergencies">Emergencies</a>
+      <a href="#zones">Airspace zones</a>
+      <a href="#limits">Rules &amp; limits</a>
+      <a href="#registration">Registration &amp; RPC</a>
+      <a href="#penalties">Penalties</a>
+      <a href="#terms">Key terms</a>
+      <a href="#quiz">Quick Quiz</a>
+      <a href="#exam">Exam questions</a>
+      <a href="#revision">Revision</a>
+    </nav>
+  </div>
+
+  <!-- ================= PLAN ================= -->
+  <section id="plan">
+    <h2>Plan the flight <span lang="hi">उड़ान की योजना</span></h2>
+
+    <p>A safe flight starts on the ground, not in the air. Before touching the drone, decide where you will fly, how high, for how long, and what you will do if something goes wrong. Good planning takes five minutes and prevents most accidents.
+      <span lang="hi">सुरक्षित उड़ान ज़मीन पर शुरू होती है, हवा में नहीं। ड्रोन छूने से पहले तय करें कि कहाँ उड़ाना है, कितनी ऊँचाई तक, कितनी देर, और कुछ गलत हो तो क्या करेंगे। अच्छी योजना में पाँच मिनट लगते हैं और ज़्यादातर दुर्घटनाएँ रुक जाती हैं।</span>
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 760 360" role="img" aria-labelledby="pl-title pl-desc">
+        <title id="pl-title">Flight planning flow</title>
+        <desc id="pl-desc">Six steps connected by arrows: define the job, check airspace and get permission, check weather, choose take-off and landing spots, check the drone and radio, fly with the drone in sight.</desc>
+        <defs>
+          <marker id="pl-arrow" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#c62828"/>
+          </marker>
+        </defs>
+
+        <rect x="20"  y="20"  width="220" height="80" rx="14" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <text x="130" y="52"  text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">1 · Define the job</text>
+        <text x="130" y="72"  text-anchor="middle" font-size="12" fill="#52647d">काम तय करें</text>
+        <text x="130" y="90"  text-anchor="middle" font-size="11" fill="#52647d">photo · survey · spray</text>
+
+        <rect x="270" y="20"  width="220" height="80" rx="14" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2.5"/>
+        <text x="380" y="52"  text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">2 · Check airspace</text>
+        <text x="380" y="72"  text-anchor="middle" font-size="12" fill="#52647d">हवाई क्षेत्र जाँचें</text>
+        <text x="380" y="90"  text-anchor="middle" font-size="11" fill="#52647d">Digital Sky · permissions</text>
+
+        <rect x="520" y="20"  width="220" height="80" rx="14" fill="#fff59d" stroke="#f9a825" stroke-width="2.5"/>
+        <text x="630" y="52"  text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">3 · Check weather</text>
+        <text x="630" y="72"  text-anchor="middle" font-size="12" fill="#52647d">मौसम जाँचें</text>
+        <text x="630" y="90"  text-anchor="middle" font-size="11" fill="#52647d">wind · rain · visibility</text>
+
+        <line x1="242" y1="60" x2="266" y2="60" stroke="#c62828" stroke-width="4" marker-end="url(#pl-arrow)"/>
+        <line x1="492" y1="60" x2="516" y2="60" stroke="#c62828" stroke-width="4" marker-end="url(#pl-arrow)"/>
+        <path d="M630 102 V130 H130 V162" fill="none" stroke="#c62828" stroke-width="4" marker-end="url(#pl-arrow)"/>
+
+        <rect x="20"  y="166" width="220" height="80" rx="14" fill="#ffcc80" stroke="#ef6c00" stroke-width="2.5"/>
+        <text x="130" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">4 · Choose the spots</text>
+        <text x="130" y="218" text-anchor="middle" font-size="12" fill="#52647d">जगह चुनें</text>
+        <text x="130" y="236" text-anchor="middle" font-size="11" fill="#52647d">take-off · land · emergency</text>
+
+        <rect x="270" y="166" width="220" height="80" rx="14" fill="#ce93d8" stroke="#8e24aa" stroke-width="2.5"/>
+        <text x="380" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">5 · Check the drone</text>
+        <text x="380" y="218" text-anchor="middle" font-size="12" fill="#52647d">ड्रोन जाँचें</text>
+        <text x="380" y="236" text-anchor="middle" font-size="11" fill="#52647d">props · battery · radio · GPS</text>
+
+        <rect x="520" y="166" width="220" height="80" rx="14" fill="#ffcdd2" stroke="#c62828" stroke-width="2.5"/>
+        <text x="630" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">6 · Fly in sight</text>
+        <text x="630" y="218" text-anchor="middle" font-size="12" fill="#52647d">नज़र में उड़ाएँ</text>
+        <text x="630" y="236" text-anchor="middle" font-size="11" fill="#52647d">people clear · land safely</text>
+
+        <line x1="242" y1="206" x2="266" y2="206" stroke="#c62828" stroke-width="4" marker-end="url(#pl-arrow)"/>
+        <line x1="492" y1="206" x2="516" y2="206" stroke="#c62828" stroke-width="4" marker-end="url(#pl-arrow)"/>
+
+        <rect x="120" y="278" width="520" height="58" rx="12" fill="#e8f1fd" stroke="#1565c0" stroke-width="1.5"/>
+        <text x="380" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">Rule: if any step is unclear, do not fly.</text>
+        <text x="380" y="322" text-anchor="middle" font-size="12" fill="#52647d">नियम: कोई भी चरण साफ़ न हो तो उड़ान न भरें।</text>
+      </svg>
+      <figcaption>
+        Flight planning flow / उड़ान योजना का क्रम — do the steps in order; skip one and the risk goes up.
+        <span lang="hi">चरण क्रम से करें; एक छोड़ा तो जोखिम बढ़ जाता है।</span>
+      </figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li><b>Define the job.</b> Is it a photo, a survey, spraying or just practice? Each job needs a different height, flight pattern and payload.</li>
+      <li><b>Check airspace and get permission.</b> Open the Digital Sky map. Green means usually no prior permission up to 400 ft. Yellow needs ATC permission. Red needs Central Government permission.</li>
+      <li><b>Check the weather.</b> Wind speed, gusts, rain, fog, visibility and sun glare all affect flying. If the wind is above the drone's safe limit, do not fly.</li>
+      <li><b>Choose take-off, landing and emergency spots.</b> Flat, clear of people, away from trees, wires and water. Choose two emergency spots — one on each side.</li>
+      <li><b>Check the drone and the radio.</b> Propellers, battery, radio link, GPS lock, flight modes and fail-safe.</li>
+      <li><b>Fly with the drone in sight.</b> Keep it in view, keep people away, and land before the battery gets low.</li>
+    </ol>
+
+    <div class="note info">
+      <b>VLOS (Visual Line of Sight):</b> Under the Drone Rules, the remote pilot must be able to see the drone directly, without any aid other than glasses or contact lenses. Do not rely only on the camera or screen.
+      <span lang="hi"><b>VLOS (देखने की सीमा):</b> Drone Rules के अनुसार रिमोट पायलट को ड्रोन को सीधे देखना चाहिए, चश्मे या कॉन्टैक्ट लेंस के अलावा किसी सहायता के बिना।</span>
+    </div>
+  </section>
+
+  <!-- ================= WEATHER ================= -->
+  <section id="weather">
+    <h2>Weather and wind limits <span lang="hi">मौसम और हवा की सीमा</span></h2>
+
+    <p>Wind is the most common reason for a drone crash. Small drones can be pushed sideways even by a breeze you barely feel on the ground. Wind at 10 m height is often stronger than at ground level.</p>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Condition / स्थिति</th>
+            <th scope="col">Safe limit / सुरक्षित सीमा</th>
+            <th scope="col">Why / क्यों</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Steady wind</td><td>Up to about 5 m/s (18 km/h) for small drones; more for larger ones</td><td>More wind needs more thrust; thrust margin runs out fast</td></tr>
+          <tr><td>Gusts</td><td>Not more than about half the steady limit</td><td>Sudden gusts can tilt the drone and cause a crash</td></tr>
+          <tr><td>Rain</td><td>Do not fly most drones in rain</td><td>Water shorts the electronics; props lose lift</td></tr>
+          <tr><td>Fog / low visibility</td><td>Do not fly if you cannot see the drone clearly</td><td>VLOS is lost; collisions become likely</td></tr>
+          <tr><td>Extreme heat</td><td>Avoid flying above about 40 °C air temperature</td><td>Warm air is thinner; electronics overheat</td></tr>
+          <tr><td>Very cold</td><td>Battery capacity drops; warm the pack before flying</td><td>Cold slows the chemical reaction inside the battery</td></tr>
+          <tr><td>Nearby obstacles</td><td>Keep well clear of buildings, trees, wires and towers</td><td>Wind swirls around buildings and can pull the drone in</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note danger">
+      <b>Wind rule:</b> If the drone cannot hold its position in the wind, land immediately. Do not try to fly back against a strong wind — you may not have enough battery left.
+      <span lang="hi"><b>हवा का नियम:</b> ड्रोन हवा में अपनी जगह न रख सके तो तुरंत उतारें।</span>
+    </div>
+  </section>
+
+  <!-- ================= CHECKLIST ================= -->
+  <section id="checklist">
+    <h2>Pre-flight checklist <span lang="hi">उड़ान से पहले जाँच</span></h2>
+
+    <div class="prog-bar">
+      <span id="chk-status">Completed: 0 / 10</span>
+      <button class="reset-btn" id="chk-reset" type="button">Reset checklist</button>
+    </div>
+
+    <ul class="chk-list" id="preflight-list">
+      <li class="chk-item"><input type="checkbox"><div><b>Body and arms:</b> No cracks, screws tight, no loose parts.<span lang="hi">बॉडी और आर्म: दरार नहीं, पेच कसे।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>Propellers:</b> No chips or bends; CW/CCW in correct positions; nuts tight.<span lang="hi">प्रोपेलर: चिप या मुड़े नहीं; CW/CCW सही जगह।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>Motors:</b> Turn freely by hand; no grinding or wobble.<span lang="hi">मोटर: हाथ से आसानी से घूमें।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>Battery:</b> Charged properly; no swelling; strap tight.<span lang="hi">बैटरी: ठीक चार्ज, फूली नहीं, स्ट्रैप कसा।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>Radio link:</b> Transmitter on, bound, signal strong.<span lang="hi">रेडियो लिंक: चालू, बाउंड, सिग्नल मज़बूत।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>Fail-safe:</b> Set to RTL or land; RTL height above obstacles.<span lang="hi">फ़ेल-सेफ़: RTL या land सेट।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>GPS and home point:</b> Enough satellites; home point recorded.<span lang="hi">GPS और होम पॉइंट याद।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>Flight mode:</b> Stabilize or Angle for take-off.<span lang="hi">फ़्लाइट मोड: Stabilize या Angle।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>People and area:</b> Clear of people, animals, vehicles.<span lang="hi">लोग और क्षेत्र साफ़।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>Weather:</b> Wind and visibility within limits.<span lang="hi">मौसम: हवा और दृश्यता सीमा में।</span></div></li>
+    </ul>
+  </section>
+
+  <!-- ================= FLYING PRACTICE ================= -->
+  <section id="practice">
+    <h2>Basic flying practice <span lang="hi">उड़ान का बुनियादी अभ्यास</span></h2>
+
+    <figure>
+      <svg viewBox="0 0 720 340" role="img" aria-labelledby="fpl-title fpl-desc">
+        <title id="fpl-title">Practice ladder from take-off to figure-8</title>
+        <desc id="fpl-desc">Five steps drawn as a ladder: take-off and land, hover, forward-back-left-right, square and circle, figure-8 and nose toward the pilot.</desc>
+
+        <g stroke="#c5d7f0" stroke-width="3">
+          <line x1="120" y1="60"  x2="600" y2="60"/>
+          <line x1="120" y1="120" x2="600" y2="120"/>
+          <line x1="120" y1="180" x2="600" y2="180"/>
+          <line x1="120" y1="240" x2="600" y2="240"/>
+          <line x1="120" y1="300" x2="600" y2="300"/>
+        </g>
+
+        <g>
+          <circle cx="120" cy="60"  r="22" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+          <text x="120" y="66"  text-anchor="middle" font-size="18" font-weight="700" fill="#0d47a1">1</text>
+          <text x="150" y="56"  font-size="13" font-weight="700" fill="#14243a">Take off, hover, land</text>
+          <text x="150" y="74"  font-size="11" fill="#52647d">उड़ना, ठहरना, उतरना</text>
+
+          <circle cx="120" cy="120" r="22" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+          <text x="120" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="#0d47a1">2</text>
+          <text x="150" y="116" font-size="13" font-weight="700" fill="#14243a">Forward, back, left, right</text>
+          <text x="150" y="134" font-size="11" fill="#52647d">आगे, पीछे, बाएँ, दाएँ</text>
+
+          <circle cx="120" cy="180" r="22" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2.5"/>
+          <text x="120" y="186" text-anchor="middle" font-size="18" font-weight="700" fill="#1b5e20">3</text>
+          <text x="150" y="176" font-size="13" font-weight="700" fill="#14243a">Square, then circle</text>
+          <text x="150" y="194" font-size="11" fill="#52647d">वर्ग, फिर गोला</text>
+
+          <circle cx="120" cy="240" r="22" fill="#ffcc80" stroke="#ef6c00" stroke-width="2.5"/>
+          <text x="120" y="246" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">4</text>
+          <text x="150" y="236" font-size="13" font-weight="700" fill="#14243a">Nose toward you</text>
+          <text x="150" y="254" font-size="11" fill="#52647d">मुँह अपनी ओर</text>
+
+          <circle cx="120" cy="300" r="22" fill="#ffcdd2" stroke="#c62828" stroke-width="2.5"/>
+          <text x="120" y="306" text-anchor="middle" font-size="18" font-weight="700" fill="#b71c1c">5</text>
+          <text x="150" y="296" font-size="13" font-weight="700" fill="#14243a">Figure-8 and yaw turns</text>
+          <text x="150" y="314" font-size="11" fill="#52647d">आठ का आकार और घुमाव</text>
+        </g>
+      </svg>
+      <figcaption>
+        Practice ladder / अभ्यास का क्रम — master each rung before moving up.
+        <span lang="hi">हर पायदान पक्का करें, फिर ऊपर बढ़ें।</span>
+      </figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li><b>Take off, hover, land.</b> Lift to knee height, hold still for five seconds, land gently. Repeat ten times.</li>
+      <li><b>Move forward, back, left and right.</b> Small, smooth stick movements. Return to the same spot after each move.</li>
+      <li><b>Fly a square, then a circle.</b> Use yaw to turn and pitch to move forward, then smooth into a circle.</li>
+      <li><b>Fly with the nose facing you.</b> Left and right are reversed on the stick; practise slowly at low height.</li>
+      <li><b>Figure-8 and yaw turns.</b> Combine forward motion with smooth turns and controlled yaw.</li>
+    </ol>
+  </section>
+
+  <!-- ================= EMERGENCIES ================= -->
+  <section id="emergencies">
+    <h2>Emergencies <span lang="hi">आपात स्थिति</span></h2>
+
+    <div class="filter-row">
+      <input class="filter-inp" id="em-filter" type="search" placeholder="Filter emergency or action... / आपात स्थिति या उपाय खोजें">
+    </div>
+
+    <div class="sc">
+      <table id="em-table">
+        <thead>
+          <tr>
+            <th scope="col">Problem / समस्या</th>
+            <th scope="col">Action / क्या करें</th>
+            <th scope="col">Why / क्यों</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Low battery warning</td><td>Return and land at once</td><td>Battery drops faster at the end than it seems</td></tr>
+          <tr><td>Radio link lost</td><td>Let the tested fail-safe act; do not press random switches</td><td>Fail-safe is already set to bring it back or land</td></tr>
+          <tr><td>Aircraft nearby</td><td>Descend at once, give way, and land</td><td>Manned aircraft always have the right of way</td></tr>
+          <tr><td>People approaching</td><td>Climb slightly and move away; land in a clear spot</td><td>Keep people out of the propeller area</td></tr>
+          <tr><td>Strong vibration or shaking</td><td>Descend slowly and land; inspect before next flight</td><td>Vibration means a bent prop, loose motor or bad PID</td></tr>
+          <tr><td>Drone drifting away with the wind</td><td>Lower height, use full pitch against wind, land if needed</td><td>Lower altitude usually has less wind</td></tr>
+          <tr><td>GPS lock lost</td><td>Switch to Stabilize or Angle mode; land manually</td><td>GPS modes may not hold position without a lock</td></tr>
+          <tr><td>Compass error</td><td>Switch to Stabilize; land manually; recalibrate later</td><td>Compass errors can make GPS modes fly in circles</td></tr>
+          <tr><td>Motor failure</td><td>Land as safely as possible; do not try to fly home</td><td>A quadcopter will fall with a motor out</td></tr>
+          <tr><td>Fly-away (drone keeps going)</td><td>Switch to RTL, then to land; keep people away</td><td>Getting the drone down safely matters most</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note danger">
+      <b>If the drone is about to hit people:</b> land it immediately even if it means damage to the drone. A drone can be replaced; a person cannot.
+      <span lang="hi"><b>अगर ड्रोन लोगों से टकराने वाला है:</b> तुरंत उतारें, चाहे ड्रोन टूट जाए।</span>
+    </div>
+  </section>
+
+  <!-- ================= ZONES ================= -->
+  <section id="zones">
+    <h2>India: airspace zones <span lang="hi">भारत: हवाई क्षेत्र के ज़ोन</span></h2>
+
+    <figure>
+      <svg viewBox="0 0 760 320" role="img" aria-labelledby="zn-title zn-desc">
+        <title id="zn-title">Digital Sky airspace zones: green, yellow, red</title>
+        <desc id="zn-desc">Three coloured zones: green means usually no prior airspace permission up to 400 feet; yellow needs air traffic control permission; red means only with Central Government permission.</desc>
+
+        <rect x="20"  y="30"  width="220" height="200" rx="16" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5"/>
+        <text x="130" y="70"  text-anchor="middle" font-size="22" font-weight="700" fill="#1b5e20">GREEN</text>
+        <text x="130" y="94"  text-anchor="middle" font-size="16" font-weight="700" fill="#1b5e20">हरा</text>
+        <line x1="60" y1="108" x2="200" y2="108" stroke="#a5d6a7" stroke-width="2"/>
+        <text x="130" y="132" text-anchor="middle" font-size="12" fill="#2e7d32">No prior airspace</text>
+        <text x="130" y="148" text-anchor="middle" font-size="12" fill="#2e7d32">permission up to 400 ft</text>
+        <text x="130" y="182" text-anchor="middle" font-size="11" fill="#52647d">आमतौर पर 400 फ़ुट तक अनुमति नहीं</text>
+
+        <rect x="270" y="30"  width="220" height="200" rx="16" fill="#fffde7" stroke="#f9a825" stroke-width="2.5"/>
+        <text x="380" y="70"  text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">YELLOW</text>
+        <text x="380" y="94"  text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">पीला</text>
+        <line x1="310" y1="108" x2="450" y2="108" stroke="#fdd835" stroke-width="2"/>
+        <text x="380" y="132" text-anchor="middle" font-size="12" fill="#b45309">Air traffic control</text>
+        <text x="380" y="148" text-anchor="middle" font-size="12" fill="#b45309">permission needed</text>
+        <text x="380" y="182" text-anchor="middle" font-size="11" fill="#52647d">ATC अनुमति ज़रूरी</text>
+
+        <rect x="520" y="30"  width="220" height="200" rx="16" fill="#ffebee" stroke="#c62828" stroke-width="2.5"/>
+        <text x="630" y="70"  text-anchor="middle" font-size="22" font-weight="700" fill="#b71c1c">RED</text>
+        <text x="630" y="94"  text-anchor="middle" font-size="16" font-weight="700" fill="#b71c1c">लाल</text>
+        <line x1="560" y1="108" x2="700" y2="108" stroke="#ef9a9a" stroke-width="2"/>
+        <text x="630" y="132" text-anchor="middle" font-size="12" fill="#b71c1c">Only with Central Govt</text>
+        <text x="630" y="148" text-anchor="middle" font-size="12" fill="#b71c1c">permission</text>
+        <text x="630" y="182" text-anchor="middle" font-size="11" fill="#52647d">केंद्र सरकार की अनुमति से</text>
+
+        <text x="380" y="278" text-anchor="middle" font-size="12" fill="#52647d">Digital Sky map colours · Always check current map before flying</text>
+      </svg>
+      <figcaption>Zones on the Digital Sky map / Digital Sky मानचित्र के ज़ोन.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section id="limits">
+    <h2>Rules and limits to remember <span lang="hi">याद रखने वाले नियम और सीमाएँ</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Limit</th><th scope="col">Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Maximum height</td><td>400 ft (~120 m) above ground</td><td>Unless special permission is granted</td></tr>
+          <tr><td>Line of sight</td><td>Keep drone in direct sight (VLOS)</td><td>BVLOS needs special approval</td></tr>
+          <tr><td>People</td><td>Do not fly over people or crowds</td><td>Keep safe distance</td></tr>
+          <tr><td>Manned aircraft</td><td>Give way; descend and land</td><td>Always have right of way</td></tr>
+          <tr><td>Night flying</td><td>Restricted</td><td>Check rules and lighting</td></tr>
+          <tr><td>Privacy</td><td>No consentless recording</td><td>Privacy laws apply</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= REGISTRATION ================= -->
+  <section id="registration">
+    <h2>Registration and pilot certificate <span lang="hi">पंजीकरण और पायलट प्रमाणपत्र</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Detail</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>UIN</td><td>Unique Identification Number on eGCA; fixed on the drone</td></tr>
+          <tr><td>RPC</td><td>Remote Pilot Certificate from DGCA-authorised drone school</td></tr>
+          <tr><td>Eligibility for RPC</td><td>Age 18–65; Class 10 pass; medical self-declaration</td></tr>
+          <tr><td>Digital Sky</td><td>Airspace map, permission requests, flight plans</td></tr>
+          <tr><td>ITI Drone Technician course</td><td>Assembly &amp; repair qualification — <b>not</b> an RPC</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><small>Checked December 2026. The Drone Rules, 2021 (as amended) apply. Rules can change — always verify before flying.</small></p>
+  </section>
+
+  <!-- ================= PENALTIES ================= -->
+  <section id="penalties">
+    <h2>Penalties and safety <span lang="hi">जुर्माना और सुरक्षा</span></h2>
+    <ul class="donts">
+      <li>Do not fly in a red zone without Central Government permission.</li>
+      <li>Do not fly above 400 ft without permission.</li>
+      <li>Do not fly over people, crowds, airports or defence areas.</li>
+      <li>Do not fly under the influence of alcohol or drugs.</li>
+      <li>Do not fly a damaged or uninspected drone.</li>
+    </ul>
+  </section>
+
+  <!-- ================= KEY TERMS ================= -->
+  <section id="terms">
+    <h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
+    <div class="sc">
+      <table>
+        <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>VLOS / BVLOS</td><td>Visual Line of Sight / Beyond Visual Line of Sight</td></tr>
+          <tr><td>Digital Sky</td><td>India airspace map and permission portal</td></tr>
+          <tr><td>eGCA</td><td>DGCA portal for UIN registration and RPC</td></tr>
+          <tr><td>RTL</td><td>Return to Launch — back to home point</td></tr>
+          <tr><td>Fail-safe</td><td>Pre-set action on link loss or low battery</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz">
+    <h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
+    <div class="quiz-q" data-ans="0">
+      <p>1. What is the standard maximum height without special permission in India?</p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">400 ft (~120 m)</button>
+        <button class="quiz-btn" type="button">1,000 ft (~300 m)</button>
+        <button class="quiz-btn" type="button">100 ft (~30 m)</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+    <div class="quiz-q" data-ans="1">
+      <p>2. Which Digital Sky zone usually needs no prior airspace permission up to 400 ft?</p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">Red zone</button>
+        <button class="quiz-btn" type="button">Green zone</button>
+        <button class="quiz-btn" type="button">Yellow zone</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section id="exam">
+    <h2>Exam questions <span lang="hi">परीक्षा के सवाल</span></h2>
+    <details>
+      <summary>What is the difference between the ITI Drone Technician course and the RPC?</summary>
+      <p>ITI covers assembly, repair and maintenance; RPC is a DGCA pilot certificate issued after authorised drone school training.</p>
+    </details>
+    <details>
+      <summary>What should you do if a manned aircraft approaches?</summary>
+      <p>Descend immediately, give way and land safely.</p>
+    </details>
+  </section>
+
+  <!-- ================= REVISION ================= -->
+  <section id="revision">
+    <h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
+    <ul class="checks">
+      <li>Plan: job → airspace → weather → spots → drone → VLOS</li>
+      <li>Wind limit for small drones: ~5 m/s (18 km/h); gusts half of that</li>
+      <li>Max height 400 ft; manned aircraft always have right of way</li>
+      <li>UIN &amp; RPC on eGCA; airspace &amp; flight plans on Digital Sky</li>
+    </ul>
+  </section>
+
+  <!-- ================= ACTIONS ================= -->
+  <div class="dr-actions">
+    <a class="back" href="drone-assembly-wiring-calibration.html">← Previous: Assembly, Wiring &amp; Calibration</a>
+    <a class="back" href="drone-technology.html">← Drone Technology</a>
+    <a class="back" href="index.html">← Other</a>
+    <button class="print-btn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+(function(){
+  var items = document.querySelectorAll('#preflight-list .chk-item');
+  var status = document.getElementById('chk-status');
+  var resetBtn = document.getElementById('chk-reset');
+
+  function updateChecklist(){
+    var done = 0;
+    items.forEach(function(item){
+      var cb = item.querySelector('input[type="checkbox"]');
+      if(cb.checked){ done++; item.classList.add('done'); }
+      else { item.classList.remove('done'); }
+    });
+    status.textContent = 'Completed: ' + done + ' / ' + items.length;
+  }
+
+  items.forEach(function(item){
+    item.querySelector('input[type="checkbox"]').addEventListener('change', updateChecklist);
+  });
+  resetBtn.addEventListener('click', function(){
+    items.forEach(function(item){ item.querySelector('input[type="checkbox"]').checked = false; });
+    updateChecklist();
+  });
+
+  var filterInp = document.getElementById('em-filter');
+  var rows = document.querySelectorAll('#em-table tbody tr');
+  filterInp.addEventListener('input', function(){
+    var q = filterInp.value.trim().toLowerCase();
+    rows.forEach(function(row){
+      row.style.display = row.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+    });
+  });
+
+  document.querySelectorAll('.quiz-q').forEach(function(box){
+    var ans = Number(box.getAttribute('data-ans'));
+    var btns = box.querySelectorAll('.quiz-btn');
+    var msg = box.querySelector('.quiz-msg');
+    btns.forEach(function(btn, idx){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.classList.remove('right','wrong'); });
+        if(idx === ans){
+          btn.classList.add('right');
+          msg.textContent = '✓ Correct! / सही जवाब!';
+          msg.style.color = '#2e7d32';
+        } else {
+          btn.classList.add('wrong');
+          msg.textContent = '✗ Try again / फिर से कोशिश करें';
+          msg.style.color = '#c62828';
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
