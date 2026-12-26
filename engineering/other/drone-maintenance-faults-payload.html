@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Maintenance, Faults and Payload / ड्रोन रखरखाव, खराबी और पेलोड | ITI Study Centre</title>
+<meta name="description" content="Drone maintenance schedule, cleaning, storage, spare parts, fault-finding method, gimbal axes and calibration, camera, sprayer, thermal and delivery payload checks, logbook and safety — in English and Hindi.">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* ================= Drone maintenance page (scoped to .dr) ================= */
+.dr{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --warn:#b45309;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.72;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.dr *{box-sizing:border-box}
+.dr [lang="hi"]{
+  display:block;
+  color:var(--muted);
+  font-size:.94em;
+  font-weight:400;
+  margin-top:2px;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- Hero ---------- */
+.dr .dr-hero{
+  background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.dr .dr-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(21,101,192,.12),transparent 70%);
+  pointer-events:none;
+}
+.dr .dr-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+.dr h1{
+  font-size:clamp(1.38rem,3.3vw,2rem);
+  line-height:1.25;
+  margin:.1em 0 .25em;
+  color:var(--ink);
+}
+.dr h1 [lang="hi"]{font-size:.76em;font-weight:600;margin-top:.3em;color:#2c4362}
+.dr .dr-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem;max-width:74ch}
+.dr .dr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dr .dr-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2);
+  box-shadow:0 1px 2px rgba(20,36,58,.04);
+}
+
+/* ---------- Sticky TOC ---------- */
+.dr .dr-toc-wrap{
+  position:sticky;top:6px;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+  margin:0 0 18px;
+  box-shadow:0 3px 10px rgba(20,36,58,.06);
+}
+.dr .dr-toc{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin;padding-bottom:2px;
+}
+.dr .dr-toc a{
+  flex:0 0 auto;display:inline-block;text-decoration:none;
+  color:var(--accent-2);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;
+  transition:all .15s ease;white-space:nowrap;
+}
+.dr .dr-toc a:hover,.dr .dr-toc a:focus{
+  background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);
+}
+
+/* ---------- Sections ---------- */
+.dr section{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.dr section > :last-child{margin-bottom:0}
+.dr h2{
+  font-size:clamp(1.08rem,2.3vw,1.33rem);
+  margin:0 0 .85em;
+  padding-bottom:.45em;
+  border-bottom:2px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+}
+.dr h2 [lang="hi"]{font-size:.82em;font-weight:600;color:var(--accent);margin-top:0}
+.dr h3{font-size:1.02rem;margin:1.25em 0 .5em;color:var(--accent-2)}
+
+/* ---------- Tables ---------- */
+.dr .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.dr table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:480px;background:#fff}
+.dr th{
+  background:var(--accent-soft);color:var(--accent-2);
+  font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;padding:11px 13px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
+}
+.dr td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.dr tbody tr:nth-child(even){background:#f9fbff}
+.dr tbody tr:hover{background:#eef5fd}
+.dr td:first-child{font-weight:600;color:var(--accent-2)}
+
+/* ---------- Lists ---------- */
+.dr ul{margin:0 0 14px;padding-left:1.25em}
+.dr li{margin:.35em 0}
+.dr .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .checks li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;
+}
+.dr .checks li::before{
+  content:"✓";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+.dr .donts{list-style:none;padding:0;display:grid;gap:8px;margin:0 0 14px}
+.dr .donts li{
+  position:relative;margin:0;padding:10px 12px 10px 38px;
+  background:#ffebee;border:1px solid #ffcdd2;border-radius:10px;
+}
+.dr .donts li::before{
+  content:"✕";position:absolute;left:12px;top:11px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--bad);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+
+/* ---------- Figures ---------- */
+.dr figure{margin:0 0 16px}
+.dr svg{
+  width:100%;height:auto;display:block;
+  background:#fcfdff;border:1px solid var(--line);border-radius:12px;
+}
+.dr figcaption{
+  margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center;line-height:1.65;
+}
+
+/* ---------- Steps ---------- */
+.dr ol.steps{margin:0 0 14px;padding-left:1.3em}
+.dr ol.steps li{margin:.55em 0;padding-left:.25em}
+.dr ol.steps li b{color:var(--accent-2)}
+
+/* ---------- Callouts ---------- */
+.dr .note{
+  background:#fff9e6;border-left:4px solid #f59e0b;
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #fde68a;border-right:1px solid #fde68a;border-bottom:1px solid #fde68a;
+}
+.dr .note b{color:var(--warn)}
+.dr .note.info{background:#e8f1fd;border-left-color:var(--accent);border-top-color:#c5daf3;border-right-color:#c5daf3;border-bottom-color:#c5daf3}
+.dr .note.info b{color:var(--accent-2)}
+.dr .note.danger{background:#ffebee;border-left-color:var(--bad);border-top-color:#ffcdd2;border-right-color:#ffcdd2;border-bottom-color:#ffcdd2}
+.dr .note.danger b{color:#b71c1c}
+.dr .note.ok{background:#e8f5e9;border-left-color:var(--ok);border-top-color:#c8e6c9;border-right-color:#c8e6c9;border-bottom-color:#c8e6c9}
+.dr .note.ok b{color:#1b5e20}
+
+/* ---------- Cards ---------- */
+.dr .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:0 0 14px}
+.dr .card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}
+.dr .card b{display:block;color:var(--accent-2);margin-bottom:2px}
+
+/* ---------- FAQ ---------- */
+.dr details{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;margin:0 0 9px;transition:.15s;
+}
+.dr details[open]{background:#fff;border-color:#b6cceb;box-shadow:0 2px 6px rgba(20,36,58,.05)}
+.dr summary{cursor:pointer;font-weight:600;color:var(--accent-2);list-style:none}
+.dr summary::-webkit-details-marker{display:none}
+.dr summary::before{content:"＋ ";color:var(--accent);font-weight:700}
+.dr details[open] summary::before{content:"－ "}
+.dr details[open] summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* ---------- Filter & Interactive Logbook ---------- */
+.dr .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.dr .filter-inp{
+  flex:1 1 220px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;
+  font-size:.92rem;color:var(--ink);background:#fff;
+}
+.dr .log-form{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px;
+}
+.dr .log-form input,.dr .log-form button{
+  padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.88rem;
+}
+.dr .log-form button{
+  background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;cursor:pointer;
+}
+.dr .log-form button:hover{background:var(--accent-2)}
+
+/* ---------- Quiz ---------- */
+.dr .quiz-q{
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:14px;margin-bottom:10px;
+}
+.dr .quiz-q p{margin:0 0 8px;font-weight:600}
+.dr .quiz-opts{display:flex;flex-wrap:wrap;gap:8px}
+.dr .quiz-btn{
+  background:#fff;border:1px solid #b9cde6;border-radius:8px;
+  padding:6px 12px;font-size:.88rem;color:var(--ink);cursor:pointer;transition:.15s;
+}
+.dr .quiz-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.dr .quiz-btn.right{background:#e8f5e9;border-color:var(--ok);color:var(--ok);font-weight:700}
+.dr .quiz-btn.wrong{background:#ffebee;border-color:var(--bad);color:var(--bad)}
+.dr .quiz-msg{font-size:.86rem;margin-top:6px;min-height:1.2em;font-weight:600}
+
+/* ---------- Footer Actions ---------- */
+.dr .dr-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.dr .back,.dr .print-btn{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  color:var(--accent-2);font-weight:600;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:8px 15px;
+  cursor:pointer;font-size:.9rem;transition:.15s;
+}
+.dr .back:hover,.dr .print-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+@media (max-width:560px){
+  .dr{padding:12px 10px 40px}
+  .dr section{padding:16px 13px;border-radius:12px}
+  .dr .dr-hero{padding:18px 15px}
+  .dr table{font-size:.88rem}
+  .dr .checks{grid-template-columns:1fr}
+}
+@media print{
+  .dr section{box-shadow:none;break-inside:avoid}
+  .dr .dr-toc-wrap,.dr .dr-actions,.dr #quiz,.dr .filter-row,.dr .log-form{display:none !important}
+}
+</style>
+</head>
+
+<body>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<main class="dr">
+
+  <!-- ================= HERO ================= -->
+  <header class="dr-hero">
+    <span class="dr-kicker">ITI Study Centre · Final Guide</span>
+    <h1>Drone Maintenance, Fault Finding, Gimbal and Payload
+      <span lang="hi">ड्रोन रखरखाव, खराबी की पहचान, गिम्बल और पेलोड</span>
+    </h1>
+    <p class="dr-sub">Maintenance schedule by hours, cleaning and storage, spare parts, a fault-finding method with symptom–cause–fix tables, gimbal axes and calibration, camera / sprayer / thermal / delivery payload checks, a logbook template and safety rules — in English and Hindi.
+      <span lang="hi">घंटों के अनुसार रखरखाव की तालिका, सफ़ाई और भंडारण, अतिरिक्त पुर्ज़े, लक्षण–कारण–उपाय तालिका के साथ खराबी खोजने का तरीका, गिम्बल की धुरियाँ और कैलिब्रेशन, कैमरा / स्प्रेयर / थर्मल / डिलीवरी पेलोड की जाँच, लॉगबुक का नमूना और सुरक्षा नियम — अंग्रेज़ी और हिंदी में।</span>
+    </p>
+    <div class="dr-chips">
+      <span class="dr-chip">Maintenance</span>
+      <span class="dr-chip">Fault finding</span>
+      <span class="dr-chip">Gimbal</span>
+      <span class="dr-chip">Payload</span>
+      <span class="dr-chip">Logbook</span>
+    </div>
+  </header>
+
+  <!-- ================= STICKY TOC ================= -->
+  <div class="dr-toc-wrap">
+    <nav class="dr-toc" aria-label="Page sections">
+      <a href="#schedule">Maintenance schedule</a>
+      <a href="#clean">Cleaning &amp; storage</a>
+      <a href="#spares">Spare parts</a>
+      <a href="#method">Fault-finding method</a>
+      <a href="#symptoms">Symptom table</a>
+      <a href="#gimbal">Gimbal</a>
+      <a href="#calibration">Gimbal calibration</a>
+      <a href="#payload">Payload</a>
+      <a href="#camera">Camera</a>
+      <a href="#sprayer">Sprayer</a>
+      <a href="#logbook">Logbook</a>
+      <a href="#safety">Safety</a>
+      <a href="#terms">Key terms</a>
+      <a href="#quiz">Quick Quiz</a>
+      <a href="#exam">Exam questions</a>
+      <a href="#revision">Revision</a>
+    </nav>
+  </div>
+
+  <!-- ================= SCHEDULE ================= -->
+  <section id="schedule">
+    <h2>Maintenance schedule <span lang="hi">रखरखाव की तालिका</span></h2>
+
+    <p>Preventive maintenance is cheaper than repair. A small check after every flight prevents most breakdowns and keeps the drone safe. Follow the maker's manual first — the schedule below is only a general guide.
+      <span lang="hi">मरम्मत से बचाव सस्ता पड़ता है। हर उड़ान के बाद छोटी जाँच ज़्यादातर खराबियाँ रोकती है और ड्रोन को सुरक्षित रखती है।</span>
+    </p>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">When / कब</th>
+            <th scope="col">Work / काम</th>
+            <th scope="col">Watch for / किस पर नज़र</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Before every flight<br><span lang="hi">हर उड़ान से पहले</span></td><td>Propellers, arms, battery, screws, GPS, radio</td><td>Any crack, chip, loose screw, swollen battery</td></tr>
+          <tr><td>After every flight<br><span lang="hi">हर उड़ान के बाद</span></td><td>Clean dust and moisture; check motor and ESC temperature</td><td>Hot parts, cracks, bent props, loose wiring</td></tr>
+          <tr><td>Every 5–10 hours<br><span lang="hi">हर 5–10 घंटे</span></td><td>Motor bearings, props, connectors, antenna</td><td>Grinding, wobble, oxidation, worn pins</td></tr>
+          <tr><td>Every 25–50 hours<br><span lang="hi">हर 25–50 घंटे</span></td><td>Soldered joints, thread-locked screws, gimbal smoothness, firmware</td><td>Cold joints, loosened screws, outdated firmware</td></tr>
+          <tr><td>After any crash<br><span lang="hi">किसी भी टक्कर के बाद</span></td><td>Full inspection before the next flight</td><td>Cracks, bends, misaligned motors, sensor errors</td></tr>
+          <tr><td>Long storage (weeks)<br><span lang="hi">लंबा भंडारण</span></td><td>Store battery at ~3.8 V per cell; keep drone dry and cool</td><td>Puffed battery, moisture, dust</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= CLEANING & STORAGE ================= -->
+  <section id="clean">
+    <h2>Cleaning and storage <span lang="hi">सफ़ाई और भंडारण</span></h2>
+
+    <h3>Cleaning <span lang="hi">सफ़ाई</span></h3>
+    <ul class="checks">
+      <li>Brush off dust from motors, propellers and flight controller with a soft brush</li>
+      <li>Wipe frame with a slightly damp cloth — never soak electronics</li>
+      <li>Wipe camera lens with a soft microfibre cloth only</li>
+      <li>Rinse sprayer nozzles and tank thoroughly after spraying</li>
+      <li>Dry completely before storing to prevent corrosion</li>
+    </ul>
+
+    <h3>Storage <span lang="hi">भंडारण</span></h3>
+    <ul class="checks">
+      <li>Store in a cool, dry place away from direct sunlight</li>
+      <li>Remove battery; keep storage voltage around 3.8 V per cell</li>
+      <li>Keep gimbal transport lock fitted when stored/transported</li>
+      <li>Store spare propellers flat so they do not warp</li>
+    </ul>
+
+    <div class="note danger">
+      <b>Never store a fully charged or fully empty battery for weeks.</b> A full LiPo puffs; an empty LiPo deep-discharges and loses capacity.
+      <span lang="hi"><b>पूरी भरी या पूरी खाली बैटरी हफ़्तों कभी न रखें।</b></span>
+    </div>
+  </section>
+
+  <!-- ================= SPARES ================= -->
+  <section id="spares">
+    <h2>Spare parts to keep <span lang="hi">पास रखने वाले अतिरिक्त पुर्ज़े</span></h2>
+    <div class="cards">
+      <div class="card"><b>Propellers</b>CW &amp; CCW pair<span lang="hi">प्रोपेलर — CW और CCW जोड़ी</span></div>
+      <div class="card"><b>Screws</b>Motor &amp; frame sizes<span lang="hi">पेच — मोटर और फ़्रेम साइज़</span></div>
+      <div class="card"><b>Motors</b>At least one spare<span lang="hi">मोटर — कम से कम एक</span></div>
+      <div class="card"><b>ESC</b>One spare (or 4-in-1)<span lang="hi">ESC — एक अतिरिक्त</span></div>
+      <div class="card"><b>Battery straps</b>Fresh velcro<span lang="hi">बैटरी स्ट्रैप</span></div>
+      <div class="card"><b>Heat-shrink</b>Assorted sizes<span lang="hi">हीट-श्रिंक</span></div>
+      <div class="card"><b>XT60 / JST</b>Spare connectors<span lang="hi">कनेक्टर</span></div>
+      <div class="card"><b>Thread lock</b>Blue, small bottle<span lang="hi">थ्रेड लॉक (नीला)</span></div>
+    </div>
+  </section>
+
+  <!-- ================= METHOD ================= -->
+  <section id="method">
+    <h2>Fault-finding method <span lang="hi">खराबी खोजने का तरीका</span></h2>
+
+    <figure>
+      <svg viewBox="0 0 760 340" role="img" aria-labelledby="fm-title fm-desc">
+        <title id="fm-title">Four-step fault-finding method</title>
+        <desc id="fm-desc">Four steps connected by arrows: observe the problem, check logs and messages, repair or replace, then test with propellers off.</desc>
+        <defs>
+          <marker id="fm-arrow" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#c62828"/>
+          </marker>
+          <marker id="fm-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#1565c0"/>
+          </marker>
+        </defs>
+
+        <rect x="20"  y="90" width="160" height="90" rx="14" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <text x="100" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">1 · Observe</text>
+        <text x="100" y="140" text-anchor="middle" font-size="12" fill="#52647d">देखें</text>
+        <text x="100" y="160" text-anchor="middle" font-size="11" fill="#52647d">what exactly happened</text>
+
+        <rect x="200" y="90" width="160" height="90" rx="14" fill="#ce93d8" stroke="#8e24aa" stroke-width="2.5"/>
+        <text x="280" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">2 · Check logs</text>
+        <text x="280" y="140" text-anchor="middle" font-size="12" fill="#52647d">लॉग जाँचें</text>
+        <text x="280" y="160" text-anchor="middle" font-size="11" fill="#52647d">read app messages</text>
+
+        <rect x="380" y="90" width="160" height="90" rx="14" fill="#ffcc80" stroke="#ef6c00" stroke-width="2.5"/>
+        <text x="460" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">3 · Repair</text>
+        <text x="460" y="140" text-anchor="middle" font-size="12" fill="#52647d">ठीक करें</text>
+        <text x="460" y="160" text-anchor="middle" font-size="11" fill="#52647d">change ONE thing</text>
+
+        <rect x="560" y="90" width="160" height="90" rx="14" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2.5"/>
+        <text x="640" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">4 · Test</text>
+        <text x="640" y="140" text-anchor="middle" font-size="12" fill="#52647d">जाँचें</text>
+        <text x="640" y="160" text-anchor="middle" font-size="11" fill="#52647d">with propellers off</text>
+
+        <line x1="182" y1="135" x2="196" y2="135" stroke="#c62828" stroke-width="4" marker-end="url(#fm-arrow)"/>
+        <line x1="362" y1="135" x2="376" y2="135" stroke="#c62828" stroke-width="4" marker-end="url(#fm-arrow)"/>
+        <line x1="542" y1="135" x2="556" y2="135" stroke="#c62828" stroke-width="4" marker-end="url(#fm-arrow)"/>
+
+        <path d="M640 182 V240 H100 V182" fill="none" stroke="#1565c0" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#fm-arrow-blue)"/>
+        <rect x="290" y="220" width="180" height="44" rx="10" fill="#e8f1fd" stroke="#1565c0" stroke-width="1.5"/>
+        <text x="380" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">Still faulty?</text>
+        <text x="380" y="254" text-anchor="middle" font-size="11" fill="#52647d">अब भी खराब? फिर शुरू करें</text>
+      </svg>
+      <figcaption>Fault-finding method / खराबी खोजने का तरीका — change only one thing at a time.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= SYMPTOMS ================= -->
+  <section id="symptoms">
+    <h2>Symptom–cause–fix table <span lang="hi">लक्षण–कारण–उपाय तालिका</span></h2>
+
+    <div class="filter-row">
+      <input class="filter-inp" id="sym-filter" type="search" placeholder="Filter symptom, cause, or fix... / लक्षण या उपाय खोजें">
+    </div>
+
+    <div class="sc">
+      <table id="sym-table">
+        <thead>
+          <tr>
+            <th scope="col">Symptom / लक्षण</th>
+            <th scope="col">Possible cause / कारण</th>
+            <th scope="col">Check / जाँच</th>
+            <th scope="col">Fix / उपाय</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Will not arm</td><td>Pre-arm check failed</td><td>App warning message</td><td>Fix exact reported cause</td></tr>
+          <tr><td>Drifting in hover</td><td>Wind, weak GPS, CG off</td><td>Satellites, CG balance</td><td>Recalibrate, wait for GPS lock</td></tr>
+          <tr><td>Shorter flight time</td><td>Aged battery, extra load, wind</td><td>Voltage, payload mass</td><td>Replace pack, reduce payload</td></tr>
+          <tr><td>Video keeps breaking</td><td>Antenna, interference, power</td><td>Antenna angle, RF noise</td><td>Reposition antennas, change channel</td></tr>
+          <tr><td>Motor stutters</td><td>Loose bullet, ESC fault, solder</td><td>Connectors, bench test</td><td>Resolder or replace ESC</td></tr>
+          <tr><td>Drone shakes or wobbles</td><td>Bent prop, motor, PID, mount</td><td>Prop balance, FC mount</td><td>Replace prop/motor, re-tune PID</td></tr>
+          <tr><td>Compass error</td><td>Metal/magnet nearby, bad cal</td><td>Compass mast distance</td><td>Move away, recalibrate outdoors</td></tr>
+          <tr><td>Gimbal tilts or shakes</td><td>Unbalanced camera, lock on</td><td>Transport lock, IMU</td><td>Remove lock, balance, calibrate</td></tr>
+          <tr><td>Sprayer is uneven</td><td>Clogged nozzle, pump pressure</td><td>Nozzle holes, flow rate</td><td>Clean nozzles, check pump</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= GIMBAL ================= -->
+  <section id="gimbal">
+    <h2>Gimbal <span lang="hi">गिम्बल</span></h2>
+    <p>A gimbal stabilizes the camera across <b>yaw</b> (vertical), <b>pitch</b> (up-down) and <b>roll</b> (side-to-side).
+      <span lang="hi">गिम्बल yaw, pitch और roll धुरियों पर कैमरे को स्थिर रखता है।</span>
+    </p>
+    <figure>
+      <svg viewBox="0 0 760 400" role="img" aria-labelledby="gm-title gm-desc">
+        <title id="gm-title">Gimbal axes and camera</title>
+        <desc id="gm-desc">Camera on a gimbal showing yaw, pitch and roll axes.</desc>
+        <rect x="330" y="20" width="100" height="30" rx="6" fill="#37474f"/>
+        <text x="380" y="40" text-anchor="middle" font-size="11" fill="#fff">Mount</text>
+        <line x1="380" y1="50" x2="380" y2="330" stroke="#1565c0" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <path d="M310 240 A 90 30 0 0 1 450 240" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+        <text x="250" y="238" font-size="13" font-weight="700" fill="#1565c0">Yaw</text>
+        <path d="M380 60 V100 H480 V180" fill="none" stroke="#ef6c00" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="480" cy="180" r="16" fill="#ef6c00"/>
+        <rect x="270" y="180" width="190" height="120" rx="14" fill="#90caf9" stroke="#14243a" stroke-width="3"/>
+        <circle cx="360" cy="240" r="34" fill="#14243a"/>
+        <circle cx="360" cy="240" r="20" fill="#37474f"/>
+        <line x1="200" y1="240" x2="560" y2="240" stroke="#2e7d32" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <text x="580" y="232" font-size="13" font-weight="700" fill="#2e7d32">Pitch</text>
+        <line x1="360" y1="160" x2="360" y2="330" stroke="#8e24aa" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <text x="250" y="322" font-size="13" font-weight="700" fill="#8e24aa">Roll</text>
+      </svg>
+      <figcaption>Gimbal axes / गिम्बल की धुरियाँ.</figcaption>
+    </figure>
+    <div class="note danger">
+      <b>Never power on with the transport lock fitted.</b> Motor drivers can overheat and burn in seconds.
+      <span lang="hi"><b>ट्रांसपोर्ट लॉक लगाकर कभी बिजली न दें।</b></span>
+    </div>
+  </section>
+
+  <!-- ================= CALIBRATION ================= -->
+  <section id="calibration">
+    <h2>Gimbal calibration <span lang="hi">गिम्बल कैलिब्रेशन</span></h2>
+    <ol class="steps">
+      <li><b>Balance camera</b> with motors off.</li>
+      <li><b>Remove transport lock</b> and place drone on a level, still surface.</li>
+      <li><b>Power on</b> and let self-test settle.</li>
+      <li><b>Run auto-calibration</b> from the app, then check horizon on a level line.</li>
+      <li><b>Test in flight</b> with a smooth hover and circle.</li>
+    </ol>
+  </section>
+
+  <!-- ================= PAYLOAD ================= -->
+  <section id="payload">
+    <h2>Payload <span lang="hi">पेलोड</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr><th scope="col">Payload</th><th scope="col">Check</th><th scope="col">Common problem</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Camera</td><td>Lens, SD space, focus, mount</td><td>Blurry video, card full</td></tr>
+          <tr><td>Sprayer</td><td>Nozzles, pump, leaks, flow rate</td><td>Clogged tip, uneven spray</td></tr>
+          <tr><td>Thermal camera</td><td>Palette, reference check</td><td>Calibration drift</td></tr>
+          <tr><td>Delivery mechanism</td><td>Ground lock/release test</td><td>Stuck or early release</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= CAMERA ================= -->
+  <section id="camera">
+    <h2>Camera checklist <span lang="hi">कैमरा जाँच सूची</span></h2>
+    <ul class="checks">
+      <li>Lens clean; SD card formatted with free space</li>
+      <li>Focus, exposure, white balance and video codec verified</li>
+      <li>Mount screws tight and gimbal centered</li>
+    </ul>
+  </section>
+
+  <!-- ================= SPRAYER ================= -->
+  <section id="sprayer">
+    <h2>Sprayer checklist <span lang="hi">स्प्रेयर जाँच सूची</span></h2>
+    <ul class="checks">
+      <li>Tank lid sealed; nozzles open; no pump/hose leaks</li>
+      <li>Operator wearing PPE (gloves, mask, goggles, full sleeves)</li>
+      <li>Do not spray against wind; rinse tank &amp; nozzles after use</li>
+    </ul>
+  </section>
+
+  <!-- ================= LOGBOOK ================= -->
+  <section id="logbook">
+    <h2>Maintenance logbook <span lang="hi">रखरखाव लॉगबुक</span></h2>
+
+    <form class="log-form" id="log-form">
+      <input type="text" id="log-date" placeholder="Date (e.g. 26 Dec)" required>
+      <input type="number" id="log-min" placeholder="Flight (min)" min="1" required>
+      <input type="text" id="log-fault" placeholder="Fault / Note" required>
+      <input type="text" id="log-action" placeholder="Action taken" required>
+      <button type="submit">+ Add Row</button>
+    </form>
+
+    <div class="sc">
+      <table id="log-table">
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Flight (min)</th><th scope="col">Fault / Note</th><th scope="col">Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10 Jan</td><td>12</td><td>None</td><td>Normal flight</td></tr>
+          <tr><td>11 Jan</td><td>15</td><td>Propeller chipped</td><td>Replaced CW prop on motor 1</td></tr>
+          <tr><td>12 Jan</td><td>8</td><td>Vibration</td><td>Replaced bent prop; balanced</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= SAFETY ================= -->
+  <section id="safety">
+    <h2>Safety during maintenance <span lang="hi">रखरखाव में सुरक्षा</span></h2>
+    <ul class="checks">
+      <li>Remove battery and propellers before any repair</li>
+      <li>Let hot motors and ESCs cool; verify polarity twice</li>
+      <li>Test repairs with propellers off before hovering</li>
+    </ul>
+    <div class="note danger">
+      <b>Battery safety:</b> Never open a swollen LiPo. In India, emergency fire/rescue services are 101 or 112.
+      <span lang="hi"><b>बैटरी सुरक्षा:</b> फूली LiPo कभी न खोलें।</span>
+    </div>
+  </section>
+
+  <!-- ================= KEY TERMS ================= -->
+  <section id="terms">
+    <h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
+    <div class="sc">
+      <table>
+        <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Pre-arm check</td><td>Controller checks before arming motors</td></tr>
+          <tr><td>Transport lock</td><td>Holds gimbal during transport; remove before power</td></tr>
+          <tr><td>PPE</td><td>Personal Protective Equipment</td></tr>
+          <tr><td>Logbook</td><td>Written record of flights, faults and repairs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz">
+    <h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
+    <div class="quiz-q" data-ans="1">
+      <p>1. What must you do before powering on a gimbal?</p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">Attach propellers</button>
+        <button class="quiz-btn" type="button">Remove the transport lock</button>
+        <button class="quiz-btn" type="button">Charge to 4.5 V/cell</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+    <div class="quiz-q" data-ans="0">
+      <p>2. Recommended storage voltage for LiPo cells?</p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">~3.8 V per cell</button>
+        <button class="quiz-btn" type="button">4.2 V per cell</button>
+        <button class="quiz-btn" type="button">0.0 V per cell</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section id="exam">
+    <h2>Exam questions <span lang="hi">परीक्षा के सवाल</span></h2>
+    <details>
+      <summary>Why change only one thing at a time during fault finding?</summary>
+      <p>So you can clearly identify which change fixed the fault.</p>
+    </details>
+    <details>
+      <summary>Name the three axes of a gimbal.</summary>
+      <p>Yaw, pitch, and roll.</p>
+    </details>
+  </section>
+
+  <!-- ================= REVISION ================= -->
+  <section id="revision">
+    <h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
+    <ul class="checks">
+      <li>Observe → logs → repair one thing → test with props off</li>
+      <li>Remove gimbal transport lock before power on</li>
+      <li>Store LiPo at ~3.8 V/cell; keep logbook updated</li>
+    </ul>
+  </section>
+
+  <!-- ================= ACTIONS ================= -->
+  <div class="dr-actions">
+    <a class="back" href="drone-flight-planning-rules.html">← Previous: Flight Planning &amp; Rules</a>
+    <a class="back" href="drone-technology.html">← Start of the series: Drone Technology</a>
+    <a class="back" href="index.html">← Other</a>
+    <button class="print-btn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+(function(){
+  var filterInp = document.getElementById('sym-filter');
+  var rows = document.querySelectorAll('#sym-table tbody tr');
+  filterInp.addEventListener('input', function(){
+    var q = filterInp.value.trim().toLowerCase();
+    rows.forEach(function(row){
+      row.style.display = row.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+    });
+  });
+
+  var form = document.getElementById('log-form');
+  var tbody = document.querySelector('#log-table tbody');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var tr = document.createElement('tr');
+    [
+      document.getElementById('log-date').value.trim(),
+      document.getElementById('log-min').value.trim(),
+      document.getElementById('log-fault').value.trim(),
+      document.getElementById('log-action').value.trim()
+    ].forEach(function(val, i){
+      var td = document.createElement('td');
+      td.textContent = val;
+      if(i === 0){ td.style.fontWeight = '600'; td.style.color = '#0d47a1'; }
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+    form.reset();
+  });
+
+  document.querySelectorAll('.quiz-q').forEach(function(box){
+    var ans = Number(box.getAttribute('data-ans'));
+    var btns = box.querySelectorAll('.quiz-btn');
+    var msg = box.querySelector('.quiz-msg');
+    btns.forEach(function(btn, idx){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.classList.remove('right','wrong'); });
+        if(idx === ans){
+          btn.classList.add('right');
+          msg.textContent = '✓ Correct! / सही जवाब!';
+          msg.style.color = '#2e7d32';
+        } else {
+          btn.classList.add('wrong');
+          msg.textContent = '✗ Try again / फिर से कोशिश करें';
+          msg.style.color = '#c62828';
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
