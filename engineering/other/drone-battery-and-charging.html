@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Drone Battery and Charging / ड्रोन बैटरी और चार्जिंग | ITI Study Centre</title>
-<meta name="description" content="LiPo and Li-ion drone batteries: cell count, voltage, capacity, C rating, energy in Wh, flight time, balance charging step by step, storage, safety and fire advice — with interactive calculators, quiz and exam questions in English and Hindi.">
-<link rel="stylesheet" href="/css/style.css">
+<meta content="LiPo and Li-ion drone batteries: cell count, voltage, capacity, C rating, energy in Wh, flight time, balance charging step by step, storage, safety and fire advice — with interactive calculators, quiz and exam questions in English and Hindi." name="description"/>
+<link href="/css/style.css" rel="stylesheet"/>
 <style>
 /* ================= Drone battery page (scoped to .dr) ================= */
 .dr{
@@ -290,955 +291,852 @@ html{scroll-behavior:smooth}
 }
 </style>
 </head>
-
 <body>
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
-<script defer src="/js/header-loader.js"></script>
 
 <main class="dr">
-
-  <!-- ================= HERO ================= -->
-  
-
-  <!-- ================= STICKY TOC ================= -->
-  <div class="dr-toc-wrap">
-    <nav class="dr-toc" aria-label="Page sections">
-      <a href="#types">Battery types</a>
-      <a href="#label">Reading the label</a>
-      <a href="#voltage">Cell voltage</a>
-      <a href="#crating">C rating</a>
-      <a href="#energy">Energy (Wh)</a>
-      <a href="#flighttime">Flight time</a>
-      <a href="#charging">Charging steps</a>
-      <a href="#rate">Charge rate</a>
-      <a href="#balance">Balance charging</a>
-      <a href="#care">Care &amp; storage</a>
-      <a href="#safety">Safety &amp; fire</a>
-      <a href="#terms">Key terms</a>
-      <a href="#quiz">Quick Quiz</a>
-      <a href="#practice">Practice Q&amp;A</a>
-    </nav>
-  </div>
-
-  <!-- ================= TYPES ================= -->
-  <section id="types">
-    <h2>Battery types <span lang="hi">बैटरी के प्रकार</span></h2>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Type / प्रकार</th>
-            <th scope="col">Nominal / full per cell<br><span lang="hi">प्रति सेल सामान्य / पूरा</span></th>
-            <th scope="col">Good points / अच्छी बातें</th>
-            <th scope="col">Use / उपयोग</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>LiPo<br><span lang="hi">लीपो</span></td>
-            <td>3.7 V / 4.2 V</td>
-            <td>Gives high current quickly; light for its power<br><span lang="hi">जल्दी ज़्यादा करंट देती है; ताकत के हिसाब से हल्की</span></td>
-            <td>Common in multirotors, racing, spraying<br><span lang="hi">मल्टीरोटर, रेसिंग, छिड़काव में आम</span></td>
-          </tr>
-          <tr>
-            <td>Li-ion<br><span lang="hi">लिथियम-आयन</span></td>
-            <td>About 3.6–3.7 V / 4.2 V</td>
-            <td>More energy for the same weight; slower discharge<br><span lang="hi">उसी वज़न में ज़्यादा ऊर्जा; धीमा डिस्चार्ज</span></td>
-            <td>Long survey flights, mapping, fixed-wing<br><span lang="hi">लंबी सर्वे उड़ान, मैपिंग, स्थिर पंख</span></td>
-          </tr>
-          <tr>
-            <td>LiHV<br><span lang="hi">LiHV</span></td>
-            <td>3.8 V / 4.35 V</td>
-            <td>Slightly higher voltage; needs a LiHV-capable charger<br><span lang="hi">थोड़ा ज़्यादा वोल्टेज; LiHV चार्जर चाहिए</span></td>
-            <td>Racing where extra voltage helps<br><span lang="hi">रेसिंग जहाँ ज़्यादा वोल्टेज मदद करता है</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note info">
-      <b>Why not use a simple lead-acid or dry cell?</b> They are too heavy for the energy they give. LiPo and Li-ion give much more energy for the same weight, which is why almost every drone uses them.
+<!-- ================= HERO ================= -->
+<!-- ================= STICKY TOC ================= -->
+<div class="dr-toc-wrap">
+<nav aria-label="Page sections" class="dr-toc">
+<a href="#types">Battery types</a>
+<a href="#label">Reading the label</a>
+<a href="#voltage">Cell voltage</a>
+<a href="#crating">C rating</a>
+<a href="#energy">Energy (Wh)</a>
+<a href="#flighttime">Flight time</a>
+<a href="#charging">Charging steps</a>
+<a href="#rate">Charge rate</a>
+<a href="#balance">Balance charging</a>
+<a href="#care">Care &amp; storage</a>
+<a href="#safety">Safety &amp; fire</a>
+<a href="#terms">Key terms</a>
+<a href="#quiz">Quick Quiz</a>
+<a href="#practice">Practice Q&amp;A</a>
+</nav>
+</div>
+<!-- ================= TYPES ================= -->
+<section id="types">
+<h2>Battery types <span lang="hi">बैटरी के प्रकार</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Type / प्रकार</th>
+<th scope="col">Nominal / full per cell<br/><span lang="hi">प्रति सेल सामान्य / पूरा</span></th>
+<th scope="col">Good points / अच्छी बातें</th>
+<th scope="col">Use / उपयोग</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LiPo<br/><span lang="hi">लीपो</span></td>
+<td>3.7 V / 4.2 V</td>
+<td>Gives high current quickly; light for its power<br/><span lang="hi">जल्दी ज़्यादा करंट देती है; ताकत के हिसाब से हल्की</span></td>
+<td>Common in multirotors, racing, spraying<br/><span lang="hi">मल्टीरोटर, रेसिंग, छिड़काव में आम</span></td>
+</tr>
+<tr>
+<td>Li-ion<br/><span lang="hi">लिथियम-आयन</span></td>
+<td>About 3.6–3.7 V / 4.2 V</td>
+<td>More energy for the same weight; slower discharge<br/><span lang="hi">उसी वज़न में ज़्यादा ऊर्जा; धीमा डिस्चार्ज</span></td>
+<td>Long survey flights, mapping, fixed-wing<br/><span lang="hi">लंबी सर्वे उड़ान, मैपिंग, स्थिर पंख</span></td>
+</tr>
+<tr>
+<td>LiHV<br/><span lang="hi">LiHV</span></td>
+<td>3.8 V / 4.35 V</td>
+<td>Slightly higher voltage; needs a LiHV-capable charger<br/><span lang="hi">थोड़ा ज़्यादा वोल्टेज; LiHV चार्जर चाहिए</span></td>
+<td>Racing where extra voltage helps<br/><span lang="hi">रेसिंग जहाँ ज़्यादा वोल्टेज मदद करता है</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note info">
+<b>Why not use a simple lead-acid or dry cell?</b> They are too heavy for the energy they give. LiPo and Li-ion give much more energy for the same weight, which is why almost every drone uses them.
       <span lang="hi"><b>साधारण लेड-एसिड या ड्राई सेल क्यों नहीं?</b> वे जितनी ऊर्जा देते हैं उसके हिसाब से बहुत भारी होते हैं। LiPo और Li-ion उसी वज़न में बहुत ज़्यादा ऊर्जा देते हैं, इसलिए लगभग हर ड्रोन इन्हीं का उपयोग करता है।</span>
-    </div>
-  </section>
-
-  <!-- ================= LABEL ================= -->
-  <section id="label">
-    <h2>Understanding the label <span lang="hi">लेबल को समझें</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 700 300" role="img" aria-labelledby="lb-title lb-desc">
-        <title id="lb-title">4S battery pack: four cells in series</title>
-        <desc id="lb-desc">Four LiPo cells connected in series with red wires between them. Each cell is 3.7 V nominal. Total is 14.8 V nominal and 16.8 V when fully charged.</desc>
-
-        <!-- cells -->
-        <g>
-          <rect x="40" y="60" width="130" height="96" rx="10" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
-          <text x="105" y="102" text-anchor="middle" font-size="17" font-weight="700" fill="#14243a">3.7 V</text>
-          <text x="105" y="124" text-anchor="middle" font-size="12" fill="#52647d">Cell 1</text>
-
-          <rect x="200" y="60" width="130" height="96" rx="10" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
-          <text x="265" y="102" text-anchor="middle" font-size="17" font-weight="700" fill="#14243a">3.7 V</text>
-          <text x="265" y="124" text-anchor="middle" font-size="12" fill="#52647d">Cell 2</text>
-
-          <rect x="360" y="60" width="130" height="96" rx="10" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
-          <text x="425" y="102" text-anchor="middle" font-size="17" font-weight="700" fill="#14243a">3.7 V</text>
-          <text x="425" y="124" text-anchor="middle" font-size="12" fill="#52647d">Cell 3</text>
-
-          <rect x="520" y="60" width="130" height="96" rx="10" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
-          <text x="585" y="102" text-anchor="middle" font-size="17" font-weight="700" fill="#14243a">3.7 V</text>
-          <text x="585" y="124" text-anchor="middle" font-size="12" fill="#52647d">Cell 4</text>
-        </g>
-
-        <!-- series links -->
-        <line x1="170" y1="108" x2="200" y2="108" stroke="#c62828" stroke-width="6"/>
-        <line x1="330" y1="108" x2="360" y2="108" stroke="#c62828" stroke-width="6"/>
-        <line x1="490" y1="108" x2="520" y2="108" stroke="#c62828" stroke-width="6"/>
-
-        <!-- main + and − leads -->
-        <line x1="40" y1="88" x2="10" y2="88" stroke="#c62828" stroke-width="6"/>
-        <text x="4" y="76" text-anchor="start" font-size="14" font-weight="700" fill="#c62828">+</text>
-        <line x1="650" y1="128" x2="680" y2="128" stroke="#37474f" stroke-width="6"/>
-        <text x="686" y="118" text-anchor="end" font-size="14" font-weight="700" fill="#37474f">−</text>
-
-        <!-- summary line -->
-        <rect x="110" y="188" width="480" height="46" rx="10" fill="#e6f0fc" stroke="#1565c0" stroke-width="1.5"/>
-        <text x="350" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#0d47a1">
+</div>
+</section>
+<!-- ================= LABEL ================= -->
+<section id="label">
+<h2>Understanding the label <span lang="hi">लेबल को समझें</span></h2>
+<figure>
+<svg aria-labelledby="lb-title lb-desc" role="img" viewbox="0 0 700 300">
+<title id="lb-title">4S battery pack: four cells in series</title>
+<desc id="lb-desc">Four LiPo cells connected in series with red wires between them. Each cell is 3.7 V nominal. Total is 14.8 V nominal and 16.8 V when fully charged.</desc>
+<!-- cells -->
+<g>
+<rect fill="#a5d6a7" height="96" rx="10" stroke="#2e7d32" stroke-width="2" width="130" x="40" y="60"></rect>
+<text fill="#14243a" font-size="17" font-weight="700" text-anchor="middle" x="105" y="102">3.7 V</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="105" y="124">Cell 1</text>
+<rect fill="#a5d6a7" height="96" rx="10" stroke="#2e7d32" stroke-width="2" width="130" x="200" y="60"></rect>
+<text fill="#14243a" font-size="17" font-weight="700" text-anchor="middle" x="265" y="102">3.7 V</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="265" y="124">Cell 2</text>
+<rect fill="#a5d6a7" height="96" rx="10" stroke="#2e7d32" stroke-width="2" width="130" x="360" y="60"></rect>
+<text fill="#14243a" font-size="17" font-weight="700" text-anchor="middle" x="425" y="102">3.7 V</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="425" y="124">Cell 3</text>
+<rect fill="#a5d6a7" height="96" rx="10" stroke="#2e7d32" stroke-width="2" width="130" x="520" y="60"></rect>
+<text fill="#14243a" font-size="17" font-weight="700" text-anchor="middle" x="585" y="102">3.7 V</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="585" y="124">Cell 4</text>
+</g>
+<!-- series links -->
+<line stroke="#c62828" stroke-width="6" x1="170" x2="200" y1="108" y2="108"></line>
+<line stroke="#c62828" stroke-width="6" x1="330" x2="360" y1="108" y2="108"></line>
+<line stroke="#c62828" stroke-width="6" x1="490" x2="520" y1="108" y2="108"></line>
+<!-- main + and − leads -->
+<line stroke="#c62828" stroke-width="6" x1="40" x2="10" y1="88" y2="88"></line>
+<text fill="#c62828" font-size="14" font-weight="700" text-anchor="start" x="4" y="76">+</text>
+<line stroke="#37474f" stroke-width="6" x1="650" x2="680" y1="128" y2="128"></line>
+<text fill="#37474f" font-size="14" font-weight="700" text-anchor="end" x="686" y="118">−</text>
+<!-- summary line -->
+<rect fill="#e6f0fc" height="46" rx="10" stroke="#1565c0" stroke-width="1.5" width="480" x="110" y="188"></rect>
+<text fill="#0d47a1" font-size="15" font-weight="700" text-anchor="middle" x="350" y="216">
           4S = 14.8 V nominal · 16.8 V full
         </text>
-
-        <text x="350" y="266" text-anchor="middle" font-size="12" fill="#52647d">
+<text fill="#52647d" font-size="12" text-anchor="middle" x="350" y="266">
           Cells in series: voltages add, capacity stays the same
         </text>
-        <text x="350" y="284" text-anchor="middle" font-size="12" fill="#52647d">
+<text fill="#52647d" font-size="12" text-anchor="middle" x="350" y="284">
           सीरीज़ में सेल: वोल्टेज जुड़ते हैं, क्षमता वही रहती है
         </text>
-      </svg>
-      <figcaption>
+</svg>
+<figcaption>
         4S pack / 4S पैक — four cells in series, each 3.7 V nominal.
         <span lang="hi">चार सेल सीरीज़ में, हर एक 3.7 V सामान्य।</span>
-      </figcaption>
-    </figure>
-
-    <p>Example label: <b>4S 5000 mAh 30C</b>.
+</figcaption>
+</figure>
+<p>Example label: <b>4S 5000 mAh 30C</b>.
       <span lang="hi">उदाहरण लेबल: <b>4S 5000 mAh 30C</b>।</span>
-    </p>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Part of label / लेबल का हिस्सा</th>
-            <th scope="col">Meaning / मतलब</th>
-            <th scope="col">Example / उदाहरण</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>4S<br><span lang="hi">4S</span></td>
-            <td>Number of cells in series; voltage adds<br><span lang="hi">सीरीज़ में सेल की संख्या; वोल्टेज जुड़ता है</span></td>
-            <td>4 × 3.7 = 14.8 V nominal<br><span lang="hi">4 × 3.7 = 14.8 V सामान्य</span></td>
-          </tr>
-          <tr>
-            <td>5000 mAh<br><span lang="hi">5000 mAh</span></td>
-            <td>Capacity — charge the battery holds<br><span lang="hi">क्षमता — बैटरी में रखा आवेश</span></td>
-            <td>5000 mAh = 5 Ah</td>
-          </tr>
-          <tr>
-            <td>30C<br><span lang="hi">30C</span></td>
-            <td>Claimed continuous discharge rate<br><span lang="hi">दावा की गई लगातार डिस्चार्ज दर</span></td>
-            <td>30 × 5 = 150 A claim<br><span lang="hi">30 × 5 = 150 A का दावा</span></td>
-          </tr>
-          <tr>
-            <td>Energy<br><span lang="hi">ऊर्जा</span></td>
-            <td>Voltage × capacity<br><span lang="hi">वोल्टेज × क्षमता</span></td>
-            <td>14.8 × 5 = 74 Wh</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note">
-      <b>Important:</b> The C rating printed on a pack is a claim. Real performance can be lower, especially on cheap packs. Buy from a known brand and check reviews.
+</p>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Part of label / लेबल का हिस्सा</th>
+<th scope="col">Meaning / मतलब</th>
+<th scope="col">Example / उदाहरण</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4S<br/><span lang="hi">4S</span></td>
+<td>Number of cells in series; voltage adds<br/><span lang="hi">सीरीज़ में सेल की संख्या; वोल्टेज जुड़ता है</span></td>
+<td>4 × 3.7 = 14.8 V nominal<br/><span lang="hi">4 × 3.7 = 14.8 V सामान्य</span></td>
+</tr>
+<tr>
+<td>5000 mAh<br/><span lang="hi">5000 mAh</span></td>
+<td>Capacity — charge the battery holds<br/><span lang="hi">क्षमता — बैटरी में रखा आवेश</span></td>
+<td>5000 mAh = 5 Ah</td>
+</tr>
+<tr>
+<td>30C<br/><span lang="hi">30C</span></td>
+<td>Claimed continuous discharge rate<br/><span lang="hi">दावा की गई लगातार डिस्चार्ज दर</span></td>
+<td>30 × 5 = 150 A claim<br/><span lang="hi">30 × 5 = 150 A का दावा</span></td>
+</tr>
+<tr>
+<td>Energy<br/><span lang="hi">ऊर्जा</span></td>
+<td>Voltage × capacity<br/><span lang="hi">वोल्टेज × क्षमता</span></td>
+<td>14.8 × 5 = 74 Wh</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<b>Important:</b> The C rating printed on a pack is a claim. Real performance can be lower, especially on cheap packs. Buy from a known brand and check reviews.
       <span lang="hi"><b>ज़रूरी:</b> पैक पर लिखी C रेटिंग एक दावा है। असली प्रदर्शन कम हो सकता है, ख़ासकर सस्ते पैक में। जानी-मानी कंपनी से खरीदें और समीक्षाएँ देखें।</span>
-    </div>
-  </section>
-
-  <!-- ================= CELL VOLTAGE ================= -->
-  <section id="voltage">
-    <h2>Cell voltage: what each value means <span lang="hi">सेल वोल्टेज: हर मान का मतलब</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 700 300" role="img" aria-labelledby="cv-title cv-desc">
-        <title id="cv-title">LiPo cell voltage zones</title>
-        <desc id="cv-desc">A bar showing LiPo cell voltage from 3.0 V to 4.2 V. Red zone below 3.3 V means damaged; orange 3.3 to 3.5 V means land now; yellow 3.5 to 3.7 V means low; green 3.7 to 4.2 V is normal. Storage is at 3.8 V.</desc>
-
-        <!-- zones -->
-        <rect x="60"  y="100" width="125" height="40" fill="#ffcdd2"/>
-        <rect x="185" y="100" width="83"  height="40" fill="#ffe0b2"/>
-        <rect x="268" y="100" width="84"  height="40" fill="#fff9c4"/>
-        <rect x="352" y="100" width="208" height="40" fill="#c8e6c9"/>
-
-        <!-- outer border -->
-        <rect x="60" y="100" width="500" height="40" fill="none" stroke="#14243a" stroke-width="2.5"/>
-
-        <!-- zone labels above -->
-        <text x="122" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#c62828">Damaged</text>
-        <text x="122" y="72" text-anchor="middle" font-size="11" fill="#52647d">खराब</text>
-
-        <text x="226" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#e65100">Land now</text>
-        <text x="226" y="72" text-anchor="middle" font-size="11" fill="#52647d">तुरंत उतरें</text>
-
-        <text x="310" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Low</text>
-        <text x="310" y="72" text-anchor="middle" font-size="11" fill="#52647d">कम</text>
-
-        <text x="456" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#2e7d32">Normal working range</text>
-        <text x="456" y="72" text-anchor="middle" font-size="11" fill="#52647d">सामान्य काम करने की सीमा</text>
-
-        <!-- tick marks and values -->
-        <line x1="60"  y1="140" x2="60"  y2="156" stroke="#14243a" stroke-width="2"/>
-        <text x="60"  y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">3.0 V</text>
-
-        <line x1="185" y1="140" x2="185" y2="156" stroke="#14243a" stroke-width="2"/>
-        <text x="185" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">3.3 V</text>
-
-        <line x1="268" y1="140" x2="268" y2="156" stroke="#14243a" stroke-width="2"/>
-        <text x="268" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">3.5 V</text>
-
-        <line x1="352" y1="140" x2="352" y2="156" stroke="#14243a" stroke-width="2"/>
-        <text x="352" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">3.7 V</text>
-
-        <line x1="560" y1="140" x2="560" y2="156" stroke="#14243a" stroke-width="2"/>
-        <text x="560" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">4.2 V</text>
-
-        <!-- storage marker -->
-        <line x1="393" y1="94" x2="393" y2="146" stroke="#1565c0" stroke-width="2.5" stroke-dasharray="5 4"/>
-        <text x="393" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">Storage 3.80–3.85 V</text>
-        <text x="393" y="240" text-anchor="middle" font-size="12" fill="#52647d">भंडारण 3.80–3.85 V</text>
-
-        <!-- nominal marker -->
-        <text x="352" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#2e7d32">Nominal 3.7 V (सामान्य)</text>
-
-        <text x="350" y="278" text-anchor="middle" font-size="11" fill="#52647d">
+</div>
+</section>
+<!-- ================= CELL VOLTAGE ================= -->
+<section id="voltage">
+<h2>Cell voltage: what each value means <span lang="hi">सेल वोल्टेज: हर मान का मतलब</span></h2>
+<figure>
+<svg aria-labelledby="cv-title cv-desc" role="img" viewbox="0 0 700 300">
+<title id="cv-title">LiPo cell voltage zones</title>
+<desc id="cv-desc">A bar showing LiPo cell voltage from 3.0 V to 4.2 V. Red zone below 3.3 V means damaged; orange 3.3 to 3.5 V means land now; yellow 3.5 to 3.7 V means low; green 3.7 to 4.2 V is normal. Storage is at 3.8 V.</desc>
+<!-- zones -->
+<rect fill="#ffcdd2" height="40" width="125" x="60" y="100"></rect>
+<rect fill="#ffe0b2" height="40" width="83" x="185" y="100"></rect>
+<rect fill="#fff9c4" height="40" width="84" x="268" y="100"></rect>
+<rect fill="#c8e6c9" height="40" width="208" x="352" y="100"></rect>
+<!-- outer border -->
+<rect fill="none" height="40" stroke="#14243a" stroke-width="2.5" width="500" x="60" y="100"></rect>
+<!-- zone labels above -->
+<text fill="#c62828" font-size="12" font-weight="700" text-anchor="middle" x="122" y="88">Damaged</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="122" y="72">खराब</text>
+<text fill="#e65100" font-size="12" font-weight="700" text-anchor="middle" x="226" y="88">Land now</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="226" y="72">तुरंत उतरें</text>
+<text fill="#b45309" font-size="12" font-weight="700" text-anchor="middle" x="310" y="88">Low</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="310" y="72">कम</text>
+<text fill="#2e7d32" font-size="12" font-weight="700" text-anchor="middle" x="456" y="88">Normal working range</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="456" y="72">सामान्य काम करने की सीमा</text>
+<!-- tick marks and values -->
+<line stroke="#14243a" stroke-width="2" x1="60" x2="60" y1="140" y2="156"></line>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="60" y="174">3.0 V</text>
+<line stroke="#14243a" stroke-width="2" x1="185" x2="185" y1="140" y2="156"></line>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="185" y="174">3.3 V</text>
+<line stroke="#14243a" stroke-width="2" x1="268" x2="268" y1="140" y2="156"></line>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="268" y="174">3.5 V</text>
+<line stroke="#14243a" stroke-width="2" x1="352" x2="352" y1="140" y2="156"></line>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="352" y="174">3.7 V</text>
+<line stroke="#14243a" stroke-width="2" x1="560" x2="560" y1="140" y2="156"></line>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="560" y="174">4.2 V</text>
+<!-- storage marker -->
+<line stroke="#1565c0" stroke-dasharray="5 4" stroke-width="2.5" x1="393" x2="393" y1="94" y2="146"></line>
+<text fill="#1565c0" font-size="13" font-weight="700" text-anchor="middle" x="393" y="222">Storage 3.80–3.85 V</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="393" y="240">भंडारण 3.80–3.85 V</text>
+<!-- nominal marker -->
+<text fill="#2e7d32" font-size="12" font-weight="700" text-anchor="middle" x="352" y="196">Nominal 3.7 V (सामान्य)</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="350" y="278">
           Values are measured at rest (no load). Under load the voltage drops.
         </text>
-        <text x="350" y="294" text-anchor="middle" font-size="11" fill="#52647d">
+<text fill="#52647d" font-size="11" text-anchor="middle" x="350" y="294">
           मान बिना लोड (आराम की स्थिति) में मापे जाते हैं। लोड पर वोल्टेज गिरता है।
         </text>
-      </svg>
-      <figcaption>
+</svg>
+<figcaption>
         LiPo cell voltage zones / LiPo सेल वोल्टेज के क्षेत्र — below 3.3 V the battery can be damaged; land at about 3.5 V.
         <span lang="hi">3.3 V से नीचे बैटरी खराब हो सकती है; लगभग 3.5 V पर उतरें।</span>
-      </figcaption>
-    </figure>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Voltage per cell<br><span lang="hi">प्रति सेल वोल्टेज</span></th>
-            <th scope="col">Condition / स्थिति</th>
-            <th scope="col">Action / क्या करें</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>4.20 V</td>
-            <td>Full<br><span lang="hi">पूरी भरी</span></td>
-            <td>Ready to fly; do not store long<br><span lang="hi">उड़ान के लिए तैयार; लंबे समय न रखें</span></td>
-          </tr>
-          <tr>
-            <td>3.80 – 3.85 V</td>
-            <td>Storage charge<br><span lang="hi">भंडारण चार्ज</span></td>
-            <td>Best for storing a week or more<br><span lang="hi">हफ़्ते या ज़्यादा रखने के लिए सबसे अच्छा</span></td>
-          </tr>
-          <tr>
-            <td>3.70 V</td>
-            <td>Nominal<br><span lang="hi">सामान्य</span></td>
-            <td>Normal working voltage<br><span lang="hi">सामान्य काम का वोल्टेज</span></td>
-          </tr>
-          <tr>
-            <td>3.50 V</td>
-            <td>Low<br><span lang="hi">कम</span></td>
-            <td>Prepare to land soon<br><span lang="hi">जल्दी उतरने की तैयारी करें</span></td>
-          </tr>
-          <tr>
-            <td>3.30 V</td>
-            <td>Land now<br><span lang="hi">अभी उतरें</span></td>
-            <td>Stop flying immediately<br><span lang="hi">उड़ान तुरंत रोकें</span></td>
-          </tr>
-          <tr>
-            <td>Below 3.0 V</td>
-            <td>Damaged<br><span lang="hi">खराब</span></td>
-            <td>Pack may be unusable; check and dispose safely<br><span lang="hi">पैक बेकार हो सकता है; जाँचें और सुरक्षित तरीके से निपटाएँ</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note danger">
-      <b>Voltage under load:</b> A pack can read 3.7 V at rest and still dip to 3.3 V during a fast climb. This is normal and not damage. Always check the voltage at rest after landing.
+</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Voltage per cell<br/><span lang="hi">प्रति सेल वोल्टेज</span></th>
+<th scope="col">Condition / स्थिति</th>
+<th scope="col">Action / क्या करें</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.20 V</td>
+<td>Full<br/><span lang="hi">पूरी भरी</span></td>
+<td>Ready to fly; do not store long<br/><span lang="hi">उड़ान के लिए तैयार; लंबे समय न रखें</span></td>
+</tr>
+<tr>
+<td>3.80 – 3.85 V</td>
+<td>Storage charge<br/><span lang="hi">भंडारण चार्ज</span></td>
+<td>Best for storing a week or more<br/><span lang="hi">हफ़्ते या ज़्यादा रखने के लिए सबसे अच्छा</span></td>
+</tr>
+<tr>
+<td>3.70 V</td>
+<td>Nominal<br/><span lang="hi">सामान्य</span></td>
+<td>Normal working voltage<br/><span lang="hi">सामान्य काम का वोल्टेज</span></td>
+</tr>
+<tr>
+<td>3.50 V</td>
+<td>Low<br/><span lang="hi">कम</span></td>
+<td>Prepare to land soon<br/><span lang="hi">जल्दी उतरने की तैयारी करें</span></td>
+</tr>
+<tr>
+<td>3.30 V</td>
+<td>Land now<br/><span lang="hi">अभी उतरें</span></td>
+<td>Stop flying immediately<br/><span lang="hi">उड़ान तुरंत रोकें</span></td>
+</tr>
+<tr>
+<td>Below 3.0 V</td>
+<td>Damaged<br/><span lang="hi">खराब</span></td>
+<td>Pack may be unusable; check and dispose safely<br/><span lang="hi">पैक बेकार हो सकता है; जाँचें और सुरक्षित तरीके से निपटाएँ</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note danger">
+<b>Voltage under load:</b> A pack can read 3.7 V at rest and still dip to 3.3 V during a fast climb. This is normal and not damage. Always check the voltage at rest after landing.
       <span lang="hi"><b>लोड पर वोल्टेज:</b> आराम में पैक 3.7 V पढ़ सकता है और तेज़ चढ़ाई में 3.3 V तक गिर सकता है। यह सामान्य है, नुकसान नहीं। उतरने के बाद आराम की स्थिति में वोल्टेज ज़रूर जाँचें।</span>
-    </div>
-  </section>
-
-  <!-- ================= C RATING ================= -->
-  <section id="crating">
-    <h2>C rating and maximum current <span lang="hi">C रेटिंग और अधिकतम करंट</span></h2>
-
-    <div class="formula">
+</div>
+</section>
+<!-- ================= C RATING ================= -->
+<section id="crating">
+<h2>C rating and maximum current <span lang="hi">C रेटिंग और अधिकतम करंट</span></h2>
+<div class="formula">
       Max current (A) = Capacity (Ah) × C rating
       <small>अधिकतम करंट (A) = क्षमता (Ah) × C रेटिंग</small>
-    </div>
-
-    <ol class="steps">
-      <li><b>Example:</b> 4S 5000 mAh 30C.
+</div>
+<ol class="steps">
+<li><b>Example:</b> 4S 5000 mAh 30C.
         <span lang="hi">उदाहरण: 4S 5000 mAh 30C।</span></li>
-      <li><b>Capacity in Ah:</b> 5000 mAh = <b>5 Ah</b>.
+<li><b>Capacity in Ah:</b> 5000 mAh = <b>5 Ah</b>.
         <span lang="hi">क्षमता Ah में: 5000 mAh = 5 Ah।</span></li>
-      <li><b>Max current:</b> 5 × 30 = <b>150 A</b> (as claimed).
+<li><b>Max current:</b> 5 × 30 = <b>150 A</b> (as claimed).
         <span lang="hi">अधिकतम करंट: 5 × 30 = 150 A (दावे के अनुसार)।</span></li>
-      <li><b>Rule of safety:</b> Use only about 80% of the claimed maximum in real flying.
+<li><b>Rule of safety:</b> Use only about 80% of the claimed maximum in real flying.
         <span lang="hi">सुरक्षा नियम: असली उड़ान में दावे के अधिकतम का लगभग 80% ही इस्तेमाल करें।</span></li>
-      <li><b>Safe working current:</b> 150 × 0.8 = <b>120 A</b>.
+<li><b>Safe working current:</b> 150 × 0.8 = <b>120 A</b>.
         <span lang="hi">सुरक्षित काम का करंट: 150 × 0.8 = 120 A।</span></li>
-    </ol>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">C rating / C रेटिंग</th>
-            <th scope="col">Typical use / आम उपयोग</th>
-            <th scope="col">Example max current<br><span lang="hi">उदाहरण अधिकतम करंट</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>10C – 20C<br><span lang="hi">10C – 20C</span></td>
-            <td>Gentle flying, camera drones<br><span lang="hi">आराम से उड़ान, कैमरा ड्रोन</span></td>
-            <td>5 Ah × 20 = 100 A</td>
-          </tr>
-          <tr>
-            <td>25C – 30C<br><span lang="hi">25C – 30C</span></td>
-            <td>General multirotor, sprayer<br><span lang="hi">आम मल्टीरोटर, स्प्रेयर</span></td>
-            <td>5 Ah × 30 = 150 A</td>
-          </tr>
-          <tr>
-            <td>50C – 75C<br><span lang="hi">50C – 75C</span></td>
-            <td>Racing, freestyle<br><span lang="hi">रेसिंग, फ़्रीस्टाइल</span></td>
-            <td>1.5 Ah × 75 = 112 A</td>
-          </tr>
-          <tr>
-            <td>100C and above<br><span lang="hi">100C और ऊपर</span></td>
-            <td>Extreme racing (claims often high)<br><span lang="hi">अत्यधिक रेसिंग (दावे अक्सर ज़्यादा)</span></td>
-            <td>Check real test data<br><span lang="hi">असली टेस्ट डेटा देखें</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note info">
-      <b>How to check if the battery is strong enough:</b> Total current at full throttle = number of motors × current per motor. The battery’s safe working current must be higher than this.
+</ol>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">C rating / C रेटिंग</th>
+<th scope="col">Typical use / आम उपयोग</th>
+<th scope="col">Example max current<br/><span lang="hi">उदाहरण अधिकतम करंट</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10C – 20C<br/><span lang="hi">10C – 20C</span></td>
+<td>Gentle flying, camera drones<br/><span lang="hi">आराम से उड़ान, कैमरा ड्रोन</span></td>
+<td>5 Ah × 20 = 100 A</td>
+</tr>
+<tr>
+<td>25C – 30C<br/><span lang="hi">25C – 30C</span></td>
+<td>General multirotor, sprayer<br/><span lang="hi">आम मल्टीरोटर, स्प्रेयर</span></td>
+<td>5 Ah × 30 = 150 A</td>
+</tr>
+<tr>
+<td>50C – 75C<br/><span lang="hi">50C – 75C</span></td>
+<td>Racing, freestyle<br/><span lang="hi">रेसिंग, फ़्रीस्टाइल</span></td>
+<td>1.5 Ah × 75 = 112 A</td>
+</tr>
+<tr>
+<td>100C and above<br/><span lang="hi">100C और ऊपर</span></td>
+<td>Extreme racing (claims often high)<br/><span lang="hi">अत्यधिक रेसिंग (दावे अक्सर ज़्यादा)</span></td>
+<td>Check real test data<br/><span lang="hi">असली टेस्ट डेटा देखें</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note info">
+<b>How to check if the battery is strong enough:</b> Total current at full throttle = number of motors × current per motor. The battery’s safe working current must be higher than this.
       <span lang="hi"><b>बैटरी ताकतवर है या नहीं:</b> पूरे थ्रॉटल पर कुल करंट = मोटर की संख्या × प्रति मोटर करंट। बैटरी का सुरक्षित काम का करंट इससे ज़्यादा होना चाहिए।</span>
-    </div>
-  </section>
-
-  <!-- ================= ENERGY ================= -->
-  <section id="energy">
-    <h2>Energy in watt-hours (Wh) <span lang="hi">वाट-घंटे (Wh) में ऊर्जा</span></h2>
-
-    <div class="formula">
+</div>
+</section>
+<!-- ================= ENERGY ================= -->
+<section id="energy">
+<h2>Energy in watt-hours (Wh) <span lang="hi">वाट-घंटे (Wh) में ऊर्जा</span></h2>
+<div class="formula">
       Energy (Wh) = Voltage (V) × Capacity (Ah)
       <small>ऊर्जा (Wh) = वोल्टेज (V) × क्षमता (Ah)</small>
-    </div>
-
-    <div class="formula-grid">
-      <div>4S 5000 mAh → 74 Wh</div>
-      <div>3S 2200 mAh → 24.4 Wh</div>
-      <div>6S 10000 mAh → 222 Wh</div>
-      <div>1S 1000 mAh → 3.7 Wh</div>
-    </div>
-
-    <ol class="steps">
-      <li><b>4S 5000 mAh:</b> 14.8 × 5 = <b>74 Wh</b>.
+</div>
+<div class="formula-grid">
+<div>4S 5000 mAh → 74 Wh</div>
+<div>3S 2200 mAh → 24.4 Wh</div>
+<div>6S 10000 mAh → 222 Wh</div>
+<div>1S 1000 mAh → 3.7 Wh</div>
+</div>
+<ol class="steps">
+<li><b>4S 5000 mAh:</b> 14.8 × 5 = <b>74 Wh</b>.
         <span lang="hi">4S 5000 mAh: 14.8 × 5 = 74 Wh।</span></li>
-      <li><b>3S 2200 mAh:</b> 11.1 × 2.2 = <b>24.4 Wh</b>.
+<li><b>3S 2200 mAh:</b> 11.1 × 2.2 = <b>24.4 Wh</b>.
         <span lang="hi">3S 2200 mAh: 11.1 × 2.2 = 24.4 Wh।</span></li>
-      <li><b>6S 10000 mAh:</b> 22.2 × 10 = <b>222 Wh</b>.
+<li><b>6S 10000 mAh:</b> 22.2 × 10 = <b>222 Wh</b>.
         <span lang="hi">6S 10000 mAh: 22.2 × 10 = 222 Wh।</span></li>
-    </ol>
-
-    <div class="note">
-      <b>Why Wh matters:</b> It tells you how much total energy a pack holds, which is what decides flight time. Comparing packs by mAh alone can be misleading because a 3S 5000 mAh pack holds less energy than a 6S 5000 mAh pack.
+</ol>
+<div class="note">
+<b>Why Wh matters:</b> It tells you how much total energy a pack holds, which is what decides flight time. Comparing packs by mAh alone can be misleading because a 3S 5000 mAh pack holds less energy than a 6S 5000 mAh pack.
       <span lang="hi"><b>Wh क्यों मायने रखता है:</b> यह बताता है कि पैक में कुल कितनी ऊर्जा है, और उड़ान समय इसी से तय होता है। सिर्फ़ mAh से तुलना भ्रमित कर सकती है, क्योंकि 3S 5000 mAh पैक 6S 5000 mAh से कम ऊर्जा रखता है।</span>
-    </div>
-
-    <div class="note info">
-      <b>Air travel rule (common):</b> Batteries up to 100 Wh are usually allowed in carry-on baggage. Between 100 Wh and 160 Wh needs airline approval. Spare batteries must not go in checked luggage. Always confirm with the airline.
+</div>
+<div class="note info">
+<b>Air travel rule (common):</b> Batteries up to 100 Wh are usually allowed in carry-on baggage. Between 100 Wh and 160 Wh needs airline approval. Spare batteries must not go in checked luggage. Always confirm with the airline.
       <span lang="hi"><b>हवाई यात्रा नियम (आम):</b> 100 Wh तक की बैटरी आमतौर पर केबिन बैगेज में अनुमत है। 100 Wh से 160 Wh के लिए एयरलाइन की मंज़ूरी चाहिए। अतिरिक्त बैटरी चेक-इन सामान में नहीं रखनी चाहिए। एयरलाइन से ज़रूर पुष्टि करें।</span>
-    </div>
-  </section>
-
-  <!-- ================= FLIGHT TIME ================= -->
-  <section id="flighttime">
-    <h2>Flight time estimate <span lang="hi">उड़ान समय का अनुमान</span></h2>
-
-    <div class="formula">
+</div>
+</section>
+<!-- ================= FLIGHT TIME ================= -->
+<section id="flighttime">
+<h2>Flight time estimate <span lang="hi">उड़ान समय का अनुमान</span></h2>
+<div class="formula">
       Time (min) = Capacity (Ah) × 0.8 ÷ Average current (A) × 60
       <small>समय (मिनट) = क्षमता (Ah) × 0.8 ÷ औसत करंट (A) × 60</small>
-    </div>
-
-    <div class="calc-box" aria-label="Battery energy, flight time and charge calculator">
-      <div class="calc-grid">
-        <div class="calc-field">
-          <label for="bat-s">Cells (S)</label>
-          <select id="bat-s">
-            <option value="7.4">2S (7.4 V)</option>
-            <option value="11.1">3S (11.1 V)</option>
-            <option value="14.8" selected>4S (14.8 V)</option>
-            <option value="22.2">6S (22.2 V)</option>
-          </select>
-        </div>
-        <div class="calc-field">
-          <label for="bat-mah">Capacity (mAh)</label>
-          <input id="bat-mah" type="number" step="100" value="5000">
-        </div>
-        <div class="calc-field">
-          <label for="bat-c">C rating</label>
-          <input id="bat-c" type="number" step="5" value="30">
-        </div>
-        <div class="calc-field">
-          <label for="bat-avg">Avg current (A)</label>
-          <input id="bat-avg" type="number" step="1" value="20">
-        </div>
-      </div>
-      <div class="calc-out" id="bat-out">
+</div>
+<div aria-label="Battery energy, flight time and charge calculator" class="calc-box">
+<div class="calc-grid">
+<div class="calc-field">
+<label for="bat-s">Cells (S)</label>
+<select id="bat-s">
+<option value="7.4">2S (7.4 V)</option>
+<option value="11.1">3S (11.1 V)</option>
+<option selected="" value="14.8">4S (14.8 V)</option>
+<option value="22.2">6S (22.2 V)</option>
+</select>
+</div>
+<div class="calc-field">
+<label for="bat-mah">Capacity (mAh)</label>
+<input id="bat-mah" step="100" type="number" value="5000"/>
+</div>
+<div class="calc-field">
+<label for="bat-c">C rating</label>
+<input id="bat-c" step="5" type="number" value="30"/>
+</div>
+<div class="calc-field">
+<label for="bat-avg">Avg current (A)</label>
+<input id="bat-avg" step="1" type="number" value="20"/>
+</div>
+</div>
+<div class="calc-out" id="bat-out">
         Energy: <strong>74.0 Wh</strong> · Max (80% safe): <strong>120 A</strong> · Est. flight (80%): <strong>12.0 min</strong> · 1C charge: <strong>5.0 A</strong>
-      </div>
-    </div>
-
-    <ol class="steps">
-      <li><b>Example:</b> 5000 mAh (5 Ah) pack, average current 20 A.
+</div>
+</div>
+<ol class="steps">
+<li><b>Example:</b> 5000 mAh (5 Ah) pack, average current 20 A.
         <span lang="hi">उदाहरण: 5000 mAh (5 Ah) पैक, औसत करंट 20 A।</span></li>
-      <li><b>Usable charge (80%):</b> 5 × 0.8 = <b>4 Ah</b>.
+<li><b>Usable charge (80%):</b> 5 × 0.8 = <b>4 Ah</b>.
         <span lang="hi">उपयोगी आवेश (80%): 5 × 0.8 = 4 Ah।</span></li>
-      <li><b>Time:</b> (4 ÷ 20) × 60 = <b>12 minutes</b>.
+<li><b>Time:</b> (4 ÷ 20) × 60 = <b>12 minutes</b>.
         <span lang="hi">समय: (4 ÷ 20) × 60 = 12 मिनट।</span></li>
-      <li><b>Reserve left:</b> 20% (about 1 Ah), enough for a safe landing.
+<li><b>Reserve left:</b> 20% (about 1 Ah), enough for a safe landing.
         <span lang="hi">बचा हुआ भंडार: 20% (लगभग 1 Ah), सुरक्षित उतरने के लिए पर्याप्त।</span></li>
-    </ol>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Battery / बैटरी</th>
-            <th scope="col">Average current<br><span lang="hi">औसत करंट</span></th>
-            <th scope="col">Flight time (80%)<br><span lang="hi">उड़ान समय (80%)</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>3S 2200 mAh</td><td>15 A</td><td>about 7 min<br><span lang="hi">लगभग 7 मिनट</span></td></tr>
-          <tr><td>3S 2200 mAh</td><td>10 A</td><td>about 10.5 min<br><span lang="hi">लगभग 10.5 मिनट</span></td></tr>
-          <tr><td>4S 5000 mAh</td><td>20 A</td><td>12 min</td></tr>
-          <tr><td>4S 5000 mAh</td><td>15 A</td><td>16 min</td></tr>
-          <tr><td>6S 10000 mAh</td><td>40 A</td><td>12 min</td></tr>
-          <tr><td>6S 10000 mAh</td><td>25 A</td><td>19.2 min</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note">
-      <b>What changes the answer:</b> Wind, payload weight, air temperature, propeller size and how aggressively you fly. The formula gives an estimate, not a guarantee.
+</ol>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Battery / बैटरी</th>
+<th scope="col">Average current<br/><span lang="hi">औसत करंट</span></th>
+<th scope="col">Flight time (80%)<br/><span lang="hi">उड़ान समय (80%)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr><td>3S 2200 mAh</td><td>15 A</td><td>about 7 min<br/><span lang="hi">लगभग 7 मिनट</span></td></tr>
+<tr><td>3S 2200 mAh</td><td>10 A</td><td>about 10.5 min<br/><span lang="hi">लगभग 10.5 मिनट</span></td></tr>
+<tr><td>4S 5000 mAh</td><td>20 A</td><td>12 min</td></tr>
+<tr><td>4S 5000 mAh</td><td>15 A</td><td>16 min</td></tr>
+<tr><td>6S 10000 mAh</td><td>40 A</td><td>12 min</td></tr>
+<tr><td>6S 10000 mAh</td><td>25 A</td><td>19.2 min</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<b>What changes the answer:</b> Wind, payload weight, air temperature, propeller size and how aggressively you fly. The formula gives an estimate, not a guarantee.
       <span lang="hi"><b>नतीजा क्या बदलता है:</b> हवा, पेलोड का वज़न, हवा का तापमान, प्रोपेलर का साइज़ और उड़ान का तरीका। यह सूत्र अनुमान देता है, गारंटी नहीं।</span>
-    </div>
-  </section>
-
-  <!-- ================= CHARGING ================= -->
-  <section id="charging">
-    <h2>Charging step by step <span lang="hi">चार्जिंग के चरण</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 720 300" role="img" aria-labelledby="ch-title ch-desc">
-        <title id="ch-title">Balance charging connections</title>
-        <desc id="ch-desc">A power supply feeds a balance charger. The charger connects to the battery with a red and black main lead and a multi-wire balance lead.</desc>
-
-        <!-- power supply -->
-        <rect x="20" y="110" width="150" height="70" rx="10" fill="#eceff1" stroke="#37474f" stroke-width="2"/>
-        <text x="95" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Power</text>
-        <text x="95" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">supply</text>
-
-        <!-- charger -->
-        <rect x="230" y="100" width="180" height="90" rx="12" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
-        <text x="320" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Balance charger</text>
-        <text x="320" y="152" text-anchor="middle" font-size="12" fill="#52647d">LiPo · 4S · 5.0 A</text>
-        <!-- screen -->
-        <rect x="252" y="160" width="136" height="20" rx="4" fill="#14243a"/>
-        <text x="320" y="174" text-anchor="middle" font-size="10" fill="#a5d6a7">16.8 V  CHG  5.0A</text>
-
-        <!-- battery -->
-        <rect x="520" y="100" width="180" height="90" rx="12" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
-        <text x="610" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Battery</text>
-        <text x="610" y="152" text-anchor="middle" font-size="12" fill="#52647d">4S 5000 mAh</text>
-        <text x="610" y="172" text-anchor="middle" font-size="12" fill="#52647d">30C</text>
-
-        <!-- power supply to charger -->
-        <line x1="170" y1="140" x2="226" y2="140" stroke="#37474f" stroke-width="4"/>
-        <line x1="170" y1="160" x2="226" y2="160" stroke="#37474f" stroke-width="4"/>
-        <text x="198" y="196" text-anchor="middle" font-size="11" fill="#52647d">12 V DC</text>
-
-        <!-- main lead: red and black -->
-        <line x1="410" y1="120" x2="516" y2="120" stroke="#c62828" stroke-width="5"/>
-        <line x1="410" y1="136" x2="516" y2="136" stroke="#37474f" stroke-width="5"/>
-        <text x="464" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#c62828">Main lead · + / −</text>
-        <text x="464" y="160" text-anchor="middle" font-size="10" fill="#52647d">मुख्य तार</text>
-
-        <!-- balance lead: 5 wires -->
-        <g stroke="#1565c0" stroke-width="2" stroke-dasharray="6 4">
-          <line x1="410" y1="196" x2="516" y2="196"/>
-          <line x1="410" y1="204" x2="516" y2="204"/>
-          <line x1="410" y1="212" x2="516" y2="212"/>
-          <line x1="410" y1="220" x2="516" y2="220"/>
-          <line x1="410" y1="228" x2="516" y2="228"/>
-        </g>
-        <text x="464" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#1565c0">Balance lead (5 wires for 4S)</text>
-        <text x="464" y="268" text-anchor="middle" font-size="10" fill="#52647d">बैलेंस लीड (4S के लिए 5 तार)</text>
-
-        <text x="360" y="292" text-anchor="middle" font-size="11" fill="#52647d">
+</div>
+</section>
+<!-- ================= CHARGING ================= -->
+<section id="charging">
+<h2>Charging step by step <span lang="hi">चार्जिंग के चरण</span></h2>
+<figure>
+<svg aria-labelledby="ch-title ch-desc" role="img" viewbox="0 0 720 300">
+<title id="ch-title">Balance charging connections</title>
+<desc id="ch-desc">A power supply feeds a balance charger. The charger connects to the battery with a red and black main lead and a multi-wire balance lead.</desc>
+<!-- power supply -->
+<rect fill="#eceff1" height="70" rx="10" stroke="#37474f" stroke-width="2" width="150" x="20" y="110"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="95" y="140">Power</text>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="95" y="160">supply</text>
+<!-- charger -->
+<rect fill="#ffcc80" height="90" rx="12" stroke="#ef6c00" stroke-width="2" width="180" x="230" y="100"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="320" y="132">Balance charger</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="320" y="152">LiPo · 4S · 5.0 A</text>
+<!-- screen -->
+<rect fill="#14243a" height="20" rx="4" width="136" x="252" y="160"></rect>
+<text fill="#a5d6a7" font-size="10" text-anchor="middle" x="320" y="174">16.8 V  CHG  5.0A</text>
+<!-- battery -->
+<rect fill="#a5d6a7" height="90" rx="12" stroke="#2e7d32" stroke-width="2" width="180" x="520" y="100"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="610" y="132">Battery</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="610" y="152">4S 5000 mAh</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="610" y="172">30C</text>
+<!-- power supply to charger -->
+<line stroke="#37474f" stroke-width="4" x1="170" x2="226" y1="140" y2="140"></line>
+<line stroke="#37474f" stroke-width="4" x1="170" x2="226" y1="160" y2="160"></line>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="198" y="196">12 V DC</text>
+<!-- main lead: red and black -->
+<line stroke="#c62828" stroke-width="5" x1="410" x2="516" y1="120" y2="120"></line>
+<line stroke="#37474f" stroke-width="5" x1="410" x2="516" y1="136" y2="136"></line>
+<text fill="#c62828" font-size="11" font-weight="700" text-anchor="middle" x="464" y="106">Main lead · + / −</text>
+<text fill="#52647d" font-size="10" text-anchor="middle" x="464" y="160">मुख्य तार</text>
+<!-- balance lead: 5 wires -->
+<g stroke="#1565c0" stroke-dasharray="6 4" stroke-width="2">
+<line x1="410" x2="516" y1="196" y2="196"></line>
+<line x1="410" x2="516" y1="204" y2="204"></line>
+<line x1="410" x2="516" y1="212" y2="212"></line>
+<line x1="410" x2="516" y1="220" y2="220"></line>
+<line x1="410" x2="516" y1="228" y2="228"></line>
+</g>
+<text fill="#1565c0" font-size="11" font-weight="700" text-anchor="middle" x="464" y="252">Balance lead (5 wires for 4S)</text>
+<text fill="#52647d" font-size="10" text-anchor="middle" x="464" y="268">बैलेंस लीड (4S के लिए 5 तार)</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="360" y="292">
           Main lead carries the current. Balance lead lets the charger watch each cell separately.
         </text>
-      </svg>
-      <figcaption>
+</svg>
+<figcaption>
         Balance charging / बैलेंस चार्जिंग — the main lead carries the big current; the balance lead lets the charger see each cell separately.
         <span lang="hi">मुख्य तार बड़ा करंट ले जाता है; बैलेंस लीड से चार्जर हर सेल को अलग-अलग देख सकता है।</span>
-      </figcaption>
-    </figure>
-
-    <ol class="steps">
-      <li><b>Inspect the pack:</b> check for swelling, cuts, a damaged cover or loose wires. If anything is wrong, do not charge.
+</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Inspect the pack:</b> check for swelling, cuts, a damaged cover or loose wires. If anything is wrong, do not charge.
         <span lang="hi">पैक जाँचें: फूलना, कटना, खराब कवर या ढीले तार देखें। कुछ भी गलत हो तो चार्ज न करें।</span></li>
-      <li><b>Choose the right mode:</b> select LiPo (or Li-ion / LiHV as printed) and the correct cell count — 4S, not 3S or 5S.
+<li><b>Choose the right mode:</b> select LiPo (or Li-ion / LiHV as printed) and the correct cell count — 4S, not 3S or 5S.
         <span lang="hi">सही मोड चुनें: LiPo (या लिखे अनुसार Li-ion / LiHV) और सही सेल संख्या — 4S, 3S या 5S नहीं।</span></li>
-      <li><b>Set the charge current:</b> usually 1C. For a 5 Ah pack, 1C = 5 A.
+<li><b>Set the charge current:</b> usually 1C. For a 5 Ah pack, 1C = 5 A.
         <span lang="hi">चार्ज करंट सेट करें: आमतौर पर 1C। 5 Ah पैक के लिए 1C = 5 A।</span></li>
-      <li><b>Connect the main lead first, then the balance lead.</b> Check that the charger reads the correct cell count.
+<li><b>Connect the main lead first, then the balance lead.</b> Check that the charger reads the correct cell count.
         <span lang="hi">पहले मुख्य तार, फिर बैलेंस लीड जोड़ें। देखें कि चार्जर सही सेल संख्या पढ़ रहा है।</span></li>
-      <li><b>Start charging</b> and stay nearby. Do not leave the room.
+<li><b>Start charging</b> and stay nearby. Do not leave the room.
         <span lang="hi">चार्जिंग शुरू करें और पास रहें। कमरा न छोड़ें।</span></li>
-      <li><b>Watch the cells:</b> all cells should stay close together. A big difference between cells means the pack is weak.
+<li><b>Watch the cells:</b> all cells should stay close together. A big difference between cells means the pack is weak.
         <span lang="hi">सेल देखें: सभी सेल करीब-करीब बराबर रहें। बड़ा अंतर हो तो पैक कमज़ोर है।</span></li>
-      <li><b>When finished, disconnect the balance lead first, then the main lead.</b> Let the pack cool before flying.
+<li><b>When finished, disconnect the balance lead first, then the main lead.</b> Let the pack cool before flying.
         <span lang="hi">खत्म होने पर पहले बैलेंस लीड, फिर मुख्य तार निकालें। उड़ान से पहले पैक ठंडा होने दें।</span></li>
-    </ol>
-
-    <div class="note info">
-      <b>Charge time:</b> roughly capacity used ÷ charge current. If you used 4 Ah and charge at 5 A, it takes about 0.8 hours (48 minutes), plus a little extra for balancing.
+</ol>
+<div class="note info">
+<b>Charge time:</b> roughly capacity used ÷ charge current. If you used 4 Ah and charge at 5 A, it takes about 0.8 hours (48 minutes), plus a little extra for balancing.
       <span lang="hi"><b>चार्ज समय:</b> लगभग खर्च हुई क्षमता ÷ चार्ज करंट। 4 Ah खर्च हुए और 5 A पर चार्ज करें, तो लगभग 0.8 घंटे (48 मिनट), साथ में बैलेंसिंग का थोड़ा अतिरिक्त समय।</span>
-    </div>
-
-    <h3>Connectors <span lang="hi">कनेक्टर</span></h3>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Connector</th>
-            <th scope="col">Use / उपयोग</th>
-            <th scope="col">Note / ध्यान</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>XT60</td><td>Main power lead on medium drones<br><span lang="hi">मध्यम ड्रोन का मुख्य पावर तार</span></td>
-              <td>Common up to about 60 A<br><span lang="hi">लगभग 60 A तक आम</span></td></tr>
-          <tr><td>XT90</td><td>Large drones, heavy lift<br><span lang="hi">बड़े ड्रोन, भारी भार</span></td>
-              <td>Higher current capacity<br><span lang="hi">ज़्यादा करंट क्षमता</span></td></tr>
-          <tr><td>JST-XH</td><td>Balance lead<br><span lang="hi">बैलेंस लीड</span></td>
-              <td>One wire per cell plus one extra<br><span lang="hi">प्रति सेल एक तार और एक अतिरिक्त</span></td></tr>
-          <tr><td>T-plug / Deans</td><td>Older small drones<br><span lang="hi">पुराने छोटे ड्रोन</span></td>
-              <td>Check polarity before connecting<br><span lang="hi">जोड़ने से पहले पोलरिटी जाँचें</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= CHARGE RATE ================= -->
-  <section id="rate">
-    <h2>Charge rate: the 1C rule <span lang="hi">चार्ज दर: 1C नियम</span></h2>
-
-    <div class="formula">
+</div>
+<h3>Connectors <span lang="hi">कनेक्टर</span></h3>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Connector</th>
+<th scope="col">Use / उपयोग</th>
+<th scope="col">Note / ध्यान</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>XT60</td><td>Main power lead on medium drones<br/><span lang="hi">मध्यम ड्रोन का मुख्य पावर तार</span></td>
+<td>Common up to about 60 A<br/><span lang="hi">लगभग 60 A तक आम</span></td></tr>
+<tr><td>XT90</td><td>Large drones, heavy lift<br/><span lang="hi">बड़े ड्रोन, भारी भार</span></td>
+<td>Higher current capacity<br/><span lang="hi">ज़्यादा करंट क्षमता</span></td></tr>
+<tr><td>JST-XH</td><td>Balance lead<br/><span lang="hi">बैलेंस लीड</span></td>
+<td>One wire per cell plus one extra<br/><span lang="hi">प्रति सेल एक तार और एक अतिरिक्त</span></td></tr>
+<tr><td>T-plug / Deans</td><td>Older small drones<br/><span lang="hi">पुराने छोटे ड्रोन</span></td>
+<td>Check polarity before connecting<br/><span lang="hi">जोड़ने से पहले पोलरिटी जाँचें</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= CHARGE RATE ================= -->
+<section id="rate">
+<h2>Charge rate: the 1C rule <span lang="hi">चार्ज दर: 1C नियम</span></h2>
+<div class="formula">
       1C charge current (A) = Capacity (Ah)
       <small>1C चार्ज करंट (A) = क्षमता (Ah)</small>
-    </div>
-
-    <div class="formula">
+</div>
+<div class="formula">
       Charge time (h) ≈ Used capacity (Ah) ÷ Charge current (A)
       <small>चार्ज समय (घंटे) ≈ खर्च हुई क्षमता (Ah) ÷ चार्ज करंट (A)</small>
-    </div>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Rate / दर</th>
-            <th scope="col">Meaning / मतलब</th>
-            <th scope="col">Example with 5 Ah pack<br><span lang="hi">5 Ah पैक के साथ</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>0.5C<br><span lang="hi">0.5C</span></td>
-            <td>Slow, gentle<br><span lang="hi">धीमा, सौम्य</span></td>
-            <td>2.5 A</td>
-          </tr>
-          <tr>
-            <td>1C<br><span lang="hi">1C</span></td>
-            <td>Standard; safe for most packs<br><span lang="hi">मानक; ज़्यादातर पैक के लिए सुरक्षित</span></td>
-            <td>5 A</td>
-          </tr>
-          <tr>
-            <td>2C<br><span lang="hi">2C</span></td>
-            <td>Fast; only if the maker allows<br><span lang="hi">तेज़; सिर्फ़ अगर कंपनी अनुमति दे</span></td>
-            <td>10 A</td>
-          </tr>
-          <tr>
-            <td>5C<br><span lang="hi">5C</span></td>
-            <td>Very fast; special packs only<br><span lang="hi">बहुत तेज़; ख़ास पैक के लिए</span></td>
-            <td>25 A</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note">
-      <b>Why 1C is the safe default:</b> Charging slowly gives the charger time to balance the cells and keeps the pack cool. Fast charging shortens battery life and can be unsafe on cheap packs.
+</div>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Rate / दर</th>
+<th scope="col">Meaning / मतलब</th>
+<th scope="col">Example with 5 Ah pack<br/><span lang="hi">5 Ah पैक के साथ</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5C<br/><span lang="hi">0.5C</span></td>
+<td>Slow, gentle<br/><span lang="hi">धीमा, सौम्य</span></td>
+<td>2.5 A</td>
+</tr>
+<tr>
+<td>1C<br/><span lang="hi">1C</span></td>
+<td>Standard; safe for most packs<br/><span lang="hi">मानक; ज़्यादातर पैक के लिए सुरक्षित</span></td>
+<td>5 A</td>
+</tr>
+<tr>
+<td>2C<br/><span lang="hi">2C</span></td>
+<td>Fast; only if the maker allows<br/><span lang="hi">तेज़; सिर्फ़ अगर कंपनी अनुमति दे</span></td>
+<td>10 A</td>
+</tr>
+<tr>
+<td>5C<br/><span lang="hi">5C</span></td>
+<td>Very fast; special packs only<br/><span lang="hi">बहुत तेज़; ख़ास पैक के लिए</span></td>
+<td>25 A</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<b>Why 1C is the safe default:</b> Charging slowly gives the charger time to balance the cells and keeps the pack cool. Fast charging shortens battery life and can be unsafe on cheap packs.
       <span lang="hi"><b>1C सुरक्षित क्यों है:</b> धीमे चार्ज से चार्जर को सेल बैलेंस करने का समय मिलता है और पैक ठंडा रहता है। तेज़ चार्ज बैटरी की उम्र घटाता है और सस्ते पैक पर ख़तरनाक हो सकता है।</span>
-    </div>
-  </section>
-
-  <!-- ================= BALANCE CHARGING ================= -->
-  <section id="balance">
-    <h2>Why balance charging? <span lang="hi">बैलेंस चार्जिंग क्यों?</span></h2>
-
-    <p>In a series pack, all cells carry the same current, but they do not age in exactly the same way. Over time one cell may charge a little more or less than the others.
+</div>
+</section>
+<!-- ================= BALANCE CHARGING ================= -->
+<section id="balance">
+<h2>Why balance charging? <span lang="hi">बैलेंस चार्जिंग क्यों?</span></h2>
+<p>In a series pack, all cells carry the same current, but they do not age in exactly the same way. Over time one cell may charge a little more or less than the others.
       <span lang="hi">सीरीज़ पैक में सभी सेल में एक ही करंट बहता है, पर वे बिल्कुल एक जैसे पुराने नहीं होते। समय के साथ कोई सेल दूसरों से थोड़ा ज़्यादा या कम चार्ज हो सकता है।</span>
-    </p>
-
-    <ul class="checks">
-      <li>The balance lead gives the charger a connection to each cell separately
+</p>
+<ul class="checks">
+<li>The balance lead gives the charger a connection to each cell separately
         <span lang="hi">बैलेंस लीड से चार्जर को हर सेल से अलग जोड़ मिलता है</span></li>
-      <li>The charger stops when any cell reaches 4.2 V, so no cell is overcharged
+<li>The charger stops when any cell reaches 4.2 V, so no cell is overcharged
         <span lang="hi">कोई भी सेल 4.2 V पर पहुँचे तो चार्जर रुक जाता है, इसलिए कोई सेल ज़्यादा चार्ज नहीं होता</span></li>
-      <li>Slowly it brings all cells to the same voltage, which keeps the pack healthy
+<li>Slowly it brings all cells to the same voltage, which keeps the pack healthy
         <span lang="hi">धीरे-धीरे सभी सेल को एक ही वोल्टेज पर लाता है, जिससे पैक स्वस्थ रहता है</span></li>
-      <li>If a pack stays unbalanced for a long time, one cell can go too low and be damaged
+<li>If a pack stays unbalanced for a long time, one cell can go too low and be damaged
         <span lang="hi">पैक लंबे समय तक असंतुलित रहे तो कोई सेल बहुत नीचे जाकर खराब हो सकता है</span></li>
-    </ul>
-
-    <div class="note danger">
-      <b>Never charge without the balance lead</b> on a multi-cell pack. Charging only through the main lead can overcharge one cell while another is still low.
+</ul>
+<div class="note danger">
+<b>Never charge without the balance lead</b> on a multi-cell pack. Charging only through the main lead can overcharge one cell while another is still low.
       <span lang="hi"><b>मल्टी-सेल पैक को बैलेंस लीड के बिना कभी चार्ज न करें।</b> सिर्फ़ मुख्य तार से चार्ज करने पर एक सेल ज़्यादा चार्ज हो सकता है जबकि दूसरा अभी कम हो।</span>
-    </div>
-  </section>
-
-  <!-- ================= CARE & STORAGE ================= -->
-  <section id="care">
-    <h2>Care and storage <span lang="hi">देखभाल और भंडारण</span></h2>
-
-    <h3>Do <span lang="hi">करें</span></h3>
-    <ul class="checks">
-      <li>Store at about 3.8 V per cell (storage charge) if not used for a week or more
+</div>
+</section>
+<!-- ================= CARE & STORAGE ================= -->
+<section id="care">
+<h2>Care and storage <span lang="hi">देखभाल और भंडारण</span></h2>
+<h3>Do <span lang="hi">करें</span></h3>
+<ul class="checks">
+<li>Store at about 3.8 V per cell (storage charge) if not used for a week or more
         <span lang="hi">हफ़्ते या ज़्यादा इस्तेमाल न हो तो प्रति सेल लगभग 3.8 V (स्टोरेज चार्ज) पर रखें</span></li>
-      <li>Let a warm pack cool down before charging
+<li>Let a warm pack cool down before charging
         <span lang="hi">गर्म पैक को चार्ज करने से पहले ठंडा होने दें</span></li>
-      <li>Land with reserve — about 20% left, as the maker advises
+<li>Land with reserve — about 20% left, as the maker advises
         <span lang="hi">बचत रखकर उतरें — कंपनी की सलाह अनुसार लगभग 20% बचा रहे</span></li>
-      <li>Keep the pack in a fireproof bag or metal box when not in use
+<li>Keep the pack in a fireproof bag or metal box when not in use
         <span lang="hi">इस्तेमाल न हो तो पैक को फ़ायरप्रूफ़ बैग या धातु के डिब्बे में रखें</span></li>
-      <li>Keep connectors clean and covered to avoid short circuits
+<li>Keep connectors clean and covered to avoid short circuits
         <span lang="hi">कनेक्टर साफ़ और ढके रखें ताकि शॉर्ट सर्किट न हो</span></li>
-      <li>Label packs with their cell count and capacity
+<li>Label packs with their cell count and capacity
         <span lang="hi">पैक पर सेल संख्या और क्षमता लिखकर रखें</span></li>
-    </ul>
-
-    <h3>Do not <span lang="hi">न करें</span></h3>
-    <ul class="donts">
-      <li>Leave a pack fully charged or fully empty for a long time
+</ul>
+<h3>Do not <span lang="hi">न करें</span></h3>
+<ul class="donts">
+<li>Leave a pack fully charged or fully empty for a long time
         <span lang="hi">पैक को लंबे समय पूरी भरी या पूरी खाली न छोड़ें</span></li>
-      <li>Charge a swollen, pierced, wet or damaged pack
+<li>Charge a swollen, pierced, wet or damaged pack
         <span lang="hi">फूली, छिदी, गीली या खराब बैटरी चार्ज न करें</span></li>
-      <li>Drain a pack completely — it will be damaged
+<li>Drain a pack completely — it will be damaged
         <span lang="hi">पैक को पूरी तरह खाली न करें — वह खराब हो जाएगा</span></li>
-      <li>Short the terminals with a tool, wire or metal object
+<li>Short the terminals with a tool, wire or metal object
         <span lang="hi">औज़ार, तार या धातु से टर्मिनल शॉर्ट न करें</span></li>
-      <li>Expose a pack to direct sunlight or leave it in a hot car
+<li>Expose a pack to direct sunlight or leave it in a hot car
         <span lang="hi">पैक को सीधी धूप में न रखें या गरम कार में न छोड़ें</span></li>
-      <li>Throw a pack in normal household waste
+<li>Throw a pack in normal household waste
         <span lang="hi">पैक को सामान्य घरेलू कचरे में न फेंकें</span></li>
-    </ul>
-
-    <div class="note ok">
-      <b>Long-term storage:</b> A pack at 3.8 V per cell loses very little capacity even after months. A full or empty pack loses capacity faster and may puff up.
+</ul>
+<div class="note ok">
+<b>Long-term storage:</b> A pack at 3.8 V per cell loses very little capacity even after months. A full or empty pack loses capacity faster and may puff up.
       <span lang="hi"><b>लंबे समय का भंडारण:</b> प्रति सेल 3.8 V पर रखा पैक महीनों बाद भी बहुत कम क्षमता खोता है। पूरी भरी या खाली पैक तेज़ी से क्षमता खोता है और फूल सकता है।</span>
-    </div>
-  </section>
-
-  <!-- ================= SAFETY ================= -->
-  <section id="safety">
-    <h2>Safety and fire <span lang="hi">सुरक्षा और आग</span></h2>
-
-    <div class="note danger">
-      <b>Fire risk:</b> If a pack starts smoking, swelling fast or hissing, move away immediately. Do not try to pick it up with bare hands. Call the fire service (101 or 112 in India). If it is safe, use a fire extinguisher for lithium fires (Class D powder) or cover it with dry sand.
+</div>
+</section>
+<!-- ================= SAFETY ================= -->
+<section id="safety">
+<h2>Safety and fire <span lang="hi">सुरक्षा और आग</span></h2>
+<div class="note danger">
+<b>Fire risk:</b> If a pack starts smoking, swelling fast or hissing, move away immediately. Do not try to pick it up with bare hands. Call the fire service (101 or 112 in India). If it is safe, use a fire extinguisher for lithium fires (Class D powder) or cover it with dry sand.
       <span lang="hi"><b>आग का ख़तरा:</b> बैटरी से धुआँ आए, वह तेज़ी से फूले या सिसकारी की आवाज़ करे, तो तुरंत दूर हटें। खाली हाथों से उसे उठाने की कोशिश न करें। फ़ायर सर्विस (भारत में 101 या 112) को फ़ोन करें। सुरक्षित हो तो लिथियम आग के लिए बुझाने वाला यंत्र (Class D पाउडर) इस्तेमाल करें या सूखी रेत से ढक दें।</span>
-    </div>
-
-    <ul class="checks">
-      <li>Charge on a non-flammable surface — tile, concrete or a metal tray
+</div>
+<ul class="checks">
+<li>Charge on a non-flammable surface — tile, concrete or a metal tray
         <span lang="hi">ज्वलनशील न हो ऐसी सतह पर चार्ज करें — टाइल, कंक्रीट या धातु की ट्रे</span></li>
-      <li>Never leave a charging pack unattended
+<li>Never leave a charging pack unattended
         <span lang="hi">चार्ज होते पैक को बिना निगरानी न छोड़ें</span></li>
-      <li>Keep a fireproof bag or sand nearby while charging
+<li>Keep a fireproof bag or sand nearby while charging
         <span lang="hi">चार्जिंग के समय पास में फ़ायरप्रूफ़ बैग या रेत रखें</span></li>
-      <li>Use the correct charger setting: type, cell count and current must match the battery
+<li>Use the correct charger setting: type, cell count and current must match the battery
         <span lang="hi">सही चार्जर सेटिंग रखें: प्रकार, सेल संख्या और करंट बैटरी से मेल खाएँ</span></li>
-      <li>Keep the charger in a dry, ventilated place
+<li>Keep the charger in a dry, ventilated place
         <span lang="hi">चार्जर को सूखी, हवादार जगह पर रखें</span></li>
-      <li>Do not charge a pack right after a crash — inspect it first
+<li>Do not charge a pack right after a crash — inspect it first
         <span lang="hi">क्रैश के तुरंत बाद पैक चार्ज न करें — पहले जाँचें</span></li>
-      <li>Dispose of old packs at a proper e-waste or battery collection point
+<li>Dispose of old packs at a proper e-waste or battery collection point
         <span lang="hi">पुराने पैक उचित ई-कचरा या बैटरी संग्रह बिंदु पर दें</span></li>
-    </ul>
-
-    <h3>First aid <span lang="hi">प्राथमिक उपचार</span></h3>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Situation / स्थिति</th>
-            <th scope="col">What to do / क्या करें</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Battery smoke inhaled<br><span lang="hi">बैटरी का धुआँ लगे</span></td>
-            <td>Move to fresh air; if breathing is difficult, get medical help<br><span lang="hi">ताज़ी हवा में जाएँ; साँस लेने में तकलीफ़ हो तो डॉक्टर से मिलें</span></td>
-          </tr>
-          <tr>
-            <td>Battery acid or burn on skin<br><span lang="hi">त्वचा पर बैटरी का पदार्थ या जलन</span></td>
-            <td>Wash with plenty of clean running water for 15 minutes<br><span lang="hi">साफ़ बहते पानी से 15 मिनट धोएँ</span></td>
-          </tr>
-          <tr>
-            <td>Material in the eye<br><span lang="hi">आँख में पदार्थ</span></td>
-            <td>Rinse with clean water for 15 minutes and see a doctor<br><span lang="hi">साफ़ पानी से 15 मिनट धोएँ और डॉक्टर को दिखाएँ</span></td>
-          </tr>
-          <tr>
-            <td>Small fire<br><span lang="hi">छोटी आग</span></td>
-            <td>Move away and call the fire service; do not use water on a lithium fire<br><span lang="hi">दूर हटें और फ़ायर सर्विस को बुलाएँ; लिथियम आग पर पानी न डालें</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note">
-      <b>Travel rule:</b> Before carrying spare batteries on a flight, check the airline’s rules. Usually only carry-on is allowed, terminals must be covered, and packs above 100 Wh need approval.
+</ul>
+<h3>First aid <span lang="hi">प्राथमिक उपचार</span></h3>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Situation / स्थिति</th>
+<th scope="col">What to do / क्या करें</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Battery smoke inhaled<br/><span lang="hi">बैटरी का धुआँ लगे</span></td>
+<td>Move to fresh air; if breathing is difficult, get medical help<br/><span lang="hi">ताज़ी हवा में जाएँ; साँस लेने में तकलीफ़ हो तो डॉक्टर से मिलें</span></td>
+</tr>
+<tr>
+<td>Battery acid or burn on skin<br/><span lang="hi">त्वचा पर बैटरी का पदार्थ या जलन</span></td>
+<td>Wash with plenty of clean running water for 15 minutes<br/><span lang="hi">साफ़ बहते पानी से 15 मिनट धोएँ</span></td>
+</tr>
+<tr>
+<td>Material in the eye<br/><span lang="hi">आँख में पदार्थ</span></td>
+<td>Rinse with clean water for 15 minutes and see a doctor<br/><span lang="hi">साफ़ पानी से 15 मिनट धोएँ और डॉक्टर को दिखाएँ</span></td>
+</tr>
+<tr>
+<td>Small fire<br/><span lang="hi">छोटी आग</span></td>
+<td>Move away and call the fire service; do not use water on a lithium fire<br/><span lang="hi">दूर हटें और फ़ायर सर्विस को बुलाएँ; लिथियम आग पर पानी न डालें</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<b>Travel rule:</b> Before carrying spare batteries on a flight, check the airline’s rules. Usually only carry-on is allowed, terminals must be covered, and packs above 100 Wh need approval.
       <span lang="hi"><b>यात्रा नियम:</b> हवाई यात्रा में अतिरिक्त बैटरी ले जाने से पहले एयरलाइन के नियम देखें। आमतौर पर सिर्फ़ केबिन बैगेज की अनुमति है, टर्मिनल ढके होने चाहिए, और 100 Wh से ऊपर के पैक के लिए मंज़ूरी चाहिए।</span>
-    </div>
-  </section>
-
-  <!-- ================= KEY TERMS ================= -->
-  <section id="terms">
-    <h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Term / शब्द</th>
-            <th scope="col">Meaning / मतलब</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Cell<br><span lang="hi">सेल</span></td>
-              <td>One battery unit; LiPo cell is 3.7 V nominal<br><span lang="hi">एक बैटरी इकाई; LiPo सेल 3.7 V सामान्य</span></td></tr>
-          <tr><td>Pack<br><span lang="hi">पैक</span></td>
-              <td>Several cells joined together<br><span lang="hi">कई सेल जोड़कर बनी बैटरी</span></td></tr>
-          <tr><td>mAh<br><span lang="hi">mAh</span></td>
-              <td>Capacity in milli-ampere-hours<br><span lang="hi">क्षमता, मिली-एम्पीयर-घंटे में</span></td></tr>
-          <tr><td>Ah<br><span lang="hi">Ah</span></td>
-              <td>1 Ah = 1000 mAh<br><span lang="hi">1 Ah = 1000 mAh</span></td></tr>
-          <tr><td>C rating<br><span lang="hi">C रेटिंग</span></td>
-              <td>Safe discharge rate in multiples of capacity<br><span lang="hi">क्षमता के गुणकों में सुरक्षित डिस्चार्ज दर</span></td></tr>
-          <tr><td>Wh<br><span lang="hi">Wh</span></td>
-              <td>Watt-hour: voltage × capacity in Ah<br><span lang="hi">वाट-घंटा: वोल्टेज × क्षमता (Ah)</span></td></tr>
-          <tr><td>Nominal voltage<br><span lang="hi">सामान्य वोल्टेज</span></td>
-              <td>Average working voltage; 3.7 V per LiPo cell<br><span lang="hi">औसत काम का वोल्टेज; प्रति LiPo सेल 3.7 V</span></td></tr>
-          <tr><td>Storage charge<br><span lang="hi">स्टोरेज चार्ज</span></td>
-              <td>About 3.8 V per cell, best for long storage<br><span lang="hi">प्रति सेल लगभग 3.8 V, लंबे भंडारण के लिए सबसे अच्छा</span></td></tr>
-          <tr><td>Balance lead<br><span lang="hi">बैलेंस लीड</span></td>
-              <td>Multi-wire plug that lets the charger see each cell<br><span lang="hi">बहु-तार प्लग जिससे चार्जर हर सेल देख सकता है</span></td></tr>
-          <tr><td>Balance charging<br><span lang="hi">बैलेंस चार्जिंग</span></td>
-              <td>Charging all cells to the same voltage<br><span lang="hi">सभी सेल को एक ही वोल्टेज पर चार्ज करना</span></td></tr>
-          <tr><td>Puffing / swelling<br><span lang="hi">फूलना</span></td>
-              <td>Gas inside a damaged cell; the pack must not be used<br><span lang="hi">खराब सेल में गैस; ऐसा पैक इस्तेमाल न करें</span></td></tr>
-          <tr><td>1C charge<br><span lang="hi">1C चार्ज</span></td>
-              <td>Charging at a current equal to the capacity in Ah<br><span lang="hi">क्षमता (Ah) के बराबर करंट से चार्ज करना</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= QUICK QUIZ ================= -->
-  <section id="quiz">
-    <h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
-
-    <div class="quiz-q" data-ans="1">
-      <p>1. What is the full-charge voltage of a 4S LiPo pack? <span lang="hi">4S LiPo पैक का पूरा चार्ज वोल्टेज कितना है?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">14.8 V</button>
-        <button class="quiz-btn" type="button">16.8 V</button>
-        <button class="quiz-btn" type="button">15.2 V</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-
-    <div class="quiz-q" data-ans="0">
-      <p>2. At what voltage per cell should LiPo packs be stored? <span lang="hi">LiPo पैक को प्रति सेल कितने वोल्टेज पर रखना चाहिए?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">3.80 – 3.85 V</button>
-        <button class="quiz-btn" type="button">4.20 V</button>
-        <button class="quiz-btn" type="button">3.30 V</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-
-    <div class="quiz-q" data-ans="2">
-      <p>3. What is the 1C charge current for a 5000 mAh pack? <span lang="hi">5000 mAh पैक के लिए 1C चार्ज करंट कितना है?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">1 A</button>
-        <button class="quiz-btn" type="button">2.5 A</button>
-        <button class="quiz-btn" type="button">5 A</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-  </section>
-
-  <!-- ================= PRACTICE ================= -->
-  <section id="practice">
-    <h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
-
-    <details>
-      <summary>What does 4S 5000 mAh 30C mean?
+</div>
+</section>
+<!-- ================= KEY TERMS ================= -->
+<section id="terms">
+<h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Term / शब्द</th>
+<th scope="col">Meaning / मतलब</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Cell<br/><span lang="hi">सेल</span></td>
+<td>One battery unit; LiPo cell is 3.7 V nominal<br/><span lang="hi">एक बैटरी इकाई; LiPo सेल 3.7 V सामान्य</span></td></tr>
+<tr><td>Pack<br/><span lang="hi">पैक</span></td>
+<td>Several cells joined together<br/><span lang="hi">कई सेल जोड़कर बनी बैटरी</span></td></tr>
+<tr><td>mAh<br/><span lang="hi">mAh</span></td>
+<td>Capacity in milli-ampere-hours<br/><span lang="hi">क्षमता, मिली-एम्पीयर-घंटे में</span></td></tr>
+<tr><td>Ah<br/><span lang="hi">Ah</span></td>
+<td>1 Ah = 1000 mAh<br/><span lang="hi">1 Ah = 1000 mAh</span></td></tr>
+<tr><td>C rating<br/><span lang="hi">C रेटिंग</span></td>
+<td>Safe discharge rate in multiples of capacity<br/><span lang="hi">क्षमता के गुणकों में सुरक्षित डिस्चार्ज दर</span></td></tr>
+<tr><td>Wh<br/><span lang="hi">Wh</span></td>
+<td>Watt-hour: voltage × capacity in Ah<br/><span lang="hi">वाट-घंटा: वोल्टेज × क्षमता (Ah)</span></td></tr>
+<tr><td>Nominal voltage<br/><span lang="hi">सामान्य वोल्टेज</span></td>
+<td>Average working voltage; 3.7 V per LiPo cell<br/><span lang="hi">औसत काम का वोल्टेज; प्रति LiPo सेल 3.7 V</span></td></tr>
+<tr><td>Storage charge<br/><span lang="hi">स्टोरेज चार्ज</span></td>
+<td>About 3.8 V per cell, best for long storage<br/><span lang="hi">प्रति सेल लगभग 3.8 V, लंबे भंडारण के लिए सबसे अच्छा</span></td></tr>
+<tr><td>Balance lead<br/><span lang="hi">बैलेंस लीड</span></td>
+<td>Multi-wire plug that lets the charger see each cell<br/><span lang="hi">बहु-तार प्लग जिससे चार्जर हर सेल देख सकता है</span></td></tr>
+<tr><td>Balance charging<br/><span lang="hi">बैलेंस चार्जिंग</span></td>
+<td>Charging all cells to the same voltage<br/><span lang="hi">सभी सेल को एक ही वोल्टेज पर चार्ज करना</span></td></tr>
+<tr><td>Puffing / swelling<br/><span lang="hi">फूलना</span></td>
+<td>Gas inside a damaged cell; the pack must not be used<br/><span lang="hi">खराब सेल में गैस; ऐसा पैक इस्तेमाल न करें</span></td></tr>
+<tr><td>1C charge<br/><span lang="hi">1C चार्ज</span></td>
+<td>Charging at a current equal to the capacity in Ah<br/><span lang="hi">क्षमता (Ah) के बराबर करंट से चार्ज करना</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= QUICK QUIZ ================= -->
+<section id="quiz">
+<h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
+<div class="quiz-q" data-ans="1">
+<p>1. What is the full-charge voltage of a 4S LiPo pack? <span lang="hi">4S LiPo पैक का पूरा चार्ज वोल्टेज कितना है?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">14.8 V</button>
+<button class="quiz-btn" type="button">16.8 V</button>
+<button class="quiz-btn" type="button">15.2 V</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+<div class="quiz-q" data-ans="0">
+<p>2. At what voltage per cell should LiPo packs be stored? <span lang="hi">LiPo पैक को प्रति सेल कितने वोल्टेज पर रखना चाहिए?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">3.80 – 3.85 V</button>
+<button class="quiz-btn" type="button">4.20 V</button>
+<button class="quiz-btn" type="button">3.30 V</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+<div class="quiz-q" data-ans="2">
+<p>3. What is the 1C charge current for a 5000 mAh pack? <span lang="hi">5000 mAh पैक के लिए 1C चार्ज करंट कितना है?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">1 A</button>
+<button class="quiz-btn" type="button">2.5 A</button>
+<button class="quiz-btn" type="button">5 A</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+</section>
+<!-- ================= PRACTICE ================= -->
+<section id="practice">
+<h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
+<details>
+<summary>What does 4S 5000 mAh 30C mean?
         <span lang="hi">4S 5000 mAh 30C का क्या मतलब है?</span>
-      </summary>
-      <p>4 cells in series (14.8 V nominal), capacity 5 Ah, and a claimed continuous discharge of 30 × 5 = 150 A.
+</summary>
+<p>4 cells in series (14.8 V nominal), capacity 5 Ah, and a claimed continuous discharge of 30 × 5 = 150 A.
         <span lang="hi">4 सेल सीरीज़ में (14.8 V सामान्य), क्षमता 5 Ah, और दावा की गई लगातार डिस्चार्ज 30 × 5 = 150 A।</span></p>
-    </details>
-
-    <details>
-      <summary>What is the full-charge voltage of a 4S pack?
+</details>
+<details>
+<summary>What is the full-charge voltage of a 4S pack?
         <span lang="hi">4S पैक का पूरा चार्ज वोल्टेज कितना है?</span>
-      </summary>
-      <p>4 × 4.2 = <b>16.8 V</b>.<span lang="hi">4 × 4.2 = 16.8 V।</span></p>
-    </details>
-
-    <details>
-      <summary>How much energy does a 6S 10000 mAh pack hold?
+</summary>
+<p>4 × 4.2 = <b>16.8 V</b>.<span lang="hi">4 × 4.2 = 16.8 V।</span></p>
+</details>
+<details>
+<summary>How much energy does a 6S 10000 mAh pack hold?
         <span lang="hi">6S 10000 mAh पैक में कितनी ऊर्जा है?</span>
-      </summary>
-      <p>22.2 V × 10 Ah = <b>222 Wh</b>.<span lang="hi">22.2 V × 10 Ah = 222 Wh।</span></p>
-    </details>
-
-    <details>
-      <summary>A 5000 mAh pack is used at 25 A average. How long can it fly?
+</summary>
+<p>22.2 V × 10 Ah = <b>222 Wh</b>.<span lang="hi">22.2 V × 10 Ah = 222 Wh।</span></p>
+</details>
+<details>
+<summary>A 5000 mAh pack is used at 25 A average. How long can it fly?
         <span lang="hi">5000 mAh पैक 25 A औसत पर चले तो कितनी देर उड़ान?</span>
-      </summary>
-      <p>Usable = 5 × 0.8 = 4 Ah. Time = (4 ÷ 25) × 60 = <b>9.6 minutes</b>.
+</summary>
+<p>Usable = 5 × 0.8 = 4 Ah. Time = (4 ÷ 25) × 60 = <b>9.6 minutes</b>.
         <span lang="hi">उपयोगी = 5 × 0.8 = 4 Ah। समय = (4 ÷ 25) × 60 = 9.6 मिनट।</span></p>
-    </details>
-
-    <details>
-      <summary>What is the 1C charge current for a 3000 mAh pack?
+</details>
+<details>
+<summary>What is the 1C charge current for a 3000 mAh pack?
         <span lang="hi">3000 mAh पैक के लिए 1C चार्ज करंट कितना है?</span>
-      </summary>
-      <p>3000 mAh = 3 Ah, so 1C = <b>3 A</b>.<span lang="hi">3000 mAh = 3 Ah, इसलिए 1C = 3 A।</span></p>
-    </details>
-
-    <details>
-      <summary>Why must a multi-cell pack be balance charged?
+</summary>
+<p>3000 mAh = 3 Ah, so 1C = <b>3 A</b>.<span lang="hi">3000 mAh = 3 Ah, इसलिए 1C = 3 A।</span></p>
+</details>
+<details>
+<summary>Why must a multi-cell pack be balance charged?
         <span lang="hi">मल्टी-सेल पैक को बैलेंस चार्ज क्यों करना चाहिए?</span>
-      </summary>
-      <p>Because cells may have slightly different voltages. Balance charging brings them to the same voltage and stops when any cell reaches 4.2 V, so no cell is overcharged.
+</summary>
+<p>Because cells may have slightly different voltages. Balance charging brings them to the same voltage and stops when any cell reaches 4.2 V, so no cell is overcharged.
         <span lang="hi">क्योंकि सेल के वोल्टेज थोड़े अलग हो सकते हैं। बैलेंस चार्जिंग उन्हें एक ही वोल्टेज पर लाती है और जब कोई सेल 4.2 V पर पहुँचे तो रुक जाती है, इसलिए कोई सेल ज़्यादा चार्ज नहीं होता।</span></p>
-    </details>
-
-    <details>
-      <summary>At what voltage should a LiPo be stored?
+</details>
+<details>
+<summary>At what voltage should a LiPo be stored?
         <span lang="hi">LiPo को कितने वोल्टेज पर रखना चाहिए?</span>
-      </summary>
-      <p>About 3.8 V per cell (storage charge).
+</summary>
+<p>About 3.8 V per cell (storage charge).
         <span lang="hi">प्रति सेल लगभग 3.8 V (स्टोरेज चार्ज)।</span></p>
-    </details>
-
-    <details>
-      <summary>What should you do if a pack is swollen?
+</details>
+<details>
+<summary>What should you do if a pack is swollen?
         <span lang="hi">पैक फूला हुआ हो तो क्या करें?</span>
-      </summary>
-      <p>Do not use or charge it. Move it to a safe place, away from flammable things, and dispose of it at a proper battery collection point.
+</summary>
+<p>Do not use or charge it. Move it to a safe place, away from flammable things, and dispose of it at a proper battery collection point.
         <span lang="hi">उसे इस्तेमाल या चार्ज न करें। ज्वलनशील चीज़ों से दूर सुरक्षित जगह रखें और उचित बैटरी संग्रह बिंदु पर निपटाएँ।</span></p>
-    </details>
-
-    <details>
-      <summary>Can you carry a 6S 10000 mAh pack in checked luggage on a flight?
+</details>
+<details>
+<summary>Can you carry a 6S 10000 mAh pack in checked luggage on a flight?
         <span lang="hi">क्या 6S 10000 mAh पैक हवाई यात्रा में चेक-इन सामान में ले जा सकते हैं?</span>
-      </summary>
-      <p>No. Spare lithium batteries are generally not allowed in checked luggage. This pack is 222 Wh, which is above 160 Wh, so it is usually not allowed at all without special approval. Check the airline’s rules.
+</summary>
+<p>No. Spare lithium batteries are generally not allowed in checked luggage. This pack is 222 Wh, which is above 160 Wh, so it is usually not allowed at all without special approval. Check the airline’s rules.
         <span lang="hi">नहीं। अतिरिक्त लिथियम बैटरी आमतौर पर चेक-इन सामान में अनुमत नहीं है। यह पैक 222 Wh का है, जो 160 Wh से ऊपर है, इसलिए ख़ास मंज़ूरी के बिना आमतौर पर अनुमत नहीं। एयरलाइन के नियम देखें।</span></p>
-    </details>
-
-    <details>
-      <summary>Why does the voltage drop during a fast climb?
+</details>
+<details>
+<summary>Why does the voltage drop during a fast climb?
         <span lang="hi">तेज़ चढ़ाई में वोल्टेज क्यों गिरता है?</span>
-      </summary>
-      <p>Because a large current is drawn. The internal resistance of the pack causes a voltage drop. It is normal and the voltage comes back up when the load is reduced.
+</summary>
+<p>Because a large current is drawn. The internal resistance of the pack causes a voltage drop. It is normal and the voltage comes back up when the load is reduced.
         <span lang="hi">क्योंकि बड़ा करंट खिंचता है। पैक का आंतरिक प्रतिरोध वोल्टेज गिराता है। यह सामान्य है और लोड कम होने पर वोल्टेज वापस बढ़ जाता है।</span></p>
-    </details>
-  </section>
-
-  <!-- ================= REVISION ================= -->
-  <section id="revision">
-    <h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
-    <ul class="checks">
-      <li>LiPo cell: 3.7 V nominal, 4.2 V full, 3.8 V storage, land at about 3.5 V
+</details>
+</section>
+<!-- ================= REVISION ================= -->
+<section id="revision">
+<h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
+<ul class="checks">
+<li>LiPo cell: 3.7 V nominal, 4.2 V full, 3.8 V storage, land at about 3.5 V
         <span lang="hi">LiPo सेल: 3.7 V सामान्य, 4.2 V भरा, 3.8 V स्टोरेज, लगभग 3.5 V पर उतरें</span></li>
-      <li>4S = 14.8 V nominal, 16.8 V full; 3S = 11.1 V nominal
+<li>4S = 14.8 V nominal, 16.8 V full; 3S = 11.1 V nominal
         <span lang="hi">4S = 14.8 V सामान्य, 16.8 V भरा; 3S = 11.1 V सामान्य</span></li>
-      <li>Max current = capacity (Ah) × C rating
+<li>Max current = capacity (Ah) × C rating
         <span lang="hi">अधिकतम करंट = क्षमता (Ah) × C रेटिंग</span></li>
-      <li>Energy (Wh) = voltage × capacity (Ah)
+<li>Energy (Wh) = voltage × capacity (Ah)
         <span lang="hi">ऊर्जा (Wh) = वोल्टेज × क्षमता (Ah)</span></li>
-      <li>Flight time = (capacity × 0.8 ÷ average current) × 60
+<li>Flight time = (capacity × 0.8 ÷ average current) × 60
         <span lang="hi">उड़ान समय = (क्षमता × 0.8 ÷ औसत करंट) × 60</span></li>
-      <li>1C charge = capacity in Ah (5 Ah pack → 5 A)
+<li>1C charge = capacity in Ah (5 Ah pack → 5 A)
         <span lang="hi">1C चार्ज = क्षमता (Ah) (5 Ah पैक → 5 A)</span></li>
-      <li>Always balance charge a multi-cell pack
+<li>Always balance charge a multi-cell pack
         <span lang="hi">मल्टी-सेल पैक हमेशा बैलेंस चार्ज करें</span></li>
-      <li>Never charge a swollen pack; never short the terminals
+<li>Never charge a swollen pack; never short the terminals
         <span lang="hi">फूली बैटरी कभी चार्ज न करें; टर्मिनल शॉर्ट न करें</span></li>
-      <li>Store at 3.8 V per cell; dispose at a battery collection point
+<li>Store at 3.8 V per cell; dispose at a battery collection point
         <span lang="hi">प्रति सेल 3.8 V पर रखें; बैटरी संग्रह बिंदु पर निपटाएँ</span></li>
-    </ul>
-  </section>
-
-  <!-- ================= ACTIONS ================= -->
-  <div class="dr-actions">
-    <a class="back" href="drone-motor-esc-propeller.html">← Previous: Motor, ESC &amp; Propeller</a>
-    <a class="back" href="drone-electronics.html">← Electronics</a>
-    <a class="back" href="drone-technology.html">← Drone Technology</a>
-    <a class="back" href="index.html">← Other</a>
-    <button class="print-btn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
-  </div>
-
+</ul>
+</section>
+<!-- ================= ACTIONS ================= -->
+<div class="dr-actions">
+<a class="back" href="drone-motor-esc-propeller.html">← Previous: Motor, ESC &amp; Propeller</a>
+<a class="back" href="drone-electronics.html">← Electronics</a>
+<a class="back" href="drone-technology.html">← Drone Technology</a>
+<a class="back" href="index.html">← Other</a>
+<button class="print-btn" onclick="window.print()" type="button">🖨️ Print / Save PDF</button>
+</div>
 </main>
-
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>
 <script>

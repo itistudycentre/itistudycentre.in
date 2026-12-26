@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Drone Electronics and Measurement / ड्रोन इलेक्ट्रॉनिक्स और बिजली की माप | ITI Study Centre</title>
-<meta name="description" content="Voltage, current, resistance, power, Ohm's law, LiPo batteries, power distribution, multimeter use, electronic and SMD components, resistor codes and soldering for drones — with calculators, quiz and exam questions in English and Hindi.">
-<link rel="stylesheet" href="/css/style.css">
+<meta content="Voltage, current, resistance, power, Ohm's law, LiPo batteries, power distribution, multimeter use, electronic and SMD components, resistor codes and soldering for drones — with calculators, quiz and exam questions in English and Hindi." name="description"/>
+<link href="/css/style.css" rel="stylesheet"/>
 <style>
 /* ================= Drone electronics page (scoped to .dr) ================= */
 .dr{
@@ -288,727 +289,631 @@ html{scroll-behavior:smooth}
 }
 </style>
 </head>
-
 <body>
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
-<script defer src="/js/header-loader.js"></script>
 
 <main class="dr">
-
-  <!-- ================= HERO ================= -->
-  
-
-  <!-- ================= STICKY TOC ================= -->
-  <div class="dr-toc-wrap">
-    <nav class="dr-toc" aria-label="Page sections">
-      <a href="#quantities">Quantities</a>
-      <a href="#ohm">Ohm’s law</a>
-      <a href="#series">Series &amp; parallel</a>
-      <a href="#power-path">Power path</a>
-      <a href="#battery">LiPo batteries</a>
-      <a href="#multimeter">Multimeter</a>
-      <a href="#components">Components</a>
-      <a href="#resistor">Resistor codes</a>
-      <a href="#smd">SMD &amp; soldering</a>
-      <a href="#safety">Safety</a>
-      <a href="#terms">Key terms</a>
-      <a href="#quiz">Quick Quiz</a>
-      <a href="#practice">Practice Q&amp;A</a>
-    </nav>
-  </div>
-
-  <!-- ================= QUANTITIES ================= -->
-  <section id="quantities">
-    <h2>Basic quantities <span lang="hi">मूल राशियाँ</span></h2>
-
-    <div class="cards">
-      <div class="card"><span class="ico">⚡</span><b>Voltage (V)</b>Electrical push moving charge<span lang="hi">बिजली का दबाव (वोल्ट)</span></div>
-      <div class="card"><span class="ico">🌊</span><b>Current (I)</b>Flow of charge per second<span lang="hi">करंट का बहाव (एम्पीयर)</span></div>
-      <div class="card"><span class="ico">🚧</span><b>Resistance (R)</b>Opposition to current flow<span lang="hi">करंट को रोकना (ओम)</span></div>
-      <div class="card"><span class="ico">🔋</span><b>Power (P)</b>Rate of energy use (V × I)<span lang="hi">ऊर्जा खर्च की दर (वाट)</span></div>
-    </div>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Quantity / राशि</th>
-            <th scope="col">Symbol</th>
-            <th scope="col">Unit / इकाई</th>
-            <th scope="col">Simple meaning / आसान मतलब</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Voltage<span lang="hi">वोल्टेज</span></td><td>V</td><td>volt (V)<span lang="hi">वोल्ट</span></td><td>The electrical push that moves charge<span lang="hi">बिजली का दबाव जो आवेश को चलाता है</span></td></tr>
-          <tr><td>Current<span lang="hi">करंट</span></td><td>I</td><td>ampere (A)<span lang="hi">एम्पीयर</span></td><td>How much charge flows per second<span lang="hi">प्रति सेकंड कितना आवेश बहता है</span></td></tr>
-          <tr><td>Resistance<span lang="hi">प्रतिरोध</span></td><td>R</td><td>ohm (Ω)<span lang="hi">ओम</span></td><td>Opposes the current<span lang="hi">करंट को रोकता है</span></td></tr>
-          <tr><td>Power<span lang="hi">पावर</span></td><td>P</td><td>watt (W)<span lang="hi">वाट</span></td><td>Rate of energy use<span lang="hi">ऊर्जा खर्च की दर</span></td></tr>
-          <tr><td>Capacity<span lang="hi">क्षमता</span></td><td>Q</td><td>ampere-hour (Ah), mAh<span lang="hi">एम्पीयर-घंटा, mAh</span></td><td>How much charge a battery stores<span lang="hi">बैटरी कितना आवेश रखती है</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note info">
-      <b>Water analogy:</b> Voltage is like water pressure, current is like the flow rate, resistance is like a narrow pipe, and power is the work the water can do.
+<!-- ================= HERO ================= -->
+<!-- ================= STICKY TOC ================= -->
+<div class="dr-toc-wrap">
+<nav aria-label="Page sections" class="dr-toc">
+<a href="#quantities">Quantities</a>
+<a href="#ohm">Ohm’s law</a>
+<a href="#series">Series &amp; parallel</a>
+<a href="#power-path">Power path</a>
+<a href="#battery">LiPo batteries</a>
+<a href="#multimeter">Multimeter</a>
+<a href="#components">Components</a>
+<a href="#resistor">Resistor codes</a>
+<a href="#smd">SMD &amp; soldering</a>
+<a href="#safety">Safety</a>
+<a href="#terms">Key terms</a>
+<a href="#quiz">Quick Quiz</a>
+<a href="#practice">Practice Q&amp;A</a>
+</nav>
+</div>
+<!-- ================= QUANTITIES ================= -->
+<section id="quantities">
+<h2>Basic quantities <span lang="hi">मूल राशियाँ</span></h2>
+<div class="cards">
+<div class="card"><span class="ico">⚡</span><b>Voltage (V)</b>Electrical push moving charge<span lang="hi">बिजली का दबाव (वोल्ट)</span></div>
+<div class="card"><span class="ico">🌊</span><b>Current (I)</b>Flow of charge per second<span lang="hi">करंट का बहाव (एम्पीयर)</span></div>
+<div class="card"><span class="ico">🚧</span><b>Resistance (R)</b>Opposition to current flow<span lang="hi">करंट को रोकना (ओम)</span></div>
+<div class="card"><span class="ico">🔋</span><b>Power (P)</b>Rate of energy use (V × I)<span lang="hi">ऊर्जा खर्च की दर (वाट)</span></div>
+</div>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Quantity / राशि</th>
+<th scope="col">Symbol</th>
+<th scope="col">Unit / इकाई</th>
+<th scope="col">Simple meaning / आसान मतलब</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Voltage<span lang="hi">वोल्टेज</span></td><td>V</td><td>volt (V)<span lang="hi">वोल्ट</span></td><td>The electrical push that moves charge<span lang="hi">बिजली का दबाव जो आवेश को चलाता है</span></td></tr>
+<tr><td>Current<span lang="hi">करंट</span></td><td>I</td><td>ampere (A)<span lang="hi">एम्पीयर</span></td><td>How much charge flows per second<span lang="hi">प्रति सेकंड कितना आवेश बहता है</span></td></tr>
+<tr><td>Resistance<span lang="hi">प्रतिरोध</span></td><td>R</td><td>ohm (Ω)<span lang="hi">ओम</span></td><td>Opposes the current<span lang="hi">करंट को रोकता है</span></td></tr>
+<tr><td>Power<span lang="hi">पावर</span></td><td>P</td><td>watt (W)<span lang="hi">वाट</span></td><td>Rate of energy use<span lang="hi">ऊर्जा खर्च की दर</span></td></tr>
+<tr><td>Capacity<span lang="hi">क्षमता</span></td><td>Q</td><td>ampere-hour (Ah), mAh<span lang="hi">एम्पीयर-घंटा, mAh</span></td><td>How much charge a battery stores<span lang="hi">बैटरी कितना आवेश रखती है</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="note info">
+<b>Water analogy:</b> Voltage is like water pressure, current is like the flow rate, resistance is like a narrow pipe, and power is the work the water can do.
       <span lang="hi"><b>पानी की तुलना:</b> वोल्टेज पानी का दबाव है, करंट बहाव की दर, प्रतिरोध पतली पाइप, और पावर वह काम जो पानी कर सकता है।</span>
-    </div>
-  </section>
-
-  <!-- ================= OHM'S LAW ================= -->
-  <section id="ohm">
-    <h2>Ohm’s law and power <span lang="hi">ओम का नियम और पावर</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 620 300" role="img" aria-labelledby="ohm-title ohm-desc">
-        <title id="ohm-title">Ohm's law triangle and power formulas</title>
-        <desc id="ohm-desc">A triangle with V on top and I and R at the bottom, showing that V equals I times R, and that I equals V divided by R, and R equals V divided by I.</desc>
-
-        <polygon points="310,30 480,250 140,250" fill="#fff59d" stroke="#14243a" stroke-width="3"/>
-        <line x1="205" y1="160" x2="415" y2="160" stroke="#14243a" stroke-width="3"/>
-        <line x1="310" y1="160" x2="310" y2="250" stroke="#14243a" stroke-width="3"/>
-
-        <text x="310" y="128" text-anchor="middle" font-size="42" font-weight="700" fill="#14243a">V</text>
-        <text x="255" y="218" text-anchor="middle" font-size="42" font-weight="700" fill="#14243a">I</text>
-        <text x="365" y="218" text-anchor="middle" font-size="42" font-weight="700" fill="#14243a">R</text>
-
-        <text x="310" y="285" text-anchor="middle" font-size="13" fill="#52647d">
+</div>
+</section>
+<!-- ================= OHM'S LAW ================= -->
+<section id="ohm">
+<h2>Ohm’s law and power <span lang="hi">ओम का नियम और पावर</span></h2>
+<figure>
+<svg aria-labelledby="ohm-title ohm-desc" role="img" viewbox="0 0 620 300">
+<title id="ohm-title">Ohm's law triangle and power formulas</title>
+<desc id="ohm-desc">A triangle with V on top and I and R at the bottom, showing that V equals I times R, and that I equals V divided by R, and R equals V divided by I.</desc>
+<polygon fill="#fff59d" points="310,30 480,250 140,250" stroke="#14243a" stroke-width="3"></polygon>
+<line stroke="#14243a" stroke-width="3" x1="205" x2="415" y1="160" y2="160"></line>
+<line stroke="#14243a" stroke-width="3" x1="310" x2="310" y1="160" y2="250"></line>
+<text fill="#14243a" font-size="42" font-weight="700" text-anchor="middle" x="310" y="128">V</text>
+<text fill="#14243a" font-size="42" font-weight="700" text-anchor="middle" x="255" y="218">I</text>
+<text fill="#14243a" font-size="42" font-weight="700" text-anchor="middle" x="365" y="218">R</text>
+<text fill="#52647d" font-size="13" text-anchor="middle" x="310" y="285">
           Cover the quantity you want / जो चाहिए उसे ढकें
         </text>
-      </svg>
-      <figcaption>
+</svg>
+<figcaption>
         Ohm’s law triangle / ओम के नियम का त्रिभुज — V on top, I and R below.
         <span lang="hi">V ऊपर, I और R नीचे।</span>
-      </figcaption>
-    </figure>
-
-    <div class="formula-grid">
-      <div>V = I × R</div>
-      <div>I = V ÷ R</div>
-      <div>R = V ÷ I</div>
-      <div>P = V × I</div>
-      <div>P = I² × R</div>
-      <div>P = V² ÷ R</div>
-    </div>
-
-    <div class="calc-box" aria-label="Ohm's law and power calculator">
-      <div class="calc-grid">
-        <div class="calc-field">
-          <label for="ohm-v">Voltage V (volts)</label>
-          <input id="ohm-v" type="number" step="any" value="14.8">
-        </div>
-        <div class="calc-field">
-          <label for="ohm-r">Resistance R (ohms)</label>
-          <input id="ohm-r" type="number" step="any" value="0.74">
-        </div>
-      </div>
-      <div class="calc-out" id="ohm-out">Current I = <strong>20.00 A</strong> · Power P = <strong>296.00 W</strong></div>
-    </div>
-
-    <h3>Worked examples <span lang="hi">हल किए उदाहरण</span></h3>
-    <ol class="steps">
-      <li><b>Battery power:</b> A 14.8 V battery supplies 20 A. Power = 14.8 × 20 = <b>296 W</b>.<span lang="hi">14.8 V बैटरी 20 A दे रही है। पावर = 14.8 × 20 = 296 W।</span></li>
-      <li><b>Current through a resistor:</b> 5 V across a 100 Ω resistor. I = 5 ÷ 100 = <b>0.05 A = 50 mA</b>. Power = 5 × 0.05 = <b>0.25 W</b>.<span lang="hi">100 Ω रेज़िस्टर पर 5 V। I = 5 ÷ 100 = 0.05 A = 50 mA। पावर = 5 × 0.05 = 0.25 W।</span></li>
-      <li><b>Finding a resistor:</b> 12 V across a part and 0.2 A flows. R = 12 ÷ 0.2 = <b>60 Ω</b>.<span lang="hi">12 V पर 0.2 A बह रहा है। R = 12 ÷ 0.2 = 60 Ω।</span></li>
-    </ol>
-
-    <div class="note">
-      <b>Careful with motors:</b> A BLDC motor is not a simple resistor. Its running current depends on load, propeller and speed, so do not find it from winding resistance alone.
+</figcaption>
+</figure>
+<div class="formula-grid">
+<div>V = I × R</div>
+<div>I = V ÷ R</div>
+<div>R = V ÷ I</div>
+<div>P = V × I</div>
+<div>P = I² × R</div>
+<div>P = V² ÷ R</div>
+</div>
+<div aria-label="Ohm's law and power calculator" class="calc-box">
+<div class="calc-grid">
+<div class="calc-field">
+<label for="ohm-v">Voltage V (volts)</label>
+<input id="ohm-v" step="any" type="number" value="14.8"/>
+</div>
+<div class="calc-field">
+<label for="ohm-r">Resistance R (ohms)</label>
+<input id="ohm-r" step="any" type="number" value="0.74"/>
+</div>
+</div>
+<div class="calc-out" id="ohm-out">Current I = <strong>20.00 A</strong> · Power P = <strong>296.00 W</strong></div>
+</div>
+<h3>Worked examples <span lang="hi">हल किए उदाहरण</span></h3>
+<ol class="steps">
+<li><b>Battery power:</b> A 14.8 V battery supplies 20 A. Power = 14.8 × 20 = <b>296 W</b>.<span lang="hi">14.8 V बैटरी 20 A दे रही है। पावर = 14.8 × 20 = 296 W।</span></li>
+<li><b>Current through a resistor:</b> 5 V across a 100 Ω resistor. I = 5 ÷ 100 = <b>0.05 A = 50 mA</b>. Power = 5 × 0.05 = <b>0.25 W</b>.<span lang="hi">100 Ω रेज़िस्टर पर 5 V। I = 5 ÷ 100 = 0.05 A = 50 mA। पावर = 5 × 0.05 = 0.25 W।</span></li>
+<li><b>Finding a resistor:</b> 12 V across a part and 0.2 A flows. R = 12 ÷ 0.2 = <b>60 Ω</b>.<span lang="hi">12 V पर 0.2 A बह रहा है। R = 12 ÷ 0.2 = 60 Ω।</span></li>
+</ol>
+<div class="note">
+<b>Careful with motors:</b> A BLDC motor is not a simple resistor. Its running current depends on load, propeller and speed, so do not find it from winding resistance alone.
       <span lang="hi"><b>मोटर पर ध्यान दें:</b> BLDC मोटर साधारण रेज़िस्टर नहीं है। उसका चलता करंट भार, प्रोपेलर और गति पर निर्भर करता है, इसलिए सिर्फ़ वाइंडिंग के प्रतिरोध से उसे न निकालें।</span>
-    </div>
-  </section>
-
-  <!-- ================= SERIES & PARALLEL ================= -->
-  <section id="series">
-    <h2>Series and parallel <span lang="hi">श्रेणी और समांतर</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 680 260" role="img" aria-labelledby="sp-title sp-desc">
-        <title id="sp-title">Series and parallel resistance</title>
-        <desc id="sp-desc">Two circuits: in series, two resistors are one after another and current is the same; in parallel, two resistors are side by side and voltage is the same.</desc>
-
-        <g>
-          <rect x="40" y="110" width="90" height="46" rx="6" fill="#a5d6a7" stroke="#14243a" stroke-width="2"/>
-          <text x="85" y="139" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Battery</text>
-
-          <path d="M130 120 H210" stroke="#c62828" stroke-width="4"/>
-          <rect x="210" y="104" width="66" height="32" rx="5" fill="#fff59d" stroke="#14243a" stroke-width="2"/>
-          <text x="243" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">R1</text>
-          <path d="M276 120 H350" stroke="#c62828" stroke-width="4"/>
-          <rect x="350" y="104" width="66" height="32" rx="5" fill="#fff59d" stroke="#14243a" stroke-width="2"/>
-          <text x="383" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">R2</text>
-          <path d="M416 120 H470 V190 H85 V146" fill="none" stroke="#c62828" stroke-width="4"/>
-          <text x="255" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#0d47a1">Series / श्रेणी</text>
-          <text x="255" y="220" text-anchor="middle" font-size="12" fill="#52647d">Same current through both</text>
-          <text x="255" y="236" text-anchor="middle" font-size="12" fill="#52647d">दोनों में एक ही करंट</text>
-        </g>
-
-        <g>
-          <rect x="380" y="110" width="90" height="46" rx="6" fill="#a5d6a7" stroke="#14243a" stroke-width="2"/>
-          <text x="425" y="139" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Battery</text>
-
-          <path d="M470 120 H520 V80 H610" fill="none" stroke="#c62828" stroke-width="4"/>
-          <path d="M470 120 H520 V180 H610" fill="none" stroke="#c62828" stroke-width="4"/>
-
-          <rect x="610" y="62" width="60" height="30" rx="5" fill="#fff59d" stroke="#14243a" stroke-width="2"/>
-          <text x="640" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">R1</text>
-
-          <rect x="610" y="164" width="60" height="30" rx="5" fill="#fff59d" stroke="#14243a" stroke-width="2"/>
-          <text x="640" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">R2</text>
-
-          <text x="560" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#0d47a1">Parallel / समांतर</text>
-          <text x="560" y="220" text-anchor="middle" font-size="12" fill="#52647d">Same voltage across both</text>
-          <text x="560" y="236" text-anchor="middle" font-size="12" fill="#52647d">दोनों पर एक ही वोल्टेज</text>
-        </g>
-      </svg>
-      <figcaption>
+</div>
+</section>
+<!-- ================= SERIES & PARALLEL ================= -->
+<section id="series">
+<h2>Series and parallel <span lang="hi">श्रेणी और समांतर</span></h2>
+<figure>
+<svg aria-labelledby="sp-title sp-desc" role="img" viewbox="0 0 680 260">
+<title id="sp-title">Series and parallel resistance</title>
+<desc id="sp-desc">Two circuits: in series, two resistors are one after another and current is the same; in parallel, two resistors are side by side and voltage is the same.</desc>
+<g>
+<rect fill="#a5d6a7" height="46" rx="6" stroke="#14243a" stroke-width="2" width="90" x="40" y="110"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="85" y="139">Battery</text>
+<path d="M130 120 H210" stroke="#c62828" stroke-width="4"></path>
+<rect fill="#fff59d" height="32" rx="5" stroke="#14243a" stroke-width="2" width="66" x="210" y="104"></rect>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="243" y="126">R1</text>
+<path d="M276 120 H350" stroke="#c62828" stroke-width="4"></path>
+<rect fill="#fff59d" height="32" rx="5" stroke="#14243a" stroke-width="2" width="66" x="350" y="104"></rect>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="383" y="126">R2</text>
+<path d="M416 120 H470 V190 H85 V146" fill="none" stroke="#c62828" stroke-width="4"></path>
+<text fill="#0d47a1" font-size="15" font-weight="700" text-anchor="middle" x="255" y="40">Series / श्रेणी</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="255" y="220">Same current through both</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="255" y="236">दोनों में एक ही करंट</text>
+</g>
+<g>
+<rect fill="#a5d6a7" height="46" rx="6" stroke="#14243a" stroke-width="2" width="90" x="380" y="110"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="425" y="139">Battery</text>
+<path d="M470 120 H520 V80 H610" fill="none" stroke="#c62828" stroke-width="4"></path>
+<path d="M470 120 H520 V180 H610" fill="none" stroke="#c62828" stroke-width="4"></path>
+<rect fill="#fff59d" height="30" rx="5" stroke="#14243a" stroke-width="2" width="60" x="610" y="62"></rect>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="640" y="82">R1</text>
+<rect fill="#fff59d" height="30" rx="5" stroke="#14243a" stroke-width="2" width="60" x="610" y="164"></rect>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="640" y="184">R2</text>
+<text fill="#0d47a1" font-size="15" font-weight="700" text-anchor="middle" x="560" y="40">Parallel / समांतर</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="560" y="220">Same voltage across both</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="560" y="236">दोनों पर एक ही वोल्टेज</text>
+</g>
+</svg>
+<figcaption>
         Series and parallel / श्रेणी और समांतर — in series, current is the same; in parallel, voltage is the same.
         <span lang="hi">श्रेणी में करंट एक ही रहता है; समांतर में वोल्टेज एक ही रहता है।</span>
-      </figcaption>
-    </figure>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Connection / जोड़</th>
-            <th scope="col">Current / करंट</th>
-            <th scope="col">Voltage / वोल्टेज</th>
-            <th scope="col">Total resistance / कुल प्रतिरोध</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Series<span lang="hi">श्रेणी</span></td><td>Same in all parts<span lang="hi">सभी में एक ही</span></td><td>Adds up<span lang="hi">जुड़ता है</span></td><td>R = R1 + R2</td></tr>
-          <tr><td>Parallel<span lang="hi">समांतर</span></td><td>Adds up<span lang="hi">जुड़ता है</span></td><td>Same across all<span lang="hi">सभी पर एक ही</span></td><td>1/R = 1/R1 + 1/R2</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note info">
-      <b>Where you see this in a drone:</b> ESCs share the battery in parallel, so all get the same battery voltage. The current divides between them according to load.
+</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Connection / जोड़</th>
+<th scope="col">Current / करंट</th>
+<th scope="col">Voltage / वोल्टेज</th>
+<th scope="col">Total resistance / कुल प्रतिरोध</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Series<span lang="hi">श्रेणी</span></td><td>Same in all parts<span lang="hi">सभी में एक ही</span></td><td>Adds up<span lang="hi">जुड़ता है</span></td><td>R = R1 + R2</td></tr>
+<tr><td>Parallel<span lang="hi">समांतर</span></td><td>Adds up<span lang="hi">जुड़ता है</span></td><td>Same across all<span lang="hi">सभी पर एक ही</span></td><td>1/R = 1/R1 + 1/R2</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note info">
+<b>Where you see this in a drone:</b> ESCs share the battery in parallel, so all get the same battery voltage. The current divides between them according to load.
       <span lang="hi"><b>ड्रोन में यह कहाँ दिखता है:</b> ESC बैटरी से समांतर जुड़े होते हैं, इसलिए सबको एक ही बैटरी वोल्टेज मिलता है। करंट भार के अनुसार उनमें बँट जाता है।</span>
-    </div>
-  </section>
-
-  <!-- ================= POWER PATH ================= -->
-  <section id="power-path">
-    <h2>Power distribution in a drone <span lang="hi">ड्रोन में बिजली का वितरण</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 720 300" role="img" aria-labelledby="pp-title pp-desc">
-        <title id="pp-title">Drone power distribution diagram</title>
-        <desc id="pp-desc">Battery feeds the PDB. The PDB feeds four ESCs which drive the motors, and also feeds a BEC or regulator that gives 5 V to the flight controller and receiver.</desc>
-        <defs>
-          <marker id="pp-arrow" viewBox="0 0 10 10" refX="8" refY="5"
-                  markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 Z" fill="#c62828"/>
-          </marker>
-        </defs>
-
-        <rect x="20" y="122" width="130" height="56" rx="10" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
-        <text x="85" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Battery</text>
-        <text x="85" y="166" text-anchor="middle" font-size="12" fill="#52647d">LiPo 14.8 V</text>
-
-        <rect x="210" y="122" width="130" height="56" rx="10" fill="#fff59d" stroke="#f9a825" stroke-width="2"/>
-        <text x="275" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">PDB</text>
-        <text x="275" y="166" text-anchor="middle" font-size="12" fill="#52647d">Power distribution</text>
-
-        <rect x="410" y="30" width="120" height="56" rx="10" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
-        <text x="470" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">ESCs</text>
-        <text x="470" y="74" text-anchor="middle" font-size="12" fill="#52647d">4 × speed control</text>
-
-        <rect x="580" y="30" width="120" height="56" rx="10" fill="#90caf9" stroke="#1565c0" stroke-width="2"/>
-        <text x="640" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Motors</text>
-        <text x="640" y="74" text-anchor="middle" font-size="12" fill="#52647d">4 × BLDC</text>
-
-        <rect x="410" y="210" width="120" height="56" rx="10" fill="#ce93d8" stroke="#8e24aa" stroke-width="2"/>
-        <text x="470" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">BEC / Reg.</text>
-        <text x="470" y="254" text-anchor="middle" font-size="12" fill="#52647d">14.8 V → 5 V</text>
-
-        <rect x="580" y="210" width="120" height="56" rx="10" fill="#90caf9" stroke="#1565c0" stroke-width="2"/>
-        <text x="640" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">FC + RX</text>
-        <text x="640" y="254" text-anchor="middle" font-size="12" fill="#52647d">5 V electronics</text>
-
-        <line x1="152" y1="150" x2="204" y2="150" stroke="#c62828" stroke-width="4" marker-end="url(#pp-arrow)"/>
-        <path d="M342 138 H376 V58 H404" fill="none" stroke="#c62828" stroke-width="4" marker-end="url(#pp-arrow)"/>
-        <path d="M342 162 H376 V238 H404" fill="none" stroke="#c62828" stroke-width="4" marker-end="url(#pp-arrow)"/>
-        <line x1="532" y1="58" x2="574" y2="58" stroke="#c62828" stroke-width="4" marker-end="url(#pp-arrow)"/>
-        <line x1="532" y1="238" x2="574" y2="238" stroke="#c62828" stroke-width="4" marker-end="url(#pp-arrow)"/>
-
-        <text x="360" y="292" text-anchor="middle" font-size="12" fill="#52647d">
+</div>
+</section>
+<!-- ================= POWER PATH ================= -->
+<section id="power-path">
+<h2>Power distribution in a drone <span lang="hi">ड्रोन में बिजली का वितरण</span></h2>
+<figure>
+<svg aria-labelledby="pp-title pp-desc" role="img" viewbox="0 0 720 300">
+<title id="pp-title">Drone power distribution diagram</title>
+<desc id="pp-desc">Battery feeds the PDB. The PDB feeds four ESCs which drive the motors, and also feeds a BEC or regulator that gives 5 V to the flight controller and receiver.</desc>
+<defs>
+<marker id="pp-arrow" markerheight="12" markerunits="userSpaceOnUse" markerwidth="12" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 Z" fill="#c62828"></path>
+</marker>
+</defs>
+<rect fill="#a5d6a7" height="56" rx="10" stroke="#2e7d32" stroke-width="2" width="130" x="20" y="122"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="85" y="148">Battery</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="85" y="166">LiPo 14.8 V</text>
+<rect fill="#fff59d" height="56" rx="10" stroke="#f9a825" stroke-width="2" width="130" x="210" y="122"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="275" y="148">PDB</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="275" y="166">Power distribution</text>
+<rect fill="#ffcc80" height="56" rx="10" stroke="#ef6c00" stroke-width="2" width="120" x="410" y="30"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="470" y="56">ESCs</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="470" y="74">4 × speed control</text>
+<rect fill="#90caf9" height="56" rx="10" stroke="#1565c0" stroke-width="2" width="120" x="580" y="30"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="640" y="56">Motors</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="640" y="74">4 × BLDC</text>
+<rect fill="#ce93d8" height="56" rx="10" stroke="#8e24aa" stroke-width="2" width="120" x="410" y="210"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="470" y="236">BEC / Reg.</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="470" y="254">14.8 V → 5 V</text>
+<rect fill="#90caf9" height="56" rx="10" stroke="#1565c0" stroke-width="2" width="120" x="580" y="210"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="640" y="236">FC + RX</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="640" y="254">5 V electronics</text>
+<line marker-end="url(#pp-arrow)" stroke="#c62828" stroke-width="4" x1="152" x2="204" y1="150" y2="150"></line>
+<path d="M342 138 H376 V58 H404" fill="none" marker-end="url(#pp-arrow)" stroke="#c62828" stroke-width="4"></path>
+<path d="M342 162 H376 V238 H404" fill="none" marker-end="url(#pp-arrow)" stroke="#c62828" stroke-width="4"></path>
+<line marker-end="url(#pp-arrow)" stroke="#c62828" stroke-width="4" x1="532" x2="574" y1="58" y2="58"></line>
+<line marker-end="url(#pp-arrow)" stroke="#c62828" stroke-width="4" x1="532" x2="574" y1="238" y2="238"></line>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="360" y="292">
           Battery → PDB → ESCs → Motors (high current) and PDB → BEC → FC (low voltage)
         </text>
-      </svg>
-      <figcaption>
+</svg>
+<figcaption>
         Power path / बिजली का रास्ता — the PDB shares battery power with the ESCs; a BEC or regulator makes a lower voltage for the flight controller and receiver.
         <span lang="hi">PDB बैटरी की बिजली ESC तक बाँटता है; BEC या रेगुलेटर फ़्लाइट कंट्रोलर और रिसीवर के लिए कम वोल्टेज बनाता है।</span>
-      </figcaption>
-    </figure>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Part / पार्ट</th>
-            <th scope="col">What it does / क्या करता है</th>
-            <th scope="col">Voltage / वोल्टेज</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>PDB<span lang="hi">पावर डिस्ट्रीब्यूशन बोर्ड</span></td><td>Splits battery power to many ESCs safely<span lang="hi">बैटरी की बिजली कई ESC में सुरक्षित बाँटता है</span></td><td>Battery voltage</td></tr>
-          <tr><td>ESC<span lang="hi">स्पीड कंट्रोलर</span></td><td>Switches motor phases fast to control speed<span lang="hi">गति नियंत्रित करने के लिए मोटर फेज़ तेज़ी से बदलता है</span></td><td>Battery voltage</td></tr>
-          <tr><td>BEC / UBEC<span lang="hi">बीईसी / यूबीईसी</span></td><td>Steps voltage down for electronics<span lang="hi">इलेक्ट्रॉनिक्स के लिए वोल्टेज कम करता है</span></td><td>5 V (sometimes 6 V or 9 V)</td></tr>
-          <tr><td>Flight controller<span lang="hi">फ़्लाइट कंट्रोलर</span></td><td>Brain of the drone; sends signals to ESCs<span lang="hi">ड्रोन का दिमाग; ESC को सिग्नल भेजता है</span></td><td>5 V</td></tr>
-          <tr><td>Receiver (RX)<span lang="hi">रिसीवर</span></td><td>Gets commands from the remote<span lang="hi">रिमोट से निर्देश लेता है</span></td><td>5 V</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note danger">
-      <b>Never do this:</b> Do not connect a 5 V board directly to a 4S battery (14.8 V). It will burn. Check the rated voltage printed on every board before connecting.
+</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Part / पार्ट</th>
+<th scope="col">What it does / क्या करता है</th>
+<th scope="col">Voltage / वोल्टेज</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>PDB<span lang="hi">पावर डिस्ट्रीब्यूशन बोर्ड</span></td><td>Splits battery power to many ESCs safely<span lang="hi">बैटरी की बिजली कई ESC में सुरक्षित बाँटता है</span></td><td>Battery voltage</td></tr>
+<tr><td>ESC<span lang="hi">स्पीड कंट्रोलर</span></td><td>Switches motor phases fast to control speed<span lang="hi">गति नियंत्रित करने के लिए मोटर फेज़ तेज़ी से बदलता है</span></td><td>Battery voltage</td></tr>
+<tr><td>BEC / UBEC<span lang="hi">बीईसी / यूबीईसी</span></td><td>Steps voltage down for electronics<span lang="hi">इलेक्ट्रॉनिक्स के लिए वोल्टेज कम करता है</span></td><td>5 V (sometimes 6 V or 9 V)</td></tr>
+<tr><td>Flight controller<span lang="hi">फ़्लाइट कंट्रोलर</span></td><td>Brain of the drone; sends signals to ESCs<span lang="hi">ड्रोन का दिमाग; ESC को सिग्नल भेजता है</span></td><td>5 V</td></tr>
+<tr><td>Receiver (RX)<span lang="hi">रिसीवर</span></td><td>Gets commands from the remote<span lang="hi">रिमोट से निर्देश लेता है</span></td><td>5 V</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note danger">
+<b>Never do this:</b> Do not connect a 5 V board directly to a 4S battery (14.8 V). It will burn. Check the rated voltage printed on every board before connecting.
       <span lang="hi"><b>यह कभी न करें:</b> 5 V बोर्ड को सीधे 4S बैटरी (14.8 V) से न जोड़ें। वह जल जाएगा। जोड़ने से पहले हर बोर्ड पर लिखा तय वोल्टेज जाँचें।</span>
-    </div>
-  </section>
-
-  <!-- ================= BATTERY ================= -->
-  <section id="battery">
-    <h2>LiPo batteries: voltage, capacity and C rating <span lang="hi">LiPo बैटरी: वोल्टेज, क्षमता और C रेटिंग</span></h2>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Term / शब्द</th>
-            <th scope="col">Meaning / मतलब</th>
-            <th scope="col">Example / उदाहरण</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Cell voltage<span lang="hi">सेल वोल्टेज</span></td><td>One LiPo cell is 3.7 V nominal, 4.2 V full, about 3.3–3.5 V minimum</td><td>3.7 V</td></tr>
-          <tr><td>3S / 4S</td><td>Number of cells in series; voltage adds up</td><td>3S = 11.1 V, 4S = 14.8 V</td></tr>
-          <tr><td>Capacity<span lang="hi">क्षमता</span></td><td>Charge the battery can store</td><td>1500 mAh = 1.5 Ah</td></tr>
-          <tr><td>C rating<span lang="hi">C रेटिंग</span></td><td>Maximum safe discharge current = capacity × C</td><td>1500 mAh 50C → 75 A</td></tr>
-          <tr><td>Flight time<span lang="hi">उड़ान समय</span></td><td>Usable charge ÷ average current</td><td>See calculator below</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="formula">
+</div>
+</section>
+<!-- ================= BATTERY ================= -->
+<section id="battery">
+<h2>LiPo batteries: voltage, capacity and C rating <span lang="hi">LiPo बैटरी: वोल्टेज, क्षमता और C रेटिंग</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Term / शब्द</th>
+<th scope="col">Meaning / मतलब</th>
+<th scope="col">Example / उदाहरण</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Cell voltage<span lang="hi">सेल वोल्टेज</span></td><td>One LiPo cell is 3.7 V nominal, 4.2 V full, about 3.3–3.5 V minimum</td><td>3.7 V</td></tr>
+<tr><td>3S / 4S</td><td>Number of cells in series; voltage adds up</td><td>3S = 11.1 V, 4S = 14.8 V</td></tr>
+<tr><td>Capacity<span lang="hi">क्षमता</span></td><td>Charge the battery can store</td><td>1500 mAh = 1.5 Ah</td></tr>
+<tr><td>C rating<span lang="hi">C रेटिंग</span></td><td>Maximum safe discharge current = capacity × C</td><td>1500 mAh 50C → 75 A</td></tr>
+<tr><td>Flight time<span lang="hi">उड़ान समय</span></td><td>Usable charge ÷ average current</td><td>See calculator below</td></tr>
+</tbody>
+</table>
+</div>
+<div class="formula">
       Max current (A) = Capacity (Ah) × C rating · Flight time (min) = (Capacity × 0.8 ÷ Avg current) × 60
       <small>अधिकतम करंट = क्षमता × C रेटिंग · उड़ान समय (मिनट) = (क्षमता × 0.8 ÷ औसत करंट) × 60</small>
-    </div>
-
-    <div class="calc-box" aria-label="LiPo current and flight time calculator">
-      <div class="calc-grid">
-        <div class="calc-field">
-          <label for="lipo-mah">Capacity (mAh)</label>
-          <input id="lipo-mah" type="number" step="100" value="5000">
-        </div>
-        <div class="calc-field">
-          <label for="lipo-c">C rating</label>
-          <input id="lipo-c" type="number" step="1" value="30">
-        </div>
-        <div class="calc-field">
-          <label for="lipo-avg">Average current (A)</label>
-          <input id="lipo-avg" type="number" step="0.5" value="20">
-        </div>
-      </div>
-      <div class="calc-out" id="lipo-out">Max safe current: <strong>150.0 A</strong> · Est. flight time (80%): <strong>12.0 min</strong></div>
-    </div>
-
-    <ol class="steps">
-      <li><b>Example battery:</b> 5000 mAh, 4S, 30C.<span lang="hi">बैटरी: 5000 mAh, 4S, 30C।</span></li>
-      <li><b>Capacity in Ah:</b> 5000 mAh = <b>5 Ah</b>.<span lang="hi">क्षमता Ah में: 5000 mAh = 5 Ah।</span></li>
-      <li><b>Max safe current:</b> 5 × 30 = <b>150 A</b>.<span lang="hi">अधिकतम सुरक्षित करंट: 5 × 30 = 150 A।</span></li>
-      <li><b>Usable charge (80%):</b> 5 × 0.8 = <b>4 Ah</b>.<span lang="hi">उपयोगी आवेश (80%): 5 × 0.8 = 4 Ah।</span></li>
-      <li><b>Flight time at 20 A average:</b> (4 ÷ 20) × 60 = <b>12 minutes</b>.<span lang="hi">20 A औसत पर उड़ान समय: (4 ÷ 20) × 60 = 12 मिनट।</span></li>
-    </ol>
-
-    <div class="note">
-      <b>Why 80%?</b> LiPo batteries should not be fully drained. Landing at about 20–25% charge (roughly 3.7 V per cell at rest) keeps them healthy and gives you a safety margin for landing.
+</div>
+<div aria-label="LiPo current and flight time calculator" class="calc-box">
+<div class="calc-grid">
+<div class="calc-field">
+<label for="lipo-mah">Capacity (mAh)</label>
+<input id="lipo-mah" step="100" type="number" value="5000"/>
+</div>
+<div class="calc-field">
+<label for="lipo-c">C rating</label>
+<input id="lipo-c" step="1" type="number" value="30"/>
+</div>
+<div class="calc-field">
+<label for="lipo-avg">Average current (A)</label>
+<input id="lipo-avg" step="0.5" type="number" value="20"/>
+</div>
+</div>
+<div class="calc-out" id="lipo-out">Max safe current: <strong>150.0 A</strong> · Est. flight time (80%): <strong>12.0 min</strong></div>
+</div>
+<ol class="steps">
+<li><b>Example battery:</b> 5000 mAh, 4S, 30C.<span lang="hi">बैटरी: 5000 mAh, 4S, 30C।</span></li>
+<li><b>Capacity in Ah:</b> 5000 mAh = <b>5 Ah</b>.<span lang="hi">क्षमता Ah में: 5000 mAh = 5 Ah।</span></li>
+<li><b>Max safe current:</b> 5 × 30 = <b>150 A</b>.<span lang="hi">अधिकतम सुरक्षित करंट: 5 × 30 = 150 A।</span></li>
+<li><b>Usable charge (80%):</b> 5 × 0.8 = <b>4 Ah</b>.<span lang="hi">उपयोगी आवेश (80%): 5 × 0.8 = 4 Ah।</span></li>
+<li><b>Flight time at 20 A average:</b> (4 ÷ 20) × 60 = <b>12 minutes</b>.<span lang="hi">20 A औसत पर उड़ान समय: (4 ÷ 20) × 60 = 12 मिनट।</span></li>
+</ol>
+<div class="note">
+<b>Why 80%?</b> LiPo batteries should not be fully drained. Landing at about 20–25% charge (roughly 3.7 V per cell at rest) keeps them healthy and gives you a safety margin for landing.
       <span lang="hi"><b>80% क्यों?</b> LiPo बैटरी पूरी खाली नहीं करनी चाहिए। लगभग 20–25% चार्ज पर उतरना (आराम की स्थिति में प्रति सेल लगभग 3.7 V) उन्हें स्वस्थ रखता है और उतरने के लिए सुरक्षा मार्जिन देता है।</span>
-    </div>
-  </section>
-
-  <!-- ================= MULTIMETER ================= -->
-  <section id="multimeter">
-    <h2>Using a multimeter <span lang="hi">मल्टीमीटर का उपयोग</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 720 280" role="img" aria-labelledby="mm-title mm-desc">
-        <title id="mm-title">Voltmeter in parallel and ammeter in series</title>
-        <desc id="mm-desc">Left: a voltmeter connected in parallel across a battery. Right: an ammeter connected in series with a load, showing the circuit broken to insert the meter.</desc>
-        <defs>
-          <marker id="mm-arrow" viewBox="0 0 10 10" refX="8" refY="5"
-                  markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 Z" fill="#c62828"/>
-          </marker>
-        </defs>
-
-        <rect x="20" y="80" width="120" height="60" rx="8" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
-        <text x="80" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Battery</text>
-        <text x="80" y="124" text-anchor="middle" font-size="11" fill="#52647d">14.8 V</text>
-
-        <path d="M140 92 H300 V40" fill="none" stroke="#c62828" stroke-width="4" marker-end="url(#mm-arrow)"/>
-        <path d="M140 128 H300 V190" fill="none" stroke="#c62828" stroke-width="4" marker-end="url(#mm-arrow)"/>
-
-        <circle cx="300" cy="115" r="45" fill="#e8f1fd" stroke="#1565c0" stroke-width="3"/>
-        <text x="300" y="125" text-anchor="middle" font-size="30" font-weight="700" fill="#1565c0">V</text>
-
-        <text x="300" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#0d47a1">Voltmeter in PARALLEL</text>
-        <text x="300" y="260" text-anchor="middle" font-size="12" fill="#52647d">वोल्टमीटर समांतर में</text>
-
-        <rect x="400" y="80" width="120" height="60" rx="8" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
-        <text x="460" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Battery</text>
-        <text x="460" y="124" text-anchor="middle" font-size="11" fill="#52647d">14.8 V</text>
-
-        <path d="M520 92 H600 V95" fill="none" stroke="#c62828" stroke-width="4" marker-end="url(#mm-arrow)"/>
-
-        <circle cx="600" cy="115" r="45" fill="#e8f1fd" stroke="#ef6c00" stroke-width="3"/>
-        <text x="600" y="125" text-anchor="middle" font-size="30" font-weight="700" fill="#ef6c00">A</text>
-
-        <path d="M645 115 H690 V210 H460 V140" fill="none" stroke="#c62828" stroke-width="4" marker-end="url(#mm-arrow)"/>
-
-        <rect x="560" y="195" width="80" height="30" rx="6" fill="#fff59d" stroke="#14243a" stroke-width="2"/>
-        <text x="600" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">Load</text>
-
-        <text x="560" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">Ammeter in SERIES</text>
-        <text x="560" y="260" text-anchor="middle" font-size="12" fill="#52647d">एमीटर श्रेणी में</text>
-      </svg>
-      <figcaption>
+</div>
+</section>
+<!-- ================= MULTIMETER ================= -->
+<section id="multimeter">
+<h2>Using a multimeter <span lang="hi">मल्टीमीटर का उपयोग</span></h2>
+<figure>
+<svg aria-labelledby="mm-title mm-desc" role="img" viewbox="0 0 720 280">
+<title id="mm-title">Voltmeter in parallel and ammeter in series</title>
+<desc id="mm-desc">Left: a voltmeter connected in parallel across a battery. Right: an ammeter connected in series with a load, showing the circuit broken to insert the meter.</desc>
+<defs>
+<marker id="mm-arrow" markerheight="11" markerunits="userSpaceOnUse" markerwidth="11" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 Z" fill="#c62828"></path>
+</marker>
+</defs>
+<rect fill="#a5d6a7" height="60" rx="8" stroke="#2e7d32" stroke-width="2" width="120" x="20" y="80"></rect>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="80" y="106">Battery</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="80" y="124">14.8 V</text>
+<path d="M140 92 H300 V40" fill="none" marker-end="url(#mm-arrow)" stroke="#c62828" stroke-width="4"></path>
+<path d="M140 128 H300 V190" fill="none" marker-end="url(#mm-arrow)" stroke="#c62828" stroke-width="4"></path>
+<circle cx="300" cy="115" fill="#e8f1fd" r="45" stroke="#1565c0" stroke-width="3"></circle>
+<text fill="#1565c0" font-size="30" font-weight="700" text-anchor="middle" x="300" y="125">V</text>
+<text fill="#0d47a1" font-size="14" font-weight="700" text-anchor="middle" x="300" y="240">Voltmeter in PARALLEL</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="300" y="260">वोल्टमीटर समांतर में</text>
+<rect fill="#a5d6a7" height="60" rx="8" stroke="#2e7d32" stroke-width="2" width="120" x="400" y="80"></rect>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="460" y="106">Battery</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="460" y="124">14.8 V</text>
+<path d="M520 92 H600 V95" fill="none" marker-end="url(#mm-arrow)" stroke="#c62828" stroke-width="4"></path>
+<circle cx="600" cy="115" fill="#e8f1fd" r="45" stroke="#ef6c00" stroke-width="3"></circle>
+<text fill="#ef6c00" font-size="30" font-weight="700" text-anchor="middle" x="600" y="125">A</text>
+<path d="M645 115 H690 V210 H460 V140" fill="none" marker-end="url(#mm-arrow)" stroke="#c62828" stroke-width="4"></path>
+<rect fill="#fff59d" height="30" rx="6" stroke="#14243a" stroke-width="2" width="80" x="560" y="195"></rect>
+<text fill="#14243a" font-size="12" font-weight="700" text-anchor="middle" x="600" y="215">Load</text>
+<text fill="#b45309" font-size="14" font-weight="700" text-anchor="middle" x="560" y="240">Ammeter in SERIES</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="560" y="260">एमीटर श्रेणी में</text>
+</svg>
+<figcaption>
         Voltage is measured in parallel (across two points). Current is measured in series (the circuit is broken and the meter is inserted).
         <span lang="hi">वोल्टेज समांतर में (दो बिंदुओं के आर-पार) मापा जाता है। करंट श्रेणी में (सर्किट तोड़कर मीटर बीच में) मापा जाता है।</span>
-      </figcaption>
-    </figure>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Test / जाँच</th>
-            <th scope="col">How to connect / कैसे जोड़ें</th>
-            <th scope="col">Care / सावधानी</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>DC voltage<span lang="hi">DC वोल्टेज</span></td><td>In parallel, DC V range</td><td>Do not let probes short the terminals</td></tr>
-          <tr><td>Current<span lang="hi">करंट</span></td><td>In series, correct socket and range</td><td>Never across a battery</td></tr>
-          <tr><td>Resistance<span lang="hi">प्रतिरोध</span></td><td>Across the part</td><td>Power off; part removed from circuit ideally</td></tr>
-          <tr><td>Continuity<span lang="hi">निरंतरता</span></td><td>Across two points; the meter beeps</td><td>Power off</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note danger">
-      <b>Danger:</b> An ammeter has almost zero resistance. Connecting it directly across a battery causes a short circuit — a spark, heat and possible damage. Always put it in series with a load.
+</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Test / जाँच</th>
+<th scope="col">How to connect / कैसे जोड़ें</th>
+<th scope="col">Care / सावधानी</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>DC voltage<span lang="hi">DC वोल्टेज</span></td><td>In parallel, DC V range</td><td>Do not let probes short the terminals</td></tr>
+<tr><td>Current<span lang="hi">करंट</span></td><td>In series, correct socket and range</td><td>Never across a battery</td></tr>
+<tr><td>Resistance<span lang="hi">प्रतिरोध</span></td><td>Across the part</td><td>Power off; part removed from circuit ideally</td></tr>
+<tr><td>Continuity<span lang="hi">निरंतरता</span></td><td>Across two points; the meter beeps</td><td>Power off</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note danger">
+<b>Danger:</b> An ammeter has almost zero resistance. Connecting it directly across a battery causes a short circuit — a spark, heat and possible damage. Always put it in series with a load.
       <span lang="hi"><b>ख़तरा:</b> एमीटर का प्रतिरोध लगभग शून्य होता है। इसे सीधे बैटरी के आर-पार जोड़ने से शॉर्ट सर्किट होता है — चिंगारी, गरमी और नुकसान। इसे हमेशा भार के साथ श्रेणी में लगाएँ।</span>
-    </div>
-
-    <div class="note info">
-      <b>Drone currents are high:</b> A normal multimeter can measure only about 10 A. For drone currents use a clamp meter or the power module / current sensor on the PDB.
+</div>
+<div class="note info">
+<b>Drone currents are high:</b> A normal multimeter can measure only about 10 A. For drone currents use a clamp meter or the power module / current sensor on the PDB.
       <span lang="hi"><b>ड्रोन का करंट ज़्यादा होता है:</b> साधारण मल्टीमीटर लगभग 10 A तक ही माप सकता है। ड्रोन के करंट के लिए क्लैम्प मीटर या PDB पर लगा पावर मॉड्यूल / करंट सेंसर इस्तेमाल करें।</span>
-    </div>
-  </section>
-
-  <!-- ================= COMPONENTS ================= -->
-  <section id="components">
-    <h2>Electronic components <span lang="hi">इलेक्ट्रॉनिक पुर्ज़े</span></h2>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Component / पुर्ज़ा</th>
-            <th scope="col">Symbol</th>
-            <th scope="col">Work / काम</th>
-            <th scope="col">Where in a drone / ड्रोन में कहाँ</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Resistor<span lang="hi">रेज़िस्टर</span></td><td>R</td><td>Limits current; divides voltage</td><td>Pulling up signals, LED current limiting</td></tr>
-          <tr><td>Capacitor<span lang="hi">कैपेसिटर</span></td><td>C</td><td>Stores charge; smooths voltage spikes</td><td>On ESCs and PDB to reduce noise</td></tr>
-          <tr><td>Diode<span lang="hi">डायोड</span></td><td>D</td><td>Passes current mainly one way</td><td>Reverse-polarity protection</td></tr>
-          <tr><td>LED<span lang="hi">एलईडी</span></td><td>—</td><td>Lights up; shows status</td><td>Arming / GPS status lights</td></tr>
-          <tr><td>MOSFET<span lang="hi">मॉसफ़ेट</span></td><td>Q</td><td>Very fast electronic switch</td><td>Inside ESCs, switching motor phases</td></tr>
-          <tr><td>Microcontroller<span lang="hi">माइक्रोकंट्रोलर</span></td><td>U</td><td>Runs the program; reads sensors</td><td>Flight controller main chip</td></tr>
-          <tr><td>Inductor<span lang="hi">इंडक्टर</span></td><td>L</td><td>Stores energy in a magnetic field</td><td>Inside BEC / switching regulator</td></tr>
-          <tr><td>Fuse<span lang="hi">फ़्यूज़</span></td><td>F</td><td>Breaks the circuit on too much current</td><td>Battery lead protection</td></tr>
-          <tr><td>Connector<span lang="hi">कनेक्टर</span></td><td>J</td><td>Joins boards and wires</td><td>XT60, JST, servo plugs</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= RESISTOR CODES ================= -->
-  <section id="resistor">
-    <h2>Resistor colour code and SMD codes <span lang="hi">रेज़िस्टर का रंग कोड और SMD कोड</span></h2>
-
-    <h3>Four-band colour code <span lang="hi">चार पट्टी का रंग कोड</span></h3>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Colour / रंग</th>
-            <th scope="col">Digit / अंक</th>
-            <th scope="col">Multiplier / गुणक</th>
-            <th scope="col">Tolerance / सहनशीलता</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Black / काला</td><td>0</td><td>×1</td><td>—</td></tr>
-          <tr><td>Brown / भूरा</td><td>1</td><td>×10</td><td>±1%</td></tr>
-          <tr><td>Red / लाल</td><td>2</td><td>×100</td><td>±2%</td></tr>
-          <tr><td>Orange / नारंगी</td><td>3</td><td>×1 k</td><td>—</td></tr>
-          <tr><td>Yellow / पीला</td><td>4</td><td>×10 k</td><td>—</td></tr>
-          <tr><td>Green / हरा</td><td>5</td><td>×100 k</td><td>±0.5%</td></tr>
-          <tr><td>Blue / नीला</td><td>6</td><td>×1 M</td><td>±0.25%</td></tr>
-          <tr><td>Violet / बैंगनी</td><td>7</td><td>×10 M</td><td>±0.1%</td></tr>
-          <tr><td>Grey / स्लेटी</td><td>8</td><td>—</td><td>±0.05%</td></tr>
-          <tr><td>White / सफ़ेद</td><td>9</td><td>—</td><td>—</td></tr>
-          <tr><td>Gold / सुनहरा</td><td>—</td><td>×0.1</td><td>±5%</td></tr>
-          <tr><td>Silver / चाँदी</td><td>—</td><td>×0.01</td><td>±10%</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note info">
-      <b>Example:</b> Brown–Black–Red–Gold = 1, 0, ×100, ±5% = <b>1000 Ω = 1 kΩ ±5%</b>.
+</div>
+</section>
+<!-- ================= COMPONENTS ================= -->
+<section id="components">
+<h2>Electronic components <span lang="hi">इलेक्ट्रॉनिक पुर्ज़े</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Component / पुर्ज़ा</th>
+<th scope="col">Symbol</th>
+<th scope="col">Work / काम</th>
+<th scope="col">Where in a drone / ड्रोन में कहाँ</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Resistor<span lang="hi">रेज़िस्टर</span></td><td>R</td><td>Limits current; divides voltage</td><td>Pulling up signals, LED current limiting</td></tr>
+<tr><td>Capacitor<span lang="hi">कैपेसिटर</span></td><td>C</td><td>Stores charge; smooths voltage spikes</td><td>On ESCs and PDB to reduce noise</td></tr>
+<tr><td>Diode<span lang="hi">डायोड</span></td><td>D</td><td>Passes current mainly one way</td><td>Reverse-polarity protection</td></tr>
+<tr><td>LED<span lang="hi">एलईडी</span></td><td>—</td><td>Lights up; shows status</td><td>Arming / GPS status lights</td></tr>
+<tr><td>MOSFET<span lang="hi">मॉसफ़ेट</span></td><td>Q</td><td>Very fast electronic switch</td><td>Inside ESCs, switching motor phases</td></tr>
+<tr><td>Microcontroller<span lang="hi">माइक्रोकंट्रोलर</span></td><td>U</td><td>Runs the program; reads sensors</td><td>Flight controller main chip</td></tr>
+<tr><td>Inductor<span lang="hi">इंडक्टर</span></td><td>L</td><td>Stores energy in a magnetic field</td><td>Inside BEC / switching regulator</td></tr>
+<tr><td>Fuse<span lang="hi">फ़्यूज़</span></td><td>F</td><td>Breaks the circuit on too much current</td><td>Battery lead protection</td></tr>
+<tr><td>Connector<span lang="hi">कनेक्टर</span></td><td>J</td><td>Joins boards and wires</td><td>XT60, JST, servo plugs</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= RESISTOR CODES ================= -->
+<section id="resistor">
+<h2>Resistor colour code and SMD codes <span lang="hi">रेज़िस्टर का रंग कोड और SMD कोड</span></h2>
+<h3>Four-band colour code <span lang="hi">चार पट्टी का रंग कोड</span></h3>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Colour / रंग</th>
+<th scope="col">Digit / अंक</th>
+<th scope="col">Multiplier / गुणक</th>
+<th scope="col">Tolerance / सहनशीलता</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Black / काला</td><td>0</td><td>×1</td><td>—</td></tr>
+<tr><td>Brown / भूरा</td><td>1</td><td>×10</td><td>±1%</td></tr>
+<tr><td>Red / लाल</td><td>2</td><td>×100</td><td>±2%</td></tr>
+<tr><td>Orange / नारंगी</td><td>3</td><td>×1 k</td><td>—</td></tr>
+<tr><td>Yellow / पीला</td><td>4</td><td>×10 k</td><td>—</td></tr>
+<tr><td>Green / हरा</td><td>5</td><td>×100 k</td><td>±0.5%</td></tr>
+<tr><td>Blue / नीला</td><td>6</td><td>×1 M</td><td>±0.25%</td></tr>
+<tr><td>Violet / बैंगनी</td><td>7</td><td>×10 M</td><td>±0.1%</td></tr>
+<tr><td>Grey / स्लेटी</td><td>8</td><td>—</td><td>±0.05%</td></tr>
+<tr><td>White / सफ़ेद</td><td>9</td><td>—</td><td>—</td></tr>
+<tr><td>Gold / सुनहरा</td><td>—</td><td>×0.1</td><td>±5%</td></tr>
+<tr><td>Silver / चाँदी</td><td>—</td><td>×0.01</td><td>±10%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note info">
+<b>Example:</b> Brown–Black–Red–Gold = 1, 0, ×100, ±5% = <b>1000 Ω = 1 kΩ ±5%</b>.
       <span lang="hi"><b>उदाहरण:</b> भूरा–काला–लाल–सुनहरा = 1, 0, ×100, ±5% = 1000 Ω = 1 kΩ ±5%।</span>
-    </div>
-
-    <h3>SMD resistor codes <span lang="hi">SMD रेज़िस्टर कोड</span></h3>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Code</th>
-            <th scope="col">How to read / कैसे पढ़ें</th>
-            <th scope="col">Value / मान</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>103</td><td>10 followed by 3 zeros</td><td>10,000 Ω = 10 kΩ</td></tr>
-          <tr><td>472</td><td>47 followed by 2 zeros</td><td>4,700 Ω = 4.7 kΩ</td></tr>
-          <tr><td>1001</td><td>100 followed by 1 zero</td><td>1,000 Ω = 1 kΩ</td></tr>
-          <tr><td>4R7</td><td>R means decimal point</td><td>4.7 Ω</td></tr>
-          <tr><td>0</td><td>Zero-ohm link</td><td>0 Ω (jumper)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= SMD & SOLDERING ================= -->
-  <section id="smd">
-    <h2>SMD parts and soldering <span lang="hi">SMD पार्ट और सोल्डरिंग</span></h2>
-
-    <p>SMD (Surface Mount Device) parts are mounted directly on the surface of the circuit board instead of having long wire leads. They are small and light, which is why drone boards use them everywhere.
+</div>
+<h3>SMD resistor codes <span lang="hi">SMD रेज़िस्टर कोड</span></h3>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Code</th>
+<th scope="col">How to read / कैसे पढ़ें</th>
+<th scope="col">Value / मान</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>103</td><td>10 followed by 3 zeros</td><td>10,000 Ω = 10 kΩ</td></tr>
+<tr><td>472</td><td>47 followed by 2 zeros</td><td>4,700 Ω = 4.7 kΩ</td></tr>
+<tr><td>1001</td><td>100 followed by 1 zero</td><td>1,000 Ω = 1 kΩ</td></tr>
+<tr><td>4R7</td><td>R means decimal point</td><td>4.7 Ω</td></tr>
+<tr><td>0</td><td>Zero-ohm link</td><td>0 Ω (jumper)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= SMD & SOLDERING ================= -->
+<section id="smd">
+<h2>SMD parts and soldering <span lang="hi">SMD पार्ट और सोल्डरिंग</span></h2>
+<p>SMD (Surface Mount Device) parts are mounted directly on the surface of the circuit board instead of having long wire leads. They are small and light, which is why drone boards use them everywhere.
       <span lang="hi">SMD (सरफ़ेस माउंट डिवाइस) पार्ट सर्किट बोर्ड की सतह पर सीधे लगते हैं, उनके लंबे तार वाले पैर नहीं होते। ये छोटे और हल्के होते हैं, इसलिए ड्रोन बोर्ड पर हर जगह इन्हीं का उपयोग होता है।</span>
-    </p>
-
-    <h3>Soldering a wire to a pad <span lang="hi">पैड पर तार सोल्डर करना</span></h3>
-    <ol class="steps">
-      <li><b>Disconnect the battery</b> and let capacitors discharge.<span lang="hi">बैटरी निकालें और कैपेसिटर को डिस्चार्ज होने दें।</span></li>
-      <li><b>Tin the pad:</b> heat the pad, then touch solder to it — it should flow and look shiny.<span lang="hi">पैड को टिन करें: पैड गर्म करें, फिर सोल्डर लगाएँ — वह फैलकर चमकना चाहिए।</span></li>
-      <li><b>Tin the wire</b> the same way.<span lang="hi">तार को भी इसी तरह टिन करें।</span></li>
-      <li><b>Join them:</b> hold the tinned wire on the pad and heat both together for a second.<span lang="hi">जोड़ें: टिन किया तार पैड पर रखें और दोनों को एक साथ एक सेकंड गर्म करें।</span></li>
-      <li><b>Inspect:</b> the joint should be smooth and cone-shaped, with no solder bridge to the next pad.<span lang="hi">जाँचें: जोड़ चिकना और शंकु आकार का हो, अगले पैड से सोल्डर का पुल न बने।</span></li>
-    </ol>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Good joint / अच्छा जोड़</th>
-            <th scope="col">Bad joint / खराब जोड़</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Shiny surface, smooth cone shape</td><td>Dull, grey, ball-shaped (cold joint)</td></tr>
-          <tr><td>Solder flows into the pad</td><td>Solder sits on top without sticking</td></tr>
-          <tr><td>No bridge between pads</td><td>Solder bridge (short circuit)</td></tr>
-          <tr><td>Wire cannot move when pulled gently</td><td>Wire lifts off or is brittle</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note">
-      <b>Desoldering a bad joint:</b> Add a little fresh solder, then use a solder sucker or wick to remove it. Never pull a part while the solder is still hot and solid — lift it only when the solder melts.
+</p>
+<h3>Soldering a wire to a pad <span lang="hi">पैड पर तार सोल्डर करना</span></h3>
+<ol class="steps">
+<li><b>Disconnect the battery</b> and let capacitors discharge.<span lang="hi">बैटरी निकालें और कैपेसिटर को डिस्चार्ज होने दें।</span></li>
+<li><b>Tin the pad:</b> heat the pad, then touch solder to it — it should flow and look shiny.<span lang="hi">पैड को टिन करें: पैड गर्म करें, फिर सोल्डर लगाएँ — वह फैलकर चमकना चाहिए।</span></li>
+<li><b>Tin the wire</b> the same way.<span lang="hi">तार को भी इसी तरह टिन करें।</span></li>
+<li><b>Join them:</b> hold the tinned wire on the pad and heat both together for a second.<span lang="hi">जोड़ें: टिन किया तार पैड पर रखें और दोनों को एक साथ एक सेकंड गर्म करें।</span></li>
+<li><b>Inspect:</b> the joint should be smooth and cone-shaped, with no solder bridge to the next pad.<span lang="hi">जाँचें: जोड़ चिकना और शंकु आकार का हो, अगले पैड से सोल्डर का पुल न बने।</span></li>
+</ol>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Good joint / अच्छा जोड़</th>
+<th scope="col">Bad joint / खराब जोड़</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Shiny surface, smooth cone shape</td><td>Dull, grey, ball-shaped (cold joint)</td></tr>
+<tr><td>Solder flows into the pad</td><td>Solder sits on top without sticking</td></tr>
+<tr><td>No bridge between pads</td><td>Solder bridge (short circuit)</td></tr>
+<tr><td>Wire cannot move when pulled gently</td><td>Wire lifts off or is brittle</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<b>Desoldering a bad joint:</b> Add a little fresh solder, then use a solder sucker or wick to remove it. Never pull a part while the solder is still hot and solid — lift it only when the solder melts.
       <span lang="hi"><b>खराब जोड़ हटाना:</b> थोड़ा ताज़ा सोल्डर लगाएँ, फिर सोल्डर सकर या विक से हटाएँ। सोल्डर गरम और ठोस रहते पार्ट को न खींचें — तभी उठाएँ जब सोल्डर पिघला हो।</span>
-    </div>
-  </section>
-
-  <!-- ================= SAFETY ================= -->
-  <section id="safety">
-    <h2>Safety rules <span lang="hi">सुरक्षा नियम</span></h2>
-
-    <h3>Battery safety <span lang="hi">बैटरी सुरक्षा</span></h3>
-    <ul class="checks">
-      <li>Never short the battery terminals — a metal tool across them causes a spark and burns<span lang="hi">बैटरी टर्मिनल कभी शॉर्ट न करें — धातु का औज़ार आर-पार लगे तो चिंगारी और जलन होती है</span></li>
-      <li>Do not charge a swollen, pierced or damaged LiPo; take it to a safe disposal point<span lang="hi">फूली, छिदी या खराब LiPo चार्ज न करें; सुरक्षित निपटान बिंदु पर ले जाएँ</span></li>
-      <li>Charge on a non-flammable surface and never leave it unattended<span lang="hi">ज्वलनशील न हो ऐसी सतह पर चार्ज करें और बिना निगरानी न छोड़ें</span></li>
-      <li>Use the correct charger setting: cell count and current must match the battery<span lang="hi">सही चार्जर सेटिंग रखें: सेल संख्या और करंट बैटरी से मेल खाएँ</span></li>
-      <li>Store at about 3.8 V per cell (storage charge) if not used for a long time<span lang="hi">लंबे समय तक इस्तेमाल न हो तो प्रति सेल लगभग 3.8 V (स्टोरेज चार्ज) पर रखें</span></li>
-    </ul>
-
-    <h3>Soldering and bench safety <span lang="hi">सोल्डरिंग और बेंच सुरक्षा</span></h3>
-    <ul class="checks">
-      <li>Always disconnect the battery before soldering<span lang="hi">सोल्डर करने से पहले हमेशा बैटरी निकालें</span></li>
-      <li>Use fume extraction or work near an open window — solder smoke is harmful<span lang="hi">धुआँ खींचने का इंतज़ाम रखें या खुली खिड़की के पास काम करें — सोल्डर का धुआँ हानिकारक है</span></li>
-      <li>Wear safety glasses so solder splashes do not reach your eyes<span lang="hi">सुरक्षा चश्मा पहनें ताकि सोल्डर की छींटें आँख में न पड़ें</span></li>
-      <li>Keep the hot iron in its stand and never by your hand<span lang="hi">गरम आयरन को उसके स्टैंड में रखें, हाथ के पास नहीं</span></li>
-      <li>Keep the bench dry and free of loose metal pieces<span lang="hi">बेंच सूखा रखें और ढीले धातु के टुकड़े न रहने दें</span></li>
-      <li>Use proper insulation on all joints; cover exposed solder points with heat-shrink<span lang="hi">सभी जोड़ों पर सही इंसुलेशन रखें; खुले सोल्डर बिंदुओं पर हीट-श्रिंक लगाएँ</span></li>
-    </ul>
-
-    <div class="note danger">
-      <b>First aid:</b> For a burn, cool the area with clean running water for 10 minutes. For smoke inhalation, move to fresh air. Report any battery swelling or fire immediately.
+</div>
+</section>
+<!-- ================= SAFETY ================= -->
+<section id="safety">
+<h2>Safety rules <span lang="hi">सुरक्षा नियम</span></h2>
+<h3>Battery safety <span lang="hi">बैटरी सुरक्षा</span></h3>
+<ul class="checks">
+<li>Never short the battery terminals — a metal tool across them causes a spark and burns<span lang="hi">बैटरी टर्मिनल कभी शॉर्ट न करें — धातु का औज़ार आर-पार लगे तो चिंगारी और जलन होती है</span></li>
+<li>Do not charge a swollen, pierced or damaged LiPo; take it to a safe disposal point<span lang="hi">फूली, छिदी या खराब LiPo चार्ज न करें; सुरक्षित निपटान बिंदु पर ले जाएँ</span></li>
+<li>Charge on a non-flammable surface and never leave it unattended<span lang="hi">ज्वलनशील न हो ऐसी सतह पर चार्ज करें और बिना निगरानी न छोड़ें</span></li>
+<li>Use the correct charger setting: cell count and current must match the battery<span lang="hi">सही चार्जर सेटिंग रखें: सेल संख्या और करंट बैटरी से मेल खाएँ</span></li>
+<li>Store at about 3.8 V per cell (storage charge) if not used for a long time<span lang="hi">लंबे समय तक इस्तेमाल न हो तो प्रति सेल लगभग 3.8 V (स्टोरेज चार्ज) पर रखें</span></li>
+</ul>
+<h3>Soldering and bench safety <span lang="hi">सोल्डरिंग और बेंच सुरक्षा</span></h3>
+<ul class="checks">
+<li>Always disconnect the battery before soldering<span lang="hi">सोल्डर करने से पहले हमेशा बैटरी निकालें</span></li>
+<li>Use fume extraction or work near an open window — solder smoke is harmful<span lang="hi">धुआँ खींचने का इंतज़ाम रखें या खुली खिड़की के पास काम करें — सोल्डर का धुआँ हानिकारक है</span></li>
+<li>Wear safety glasses so solder splashes do not reach your eyes<span lang="hi">सुरक्षा चश्मा पहनें ताकि सोल्डर की छींटें आँख में न पड़ें</span></li>
+<li>Keep the hot iron in its stand and never by your hand<span lang="hi">गरम आयरन को उसके स्टैंड में रखें, हाथ के पास नहीं</span></li>
+<li>Keep the bench dry and free of loose metal pieces<span lang="hi">बेंच सूखा रखें और ढीले धातु के टुकड़े न रहने दें</span></li>
+<li>Use proper insulation on all joints; cover exposed solder points with heat-shrink<span lang="hi">सभी जोड़ों पर सही इंसुलेशन रखें; खुले सोल्डर बिंदुओं पर हीट-श्रिंक लगाएँ</span></li>
+</ul>
+<div class="note danger">
+<b>First aid:</b> For a burn, cool the area with clean running water for 10 minutes. For smoke inhalation, move to fresh air. Report any battery swelling or fire immediately.
       <span lang="hi"><b>प्राथमिक उपचार:</b> जले हिस्से को साफ़ बहते पानी से 10 मिनट ठंडा करें। धुआँ लगे तो ताज़ी हवा में जाएँ। बैटरी फूलने या आग की सूचना तुरंत दें।</span>
-    </div>
-  </section>
-
-  <!-- ================= KEY TERMS ================= -->
-  <section id="terms">
-    <h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Term / शब्द</th>
-            <th scope="col">Meaning / मतलब</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Volt (V)</td><td>Unit of voltage<span lang="hi">वोल्टेज की इकाई</span></td></tr>
-          <tr><td>Ampere (A)</td><td>Unit of current<span lang="hi">करंट की इकाई</span></td></tr>
-          <tr><td>Ohm (Ω)</td><td>Unit of resistance<span lang="hi">प्रतिरोध की इकाई</span></td></tr>
-          <tr><td>Watt (W)</td><td>Unit of power<span lang="hi">पावर की इकाई</span></td></tr>
-          <tr><td>mAh</td><td>Battery capacity in milli-ampere-hours</td></tr>
-          <tr><td>C rating</td><td>Safe discharge rate in multiples of capacity</td></tr>
-          <tr><td>Short circuit</td><td>Direct low-resistance path causing very high current</td></tr>
-          <tr><td>Continuity</td><td>Complete path exists; the meter beeps</td></tr>
-          <tr><td>PDB</td><td>Power Distribution Board</td></tr>
-          <tr><td>BEC / UBEC</td><td>Battery Eliminator Circuit — steps voltage down for electronics</td></tr>
-          <tr><td>SMD</td><td>Surface Mount Device — parts mounted on board surface</td></tr>
-          <tr><td>Clamp meter</td><td>Measures current without breaking the circuit</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= QUICK QUIZ ================= -->
-  <section id="quiz">
-    <h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
-
-    <div class="quiz-q" data-ans="0">
-      <p>1. How should a voltmeter be connected? <span lang="hi">वोल्टमीटर कैसे जोड़ा जाता है?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">In parallel</button>
-        <button class="quiz-btn" type="button">In series</button>
-        <button class="quiz-btn" type="button">Across battery with fuse removed</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-
-    <div class="quiz-q" data-ans="1">
-      <p>2. What is the resistance of SMD code 472? <span lang="hi">SMD कोड 472 का प्रतिरोध क्या है?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">470 Ω</button>
-        <button class="quiz-btn" type="button">4.7 kΩ</button>
-        <button class="quiz-btn" type="button">47 kΩ</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-
-    <div class="quiz-q" data-ans="2">
-      <p>3. What is the max safe current of a 2200 mAh 25C LiPo? <span lang="hi">2200 mAh 25C LiPo का अधिकतम सुरक्षित करंट क्या है?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">25 A</button>
-        <button class="quiz-btn" type="button">44 A</button>
-        <button class="quiz-btn" type="button">55 A</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-  </section>
-
-  <!-- ================= PRACTICE ================= -->
-  <section id="practice">
-    <h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
-
-    <details>
-      <summary>What is the power when 12 V supplies 2 A?<span lang="hi">12 V पर 2 A बह रहा हो तो पावर कितनी है?</span></summary>
-      <p>P = V × I = 12 × 2 = <b>24 W</b>.</p>
-    </details>
-
-    <details>
-      <summary>What is the value of SMD code 472?<span lang="hi">SMD कोड 472 का मान क्या है?</span></summary>
-      <p>47 followed by 2 zeros = <b>4700 Ω = 4.7 kΩ</b>.</p>
-    </details>
-
-    <details>
-      <summary>A 3S LiPo battery has what nominal voltage?<span lang="hi">3S LiPo बैटरी का सामान्य वोल्टेज कितना है?</span></summary>
-      <p>3 × 3.7 = <b>11.1 V</b> nominal. Fully charged it is 12.6 V.</p>
-    </details>
-
-    <details>
-      <summary>What is the maximum safe current of a 2200 mAh 25C battery?<span lang="hi">2200 mAh 25C बैटरी का अधिकतम सुरक्षित करंट क्या है?</span></summary>
-      <p>2.2 Ah × 25 = <b>55 A</b>.</p>
-    </details>
-
-    <details>
-      <summary>How should a voltmeter be connected? Why?<span lang="hi">वोल्टमीटर कैसे जोड़ना चाहिए? क्यों?</span></summary>
-      <p>In parallel across the two points. A voltmeter has very high resistance, so it does not disturb the circuit.</p>
-    </details>
-
-    <details>
-      <summary>Why should an ammeter never be connected across a battery?<span lang="hi">एमीटर को बैटरी के आर-पार कभी क्यों नहीं जोड़ना चाहिए?</span></summary>
-      <p>An ammeter has almost zero resistance. Across a battery it creates a short circuit, a very large current, sparking and possible damage.</p>
-    </details>
-
-    <details>
-      <summary>What does a 1500 mAh 50C battery rating mean?<span lang="hi">1500 mAh 50C बैटरी रेटिंग का मतलब क्या है?</span></summary>
-      <p>It stores 1.5 Ah of charge and can safely deliver up to 1.5 × 50 = 75 A.</p>
-    </details>
-
-    <details>
-      <summary>What is the difference between series and parallel connection?<span lang="hi">श्रेणी और समांतर जोड़ में क्या अंतर है?</span></summary>
-      <p>In series, current is the same and voltages add. In parallel, voltage is the same and currents add.</p>
-    </details>
-
-    <details>
-      <summary>A 5000 mAh battery is used at 25 A average. How long can it fly (using 80% capacity)?<span lang="hi">5000 mAh बैटरी 25 A औसत पर चले तो कितनी देर उड़ान (80% क्षमता से)?</span></summary>
-      <p>Usable = 5 × 0.8 = 4 Ah. Time = (4 ÷ 25) × 60 = <b>9.6 minutes</b>.</p>
-    </details>
-
-    <details>
-      <summary>What is a BEC and why is it needed?<span lang="hi">BEC क्या है और इसकी ज़रूरत क्यों है?</span></summary>
-      <p>Battery Eliminator Circuit. It reduces battery voltage (for example 14.8 V) to 5 V for the flight controller and receiver.</p>
-    </details>
-  </section>
-
-  <!-- ================= REVISION ================= -->
-  <section id="revision">
-    <h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
-    <ul class="checks">
-      <li>V = I × R, P = V × I, P = I²R, P = V²/R</li>
-      <li>Voltmeter: parallel. Ammeter: series. Resistance/continuity: power off</li>
-      <li>LiPo cell: 3.7 V nominal, 4.2 V full; 3S = 11.1 V, 4S = 14.8 V</li>
-      <li>Max current = capacity (Ah) × C rating</li>
-      <li>Flight time = (capacity × 0.8 ÷ average current) × 60</li>
-      <li>SMD 103 = 10 kΩ, 472 = 4.7 kΩ, 4R7 = 4.7 Ω</li>
-      <li>Battery → PDB → ESCs → Motors; PDB → BEC → FC (5 V)</li>
-      <li>Never short a battery; never charge a swollen LiPo</li>
-    </ul>
-  </section>
-
-  <!-- ================= ACTIONS ================= -->
-  <div class="dr-actions">
-    <a class="back" href="drone-aerodynamics.html">← Previous: Aerodynamics</a>
-    <a class="back" href="drone-technology.html">← Drone Technology</a>
-    <a class="back" href="index.html">← Other</a>
-    <button class="print-btn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
-  </div>
-
+</div>
+</section>
+<!-- ================= KEY TERMS ================= -->
+<section id="terms">
+<h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Term / शब्द</th>
+<th scope="col">Meaning / मतलब</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Volt (V)</td><td>Unit of voltage<span lang="hi">वोल्टेज की इकाई</span></td></tr>
+<tr><td>Ampere (A)</td><td>Unit of current<span lang="hi">करंट की इकाई</span></td></tr>
+<tr><td>Ohm (Ω)</td><td>Unit of resistance<span lang="hi">प्रतिरोध की इकाई</span></td></tr>
+<tr><td>Watt (W)</td><td>Unit of power<span lang="hi">पावर की इकाई</span></td></tr>
+<tr><td>mAh</td><td>Battery capacity in milli-ampere-hours</td></tr>
+<tr><td>C rating</td><td>Safe discharge rate in multiples of capacity</td></tr>
+<tr><td>Short circuit</td><td>Direct low-resistance path causing very high current</td></tr>
+<tr><td>Continuity</td><td>Complete path exists; the meter beeps</td></tr>
+<tr><td>PDB</td><td>Power Distribution Board</td></tr>
+<tr><td>BEC / UBEC</td><td>Battery Eliminator Circuit — steps voltage down for electronics</td></tr>
+<tr><td>SMD</td><td>Surface Mount Device — parts mounted on board surface</td></tr>
+<tr><td>Clamp meter</td><td>Measures current without breaking the circuit</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= QUICK QUIZ ================= -->
+<section id="quiz">
+<h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
+<div class="quiz-q" data-ans="0">
+<p>1. How should a voltmeter be connected? <span lang="hi">वोल्टमीटर कैसे जोड़ा जाता है?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">In parallel</button>
+<button class="quiz-btn" type="button">In series</button>
+<button class="quiz-btn" type="button">Across battery with fuse removed</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+<div class="quiz-q" data-ans="1">
+<p>2. What is the resistance of SMD code 472? <span lang="hi">SMD कोड 472 का प्रतिरोध क्या है?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">470 Ω</button>
+<button class="quiz-btn" type="button">4.7 kΩ</button>
+<button class="quiz-btn" type="button">47 kΩ</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+<div class="quiz-q" data-ans="2">
+<p>3. What is the max safe current of a 2200 mAh 25C LiPo? <span lang="hi">2200 mAh 25C LiPo का अधिकतम सुरक्षित करंट क्या है?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">25 A</button>
+<button class="quiz-btn" type="button">44 A</button>
+<button class="quiz-btn" type="button">55 A</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+</section>
+<!-- ================= PRACTICE ================= -->
+<section id="practice">
+<h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
+<details>
+<summary>What is the power when 12 V supplies 2 A?<span lang="hi">12 V पर 2 A बह रहा हो तो पावर कितनी है?</span></summary>
+<p>P = V × I = 12 × 2 = <b>24 W</b>.</p>
+</details>
+<details>
+<summary>What is the value of SMD code 472?<span lang="hi">SMD कोड 472 का मान क्या है?</span></summary>
+<p>47 followed by 2 zeros = <b>4700 Ω = 4.7 kΩ</b>.</p>
+</details>
+<details>
+<summary>A 3S LiPo battery has what nominal voltage?<span lang="hi">3S LiPo बैटरी का सामान्य वोल्टेज कितना है?</span></summary>
+<p>3 × 3.7 = <b>11.1 V</b> nominal. Fully charged it is 12.6 V.</p>
+</details>
+<details>
+<summary>What is the maximum safe current of a 2200 mAh 25C battery?<span lang="hi">2200 mAh 25C बैटरी का अधिकतम सुरक्षित करंट क्या है?</span></summary>
+<p>2.2 Ah × 25 = <b>55 A</b>.</p>
+</details>
+<details>
+<summary>How should a voltmeter be connected? Why?<span lang="hi">वोल्टमीटर कैसे जोड़ना चाहिए? क्यों?</span></summary>
+<p>In parallel across the two points. A voltmeter has very high resistance, so it does not disturb the circuit.</p>
+</details>
+<details>
+<summary>Why should an ammeter never be connected across a battery?<span lang="hi">एमीटर को बैटरी के आर-पार कभी क्यों नहीं जोड़ना चाहिए?</span></summary>
+<p>An ammeter has almost zero resistance. Across a battery it creates a short circuit, a very large current, sparking and possible damage.</p>
+</details>
+<details>
+<summary>What does a 1500 mAh 50C battery rating mean?<span lang="hi">1500 mAh 50C बैटरी रेटिंग का मतलब क्या है?</span></summary>
+<p>It stores 1.5 Ah of charge and can safely deliver up to 1.5 × 50 = 75 A.</p>
+</details>
+<details>
+<summary>What is the difference between series and parallel connection?<span lang="hi">श्रेणी और समांतर जोड़ में क्या अंतर है?</span></summary>
+<p>In series, current is the same and voltages add. In parallel, voltage is the same and currents add.</p>
+</details>
+<details>
+<summary>A 5000 mAh battery is used at 25 A average. How long can it fly (using 80% capacity)?<span lang="hi">5000 mAh बैटरी 25 A औसत पर चले तो कितनी देर उड़ान (80% क्षमता से)?</span></summary>
+<p>Usable = 5 × 0.8 = 4 Ah. Time = (4 ÷ 25) × 60 = <b>9.6 minutes</b>.</p>
+</details>
+<details>
+<summary>What is a BEC and why is it needed?<span lang="hi">BEC क्या है और इसकी ज़रूरत क्यों है?</span></summary>
+<p>Battery Eliminator Circuit. It reduces battery voltage (for example 14.8 V) to 5 V for the flight controller and receiver.</p>
+</details>
+</section>
+<!-- ================= REVISION ================= -->
+<section id="revision">
+<h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
+<ul class="checks">
+<li>V = I × R, P = V × I, P = I²R, P = V²/R</li>
+<li>Voltmeter: parallel. Ammeter: series. Resistance/continuity: power off</li>
+<li>LiPo cell: 3.7 V nominal, 4.2 V full; 3S = 11.1 V, 4S = 14.8 V</li>
+<li>Max current = capacity (Ah) × C rating</li>
+<li>Flight time = (capacity × 0.8 ÷ average current) × 60</li>
+<li>SMD 103 = 10 kΩ, 472 = 4.7 kΩ, 4R7 = 4.7 Ω</li>
+<li>Battery → PDB → ESCs → Motors; PDB → BEC → FC (5 V)</li>
+<li>Never short a battery; never charge a swollen LiPo</li>
+</ul>
+</section>
+<!-- ================= ACTIONS ================= -->
+<div class="dr-actions">
+<a class="back" href="drone-aerodynamics.html">← Previous: Aerodynamics</a>
+<a class="back" href="drone-technology.html">← Drone Technology</a>
+<a class="back" href="index.html">← Other</a>
+<button class="print-btn" onclick="window.print()" type="button">🖨️ Print / Save PDF</button>
+</div>
 </main>
-
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>
 <script>

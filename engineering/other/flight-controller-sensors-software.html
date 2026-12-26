@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Flight Controller, Sensors and Software / फ़्लाइट कंट्रोलर, सेंसर और सॉफ़्टवेयर | ITI Study Centre</title>
-<meta name="description" content="Drone flight controller: main parts, IMU, gyroscope, accelerometer, barometer, magnetometer, GPS, sensor fusion, PID control, flight modes, firmware, ground station, calibration, arming checks and fail-safe — with interactive PID simulator, quiz and exam questions in English and Hindi.">
-<link rel="stylesheet" href="/css/style.css">
+<meta content="Drone flight controller: main parts, IMU, gyroscope, accelerometer, barometer, magnetometer, GPS, sensor fusion, PID control, flight modes, firmware, ground station, calibration, arming checks and fail-safe — with interactive PID simulator, quiz and exam questions in English and Hindi." name="description"/>
+<link href="/css/style.css" rel="stylesheet"/>
 <style>
 /* ================= Flight controller page (scoped to .dr) ================= */
 .dr{
@@ -287,985 +288,889 @@ html{scroll-behavior:smooth}
 }
 </style>
 </head>
-
 <body>
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
-<script defer src="/js/header-loader.js"></script>
 
 <main class="dr">
-
-  <!-- ================= HERO ================= -->
-  
-
-  <!-- ================= STICKY TOC ================= -->
-  <div class="dr-toc-wrap">
-    <nav class="dr-toc" aria-label="Page sections">
-      <a href="#fc">Flight controller</a>
-      <a href="#parts">Main parts</a>
-      <a href="#sensors">Sensors</a>
-      <a href="#fusion">Sensor fusion</a>
-      <a href="#pid">PID control</a>
-      <a href="#tuning">PID tuning</a>
-      <a href="#modes">Flight modes</a>
-      <a href="#arming">Arming checks</a>
-      <a href="#calibration">Calibration</a>
-      <a href="#firmware">Firmware</a>
-      <a href="#failsafe">Fail-safe</a>
-      <a href="#terms">Key terms</a>
-      <a href="#quiz">Quick Quiz</a>
-      <a href="#exam">Exam questions</a>
-    </nav>
-  </div>
-
-  <!-- ================= FLIGHT CONTROLLER ================= -->
-  <section id="fc">
-    <h2>Flight controller <span lang="hi">फ़्लाइट कंट्रोलर</span></h2>
-
-    <p>The flight controller is the drone’s small computer. It reads the pilot’s commands and the sensors, then decides how fast each motor should spin and sends the signal to the ESCs. It does this many times every second.
+<!-- ================= HERO ================= -->
+<!-- ================= STICKY TOC ================= -->
+<div class="dr-toc-wrap">
+<nav aria-label="Page sections" class="dr-toc">
+<a href="#fc">Flight controller</a>
+<a href="#parts">Main parts</a>
+<a href="#sensors">Sensors</a>
+<a href="#fusion">Sensor fusion</a>
+<a href="#pid">PID control</a>
+<a href="#tuning">PID tuning</a>
+<a href="#modes">Flight modes</a>
+<a href="#arming">Arming checks</a>
+<a href="#calibration">Calibration</a>
+<a href="#firmware">Firmware</a>
+<a href="#failsafe">Fail-safe</a>
+<a href="#terms">Key terms</a>
+<a href="#quiz">Quick Quiz</a>
+<a href="#exam">Exam questions</a>
+</nav>
+</div>
+<!-- ================= FLIGHT CONTROLLER ================= -->
+<section id="fc">
+<h2>Flight controller <span lang="hi">फ़्लाइट कंट्रोलर</span></h2>
+<p>The flight controller is the drone’s small computer. It reads the pilot’s commands and the sensors, then decides how fast each motor should spin and sends the signal to the ESCs. It does this many times every second.
       <span lang="hi">फ़्लाइट कंट्रोलर ड्रोन का छोटा कंप्यूटर है। यह पायलट के निर्देश और सेंसर पढ़ता है, फिर तय करता है कि हर मोटर कितनी तेज़ घूमे और ESC को सिग्नल भेजता है। यह हर सेकंड कई बार होता है।</span>
-    </p>
-
-    <figure>
-      <svg viewBox="0 0 720 420" role="img" aria-labelledby="fc-title fc-desc">
-        <title id="fc-title">Flight controller connections</title>
-        <desc id="fc-desc">The flight controller in the centre is connected to sensors on the left (gyro, accelerometer, barometer, compass), to the GPS on the top, to the receiver on the right and to the ESCs on the bottom.</desc>
-        <defs>
-          <marker id="fc-arrow" viewBox="0 0 10 10" refX="8" refY="5"
-                  markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 Z" fill="#37474f"/>
-          </marker>
-        </defs>
-
-        <!-- FC -->
-        <rect x="270" y="170" width="180" height="80" rx="14" fill="#ffd54f" stroke="#f9a825" stroke-width="2.5"/>
-        <text x="360" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Flight</text>
-        <text x="360" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">controller</text>
-        <text x="360" y="238" text-anchor="middle" font-size="11" fill="#52647d">MCU + IMU</text>
-
-        <!-- sensors box on the left -->
-        <rect x="30" y="60"  width="200" height="50" rx="10" fill="#ce93d8" stroke="#8e24aa" stroke-width="2"/>
-        <text x="130" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Gyroscope</text>
-        <text x="130" y="100" text-anchor="middle" font-size="11" fill="#52647d">जायरोस्कोप</text>
-
-        <rect x="30" y="130" width="200" height="50" rx="10" fill="#ce93d8" stroke="#8e24aa" stroke-width="2"/>
-        <text x="130" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Accelerometer</text>
-        <text x="130" y="170" text-anchor="middle" font-size="11" fill="#52647d">एक्सेलेरोमीटर</text>
-
-        <rect x="30" y="200" width="200" height="50" rx="10" fill="#ce93d8" stroke="#8e24aa" stroke-width="2"/>
-        <text x="130" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Barometer</text>
-        <text x="130" y="240" text-anchor="middle" font-size="11" fill="#52647d">बैरोमीटर</text>
-
-        <rect x="30" y="270" width="200" height="50" rx="10" fill="#ce93d8" stroke="#8e24aa" stroke-width="2"/>
-        <text x="130" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Compass</text>
-        <text x="130" y="310" text-anchor="middle" font-size="11" fill="#52647d">कम्पास</text>
-
-        <!-- GPS top -->
-        <rect x="290" y="30" width="140" height="56" rx="10" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
-        <text x="360" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">GPS</text>
-        <text x="360" y="72" text-anchor="middle" font-size="11" fill="#52647d">+ magnetometer</text>
-
-        <!-- Receiver right -->
-        <rect x="500" y="160" width="190" height="60" rx="10" fill="#90caf9" stroke="#1565c0" stroke-width="2"/>
-        <text x="595" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Receiver</text>
-        <text x="595" y="204" text-anchor="middle" font-size="11" fill="#52647d">RX · रिसीवर</text>
-
-        <!-- ESCs bottom -->
-        <rect x="290" y="330" width="140" height="66" rx="10" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
-        <text x="360" y="356" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">ESCs</text>
-        <text x="360" y="376" text-anchor="middle" font-size="11" fill="#52647d">4 motors · 4 मोटर</text>
-
-        <!-- arrows into FC -->
-        <line x1="232" y1="90"  x2="270" y2="188" stroke="#37474f" stroke-width="3" marker-end="url(#fc-arrow)"/>
-        <line x1="232" y1="155" x2="270" y2="200" stroke="#37474f" stroke-width="3" marker-end="url(#fc-arrow)"/>
-        <line x1="232" y1="225" x2="270" y2="212" stroke="#37474f" stroke-width="3" marker-end="url(#fc-arrow)"/>
-        <line x1="232" y1="295" x2="270" y2="228" stroke="#37474f" stroke-width="3" marker-end="url(#fc-arrow)"/>
-
-        <!-- GPS in -->
-        <line x1="360" y1="88" x2="360" y2="166" stroke="#37474f" stroke-width="3" marker-end="url(#fc-arrow)"/>
-
-        <!-- RX in -->
-        <line x1="498" y1="192" x2="454" y2="202" stroke="#37474f" stroke-width="3" marker-end="url(#fc-arrow)"/>
-
-        <!-- FC out to ESCs -->
-        <line x1="360" y1="252" x2="360" y2="326" stroke="#37474f" stroke-width="3" marker-end="url(#fc-arrow)"/>
-
-        <!-- labels -->
-        <text x="360" y="410" text-anchor="middle" font-size="11" fill="#52647d">
+</p>
+<figure>
+<svg aria-labelledby="fc-title fc-desc" role="img" viewbox="0 0 720 420">
+<title id="fc-title">Flight controller connections</title>
+<desc id="fc-desc">The flight controller in the centre is connected to sensors on the left (gyro, accelerometer, barometer, compass), to the GPS on the top, to the receiver on the right and to the ESCs on the bottom.</desc>
+<defs>
+<marker id="fc-arrow" markerheight="11" markerunits="userSpaceOnUse" markerwidth="11" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 Z" fill="#37474f"></path>
+</marker>
+</defs>
+<!-- FC -->
+<rect fill="#ffd54f" height="80" rx="14" stroke="#f9a825" stroke-width="2.5" width="180" x="270" y="170"></rect>
+<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="360" y="200">Flight</text>
+<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="360" y="220">controller</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="360" y="238">MCU + IMU</text>
+<!-- sensors box on the left -->
+<rect fill="#ce93d8" height="50" rx="10" stroke="#8e24aa" stroke-width="2" width="200" x="30" y="60"></rect>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="130" y="82">Gyroscope</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="130" y="100">जायरोस्कोप</text>
+<rect fill="#ce93d8" height="50" rx="10" stroke="#8e24aa" stroke-width="2" width="200" x="30" y="130"></rect>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="130" y="152">Accelerometer</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="130" y="170">एक्सेलेरोमीटर</text>
+<rect fill="#ce93d8" height="50" rx="10" stroke="#8e24aa" stroke-width="2" width="200" x="30" y="200"></rect>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="130" y="222">Barometer</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="130" y="240">बैरोमीटर</text>
+<rect fill="#ce93d8" height="50" rx="10" stroke="#8e24aa" stroke-width="2" width="200" x="30" y="270"></rect>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="130" y="292">Compass</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="130" y="310">कम्पास</text>
+<!-- GPS top -->
+<rect fill="#a5d6a7" height="56" rx="10" stroke="#2e7d32" stroke-width="2" width="140" x="290" y="30"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="360" y="54">GPS</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="360" y="72">+ magnetometer</text>
+<!-- Receiver right -->
+<rect fill="#90caf9" height="60" rx="10" stroke="#1565c0" stroke-width="2" width="190" x="500" y="160"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="595" y="184">Receiver</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="595" y="204">RX · रिसीवर</text>
+<!-- ESCs bottom -->
+<rect fill="#ffcc80" height="66" rx="10" stroke="#ef6c00" stroke-width="2" width="140" x="290" y="330"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="360" y="356">ESCs</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="360" y="376">4 motors · 4 मोटर</text>
+<!-- arrows into FC -->
+<line marker-end="url(#fc-arrow)" stroke="#37474f" stroke-width="3" x1="232" x2="270" y1="90" y2="188"></line>
+<line marker-end="url(#fc-arrow)" stroke="#37474f" stroke-width="3" x1="232" x2="270" y1="155" y2="200"></line>
+<line marker-end="url(#fc-arrow)" stroke="#37474f" stroke-width="3" x1="232" x2="270" y1="225" y2="212"></line>
+<line marker-end="url(#fc-arrow)" stroke="#37474f" stroke-width="3" x1="232" x2="270" y1="295" y2="228"></line>
+<!-- GPS in -->
+<line marker-end="url(#fc-arrow)" stroke="#37474f" stroke-width="3" x1="360" x2="360" y1="88" y2="166"></line>
+<!-- RX in -->
+<line marker-end="url(#fc-arrow)" stroke="#37474f" stroke-width="3" x1="498" x2="454" y1="192" y2="202"></line>
+<!-- FC out to ESCs -->
+<line marker-end="url(#fc-arrow)" stroke="#37474f" stroke-width="3" x1="360" x2="360" y1="252" y2="326"></line>
+<!-- labels -->
+<text fill="#52647d" font-size="11" text-anchor="middle" x="360" y="410">
           Sensors and commands go IN → controller decides → signals go OUT to the ESCs.
         </text>
-      </svg>
-      <figcaption>
+</svg>
+<figcaption>
         Inputs (sensors and pilot) go to the flight controller; the controller sends motor commands to the ESCs.
         <span lang="hi">इनपुट (सेंसर और पायलट) फ़्लाइट कंट्रोलर को जाते हैं; कंट्रोलर ESC को मोटर के निर्देश भेजता है।</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <!-- ================= MAIN PARTS ================= -->
-  <section id="parts">
-    <h2>Main parts of a flight controller <span lang="hi">फ़्लाइट कंट्रोलर के मुख्य पार्ट</span></h2>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Part / पार्ट</th>
-            <th scope="col">Work / काम</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Microcontroller (MCU)<br><span lang="hi">माइक्रोकंट्रोलर</span></td>
-            <td>Runs the firmware, reads sensors, makes all decisions<br><span lang="hi">फ़र्मवेयर चलाता है, सेंसर पढ़ता है, सारे फ़ैसले लेता है</span></td>
-          </tr>
-          <tr>
-            <td>IMU<br><span lang="hi">IMU (इनर्शियल मेज़रमेंट यूनिट)</span></td>
-            <td>Gyroscope and accelerometer chip together<br><span lang="hi">जायरोस्कोप और एक्सेलेरोमीटर की चिप साथ</span></td>
-          </tr>
-          <tr>
-            <td>Barometer<br><span lang="hi">बैरोमीटर</span></td>
-            <td>Measures air pressure to estimate height<br><span lang="hi">ऊँचाई के अनुमान के लिए हवा का दबाव मापता है</span></td>
-          </tr>
-          <tr>
-            <td>Compass / magnetometer<br><span lang="hi">कम्पास / मैग्नेटोमीटर</span></td>
-            <td>Gives heading — which way the drone is facing<br><span lang="hi">दिशा बताता है — ड्रोन किस तरफ़ मुँह किए है</span></td>
-          </tr>
-          <tr>
-            <td>UART / I²C / SPI ports<br><span lang="hi">UART / I²C / SPI पोर्ट</span></td>
-            <td>Communication lines to GPS, receiver and other boards<br><span lang="hi">GPS, रिसीवर और दूसरे बोर्ड से जोड़ने की लाइनें</span></td>
-          </tr>
-          <tr>
-            <td>USB port<br><span lang="hi">USB पोर्ट</span></td>
-            <td>Connection to a computer for setup and firmware<br><span lang="hi">सेटअप और फ़र्मवेयर के लिए कंप्यूटर से जोड़</span></td>
-          </tr>
-          <tr>
-            <td>Motor outputs<br><span lang="hi">मोटर आउटपुट</span></td>
-            <td>Signal pins to each ESC<br><span lang="hi">हर ESC तक सिग्नल पिन</span></td>
-          </tr>
-          <tr>
-            <td>LED / buzzer<br><span lang="hi">LED / बज़र</span></td>
-            <td>Shows status: armed, GPS lock, low battery<br><span lang="hi">स्थिति दिखाता है: armed, GPS लॉक, बैटरी कम</span></td>
-          </tr>
-          <tr>
-            <td>Power input<br><span lang="hi">पावर इनपुट</span></td>
-            <td>5 V from the BEC or PDB<br><span lang="hi">BEC या PDB से 5 V</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note info">
-      <b>Why one chip does everything:</b> Flight controllers run the PID loop hundreds of times per second. All the sensors and logic must be close together so the response is fast.
+</figcaption>
+</figure>
+</section>
+<!-- ================= MAIN PARTS ================= -->
+<section id="parts">
+<h2>Main parts of a flight controller <span lang="hi">फ़्लाइट कंट्रोलर के मुख्य पार्ट</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Part / पार्ट</th>
+<th scope="col">Work / काम</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller (MCU)<br/><span lang="hi">माइक्रोकंट्रोलर</span></td>
+<td>Runs the firmware, reads sensors, makes all decisions<br/><span lang="hi">फ़र्मवेयर चलाता है, सेंसर पढ़ता है, सारे फ़ैसले लेता है</span></td>
+</tr>
+<tr>
+<td>IMU<br/><span lang="hi">IMU (इनर्शियल मेज़रमेंट यूनिट)</span></td>
+<td>Gyroscope and accelerometer chip together<br/><span lang="hi">जायरोस्कोप और एक्सेलेरोमीटर की चिप साथ</span></td>
+</tr>
+<tr>
+<td>Barometer<br/><span lang="hi">बैरोमीटर</span></td>
+<td>Measures air pressure to estimate height<br/><span lang="hi">ऊँचाई के अनुमान के लिए हवा का दबाव मापता है</span></td>
+</tr>
+<tr>
+<td>Compass / magnetometer<br/><span lang="hi">कम्पास / मैग्नेटोमीटर</span></td>
+<td>Gives heading — which way the drone is facing<br/><span lang="hi">दिशा बताता है — ड्रोन किस तरफ़ मुँह किए है</span></td>
+</tr>
+<tr>
+<td>UART / I²C / SPI ports<br/><span lang="hi">UART / I²C / SPI पोर्ट</span></td>
+<td>Communication lines to GPS, receiver and other boards<br/><span lang="hi">GPS, रिसीवर और दूसरे बोर्ड से जोड़ने की लाइनें</span></td>
+</tr>
+<tr>
+<td>USB port<br/><span lang="hi">USB पोर्ट</span></td>
+<td>Connection to a computer for setup and firmware<br/><span lang="hi">सेटअप और फ़र्मवेयर के लिए कंप्यूटर से जोड़</span></td>
+</tr>
+<tr>
+<td>Motor outputs<br/><span lang="hi">मोटर आउटपुट</span></td>
+<td>Signal pins to each ESC<br/><span lang="hi">हर ESC तक सिग्नल पिन</span></td>
+</tr>
+<tr>
+<td>LED / buzzer<br/><span lang="hi">LED / बज़र</span></td>
+<td>Shows status: armed, GPS lock, low battery<br/><span lang="hi">स्थिति दिखाता है: armed, GPS लॉक, बैटरी कम</span></td>
+</tr>
+<tr>
+<td>Power input<br/><span lang="hi">पावर इनपुट</span></td>
+<td>5 V from the BEC or PDB<br/><span lang="hi">BEC या PDB से 5 V</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note info">
+<b>Why one chip does everything:</b> Flight controllers run the PID loop hundreds of times per second. All the sensors and logic must be close together so the response is fast.
       <span lang="hi"><b>सब एक चिप क्यों करती है:</b> फ़्लाइट कंट्रोलर PID लूप को हर सेकंड सैकड़ों बार चलाते हैं। सेंसर और लॉजिक पास होने चाहिए ताकि प्रतिक्रिया तेज़ हो।</span>
-    </div>
-  </section>
-
-  <!-- ================= SENSORS ================= -->
-  <section id="sensors">
-    <h2>Sensors <span lang="hi">सेंसर</span></h2>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Sensor / सेंसर</th>
-            <th scope="col">Measures / क्या मापता है</th>
-            <th scope="col">Used for / किस काम में</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Gyroscope<br><span lang="hi">जायरोस्कोप</span></td>
-            <td>Rate of rotation (deg/s)<br><span lang="hi">घूमने की दर (deg/s)</span></td>
-            <td>Balance and stability<br><span lang="hi">संतुलन और स्थिरता</span></td>
-          </tr>
-          <tr>
-            <td>Accelerometer<br><span lang="hi">एक्सेलेरोमीटर</span></td>
-            <td>Acceleration, tilt and gravity<br><span lang="hi">त्वरण, झुकाव और गुरुत्व</span></td>
-            <td>Level reference, angle mode<br><span lang="hi">समतल संदर्भ, angle मोड</span></td>
-          </tr>
-          <tr>
-            <td>Barometer<br><span lang="hi">बैरोमीटर</span></td>
-            <td>Air pressure → height<br><span lang="hi">हवा का दबाव → ऊँचाई</span></td>
-            <td>Altitude hold<br><span lang="hi">ऊँचाई होल्ड</span></td>
-          </tr>
-          <tr>
-            <td>Magnetometer<br><span lang="hi">मैग्नेटोमीटर</span></td>
-            <td>Earth’s magnetic field → heading<br><span lang="hi">पृथ्वी का चुंबकीय क्षेत्र → दिशा</span></td>
-            <td>Compass, position hold, RTL<br><span lang="hi">कम्पास, पोज़ीशन होल्ड, वापसी</span></td>
-          </tr>
-          <tr>
-            <td>GPS / GNSS<br><span lang="hi">GPS / GNSS</span></td>
-            <td>Position (lat/lon) and ground speed<br><span lang="hi">जगह (अक्षांश/देशांतर) और ज़मीनी गति</span></td>
-            <td>Loiter, auto missions, RTL<br><span lang="hi">लॉइटर, ऑटो मिशन, वापसी</span></td>
-          </tr>
-          <tr>
-            <td>Rangefinder<br><span lang="hi">रेंजफ़ाइंडर</span></td>
-            <td>Height above ground (sonar or laser)<br><span lang="hi">ज़मीन से ऊँचाई (सोनार या लेज़र)</span></td>
-            <td>Landing, low-height precision<br><span lang="hi">उतरना, कम ऊँचाई की सटीकता</span></td>
-          </tr>
-          <tr>
-            <td>Optical flow<br><span lang="hi">ऑप्टिकल फ़्लो</span></td>
-            <td>Movement over the ground using a camera<br><span lang="hi">कैमरे से ज़मीन पर हरकत</span></td>
-            <td>Position hold indoors (no GPS)<br><span lang="hi">घर के अंदर पोज़ीशन होल्ड (बिना GPS)</span></td>
-          </tr>
-          <tr>
-            <td>Current sensor<br><span lang="hi">करंट सेंसर</span></td>
-            <td>Current drawn from the battery<br><span lang="hi">बैटरी से खिंचा करंट</span></td>
-            <td>Battery monitoring, low battery warning<br><span lang="hi">बैटरी निगरानी, बैटरी कम की चेतावनी</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note">
-      <b>Each sensor has limits:</b> A gyroscope drifts slowly. An accelerometer is noisy but does not drift. A magnetometer can be disturbed by nearby metal. GPS is accurate outdoors but weak indoors. Combining them is called sensor fusion.
+</div>
+</section>
+<!-- ================= SENSORS ================= -->
+<section id="sensors">
+<h2>Sensors <span lang="hi">सेंसर</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Sensor / सेंसर</th>
+<th scope="col">Measures / क्या मापता है</th>
+<th scope="col">Used for / किस काम में</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gyroscope<br/><span lang="hi">जायरोस्कोप</span></td>
+<td>Rate of rotation (deg/s)<br/><span lang="hi">घूमने की दर (deg/s)</span></td>
+<td>Balance and stability<br/><span lang="hi">संतुलन और स्थिरता</span></td>
+</tr>
+<tr>
+<td>Accelerometer<br/><span lang="hi">एक्सेलेरोमीटर</span></td>
+<td>Acceleration, tilt and gravity<br/><span lang="hi">त्वरण, झुकाव और गुरुत्व</span></td>
+<td>Level reference, angle mode<br/><span lang="hi">समतल संदर्भ, angle मोड</span></td>
+</tr>
+<tr>
+<td>Barometer<br/><span lang="hi">बैरोमीटर</span></td>
+<td>Air pressure → height<br/><span lang="hi">हवा का दबाव → ऊँचाई</span></td>
+<td>Altitude hold<br/><span lang="hi">ऊँचाई होल्ड</span></td>
+</tr>
+<tr>
+<td>Magnetometer<br/><span lang="hi">मैग्नेटोमीटर</span></td>
+<td>Earth’s magnetic field → heading<br/><span lang="hi">पृथ्वी का चुंबकीय क्षेत्र → दिशा</span></td>
+<td>Compass, position hold, RTL<br/><span lang="hi">कम्पास, पोज़ीशन होल्ड, वापसी</span></td>
+</tr>
+<tr>
+<td>GPS / GNSS<br/><span lang="hi">GPS / GNSS</span></td>
+<td>Position (lat/lon) and ground speed<br/><span lang="hi">जगह (अक्षांश/देशांतर) और ज़मीनी गति</span></td>
+<td>Loiter, auto missions, RTL<br/><span lang="hi">लॉइटर, ऑटो मिशन, वापसी</span></td>
+</tr>
+<tr>
+<td>Rangefinder<br/><span lang="hi">रेंजफ़ाइंडर</span></td>
+<td>Height above ground (sonar or laser)<br/><span lang="hi">ज़मीन से ऊँचाई (सोनार या लेज़र)</span></td>
+<td>Landing, low-height precision<br/><span lang="hi">उतरना, कम ऊँचाई की सटीकता</span></td>
+</tr>
+<tr>
+<td>Optical flow<br/><span lang="hi">ऑप्टिकल फ़्लो</span></td>
+<td>Movement over the ground using a camera<br/><span lang="hi">कैमरे से ज़मीन पर हरकत</span></td>
+<td>Position hold indoors (no GPS)<br/><span lang="hi">घर के अंदर पोज़ीशन होल्ड (बिना GPS)</span></td>
+</tr>
+<tr>
+<td>Current sensor<br/><span lang="hi">करंट सेंसर</span></td>
+<td>Current drawn from the battery<br/><span lang="hi">बैटरी से खिंचा करंट</span></td>
+<td>Battery monitoring, low battery warning<br/><span lang="hi">बैटरी निगरानी, बैटरी कम की चेतावनी</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<b>Each sensor has limits:</b> A gyroscope drifts slowly. An accelerometer is noisy but does not drift. A magnetometer can be disturbed by nearby metal. GPS is accurate outdoors but weak indoors. Combining them is called sensor fusion.
       <span lang="hi"><b>हर सेंसर की सीमा है:</b> जायरोस्कोप धीरे-धीरे drift करता है। एक्सेलेरोमीटर में शोर होता है पर drift नहीं। मैग्नेटोमीटर पास की धातु से बाधित हो सकता है। GPS बाहर सटीक है पर अंदर कमज़ोर। इन्हें मिलाने को सेंसर फ़्यूज़न कहते हैं।</span>
-    </div>
-  </section>
-
-  <!-- ================= SENSOR FUSION ================= -->
-  <section id="fusion">
-    <h2>Sensor fusion <span lang="hi">सेंसर फ़्यूज़न</span></h2>
-
-    <p>The flight controller does not trust any single sensor. It blends them together to get a better guess of the drone’s actual attitude and position. The most common method is a complementary filter or an Extended Kalman Filter (EKF).
+</div>
+</section>
+<!-- ================= SENSOR FUSION ================= -->
+<section id="fusion">
+<h2>Sensor fusion <span lang="hi">सेंसर फ़्यूज़न</span></h2>
+<p>The flight controller does not trust any single sensor. It blends them together to get a better guess of the drone’s actual attitude and position. The most common method is a complementary filter or an Extended Kalman Filter (EKF).
       <span lang="hi">फ़्लाइट कंट्रोलर किसी एक सेंसर पर भरोसा नहीं करता। वह उन्हें मिलाकर ड्रोन की असली स्थिति और जगह का बेहतर अनुमान निकालता है। सबसे आम तरीका complementary filter या Extended Kalman Filter (EKF) है।</span>
-    </p>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Property / गुण</th>
-            <th scope="col">Gyroscope<br><span lang="hi">जायरोस्कोप</span></th>
-            <th scope="col">Accelerometer<br><span lang="hi">एक्सेलेरोमीटर</span></th>
-            <th scope="col">Compass<br><span lang="hi">कम्पास</span></th>
-            <th scope="col">GPS<br><span lang="hi">GPS</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Fast response<br><span lang="hi">तेज़ प्रतिक्रिया</span></td>
-            <td>Yes / हाँ</td>
-            <td>Medium / मध्यम</td>
-            <td>Slow / धीमा</td>
-            <td>Slow / धीमा</td>
-          </tr>
-          <tr>
-            <td>Drift over time<br><span lang="hi">समय के साथ drift</span></td>
-            <td>High / ज़्यादा</td>
-            <td>Low / कम</td>
-            <td>Medium / मध्यम</td>
-            <td>Low / कम</td>
-          </tr>
-          <tr>
-            <td>Noise<br><span lang="hi">शोर</span></td>
-            <td>Low / कम</td>
-            <td>High / ज़्यादा</td>
-            <td>Medium / मध्यम</td>
-            <td>Medium / मध्यम</td>
-          </tr>
-          <tr>
-            <td>Gives angle<br><span lang="hi">कोण देता है</span></td>
-            <td>No (rate only) / नहीं (सिर्फ़ दर)</td>
-            <td>Yes / हाँ</td>
-            <td>No (heading only) / नहीं (सिर्फ़ दिशा)</td>
-            <td>No (position only) / नहीं (सिर्फ़ जगह)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note info">
-      <b>Example:</b> The gyroscope is fast but drifts. The accelerometer does not drift but is noisy. The flight controller blends them — mostly gyro for short-term changes, mostly accelerometer for long-term tilt correction.
+</p>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Property / गुण</th>
+<th scope="col">Gyroscope<br/><span lang="hi">जायरोस्कोप</span></th>
+<th scope="col">Accelerometer<br/><span lang="hi">एक्सेलेरोमीटर</span></th>
+<th scope="col">Compass<br/><span lang="hi">कम्पास</span></th>
+<th scope="col">GPS<br/><span lang="hi">GPS</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fast response<br/><span lang="hi">तेज़ प्रतिक्रिया</span></td>
+<td>Yes / हाँ</td>
+<td>Medium / मध्यम</td>
+<td>Slow / धीमा</td>
+<td>Slow / धीमा</td>
+</tr>
+<tr>
+<td>Drift over time<br/><span lang="hi">समय के साथ drift</span></td>
+<td>High / ज़्यादा</td>
+<td>Low / कम</td>
+<td>Medium / मध्यम</td>
+<td>Low / कम</td>
+</tr>
+<tr>
+<td>Noise<br/><span lang="hi">शोर</span></td>
+<td>Low / कम</td>
+<td>High / ज़्यादा</td>
+<td>Medium / मध्यम</td>
+<td>Medium / मध्यम</td>
+</tr>
+<tr>
+<td>Gives angle<br/><span lang="hi">कोण देता है</span></td>
+<td>No (rate only) / नहीं (सिर्फ़ दर)</td>
+<td>Yes / हाँ</td>
+<td>No (heading only) / नहीं (सिर्फ़ दिशा)</td>
+<td>No (position only) / नहीं (सिर्फ़ जगह)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note info">
+<b>Example:</b> The gyroscope is fast but drifts. The accelerometer does not drift but is noisy. The flight controller blends them — mostly gyro for short-term changes, mostly accelerometer for long-term tilt correction.
       <span lang="hi"><b>उदाहरण:</b> जायरोस्कोप तेज़ है पर drift करता है। एक्सेलेरोमीटर drift नहीं करता पर शोर वाला है। फ़्लाइट कंट्रोलर दोनों मिलाता है — छोटे बदलावों के लिए ज़्यादातर जायरो, लंबे समय के झुकाव सुधार के लिए ज़्यादातर एक्सेलेरोमीटर।</span>
-    </div>
-  </section>
-
-  <!-- ================= PID CONTROL ================= -->
-  <section id="pid">
-    <h2>PID control <span lang="hi">PID कंट्रोल</span></h2>
-
-    <p>The controller compares what you want (set point) with what the drone is doing (feedback). The difference is the error. PID is a way of responding to that error.
+</div>
+</section>
+<!-- ================= PID CONTROL ================= -->
+<section id="pid">
+<h2>PID control <span lang="hi">PID कंट्रोल</span></h2>
+<p>The controller compares what you want (set point) with what the drone is doing (feedback). The difference is the error. PID is a way of responding to that error.
       <span lang="hi">कंट्रोलर आपकी चाही हुई स्थिति (set point) और ड्रोन की असली स्थिति (feedback) की तुलना करता है। अंतर ही error है। PID उस error पर प्रतिक्रिया का तरीका है।</span>
-    </p>
-
-    <figure>
-      <svg viewBox="0 0 720 260" role="img" aria-labelledby="pid-title pid-desc">
-        <title id="pid-title">PID feedback loop</title>
-        <desc id="pid-desc">A closed loop: target → PID → motors → drone → sensor feedback → back to the PID input.</desc>
-        <defs>
-          <marker id="pid-arrow" viewBox="0 0 10 10" refX="8" refY="5"
-                  markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 Z" fill="#c62828"/>
-          </marker>
-        </defs>
-
-        <!-- blocks -->
-        <rect x="20"  y="90" width="120" height="60" rx="10" fill="#90caf9" stroke="#1565c0" stroke-width="2"/>
-        <text x="80"  y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Target</text>
-        <text x="80"  y="136" text-anchor="middle" font-size="11" fill="#52647d">set point</text>
-
-        <rect x="200" y="90" width="140" height="60" rx="10" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>
-        <text x="270" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">PID</text>
-        <text x="270" y="136" text-anchor="middle" font-size="11" fill="#52647d">P + I + D</text>
-
-        <rect x="400" y="90" width="120" height="60" rx="10" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
-        <text x="460" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Motors</text>
-        <text x="460" y="136" text-anchor="middle" font-size="11" fill="#52647d">+ ESCs</text>
-
-        <rect x="580" y="90" width="120" height="60" rx="10" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
-        <text x="640" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Drone</text>
-        <text x="640" y="136" text-anchor="middle" font-size="11" fill="#52647d">actual motion</text>
-
-        <!-- forward arrows -->
-        <line x1="140" y1="120" x2="196" y2="120" stroke="#c62828" stroke-width="4" marker-end="url(#pid-arrow)"/>
-        <line x1="340" y1="120" x2="396" y2="120" stroke="#c62828" stroke-width="4" marker-end="url(#pid-arrow)"/>
-        <line x1="520" y1="120" x2="576" y2="120" stroke="#c62828" stroke-width="4" marker-end="url(#pid-arrow)"/>
-
-        <!-- feedback loop -->
-        <path d="M640 150 V210 H270 V154" fill="none" stroke="#c62828" stroke-width="4" marker-end="url(#pid-arrow)"/>
-        <rect x="400" y="182" width="130" height="44" rx="8" fill="#e8f1fd" stroke="#1565c0" stroke-width="1.5"/>
-        <text x="465" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">Sensors</text>
-        <text x="465" y="217" text-anchor="middle" font-size="11" fill="#52647d">gyro · accel · GPS</text>
-
-        <!-- error label -->
-        <text x="168" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#c62828">error</text>
-        <text x="168" y="148" text-anchor="middle" font-size="11" fill="#52647d">त्रुटि</text>
-
-        <text x="360" y="250" text-anchor="middle" font-size="11" fill="#52647d">
+</p>
+<figure>
+<svg aria-labelledby="pid-title pid-desc" role="img" viewbox="0 0 720 260">
+<title id="pid-title">PID feedback loop</title>
+<desc id="pid-desc">A closed loop: target → PID → motors → drone → sensor feedback → back to the PID input.</desc>
+<defs>
+<marker id="pid-arrow" markerheight="12" markerunits="userSpaceOnUse" markerwidth="12" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 Z" fill="#c62828"></path>
+</marker>
+</defs>
+<!-- blocks -->
+<rect fill="#90caf9" height="60" rx="10" stroke="#1565c0" stroke-width="2" width="120" x="20" y="90"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="80" y="118">Target</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="80" y="136">set point</text>
+<rect fill="#ffd54f" height="60" rx="10" stroke="#f9a825" stroke-width="2" width="140" x="200" y="90"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="270" y="118">PID</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="270" y="136">P + I + D</text>
+<rect fill="#ffcc80" height="60" rx="10" stroke="#ef6c00" stroke-width="2" width="120" x="400" y="90"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="460" y="118">Motors</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="460" y="136">+ ESCs</text>
+<rect fill="#a5d6a7" height="60" rx="10" stroke="#2e7d32" stroke-width="2" width="120" x="580" y="90"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="640" y="118">Drone</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="640" y="136">actual motion</text>
+<!-- forward arrows -->
+<line marker-end="url(#pid-arrow)" stroke="#c62828" stroke-width="4" x1="140" x2="196" y1="120" y2="120"></line>
+<line marker-end="url(#pid-arrow)" stroke="#c62828" stroke-width="4" x1="340" x2="396" y1="120" y2="120"></line>
+<line marker-end="url(#pid-arrow)" stroke="#c62828" stroke-width="4" x1="520" x2="576" y1="120" y2="120"></line>
+<!-- feedback loop -->
+<path d="M640 150 V210 H270 V154" fill="none" marker-end="url(#pid-arrow)" stroke="#c62828" stroke-width="4"></path>
+<rect fill="#e8f1fd" height="44" rx="8" stroke="#1565c0" stroke-width="1.5" width="130" x="400" y="182"></rect>
+<text fill="#0d47a1" font-size="12" font-weight="700" text-anchor="middle" x="465" y="200">Sensors</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="465" y="217">gyro · accel · GPS</text>
+<!-- error label -->
+<text fill="#c62828" font-size="11" font-weight="700" text-anchor="middle" x="168" y="104">error</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="168" y="148">त्रुटि</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="360" y="250">
           Feedback loop / फ़ीडबैक लूप — the controller keeps correcting many times per second
         </text>
-      </svg>
-      <figcaption>
+</svg>
+<figcaption>
         PID feedback loop / PID फ़ीडबैक लूप — the controller compares the target with the actual value and corrects the error.
         <span lang="hi">कंट्रोलर लक्ष्य और असली मान की तुलना करके error सुधारता है।</span>
-      </figcaption>
-    </figure>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Term / शब्द</th>
-            <th scope="col">Full name / पूरा नाम</th>
-            <th scope="col">Reacts to / किस पर प्रतिक्रिया</th>
-            <th scope="col">Too much → / ज़्यादा हो तो</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>P<br><span lang="hi">P</span></td>
-            <td>Proportional<br><span lang="hi">आनुपातिक</span></td>
-            <td>The present error<br><span lang="hi">मौजूदा error</span></td>
-            <td>Fast shaking or oscillation<br><span lang="hi">तेज़ कंपन या oscillation</span></td>
-          </tr>
-          <tr>
-            <td>I<br><span lang="hi">I</span></td>
-            <td>Integral<br><span lang="hi">समाकलन</span></td>
-            <td>Error that has built up over time<br><span lang="hi">समय के साथ जमा error</span></td>
-            <td>Slow wobble, overshoot<br><span lang="hi">धीमा हिलना, overshoot</span></td>
-          </tr>
-          <tr>
-            <td>D<br><span lang="hi">D</span></td>
-            <td>Derivative<br><span lang="hi">अवकलज</span></td>
-            <td>How fast the error is changing<br><span lang="hi">error कितनी तेज़ी से बदल रहा है</span></td>
-            <td>Twitchy response, motor noise<br><span lang="hi">झटकेदार प्रतिक्रिया, मोटर शोर</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="formula">
+</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Term / शब्द</th>
+<th scope="col">Full name / पूरा नाम</th>
+<th scope="col">Reacts to / किस पर प्रतिक्रिया</th>
+<th scope="col">Too much → / ज़्यादा हो तो</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P<br/><span lang="hi">P</span></td>
+<td>Proportional<br/><span lang="hi">आनुपातिक</span></td>
+<td>The present error<br/><span lang="hi">मौजूदा error</span></td>
+<td>Fast shaking or oscillation<br/><span lang="hi">तेज़ कंपन या oscillation</span></td>
+</tr>
+<tr>
+<td>I<br/><span lang="hi">I</span></td>
+<td>Integral<br/><span lang="hi">समाकलन</span></td>
+<td>Error that has built up over time<br/><span lang="hi">समय के साथ जमा error</span></td>
+<td>Slow wobble, overshoot<br/><span lang="hi">धीमा हिलना, overshoot</span></td>
+</tr>
+<tr>
+<td>D<br/><span lang="hi">D</span></td>
+<td>Derivative<br/><span lang="hi">अवकलज</span></td>
+<td>How fast the error is changing<br/><span lang="hi">error कितनी तेज़ी से बदल रहा है</span></td>
+<td>Twitchy response, motor noise<br/><span lang="hi">झटकेदार प्रतिक्रिया, मोटर शोर</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="formula">
       Motor output = P × error + I × ∫error dt + D × d(error)/dt
       <small>P मौजूदा error पर, I जमा error पर, D बदलाव की रफ़्तार पर काम करता है</small>
-    </div>
-  </section>
-
-  <!-- ================= PID TUNING ================= -->
-  <section id="tuning">
-    <h2>PID tuning basics <span lang="hi">PID tuning की मूल बातें</span></h2>
-
-    <p>PID tuning means adjusting the P, I and D numbers so the drone feels stable, responds quickly and does not shake. Tune in small steps, one term at a time, and always test with propellers removed on the bench first.
+</div>
+</section>
+<!-- ================= PID TUNING ================= -->
+<section id="tuning">
+<h2>PID tuning basics <span lang="hi">PID tuning की मूल बातें</span></h2>
+<p>PID tuning means adjusting the P, I and D numbers so the drone feels stable, responds quickly and does not shake. Tune in small steps, one term at a time, and always test with propellers removed on the bench first.
       <span lang="hi">PID tuning का मतलब है P, I और D के नंबर बदलकर ड्रोन को स्थिर, तेज़ प्रतिक्रिया वाला और बिना कंपन वाला बनाना। छोटे कदमों में, एक बार में एक ही शब्द बदलें, और हमेशा पहले बेंच पर प्रोपेलर निकालकर जाँचें।</span>
-    </p>
-
-    <div class="pid-lab" aria-label="Interactive PID step response simulator">
-      <div class="pid-presets">
-        <button class="pid-preset" type="button" data-p="25" data-i="15" data-d="10">Under-tuned</button>
-        <button class="pid-preset" type="button" data-p="55" data-i="35" data-d="25">Well-tuned</button>
-        <button class="pid-preset" type="button" data-p="95" data-i="50" data-d="40">Over-tuned</button>
-      </div>
-      <div class="pid-controls">
-        <div class="pid-ctrl">
-          <label for="pid-p">P (Proportional) <span id="pid-p-val">55</span></label>
-          <input id="pid-p" type="range" min="10" max="100" value="55">
-        </div>
-        <div class="pid-ctrl">
-          <label for="pid-i">I (Integral) <span id="pid-i-val">35</span></label>
-          <input id="pid-i" type="range" min="0" max="100" value="35">
-        </div>
-        <div class="pid-ctrl">
-          <label for="pid-d">D (Derivative) <span id="pid-d-val">25</span></label>
-          <input id="pid-d" type="range" min="0" max="80" value="25">
-        </div>
-      </div>
-      <svg id="pid-graph" viewBox="0 0 700 180" role="img" aria-label="Simulated PID response curve">
-        <rect x="0" y="0" width="700" height="180" fill="#ffffff"/>
-        <line x1="35" y1="45" x2="680" y2="45" stroke="#c62828" stroke-width="1.5" stroke-dasharray="6 5"/>
-        <text x="678" y="38" text-anchor="end" font-size="11" fill="#c62828">Target (सेट पॉइंट)</text>
-        <line x1="35" y1="155" x2="680" y2="155" stroke="#90a4ae" stroke-width="1.2"/>
-        <path id="pid-path" d="M35 155 L680 45" fill="none" stroke="#2e7d32" stroke-width="3"/>
-      </svg>
-      <div class="pid-status" id="pid-status">
+</p>
+<div aria-label="Interactive PID step response simulator" class="pid-lab">
+<div class="pid-presets">
+<button class="pid-preset" data-d="10" data-i="15" data-p="25" type="button">Under-tuned</button>
+<button class="pid-preset" data-d="25" data-i="35" data-p="55" type="button">Well-tuned</button>
+<button class="pid-preset" data-d="40" data-i="50" data-p="95" type="button">Over-tuned</button>
+</div>
+<div class="pid-controls">
+<div class="pid-ctrl">
+<label for="pid-p">P (Proportional) <span id="pid-p-val">55</span></label>
+<input id="pid-p" max="100" min="10" type="range" value="55"/>
+</div>
+<div class="pid-ctrl">
+<label for="pid-i">I (Integral) <span id="pid-i-val">35</span></label>
+<input id="pid-i" max="100" min="0" type="range" value="35"/>
+</div>
+<div class="pid-ctrl">
+<label for="pid-d">D (Derivative) <span id="pid-d-val">25</span></label>
+<input id="pid-d" max="80" min="0" type="range" value="25"/>
+</div>
+</div>
+<svg aria-label="Simulated PID response curve" id="pid-graph" role="img" viewbox="0 0 700 180">
+<rect fill="#ffffff" height="180" width="700" x="0" y="0"></rect>
+<line stroke="#c62828" stroke-dasharray="6 5" stroke-width="1.5" x1="35" x2="680" y1="45" y2="45"></line>
+<text fill="#c62828" font-size="11" text-anchor="end" x="678" y="38">Target (सेट पॉइंट)</text>
+<line stroke="#90a4ae" stroke-width="1.2" x1="35" x2="680" y1="155" y2="155"></line>
+<path d="M35 155 L680 45" fill="none" id="pid-path" stroke="#2e7d32" stroke-width="3"></path>
+</svg>
+<div class="pid-status" id="pid-status">
         Status: <strong>Balanced</strong> — fast rise with minimal oscillation.
       </div>
-    </div>
-
-    <figure>
-      <svg viewBox="0 0 720 300" role="img" aria-labelledby="tn-title tn-desc">
-        <title id="tn-title">PID response curves</title>
-        <desc id="tn-desc">Three curves: under-tuned (slow and drifting), well-tuned (fast and settles quickly), and over-tuned (fast shaking oscillation).</desc>
-
-        <!-- panel 1: under-tuned -->
-        <rect x="20" y="30" width="210" height="200" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
-        <line x1="40" y1="200" x2="210" y2="200" stroke="#52647d" stroke-width="1.5"/>
-        <line x1="40" y1="50" x2="40" y2="200" stroke="#52647d" stroke-width="1.5"/>
-        <line x1="40" y1="80" x2="210" y2="80" stroke="#c62828" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <path d="M40 200 C 80 190, 130 130, 190 100 C 200 95, 205 95, 208 96"
-              fill="none" stroke="#1565c0" stroke-width="3.5"/>
-        <text x="125" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">Under-tuned</text>
-        <text x="125" y="248" text-anchor="middle" font-size="11" fill="#52647d">Slow, still drifting when it should have settled</text>
-        <text x="125" y="264" text-anchor="middle" font-size="11" fill="#52647d">धीमा, बैठने में देर</text>
-
-        <!-- panel 2: well-tuned -->
-        <rect x="255" y="30" width="210" height="200" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-        <line x1="275" y1="200" x2="445" y2="200" stroke="#52647d" stroke-width="1.5"/>
-        <line x1="275" y1="50" x2="275" y2="200" stroke="#52647d" stroke-width="1.5"/>
-        <line x1="275" y1="80" x2="445" y2="80" stroke="#c62828" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <path d="M275 200 C 300 130, 320 78, 340 80 C 355 82, 365 90, 372 90 C 390 92, 410 95, 440 95"
-              fill="none" stroke="#2e7d32" stroke-width="3.5"/>
-        <text x="360" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">Well-tuned</text>
-        <text x="360" y="248" text-anchor="middle" font-size="11" fill="#52647d">Fast rise, small overshoot, settles cleanly</text>
-        <text x="360" y="264" text-anchor="middle" font-size="11" fill="#52647d">तेज़, कम overshoot, साफ़ बैठता है</text>
-
-        <!-- panel 3: over-tuned -->
-        <rect x="490" y="30" width="210" height="200" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
-        <line x1="510" y1="200" x2="680" y2="200" stroke="#52647d" stroke-width="1.5"/>
-        <line x1="510" y1="50" x2="510" y2="200" stroke="#52647d" stroke-width="1.5"/>
-        <line x1="510" y1="80" x2="680" y2="80" stroke="#c62828" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <path d="M510 200 C 520 140, 535 60, 550 90 C 560 115, 570 65, 580 100 C 590 130, 600 70, 610 105 C 620 130, 630 80, 640 105 C 650 125, 660 90, 675 95"
-              fill="none" stroke="#c62828" stroke-width="3.5"/>
-        <text x="595" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#b71c1c">Over-tuned</text>
-        <text x="595" y="248" text-anchor="middle" font-size="11" fill="#52647d">Fast shaking oscillation — reduce P or D</text>
-        <text x="595" y="264" text-anchor="middle" font-size="11" fill="#52647d">तेज़ कंपन — P या D घटाएँ</text>
-      </svg>
-      <figcaption>
+</div>
+<figure>
+<svg aria-labelledby="tn-title tn-desc" role="img" viewbox="0 0 720 300">
+<title id="tn-title">PID response curves</title>
+<desc id="tn-desc">Three curves: under-tuned (slow and drifting), well-tuned (fast and settles quickly), and over-tuned (fast shaking oscillation).</desc>
+<!-- panel 1: under-tuned -->
+<rect fill="#fff8e1" height="200" rx="10" stroke="#f9a825" stroke-width="2" width="210" x="20" y="30"></rect>
+<line stroke="#52647d" stroke-width="1.5" x1="40" x2="210" y1="200" y2="200"></line>
+<line stroke="#52647d" stroke-width="1.5" x1="40" x2="40" y1="50" y2="200"></line>
+<line stroke="#c62828" stroke-dasharray="4 4" stroke-width="1.5" x1="40" x2="210" y1="80" y2="80"></line>
+<path d="M40 200 C 80 190, 130 130, 190 100 C 200 95, 205 95, 208 96" fill="none" stroke="#1565c0" stroke-width="3.5"></path>
+<text fill="#b45309" font-size="13" font-weight="700" text-anchor="middle" x="125" y="56">Under-tuned</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="125" y="248">Slow, still drifting when it should have settled</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="125" y="264">धीमा, बैठने में देर</text>
+<!-- panel 2: well-tuned -->
+<rect fill="#e8f5e9" height="200" rx="10" stroke="#2e7d32" stroke-width="2" width="210" x="255" y="30"></rect>
+<line stroke="#52647d" stroke-width="1.5" x1="275" x2="445" y1="200" y2="200"></line>
+<line stroke="#52647d" stroke-width="1.5" x1="275" x2="275" y1="50" y2="200"></line>
+<line stroke="#c62828" stroke-dasharray="4 4" stroke-width="1.5" x1="275" x2="445" y1="80" y2="80"></line>
+<path d="M275 200 C 300 130, 320 78, 340 80 C 355 82, 365 90, 372 90 C 390 92, 410 95, 440 95" fill="none" stroke="#2e7d32" stroke-width="3.5"></path>
+<text fill="#1b5e20" font-size="13" font-weight="700" text-anchor="middle" x="360" y="56">Well-tuned</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="360" y="248">Fast rise, small overshoot, settles cleanly</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="360" y="264">तेज़, कम overshoot, साफ़ बैठता है</text>
+<!-- panel 3: over-tuned -->
+<rect fill="#ffebee" height="200" rx="10" stroke="#c62828" stroke-width="2" width="210" x="490" y="30"></rect>
+<line stroke="#52647d" stroke-width="1.5" x1="510" x2="680" y1="200" y2="200"></line>
+<line stroke="#52647d" stroke-width="1.5" x1="510" x2="510" y1="50" y2="200"></line>
+<line stroke="#c62828" stroke-dasharray="4 4" stroke-width="1.5" x1="510" x2="680" y1="80" y2="80"></line>
+<path d="M510 200 C 520 140, 535 60, 550 90 C 560 115, 570 65, 580 100 C 590 130, 600 70, 610 105 C 620 130, 630 80, 640 105 C 650 125, 660 90, 675 95" fill="none" stroke="#c62828" stroke-width="3.5"></path>
+<text fill="#b71c1c" font-size="13" font-weight="700" text-anchor="middle" x="595" y="56">Over-tuned</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="595" y="248">Fast shaking oscillation — reduce P or D</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="595" y="264">तेज़ कंपन — P या D घटाएँ</text>
+</svg>
+<figcaption>
         What the response looks like / प्रतिक्रिया कैसी दिखती है — dashed red line is the target. Blue / green / red line is the drone’s actual response.
         <span lang="hi">लाल बिंदुदार रेखा लक्ष्य है। नीली / हरी / लाल रेखा ड्रोन की असली प्रतिक्रिया है।</span>
-      </figcaption>
-    </figure>
-
-    <ol class="steps">
-      <li><b>Start with default PIDs</b> and test in a safe open area.
+</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Start with default PIDs</b> and test in a safe open area.
         <span lang="hi">डिफ़ॉल्ट PID से शुरू करें और खुले सुरक्षित क्षेत्र में जाँचें।</span></li>
-      <li><b>Tune P first:</b> raise until the drone starts to shake slightly, then lower to a stable value.
+<li><b>Tune P first:</b> raise until the drone starts to shake slightly, then lower to a stable value.
         <span lang="hi">पहले P: बढ़ाएँ जब तक ड्रोन हल्का हिलने लगे, फिर स्थिर मान पर घटाएँ।</span></li>
-      <li><b>Add D:</b> raise slowly until the shake stops and the response feels crisp.
+<li><b>Add D:</b> raise slowly until the shake stops and the response feels crisp.
         <span lang="hi">D जोड़ें: धीरे-धीरे बढ़ाएँ जब तक कंपन बंद हो और प्रतिक्रिया तेज़ लगे।</span></li>
-      <li><b>Add I last:</b> increase until the drone holds its position in a steady hover without drifting.
+<li><b>Add I last:</b> increase until the drone holds its position in a steady hover without drifting.
         <span lang="hi">I सबसे आख़िर में: बढ़ाएँ जब तक ड्रोन स्थिर hover में अपनी जगह बनाए रखे।</span></li>
-      <li><b>Save the values</b> so they can be restored after a firmware update.
+<li><b>Save the values</b> so they can be restored after a firmware update.
         <span lang="hi">मान सेव करें ताकि फ़र्मवेयर अपडेट के बाद वापस लगा सकें।</span></li>
-    </ol>
-
-    <div class="note">
-      <b>Rule of thumb:</b> If the drone shakes — reduce P or D. If it wobbles slowly — increase P a little. If it drifts — increase I a little. Change only one value at a time.
+</ol>
+<div class="note">
+<b>Rule of thumb:</b> If the drone shakes — reduce P or D. If it wobbles slowly — increase P a little. If it drifts — increase I a little. Change only one value at a time.
       <span lang="hi"><b>आम नियम:</b> ड्रोन हिले — P या D घटाएँ। धीरे-धीरे डगमगाए — P थोड़ा बढ़ाएँ। डगमगा कर बहके — I थोड़ा बढ़ाएँ। एक बार में एक ही मान बदलें।</span>
-    </div>
-  </section>
-
-  <!-- ================= FLIGHT MODES ================= -->
-  <section id="modes">
-    <h2>Common flight modes <span lang="hi">आम फ़्लाइट मोड</span></h2>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Mode / मोड</th>
-            <th scope="col">Behaviour / काम</th>
-            <th scope="col">Needs / किस पर निर्भर</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Stabilize / Angle<br><span lang="hi">स्टेबलाइज़ / एंगल</span></td>
-            <td>Keeps the drone level; the pilot still controls height and direction<br><span lang="hi">ड्रोन को सीधा रखता है; ऊँचाई और दिशा पायलट चलाता है</span></td>
-            <td>Gyro + accelerometer<br><span lang="hi">जायरो + एक्सेलेरोमीटर</span></td>
-          </tr>
-          <tr>
-            <td>Altitude hold<br><span lang="hi">ऊँचाई होल्ड</span></td>
-            <td>Keeps the height when the throttle is centred<br><span lang="hi">थ्रॉटल बीच में हो तो ऊँचाई बनाए रखता है</span></td>
-            <td>Barometer<br><span lang="hi">बैरोमीटर</span></td>
-          </tr>
-          <tr>
-            <td>Loiter / Position hold<br><span lang="hi">लॉइटर / पोज़ीशन होल्ड</span></td>
-            <td>Holds position and heading automatically<br><span lang="hi">जगह और दिशा अपने-आप बनाए रखता है</span></td>
-            <td>GPS + compass + baro<br><span lang="hi">GPS + कम्पास + बैरो</span></td>
-          </tr>
-          <tr>
-            <td>Auto / Mission<br><span lang="hi">ऑटो / मिशन</span></td>
-            <td>Follows a planned route with waypoints<br><span lang="hi">waypoints वाला तय रास्ता चलता है</span></td>
-            <td>GPS + mission plan<br><span lang="hi">GPS + मिशन योजना</span></td>
-          </tr>
-          <tr>
-            <td>Return to Launch (RTL)<br><span lang="hi">वापसी (RTL)</span></td>
-            <td>Flies back to the home point and lands<br><span lang="hi">होम पॉइंट पर लौटकर उतरता है</span></td>
-            <td>GPS + home point stored<br><span lang="hi">GPS + होम पॉइंट याद</span></td>
-          </tr>
-          <tr>
-            <td>Acro / Manual<br><span lang="hi">एक्रो / मैनुअल</span></td>
-            <td>No self-levelling; pilot controls everything<br><span lang="hi">कोई सेल्फ़-लेवलिंग नहीं; सब कुछ पायलट के हाथ</span></td>
-            <td>Pilot skill<br><span lang="hi">पायलट का हुनर</span></td>
-          </tr>
-          <tr>
-            <td>Circle / Follow me<br><span lang="hi">सर्कल / फ़ॉलो मी</span></td>
-            <td>Circles around a point or follows a moving device<br><span lang="hi">किसी बिंदु के चारों ओर घूमता है या चलते डिवाइस को फ़ॉलो करता है</span></td>
-            <td>GPS + ground station<br><span lang="hi">GPS + ग्राउंड स्टेशन</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note info">
-      <b>Mode selection:</b> Choose the mode that matches your skill and the job. Beginners should start with Stabilize or Altitude hold. Loiter and RTL are much safer for returns but need a good GPS lock.
+</div>
+</section>
+<!-- ================= FLIGHT MODES ================= -->
+<section id="modes">
+<h2>Common flight modes <span lang="hi">आम फ़्लाइट मोड</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Mode / मोड</th>
+<th scope="col">Behaviour / काम</th>
+<th scope="col">Needs / किस पर निर्भर</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stabilize / Angle<br/><span lang="hi">स्टेबलाइज़ / एंगल</span></td>
+<td>Keeps the drone level; the pilot still controls height and direction<br/><span lang="hi">ड्रोन को सीधा रखता है; ऊँचाई और दिशा पायलट चलाता है</span></td>
+<td>Gyro + accelerometer<br/><span lang="hi">जायरो + एक्सेलेरोमीटर</span></td>
+</tr>
+<tr>
+<td>Altitude hold<br/><span lang="hi">ऊँचाई होल्ड</span></td>
+<td>Keeps the height when the throttle is centred<br/><span lang="hi">थ्रॉटल बीच में हो तो ऊँचाई बनाए रखता है</span></td>
+<td>Barometer<br/><span lang="hi">बैरोमीटर</span></td>
+</tr>
+<tr>
+<td>Loiter / Position hold<br/><span lang="hi">लॉइटर / पोज़ीशन होल्ड</span></td>
+<td>Holds position and heading automatically<br/><span lang="hi">जगह और दिशा अपने-आप बनाए रखता है</span></td>
+<td>GPS + compass + baro<br/><span lang="hi">GPS + कम्पास + बैरो</span></td>
+</tr>
+<tr>
+<td>Auto / Mission<br/><span lang="hi">ऑटो / मिशन</span></td>
+<td>Follows a planned route with waypoints<br/><span lang="hi">waypoints वाला तय रास्ता चलता है</span></td>
+<td>GPS + mission plan<br/><span lang="hi">GPS + मिशन योजना</span></td>
+</tr>
+<tr>
+<td>Return to Launch (RTL)<br/><span lang="hi">वापसी (RTL)</span></td>
+<td>Flies back to the home point and lands<br/><span lang="hi">होम पॉइंट पर लौटकर उतरता है</span></td>
+<td>GPS + home point stored<br/><span lang="hi">GPS + होम पॉइंट याद</span></td>
+</tr>
+<tr>
+<td>Acro / Manual<br/><span lang="hi">एक्रो / मैनुअल</span></td>
+<td>No self-levelling; pilot controls everything<br/><span lang="hi">कोई सेल्फ़-लेवलिंग नहीं; सब कुछ पायलट के हाथ</span></td>
+<td>Pilot skill<br/><span lang="hi">पायलट का हुनर</span></td>
+</tr>
+<tr>
+<td>Circle / Follow me<br/><span lang="hi">सर्कल / फ़ॉलो मी</span></td>
+<td>Circles around a point or follows a moving device<br/><span lang="hi">किसी बिंदु के चारों ओर घूमता है या चलते डिवाइस को फ़ॉलो करता है</span></td>
+<td>GPS + ground station<br/><span lang="hi">GPS + ग्राउंड स्टेशन</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note info">
+<b>Mode selection:</b> Choose the mode that matches your skill and the job. Beginners should start with Stabilize or Altitude hold. Loiter and RTL are much safer for returns but need a good GPS lock.
       <span lang="hi"><b>मोड चुनाव:</b> अपने हुनर और काम के अनुसार मोड चुनें। नए पायलट Stabilize या Altitude hold से शुरू करें। Loiter और RTL वापसी के लिए ज़्यादा सुरक्षित हैं पर अच्छा GPS लॉक चाहिए।</span>
-    </div>
-  </section>
-
-  <!-- ================= ARMING ================= -->
-  <section id="arming">
-    <h2>Arming and pre-flight checks <span lang="hi">आर्मिंग और उड़ान-पूर्व जाँच</span></h2>
-
-    <p>Arming means enabling the motors so they spin when the pilot moves the throttle. Most flight controllers refuse to arm if a safety check fails. These checks prevent accidents.
+</div>
+</section>
+<!-- ================= ARMING ================= -->
+<section id="arming">
+<h2>Arming and pre-flight checks <span lang="hi">आर्मिंग और उड़ान-पूर्व जाँच</span></h2>
+<p>Arming means enabling the motors so they spin when the pilot moves the throttle. Most flight controllers refuse to arm if a safety check fails. These checks prevent accidents.
       <span lang="hi">आर्मिंग का मतलब मोटर को चालू करना है, ताकि पायलट थ्रॉटल चलाएँ तो वे घूमें। ज़्यादातर फ़्लाइट कंट्रोलर सुरक्षा जाँच विफल होने पर arm नहीं होने देते। ये जाँच दुर्घटनाएँ रोकती हैं।</span>
-    </p>
-
-    <ul class="checks">
-      <li>Transmitter is ON and connected (RX signal received)
+</p>
+<ul class="checks">
+<li>Transmitter is ON and connected (RX signal received)
         <span lang="hi">ट्रांसमीटर चालू है और जुड़ा है (RX सिग्नल मिल रहा है)</span></li>
-      <li>Throttle is at minimum and the mode switch is in a safe position
+<li>Throttle is at minimum and the mode switch is in a safe position
         <span lang="hi">थ्रॉटल न्यूनतम है और मोड स्विच सुरक्षित स्थिति में है</span></li>
-      <li>All sensors are healthy — no red IMU or compass errors
+<li>All sensors are healthy — no red IMU or compass errors
         <span lang="hi">सभी सेंसर ठीक हैं — IMU या कम्पास की लाल गलती नहीं</span></li>
-      <li>GPS lock acquired (enough satellites) if flying in GPS modes
+<li>GPS lock acquired (enough satellites) if flying in GPS modes
         <span lang="hi">GPS मोड में उड़ान के लिए GPS लॉक मिला (पर्याप्त सैटेलाइट)</span></li>
-      <li>Battery voltage above the low-battery warning
+<li>Battery voltage above the low-battery warning
         <span lang="hi">बैटरी वोल्टेज कम-बैटरी चेतावनी से ऊपर</span></li>
-      <li>Home point recorded (for RTL)
+<li>Home point recorded (for RTL)
         <span lang="hi">होम पॉइंट याद है (RTL के लिए)</span></li>
-      <li>Area clear of people, animals and obstacles
+<li>Area clear of people, animals and obstacles
         <span lang="hi">आसपास लोग, जानवर और रुकावटें नहीं</span></li>
-      <li>Propellers fixed and undamaged, in the correct CW/CCW positions
+<li>Propellers fixed and undamaged, in the correct CW/CCW positions
         <span lang="hi">प्रोपेलर लगे, सही CW/CCW जगह पर, और सही-सलामत</span></li>
-    </ul>
-
-    <div class="note danger">
-      <b>Never arm indoors or near people.</b> Props can spin up to full throttle the moment you arm if the throttle is not at minimum. Always keep the drone in sight and stay ready to disarm.
+</ul>
+<div class="note danger">
+<b>Never arm indoors or near people.</b> Props can spin up to full throttle the moment you arm if the throttle is not at minimum. Always keep the drone in sight and stay ready to disarm.
       <span lang="hi"><b>घर के अंदर या लोगों के पास कभी arm न करें।</b> Arm होते ही प्रोपेलर पूरे थ्रॉटल तक घूम सकते हैं अगर थ्रॉटल न्यूनतम न हो। ड्रोन को नज़र में रखें और disarm के लिए तैयार रहें।</span>
-    </div>
-  </section>
-
-  <!-- ================= CALIBRATION ================= -->
-  <section id="calibration">
-    <h2>Calibration steps <span lang="hi">कैलिब्रेशन के चरण</span></h2>
-
-    <p>Calibration tells the flight controller what “level” and “north” mean for this particular drone. Do these steps before the first flight, after a crash, or after moving to a new place.
+</div>
+</section>
+<!-- ================= CALIBRATION ================= -->
+<section id="calibration">
+<h2>Calibration steps <span lang="hi">कैलिब्रेशन के चरण</span></h2>
+<p>Calibration tells the flight controller what “level” and “north” mean for this particular drone. Do these steps before the first flight, after a crash, or after moving to a new place.
       <span lang="hi">कैलिब्रेशन बताता है कि इस ड्रोन के लिए “समतल” और “उत्तर” का क्या मतलब है। पहली उड़ान से पहले, क्रैश के बाद, या नई जगह जाने पर ये चरण करें।</span>
-    </p>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Calibration / कैलिब्रेशन</th>
-            <th scope="col">How / कैसे</th>
-            <th scope="col">Why / क्यों</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Accelerometer<br><span lang="hi">एक्सेलेरोमीटर</span></td>
-            <td>Place the drone in each of the six orientations when the software asks<br><span lang="hi">सॉफ़्टवेयर के कहने पर ड्रोन को छह दिशाओं में रखें</span></td>
-            <td>Teaches the controller which way is down<br><span lang="hi">कंट्रोलर को सिखाता है कि नीचे कौन सी दिशा है</span></td>
-          </tr>
-          <tr>
-            <td>Compass<br><span lang="hi">कम्पास</span></td>
-            <td>Rotate the drone in the air through 360° in each axis<br><span lang="hi">ड्रोन को हवा में हर धुरी पर 360° घुमाएँ</span></td>
-            <td>Corrects for local magnetic field<br><span lang="hi">स्थानीय चुंबकीय क्षेत्र के लिए सुधार</span></td>
-          </tr>
-          <tr>
-            <td>Level / trim<br><span lang="hi">लेवल / ट्रिम</span></td>
-            <td>Place the drone on a flat, level surface and confirm<br><span lang="hi">ड्रोन को समतल सतह पर रखकर पुष्टि करें</span></td>
-            <td>Hover stays flat without drifting<br><span lang="hi">Hover बिना बहके समतल रहे</span></td>
-          </tr>
-          <tr>
-            <td>Radio / RC<br><span lang="hi">रेडियो / RC</span></td>
-            <td>Move every stick and switch to its extreme positions<br><span lang="hi">हर स्टिक और स्विच को आख़िरी स्थिति तक चलाएँ</span></td>
-            <td>Controller learns the signal range<br><span lang="hi">कंट्रोलर सिग्नल की सीमा सीखता है</span></td>
-          </tr>
-          <tr>
-            <td>ESC<br><span lang="hi">ESC</span></td>
-            <td>Throttle at max, power on, throttle down (per the firmware guide)<br><span lang="hi">थ्रॉटल अधिकतम, बिजली चालू, थ्रॉटल नीचे (फ़र्मवेयर गाइड अनुसार)</span></td>
-            <td>Each ESC learns the throttle range<br><span lang="hi">हर ESC थ्रॉटल की सीमा सीखता है</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note">
-      <b>Compass warning:</b> Calibrate the compass away from metal — cars, fences, metal roofs, power lines. A bad compass calibration causes the drone to toilet-bowl (fly in circles) in Loiter mode.
+</p>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Calibration / कैलिब्रेशन</th>
+<th scope="col">How / कैसे</th>
+<th scope="col">Why / क्यों</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accelerometer<br/><span lang="hi">एक्सेलेरोमीटर</span></td>
+<td>Place the drone in each of the six orientations when the software asks<br/><span lang="hi">सॉफ़्टवेयर के कहने पर ड्रोन को छह दिशाओं में रखें</span></td>
+<td>Teaches the controller which way is down<br/><span lang="hi">कंट्रोलर को सिखाता है कि नीचे कौन सी दिशा है</span></td>
+</tr>
+<tr>
+<td>Compass<br/><span lang="hi">कम्पास</span></td>
+<td>Rotate the drone in the air through 360° in each axis<br/><span lang="hi">ड्रोन को हवा में हर धुरी पर 360° घुमाएँ</span></td>
+<td>Corrects for local magnetic field<br/><span lang="hi">स्थानीय चुंबकीय क्षेत्र के लिए सुधार</span></td>
+</tr>
+<tr>
+<td>Level / trim<br/><span lang="hi">लेवल / ट्रिम</span></td>
+<td>Place the drone on a flat, level surface and confirm<br/><span lang="hi">ड्रोन को समतल सतह पर रखकर पुष्टि करें</span></td>
+<td>Hover stays flat without drifting<br/><span lang="hi">Hover बिना बहके समतल रहे</span></td>
+</tr>
+<tr>
+<td>Radio / RC<br/><span lang="hi">रेडियो / RC</span></td>
+<td>Move every stick and switch to its extreme positions<br/><span lang="hi">हर स्टिक और स्विच को आख़िरी स्थिति तक चलाएँ</span></td>
+<td>Controller learns the signal range<br/><span lang="hi">कंट्रोलर सिग्नल की सीमा सीखता है</span></td>
+</tr>
+<tr>
+<td>ESC<br/><span lang="hi">ESC</span></td>
+<td>Throttle at max, power on, throttle down (per the firmware guide)<br/><span lang="hi">थ्रॉटल अधिकतम, बिजली चालू, थ्रॉटल नीचे (फ़र्मवेयर गाइड अनुसार)</span></td>
+<td>Each ESC learns the throttle range<br/><span lang="hi">हर ESC थ्रॉटल की सीमा सीखता है</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<b>Compass warning:</b> Calibrate the compass away from metal — cars, fences, metal roofs, power lines. A bad compass calibration causes the drone to toilet-bowl (fly in circles) in Loiter mode.
       <span lang="hi"><b>कम्पास चेतावनी:</b> कम्पास कैलिब्रेशन धातु से दूर करें — कार, बाड़, धातु की छत, बिजली की लाइनें। खराब कम्पास कैलिब्रेशन से Loiter मोड में ड्रोन गोल-गोल घूमता है।</span>
-    </div>
-  </section>
-
-  <!-- ================= FIRMWARE ================= -->
-  <section id="firmware">
-    <h2>Firmware and ground station <span lang="hi">फ़र्मवेयर और ग्राउंड स्टेशन</span></h2>
-
-    <p>Firmware is the software that runs inside the flight controller. It controls how the sensors are read, how the PIDs act, and how the flight modes work. The ground station is the app on a computer or phone that sets it up and shows flight data.
+</div>
+</section>
+<!-- ================= FIRMWARE ================= -->
+<section id="firmware">
+<h2>Firmware and ground station <span lang="hi">फ़र्मवेयर और ग्राउंड स्टेशन</span></h2>
+<p>Firmware is the software that runs inside the flight controller. It controls how the sensors are read, how the PIDs act, and how the flight modes work. The ground station is the app on a computer or phone that sets it up and shows flight data.
       <span lang="hi">फ़र्मवेयर वह सॉफ़्टवेयर है जो फ़्लाइट कंट्रोलर के अंदर चलता है। यह तय करता है कि सेंसर कैसे पढ़े जाएँ, PID कैसे काम करें, और फ़्लाइट मोड कैसे चलें। ग्राउंड स्टेशन कंप्यूटर या फ़ोन का ऐप है जो सेटअप करता है और उड़ान की जानकारी दिखाता है।</span>
-    </p>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Software / सॉफ़्टवेयर</th>
-            <th scope="col">Use / उपयोग</th>
-            <th scope="col">Typical boards / आम बोर्ड</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>ArduPilot<br><span lang="hi">आर्डूपायलट</span></td>
-            <td>Open-source autopilot; missions, survey, RTL, ROV<br><span lang="hi">ओपन-सोर्स ऑटोपायलट; मिशन, सर्वे, वापसी</span></td>
-            <td>Pixhawk, Cube, MatekH743<br><span lang="hi">Pixhawk, Cube, MatekH743</span></td>
-          </tr>
-          <tr>
-            <td>PX4<br><span lang="hi">PX4</span></td>
-            <td>Open-source autopilot; similar to ArduPilot<br><span lang="hi">ओपन-सोर्स ऑटोपायलट; ArduPilot जैसा</span></td>
-            <td>Pixhawk, NuttX boards<br><span lang="hi">Pixhawk, NuttX बोर्ड</span></td>
-          </tr>
-          <tr>
-            <td>Betaflight<br><span lang="hi">बीटाफ़्लाइट</span></td>
-            <td>FPV and racing; fast, light, minimal automation<br><span lang="hi">FPV और रेसिंग; तेज़, हल्का, कम ऑटोमेशन</span></td>
-            <td>STM32 F4 / F7 / H7 boards<br><span lang="hi">STM32 F4 / F7 / H7 बोर्ड</span></td>
-          </tr>
-          <tr>
-            <td>INAV<br><span lang="hi">INAV</span></td>
-            <td>FPV with GPS and basic mission support<br><span lang="hi">GPS और बुनियादी मिशन के साथ FPV</span></td>
-            <td>F4 / F7 boards<br><span lang="hi">F4 / F7 बोर्ड</span></td>
-          </tr>
-          <tr>
-            <td>Mission Planner<br><span lang="hi">मिशन प्लानर</span></td>
-            <td>Ground station for ArduPilot<br><span lang="hi">ArduPilot के लिए ग्राउंड स्टेशन</span></td>
-            <td>Windows<br><span lang="hi">Windows</span></td>
-          </tr>
-          <tr>
-            <td>QGroundControl<br><span lang="hi">QGroundControl</span></td>
-            <td>Ground station for PX4 and ArduPilot<br><span lang="hi">PX4 और ArduPilot के लिए ग्राउंड स्टेशन</span></td>
-            <td>Windows, macOS, Linux, Android<br><span lang="hi">Windows, macOS, Linux, Android</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Do <span lang="hi">करें</span></th>
-            <th scope="col">Do not <span lang="hi">न करें</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Match firmware to the exact board (board name, version)<br><span lang="hi">फ़र्मवेयर सही बोर्ड (नाम, संस्करण) से मिलाएँ</span></td>
-            <td>Flash firmware for a different board<br><span lang="hi">दूसरे बोर्ड का फ़र्मवेयर न डालें</span></td>
-          </tr>
-          <tr>
-            <td>Save the parameter file before an update<br><span lang="hi">अपडेट से पहले पैरामीटर फ़ाइल सेव करें</span></td>
-            <td>Skip the backup step<br><span lang="hi">बैकअप छोड़ न दें</span></td>
-          </tr>
-          <tr>
-            <td>Use the latest stable version<br><span lang="hi">ताज़ा स्थिर संस्करण इस्तेमाल करें</span></td>
-            <td>Use a beta version for a job that must work<br><span lang="hi">ज़रूरी काम के लिए बीटा संस्करण न लें</span></td>
-          </tr>
-          <tr>
-            <td>Test after the update with propellers removed<br><span lang="hi">अपडेट के बाद प्रोपेलर निकालकर जाँचें</span></td>
-            <td>Fly immediately without a bench test<br><span lang="hi">बेंच जाँच बिना तुरंत उड़ान न भरें</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note info">
-      <b>Parameter file:</b> A small text file with every setting — PIDs, calibration values, mode switches, fail-safe actions. Keep a copy on your computer with the date. It can save hours if the board is replaced.
+</p>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Software / सॉफ़्टवेयर</th>
+<th scope="col">Use / उपयोग</th>
+<th scope="col">Typical boards / आम बोर्ड</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ArduPilot<br/><span lang="hi">आर्डूपायलट</span></td>
+<td>Open-source autopilot; missions, survey, RTL, ROV<br/><span lang="hi">ओपन-सोर्स ऑटोपायलट; मिशन, सर्वे, वापसी</span></td>
+<td>Pixhawk, Cube, MatekH743<br/><span lang="hi">Pixhawk, Cube, MatekH743</span></td>
+</tr>
+<tr>
+<td>PX4<br/><span lang="hi">PX4</span></td>
+<td>Open-source autopilot; similar to ArduPilot<br/><span lang="hi">ओपन-सोर्स ऑटोपायलट; ArduPilot जैसा</span></td>
+<td>Pixhawk, NuttX boards<br/><span lang="hi">Pixhawk, NuttX बोर्ड</span></td>
+</tr>
+<tr>
+<td>Betaflight<br/><span lang="hi">बीटाफ़्लाइट</span></td>
+<td>FPV and racing; fast, light, minimal automation<br/><span lang="hi">FPV और रेसिंग; तेज़, हल्का, कम ऑटोमेशन</span></td>
+<td>STM32 F4 / F7 / H7 boards<br/><span lang="hi">STM32 F4 / F7 / H7 बोर्ड</span></td>
+</tr>
+<tr>
+<td>INAV<br/><span lang="hi">INAV</span></td>
+<td>FPV with GPS and basic mission support<br/><span lang="hi">GPS और बुनियादी मिशन के साथ FPV</span></td>
+<td>F4 / F7 boards<br/><span lang="hi">F4 / F7 बोर्ड</span></td>
+</tr>
+<tr>
+<td>Mission Planner<br/><span lang="hi">मिशन प्लानर</span></td>
+<td>Ground station for ArduPilot<br/><span lang="hi">ArduPilot के लिए ग्राउंड स्टेशन</span></td>
+<td>Windows<br/><span lang="hi">Windows</span></td>
+</tr>
+<tr>
+<td>QGroundControl<br/><span lang="hi">QGroundControl</span></td>
+<td>Ground station for PX4 and ArduPilot<br/><span lang="hi">PX4 और ArduPilot के लिए ग्राउंड स्टेशन</span></td>
+<td>Windows, macOS, Linux, Android<br/><span lang="hi">Windows, macOS, Linux, Android</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Do <span lang="hi">करें</span></th>
+<th scope="col">Do not <span lang="hi">न करें</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Match firmware to the exact board (board name, version)<br/><span lang="hi">फ़र्मवेयर सही बोर्ड (नाम, संस्करण) से मिलाएँ</span></td>
+<td>Flash firmware for a different board<br/><span lang="hi">दूसरे बोर्ड का फ़र्मवेयर न डालें</span></td>
+</tr>
+<tr>
+<td>Save the parameter file before an update<br/><span lang="hi">अपडेट से पहले पैरामीटर फ़ाइल सेव करें</span></td>
+<td>Skip the backup step<br/><span lang="hi">बैकअप छोड़ न दें</span></td>
+</tr>
+<tr>
+<td>Use the latest stable version<br/><span lang="hi">ताज़ा स्थिर संस्करण इस्तेमाल करें</span></td>
+<td>Use a beta version for a job that must work<br/><span lang="hi">ज़रूरी काम के लिए बीटा संस्करण न लें</span></td>
+</tr>
+<tr>
+<td>Test after the update with propellers removed<br/><span lang="hi">अपडेट के बाद प्रोपेलर निकालकर जाँचें</span></td>
+<td>Fly immediately without a bench test<br/><span lang="hi">बेंच जाँच बिना तुरंत उड़ान न भरें</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note info">
+<b>Parameter file:</b> A small text file with every setting — PIDs, calibration values, mode switches, fail-safe actions. Keep a copy on your computer with the date. It can save hours if the board is replaced.
       <span lang="hi"><b>पैरामीटर फ़ाइल:</b> एक छोटी टेक्स्ट फ़ाइल जिसमें हर सेटिंग होती है — PID, कैलिब्रेशन मान, मोड स्विच, फ़ेल-सेफ़ कार्रवाई। तारीख़ के साथ कंप्यूटर पर एक कॉपी रखें। बोर्ड बदलने पर यह घंटों बचा सकती है।</span>
-    </div>
-  </section>
-
-  <!-- ================= FAIL-SAFE ================= -->
-  <section id="failsafe">
-    <h2>Fail-safe <span lang="hi">फ़ेल-सेफ़</span></h2>
-
-    <p>Fail-safe is the action the flight controller takes when something goes wrong — radio link lost, battery low, GPS lock lost, or the pilot does not respond. It is set in advance so the drone behaves predictably.
+</div>
+</section>
+<!-- ================= FAIL-SAFE ================= -->
+<section id="failsafe">
+<h2>Fail-safe <span lang="hi">फ़ेल-सेफ़</span></h2>
+<p>Fail-safe is the action the flight controller takes when something goes wrong — radio link lost, battery low, GPS lock lost, or the pilot does not respond. It is set in advance so the drone behaves predictably.
       <span lang="hi">फ़ेल-सेफ़ वह कार्रवाई है जो फ़्लाइट कंट्रोलर तब करता है जब कुछ गलत हो — रेडियो लिंक टूटे, बैटरी कम हो, GPS लॉक चला जाए, या पायलट जवाब न दे। इसे पहले से तय करते हैं ताकि ड्रोन अनुमानित व्यवहार करे।</span>
-    </p>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Trigger / कारण</th>
-            <th scope="col">Common fail-safe / आम फ़ेल-सेफ़</th>
-            <th scope="col">Notes / ध्यान</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Radio link lost<br><span lang="hi">रेडियो लिंक टूटा</span></td>
-            <td>Return to launch (RTL) or land<br><span lang="hi">वापसी (RTL) या उतरना</span></td>
-            <td>Set return height above obstacles<br><span lang="hi">वापसी की ऊँचाई रुकावटों से ऊपर रखें</span></td>
-          </tr>
-          <tr>
-            <td>Battery low<br><span lang="hi">बैटरी कम</span></td>
-            <td>Warn the pilot, then RTL or land<br><span lang="hi">पायलट को चेतावनी, फिर RTL या उतरना</span></td>
-            <td>Warn early; land before critical<br><span lang="hi">जल्दी चेतावनी; गंभीर होने से पहले उतरें</span></td>
-          </tr>
-          <tr>
-            <td>GPS lock lost<br><span lang="hi">GPS लॉक चला गया</span></td>
-            <td>Hold last known position briefly, then land<br><span lang="hi">थोड़ी देर आख़िरी जगह रुकना, फिर उतरना</span></td>
-            <td>Do not depend on GPS in weak areas<br><span lang="hi">कमज़ोर इलाके में GPS पर निर्भर न रहें</span></td>
-          </tr>
-          <tr>
-            <td>Geofence breach<br><span lang="hi">जियोफ़ेंस सीमा पार</span></td>
-            <td>Stop, RTL, or land<br><span lang="hi">रुकना, RTL, या उतरना</span></td>
-            <td>Set a safe fence before flying<br><span lang="hi">उड़ान से पहले सुरक्षित सीमा तय करें</span></td>
-          </tr>
-          <tr>
-            <td>GCS (ground station) lost<br><span lang="hi">ग्राउंड स्टेशन से संपर्क टूटा</span></td>
-            <td>Continue the mission or RTL, depending on the setting<br><span lang="hi">सेटिंग अनुसार मिशन जारी या RTL</span></td>
-            <td>Set the action clearly in advance<br><span lang="hi">कार्रवाई पहले से साफ़ तय करें</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note danger">
-      <b>Test fail-safe before relying on it.</b> With propellers removed, turn off the transmitter and watch what the flight controller tries to do. If the motors spin up suddenly or the mode is wrong, fix the settings before flying.
+</p>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Trigger / कारण</th>
+<th scope="col">Common fail-safe / आम फ़ेल-सेफ़</th>
+<th scope="col">Notes / ध्यान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radio link lost<br/><span lang="hi">रेडियो लिंक टूटा</span></td>
+<td>Return to launch (RTL) or land<br/><span lang="hi">वापसी (RTL) या उतरना</span></td>
+<td>Set return height above obstacles<br/><span lang="hi">वापसी की ऊँचाई रुकावटों से ऊपर रखें</span></td>
+</tr>
+<tr>
+<td>Battery low<br/><span lang="hi">बैटरी कम</span></td>
+<td>Warn the pilot, then RTL or land<br/><span lang="hi">पायलट को चेतावनी, फिर RTL या उतरना</span></td>
+<td>Warn early; land before critical<br/><span lang="hi">जल्दी चेतावनी; गंभीर होने से पहले उतरें</span></td>
+</tr>
+<tr>
+<td>GPS lock lost<br/><span lang="hi">GPS लॉक चला गया</span></td>
+<td>Hold last known position briefly, then land<br/><span lang="hi">थोड़ी देर आख़िरी जगह रुकना, फिर उतरना</span></td>
+<td>Do not depend on GPS in weak areas<br/><span lang="hi">कमज़ोर इलाके में GPS पर निर्भर न रहें</span></td>
+</tr>
+<tr>
+<td>Geofence breach<br/><span lang="hi">जियोफ़ेंस सीमा पार</span></td>
+<td>Stop, RTL, or land<br/><span lang="hi">रुकना, RTL, या उतरना</span></td>
+<td>Set a safe fence before flying<br/><span lang="hi">उड़ान से पहले सुरक्षित सीमा तय करें</span></td>
+</tr>
+<tr>
+<td>GCS (ground station) lost<br/><span lang="hi">ग्राउंड स्टेशन से संपर्क टूटा</span></td>
+<td>Continue the mission or RTL, depending on the setting<br/><span lang="hi">सेटिंग अनुसार मिशन जारी या RTL</span></td>
+<td>Set the action clearly in advance<br/><span lang="hi">कार्रवाई पहले से साफ़ तय करें</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note danger">
+<b>Test fail-safe before relying on it.</b> With propellers removed, turn off the transmitter and watch what the flight controller tries to do. If the motors spin up suddenly or the mode is wrong, fix the settings before flying.
       <span lang="hi"><b>फ़ेल-सेफ़ पर भरोसा करने से पहले उसे जाँचें।</b> प्रोपेलर निकालकर ट्रांसमीटर बंद करें और देखें कि फ़्लाइट कंट्रोलर क्या करने की कोशिश करता है। अगर मोटर अचानक तेज़ हो जाएँ या मोड गलत हो, तो उड़ान से पहले सेटिंग ठीक करें।</span>
-    </div>
-
-    <div class="note">
-      <b>Return height:</b> Set the RTL height higher than trees, poles, buildings and wires around the flight area. A common starting value is 30–50 m, then adjust after you see the area.
+</div>
+<div class="note">
+<b>Return height:</b> Set the RTL height higher than trees, poles, buildings and wires around the flight area. A common starting value is 30–50 m, then adjust after you see the area.
       <span lang="hi"><b>वापसी की ऊँचाई:</b> RTL ऊँचाई उड़ान क्षेत्र के पेड़, खंभे, इमारतें और तारों से ऊपर रखें। शुरुआत के लिए 30–50 m आम है, फिर इलाका देखकर बदलें।</span>
-    </div>
-  </section>
-
-  <!-- ================= KEY TERMS ================= -->
-  <section id="terms">
-    <h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Term / शब्द</th>
-            <th scope="col">Meaning / मतलब</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>FC<br><span lang="hi">FC</span></td><td>Flight Controller<br><span lang="hi">फ़्लाइट कंट्रोलर</span></td></tr>
-          <tr><td>MCU<br><span lang="hi">MCU</span></td><td>Microcontroller — the brain chip<br><span lang="hi">माइक्रोकंट्रोलर — दिमाग की चिप</span></td></tr>
-          <tr><td>IMU<br><span lang="hi">IMU</span></td><td>Inertial Measurement Unit — gyro + accelerometer<br><span lang="hi">इनर्शियल मेज़रमेंट यूनिट — जायरो + एक्सेलेरोमीटर</span></td></tr>
-          <tr><td>Gyroscope<br><span lang="hi">जायरोस्कोप</span></td><td>Measures rotation rate<br><span lang="hi">घूमने की दर मापता है</span></td></tr>
-          <tr><td>Accelerometer<br><span lang="hi">एक्सेलेरोमीटर</span></td><td>Measures acceleration, tilt, gravity<br><span lang="hi">त्वरण, झुकाव, गुरुत्व मापता है</span></td></tr>
-          <tr><td>Barometer<br><span lang="hi">बैरोमीटर</span></td><td>Measures air pressure for height<br><span lang="hi">ऊँचाई के लिए हवा का दबाव</span></td></tr>
-          <tr><td>Magnetometer<br><span lang="hi">मैग्नेटोमीटर</span></td><td>Compass sensor for heading<br><span lang="hi">दिशा के लिए कम्पास सेंसर</span></td></tr>
-          <tr><td>GPS / GNSS<br><span lang="hi">GPS / GNSS</span></td><td>Satellite position system<br><span lang="hi">सैटेलाइट से जगह बताने वाला सिस्टम</span></td></tr>
-          <tr><td>PID<br><span lang="hi">PID</span></td><td>Proportional–Integral–Derivative control<br><span lang="hi">आनुपातिक–समाकलन–अवकलज नियंत्रण</span></td></tr>
-          <tr><td>Set point<br><span lang="hi">सेट पॉइंट</span></td><td>The value the controller is trying to reach<br><span lang="hi">जिस मान तक कंट्रोलर पहुँचना चाहता है</span></td></tr>
-          <tr><td>Error<br><span lang="hi">त्रुटि</span></td><td>Difference between set point and actual value<br><span lang="hi">सेट पॉइंट और असली मान का अंतर</span></td></tr>
-          <tr><td>Arm / Disarm<br><span lang="hi">आर्म / डिसआर्म</span></td><td>Enable or disable the motors<br><span lang="hi">मोटर चालू या बंद करना</span></td></tr>
-          <tr><td>Firmware<br><span lang="hi">फ़र्मवेयर</span></td><td>Software inside the flight controller<br><span lang="hi">फ़्लाइट कंट्रोलर के अंदर का सॉफ़्टवेयर</span></td></tr>
-          <tr><td>Ground station<br><span lang="hi">ग्राउंड स्टेशन</span></td><td>App on a computer or phone for setup and monitoring<br><span lang="hi">सेटअप और निगरानी के लिए कंप्यूटर या फ़ोन का ऐप</span></td></tr>
-          <tr><td>Fail-safe<br><span lang="hi">फ़ेल-सेफ़</span></td><td>Pre-set action when something goes wrong<br><span lang="hi">कुछ गलत होने पर पहले से तय कार्रवाई</span></td></tr>
-          <tr><td>RTL<br><span lang="hi">RTL</span></td><td>Return to Launch — back to the home point<br><span lang="hi">वापसी — होम पॉइंट पर लौटना</span></td></tr>
-          <tr><td>Geofence<br><span lang="hi">जियोफ़ेंस</span></td><td>A virtual boundary the drone will not cross<br><span lang="hi">काल्पनिक सीमा जिसे ड्रोन पार नहीं करेगा</span></td></tr>
-          <tr><td>Waypoint<br><span lang="hi">वेपॉइंट</span></td><td>A point in a planned mission<br><span lang="hi">तय मिशन का एक बिंदु</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= QUICK QUIZ ================= -->
-  <section id="quiz">
-    <h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
-
-    <div class="quiz-q" data-ans="1">
-      <p>1. Which two sensors are inside an IMU? <span lang="hi">IMU के अंदर कौन से दो सेंसर होते हैं?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">GPS &amp; Barometer</button>
-        <button class="quiz-btn" type="button">Gyroscope &amp; Accelerometer</button>
-        <button class="quiz-btn" type="button">Compass &amp; Optical Flow</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-
-    <div class="quiz-q" data-ans="0">
-      <p>2. If a drone shakes fast during flight, which PID term should usually be reduced? <span lang="hi">उड़ान में ड्रोन तेज़ हिले तो आमतौर पर कौन सा PID मान घटाना चाहिए?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">P or D</button>
-        <button class="quiz-btn" type="button">Only I</button>
-        <button class="quiz-btn" type="button">None</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-
-    <div class="quiz-q" data-ans="2">
-      <p>3. What should you always save before updating flight controller firmware? <span lang="hi">फ़्लाइट कंट्रोलर फ़र्मवेयर अपडेट करने से पहले क्या ज़रूर सेव करना चाहिए?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">Video log</button>
-        <button class="quiz-btn" type="button">Battery charge</button>
-        <button class="quiz-btn" type="button">Parameter file</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-  </section>
-
-  <!-- ================= EXAM ================= -->
-  <section id="exam">
-    <h2>Exam questions <span lang="hi">परीक्षा के सवाल</span></h2>
-
-    <details>
-      <summary>What is the job of the flight controller?
+</div>
+</section>
+<!-- ================= KEY TERMS ================= -->
+<section id="terms">
+<h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Term / शब्द</th>
+<th scope="col">Meaning / मतलब</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>FC<br/><span lang="hi">FC</span></td><td>Flight Controller<br/><span lang="hi">फ़्लाइट कंट्रोलर</span></td></tr>
+<tr><td>MCU<br/><span lang="hi">MCU</span></td><td>Microcontroller — the brain chip<br/><span lang="hi">माइक्रोकंट्रोलर — दिमाग की चिप</span></td></tr>
+<tr><td>IMU<br/><span lang="hi">IMU</span></td><td>Inertial Measurement Unit — gyro + accelerometer<br/><span lang="hi">इनर्शियल मेज़रमेंट यूनिट — जायरो + एक्सेलेरोमीटर</span></td></tr>
+<tr><td>Gyroscope<br/><span lang="hi">जायरोस्कोप</span></td><td>Measures rotation rate<br/><span lang="hi">घूमने की दर मापता है</span></td></tr>
+<tr><td>Accelerometer<br/><span lang="hi">एक्सेलेरोमीटर</span></td><td>Measures acceleration, tilt, gravity<br/><span lang="hi">त्वरण, झुकाव, गुरुत्व मापता है</span></td></tr>
+<tr><td>Barometer<br/><span lang="hi">बैरोमीटर</span></td><td>Measures air pressure for height<br/><span lang="hi">ऊँचाई के लिए हवा का दबाव</span></td></tr>
+<tr><td>Magnetometer<br/><span lang="hi">मैग्नेटोमीटर</span></td><td>Compass sensor for heading<br/><span lang="hi">दिशा के लिए कम्पास सेंसर</span></td></tr>
+<tr><td>GPS / GNSS<br/><span lang="hi">GPS / GNSS</span></td><td>Satellite position system<br/><span lang="hi">सैटेलाइट से जगह बताने वाला सिस्टम</span></td></tr>
+<tr><td>PID<br/><span lang="hi">PID</span></td><td>Proportional–Integral–Derivative control<br/><span lang="hi">आनुपातिक–समाकलन–अवकलज नियंत्रण</span></td></tr>
+<tr><td>Set point<br/><span lang="hi">सेट पॉइंट</span></td><td>The value the controller is trying to reach<br/><span lang="hi">जिस मान तक कंट्रोलर पहुँचना चाहता है</span></td></tr>
+<tr><td>Error<br/><span lang="hi">त्रुटि</span></td><td>Difference between set point and actual value<br/><span lang="hi">सेट पॉइंट और असली मान का अंतर</span></td></tr>
+<tr><td>Arm / Disarm<br/><span lang="hi">आर्म / डिसआर्म</span></td><td>Enable or disable the motors<br/><span lang="hi">मोटर चालू या बंद करना</span></td></tr>
+<tr><td>Firmware<br/><span lang="hi">फ़र्मवेयर</span></td><td>Software inside the flight controller<br/><span lang="hi">फ़्लाइट कंट्रोलर के अंदर का सॉफ़्टवेयर</span></td></tr>
+<tr><td>Ground station<br/><span lang="hi">ग्राउंड स्टेशन</span></td><td>App on a computer or phone for setup and monitoring<br/><span lang="hi">सेटअप और निगरानी के लिए कंप्यूटर या फ़ोन का ऐप</span></td></tr>
+<tr><td>Fail-safe<br/><span lang="hi">फ़ेल-सेफ़</span></td><td>Pre-set action when something goes wrong<br/><span lang="hi">कुछ गलत होने पर पहले से तय कार्रवाई</span></td></tr>
+<tr><td>RTL<br/><span lang="hi">RTL</span></td><td>Return to Launch — back to the home point<br/><span lang="hi">वापसी — होम पॉइंट पर लौटना</span></td></tr>
+<tr><td>Geofence<br/><span lang="hi">जियोफ़ेंस</span></td><td>A virtual boundary the drone will not cross<br/><span lang="hi">काल्पनिक सीमा जिसे ड्रोन पार नहीं करेगा</span></td></tr>
+<tr><td>Waypoint<br/><span lang="hi">वेपॉइंट</span></td><td>A point in a planned mission<br/><span lang="hi">तय मिशन का एक बिंदु</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= QUICK QUIZ ================= -->
+<section id="quiz">
+<h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
+<div class="quiz-q" data-ans="1">
+<p>1. Which two sensors are inside an IMU? <span lang="hi">IMU के अंदर कौन से दो सेंसर होते हैं?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">GPS &amp; Barometer</button>
+<button class="quiz-btn" type="button">Gyroscope &amp; Accelerometer</button>
+<button class="quiz-btn" type="button">Compass &amp; Optical Flow</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+<div class="quiz-q" data-ans="0">
+<p>2. If a drone shakes fast during flight, which PID term should usually be reduced? <span lang="hi">उड़ान में ड्रोन तेज़ हिले तो आमतौर पर कौन सा PID मान घटाना चाहिए?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">P or D</button>
+<button class="quiz-btn" type="button">Only I</button>
+<button class="quiz-btn" type="button">None</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+<div class="quiz-q" data-ans="2">
+<p>3. What should you always save before updating flight controller firmware? <span lang="hi">फ़्लाइट कंट्रोलर फ़र्मवेयर अपडेट करने से पहले क्या ज़रूर सेव करना चाहिए?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">Video log</button>
+<button class="quiz-btn" type="button">Battery charge</button>
+<button class="quiz-btn" type="button">Parameter file</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+</section>
+<!-- ================= EXAM ================= -->
+<section id="exam">
+<h2>Exam questions <span lang="hi">परीक्षा के सवाल</span></h2>
+<details>
+<summary>What is the job of the flight controller?
         <span lang="hi">फ़्लाइट कंट्रोलर का काम क्या है?</span>
-      </summary>
-      <p>It reads pilot commands and sensor data, then decides how fast each motor should spin and sends the signals to the ESCs.
+</summary>
+<p>It reads pilot commands and sensor data, then decides how fast each motor should spin and sends the signals to the ESCs.
         <span lang="hi">यह पायलट के निर्देश और सेंसर डेटा पढ़ता है, फिर तय करता है कि हर मोटर कितनी तेज़ घूमे और ESC को सिग्नल भेजता है।</span></p>
-    </details>
-
-    <details>
-      <summary>Name the two sensors inside the IMU.
+</details>
+<details>
+<summary>Name the two sensors inside the IMU.
         <span lang="hi">IMU के अंदर के दो सेंसर के नाम बताइए।</span>
-      </summary>
-      <p>Gyroscope and accelerometer.
+</summary>
+<p>Gyroscope and accelerometer.
         <span lang="hi">जायरोस्कोप और एक्सेलेरोमीटर।</span></p>
-    </details>
-
-    <details>
-      <summary>What does a barometer measure and why is it useful?
+</details>
+<details>
+<summary>What does a barometer measure and why is it useful?
         <span lang="hi">बैरोमीटर क्या मापता है और क्यों उपयोगी है?</span>
-      </summary>
-      <p>Air pressure, which it uses to estimate height. It helps in altitude hold and low-height control.
+</summary>
+<p>Air pressure, which it uses to estimate height. It helps in altitude hold and low-height control.
         <span lang="hi">हवा का दबाव, जिससे ऊँचाई का अनुमान लगता है। यह ऊँचाई होल्ड और कम ऊँचाई के नियंत्रण में मदद करता है।</span></p>
-    </details>
-
-    <details>
-      <summary>What is sensor fusion and why is it needed?
+</details>
+<details>
+<summary>What is sensor fusion and why is it needed?
         <span lang="hi">सेंसर फ़्यूज़न क्या है और क्यों ज़रूरी है?</span>
-      </summary>
-      <p>It is combining readings from several sensors to get a better estimate. Each sensor has limits — gyro drifts, accelerometer is noisy, GPS is slow — so blending them gives a faster and more accurate result.
+</summary>
+<p>It is combining readings from several sensors to get a better estimate. Each sensor has limits — gyro drifts, accelerometer is noisy, GPS is slow — so blending them gives a faster and more accurate result.
         <span lang="hi">यह कई सेंसर के रीडिंग मिलाकर बेहतर अनुमान निकालना है। हर सेंसर की सीमा है — जायरो drift करता है, एक्सेलेरोमीटर शोर वाला, GPS धीमा — इसलिए मिलाने से तेज़ और सटीक नतीजा मिलता है।</span></p>
-    </details>
-
-    <details>
-      <summary>What do P, I and D stand for in PID?
+</details>
+<details>
+<summary>What do P, I and D stand for in PID?
         <span lang="hi">PID में P, I और D का क्या मतलब है?</span>
-      </summary>
-      <p>Proportional, Integral, Derivative. P reacts to the present error, I to error built up over time, and D to how fast the error is changing.
+</summary>
+<p>Proportional, Integral, Derivative. P reacts to the present error, I to error built up over time, and D to how fast the error is changing.
         <span lang="hi">Proportional, Integral, Derivative। P मौजूदा error पर, I समय के साथ जमा error पर, और D error बदलने की रफ़्तार पर काम करता है।</span></p>
-    </details>
-
-    <details>
-      <summary>What does a Loiter mode need to work well?
+</details>
+<details>
+<summary>What does a Loiter mode need to work well?
         <span lang="hi">Loiter मोड अच्छे से चलने के लिए क्या चाहिए?</span>
-      </summary>
-      <p>A good GPS lock, a healthy compass calibration and a barometer. Without these, position hold can drift.
+</summary>
+<p>A good GPS lock, a healthy compass calibration and a barometer. Without these, position hold can drift.
         <span lang="hi">अच्छा GPS लॉक, सही कम्पास कैलिब्रेशन और बैरोमीटर। इनके बिना पोज़ीशन होल्ड बहक सकता है।</span></p>
-    </details>
-
-    <details>
-      <summary>Why should you calibrate the compass away from metal?
+</details>
+<details>
+<summary>Why should you calibrate the compass away from metal?
         <span lang="hi">कम्पास कैलिब्रेशन धातु से दूर क्यों करना चाहिए?</span>
-      </summary>
-      <p>Metal objects distort the magnetic field, so the calibration would be wrong. A bad compass makes the drone fly in circles in GPS modes.
+</summary>
+<p>Metal objects distort the magnetic field, so the calibration would be wrong. A bad compass makes the drone fly in circles in GPS modes.
         <span lang="hi">धातु की चीज़ें चुंबकीय क्षेत्र बिगाड़ती हैं, इसलिए कैलिब्रेशन गलत हो जाएगा। खराब कम्पास से GPS मोड में ड्रोन गोल-गोल घूमता है।</span></p>
-    </details>
-
-    <details>
-      <summary>What is fail-safe?
+</details>
+<details>
+<summary>What is fail-safe?
         <span lang="hi">फ़ेल-सेफ़ क्या है?</span>
-      </summary>
-      <p>It is the action the flight controller takes when something goes wrong, such as radio link loss or low battery. Common actions are return to launch, land, or hold position.
+</summary>
+<p>It is the action the flight controller takes when something goes wrong, such as radio link loss or low battery. Common actions are return to launch, land, or hold position.
         <span lang="hi">यह वह कार्रवाई है जो फ़्लाइट कंट्रोलर कुछ गलत होने पर करता है, जैसे रेडियो लिंक टूटना या बैटरी कम होना। आम कार्रवाइयाँ हैं वापसी, उतरना, या जगह पर रुकना।</span></p>
-    </details>
-
-    <details>
-      <summary>What is the difference between ArduPilot and Betaflight?
+</details>
+<details>
+<summary>What is the difference between ArduPilot and Betaflight?
         <span lang="hi">ArduPilot और Betaflight में क्या अंतर है?</span>
-      </summary>
-      <p>ArduPilot is a full autopilot firmware for survey, missions and long flights. Betaflight is a lighter firmware for FPV and racing, with little automation.
+</summary>
+<p>ArduPilot is a full autopilot firmware for survey, missions and long flights. Betaflight is a lighter firmware for FPV and racing, with little automation.
         <span lang="hi">ArduPilot सर्वे, मिशन और लंबी उड़ान के लिए पूरा ऑटोपायलट फ़र्मवेयर है। Betaflight FPV और रेसिंग के लिए हल्का फ़र्मवेयर है, कम ऑटोमेशन के साथ।</span></p>
-    </details>
-
-    <details>
-      <summary>Name three arming checks the flight controller usually does.
+</details>
+<details>
+<summary>Name three arming checks the flight controller usually does.
         <span lang="hi">फ़्लाइट कंट्रोलर की तीन आर्मिंग जाँचों के नाम बताइए।</span>
-      </summary>
-      <p>Transmitter connected, throttle at minimum, sensor health OK, GPS lock (in GPS modes), battery voltage OK, home point recorded, and area clear.
+</summary>
+<p>Transmitter connected, throttle at minimum, sensor health OK, GPS lock (in GPS modes), battery voltage OK, home point recorded, and area clear.
         <span lang="hi">ट्रांसमीटर जुड़ा, थ्रॉटल न्यूनतम, सेंसर ठीक, GPS लॉक (GPS मोड में), बैटरी वोल्टेज ठीक, होम पॉइंट याद, और क्षेत्र साफ़।</span></p>
-    </details>
-  </section>
-
-  <!-- ================= REVISION ================= -->
-  <section id="revision">
-    <h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
-    <ul class="checks">
-      <li>Flight controller reads sensors, compares with the target and drives the ESCs
+</details>
+</section>
+<!-- ================= REVISION ================= -->
+<section id="revision">
+<h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
+<ul class="checks">
+<li>Flight controller reads sensors, compares with the target and drives the ESCs
         <span lang="hi">फ़्लाइट कंट्रोलर सेंसर पढ़ता है, लक्ष्य से तुलना करता है और ESC चलाता है</span></li>
-      <li>Sensors: gyro (rotation), accel (tilt), baro (height), compass (heading), GPS (position)
+<li>Sensors: gyro (rotation), accel (tilt), baro (height), compass (heading), GPS (position)
         <span lang="hi">सेंसर: जायरो (घुमाव), एक्सेल (झुकाव), बैरो (ऊँचाई), कम्पास (दिशा), GPS (जगह)</span></li>
-      <li>Sensor fusion: blend fast gyro with slow but stable accelerometer
+<li>Sensor fusion: blend fast gyro with slow but stable accelerometer
         <span lang="hi">सेंसर फ़्यूज़न: तेज़ जायरो को धीमे पर स्थिर एक्सेलेरोमीटर के साथ मिलाना</span></li>
-      <li>PID: P present error, I past error, D rate of change
+<li>PID: P present error, I past error, D rate of change
         <span lang="hi">PID: P मौजूदा error, I पिछला error, D बदलाव की दर</span></li>
-      <li>Tuning: shaking → reduce P or D; slow wobble → increase P; drifting → increase I
+<li>Tuning: shaking → reduce P or D; slow wobble → increase P; drifting → increase I
         <span lang="hi">Tuning: कंपन → P या D घटाएँ; धीमा हिलना → P बढ़ाएँ; बहकना → I बढ़ाएँ</span></li>
-      <li>Modes: Stabilize, Altitude hold, Loiter, Auto, RTL, Acro
+<li>Modes: Stabilize, Altitude hold, Loiter, Auto, RTL, Acro
         <span lang="hi">मोड: स्टेबलाइज़, ऊँचाई होल्ड, लॉइटर, ऑटो, RTL, एक्रो</span></li>
-      <li>Calibrate accelerometer, compass, level, radio and ESCs before first flight
+<li>Calibrate accelerometer, compass, level, radio and ESCs before first flight
         <span lang="hi">पहली उड़ान से पहले एक्सेलेरोमीटर, कम्पास, लेवल, रेडियो और ESC कैलिब्रेट करें</span></li>
-      <li>Save the parameter file before every firmware update
+<li>Save the parameter file before every firmware update
         <span lang="hi">हर फ़र्मवेयर अपडेट से पहले पैरामीटर फ़ाइल सेव करें</span></li>
-      <li>Fail-safe: pre-set action for link loss, low battery, GPS loss
+<li>Fail-safe: pre-set action for link loss, low battery, GPS loss
         <span lang="hi">फ़ेल-सेफ़: लिंक टूटने, बैटरी कम, GPS जाने पर पहले से तय कार्रवाई</span></li>
-    </ul>
-  </section>
-
-  <!-- ================= ACTIONS ================= -->
-  <div class="dr-actions">
-    <a class="back" href="drone-battery-charging.html">← Previous: Battery &amp; Charging</a>
-    <a class="back" href="drone-motor-esc-propeller.html">← Motor, ESC &amp; Propeller</a>
-    <a class="back" href="drone-technology.html">← Drone Technology</a>
-    <a class="back" href="index.html">← Other</a>
-    <button class="print-btn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
-  </div>
-
+</ul>
+</section>
+<!-- ================= ACTIONS ================= -->
+<div class="dr-actions">
+<a class="back" href="drone-battery-charging.html">← Previous: Battery &amp; Charging</a>
+<a class="back" href="drone-motor-esc-propeller.html">← Motor, ESC &amp; Propeller</a>
+<a class="back" href="drone-technology.html">← Drone Technology</a>
+<a class="back" href="index.html">← Other</a>
+<button class="print-btn" onclick="window.print()" type="button">🖨️ Print / Save PDF</button>
+</div>
 </main>
-
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>
 <script>

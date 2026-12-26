@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Drone Aerodynamics / ड्रोन की उड़ान के सिद्धांत | ITI Study Centre</title>
-<meta name="description" content="How drones fly: four forces, Newton's laws, Bernoulli, angle of attack, propeller size, torque and yaw, thrust calculation and thrust-to-weight ratio — with diagrams, quiz and exam questions in English and Hindi.">
-<link rel="stylesheet" href="/css/style.css">
+<meta content="How drones fly: four forces, Newton's laws, Bernoulli, angle of attack, propeller size, torque and yaw, thrust calculation and thrust-to-weight ratio — with diagrams, quiz and exam questions in English and Hindi." name="description"/>
+<link href="/css/style.css" rel="stylesheet"/>
 <style>
 /* ================= Drone aerodynamics page (scoped to .dr) ================= */
 .dr{
@@ -260,684 +261,600 @@ html{scroll-behavior:smooth}
 }
 </style>
 </head>
-
 <body>
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
-<script defer src="/js/header-loader.js"></script>
 
 <main class="dr">
-
-  <!-- ================= HERO ================= -->
-  
-
-  <!-- ================= STICKY TOC ================= -->
-  <div class="dr-toc-wrap">
-    <nav class="dr-toc" aria-label="Page sections">
-      <a href="#glance">At a glance</a>
-      <a href="#forces">Four forces</a>
-      <a href="#newton">Newton’s laws</a>
-      <a href="#bernoulli">Bernoulli</a>
-      <a href="#aoa">Angle of attack</a>
-      <a href="#propeller">Propeller size</a>
-      <a href="#torque">Torque &amp; yaw</a>
-      <a href="#thrust">Thrust example</a>
-      <a href="#twr">Thrust-to-weight</a>
-      <a href="#factors">What affects flight</a>
-      <a href="#terms">Key terms</a>
-      <a href="#quiz">Quick Quiz</a>
-      <a href="#exam">Exam questions</a>
-    </nav>
-  </div>
-
-  <!-- ================= AT A GLANCE ================= -->
-  <section id="glance">
-    <h2>At a glance <span lang="hi">एक नज़र में</span></h2>
-    <div class="cards">
-      <div class="card"><span class="ico">⬆️</span><b>Lift (उठान)</b>Pushes the drone up against gravity<span lang="hi">गुरुत्व के ख़िलाफ़ ऊपर उठाता है</span></div>
-      <div class="card"><span class="ico">⬇️</span><b>Weight (वज़न)</b>Gravity pulls the drone downward<span lang="hi">पृथ्वी का गुरुत्व नीचे खींचता है</span></div>
-      <div class="card"><span class="ico">➡️</span><b>Thrust (थ्रस्ट)</b>Moves the drone forward or sideways<span lang="hi">ड्रोन को आगे या बगल में ले जाता है</span></div>
-      <div class="card"><span class="ico">⬅️</span><b>Drag (खिंचाव)</b>Air resistance opposing motion<span lang="hi">गति का विरोध करने वाली हवा</span></div>
-    </div>
-  </section>
-
-  <!-- ================= FOUR FORCES ================= -->
-  <section id="forces">
-    <h2>Four forces of flight <span lang="hi">उड़ान के चार बल</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 640 360" role="img" aria-labelledby="ff-title ff-desc">
-        <title id="ff-title">Four forces on a drone</title>
-        <desc id="ff-desc">A quadcopter in the centre with four arrows: lift pointing up, weight pointing down, thrust pointing forward, and drag pointing backward.</desc>
-        <defs>
-          <marker id="ff-arrow" viewBox="0 0 10 10" refX="8" refY="5"
-                  markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-          </marker>
-        </defs>
-
-        <!-- quadcopter body -->
-        <g transform="translate(320,180)">
-          <path d="M-70 -40 L70 40 M70 -40 L-70 40"
-                stroke="#37474f" stroke-width="10" stroke-linecap="round"/>
-          <circle cx="-70" cy="-40" r="26" fill="#e8f4fd" stroke="#42a5f5" stroke-width="2.5"/>
-          <circle cx="70"  cy="-40" r="26" fill="#e8f4fd" stroke="#42a5f5" stroke-width="2.5"/>
-          <circle cx="-70" cy="40"  r="26" fill="#e8f4fd" stroke="#42a5f5" stroke-width="2.5"/>
-          <circle cx="70"  cy="40"  r="26" fill="#e8f4fd" stroke="#42a5f5" stroke-width="2.5"/>
-          <circle cx="-70" cy="-40" r="8" fill="#ef6c00"/>
-          <circle cx="70"  cy="-40" r="8" fill="#ef6c00"/>
-          <circle cx="-70" cy="40"  r="8" fill="#ef6c00"/>
-          <circle cx="70"  cy="40"  r="8" fill="#ef6c00"/>
-          <rect x="-30" y="-18" width="60" height="36" rx="10" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>
-        </g>
-
-        <!-- Lift -->
-        <g color="#2e7d32">
-          <line x1="320" y1="130" x2="320" y2="40" stroke="currentColor" stroke-width="8" marker-end="url(#ff-arrow)"/>
-        </g>
-        <text x="320" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#2e7d32">Lift</text>
-        <text x="320" y="14" text-anchor="middle" font-size="12" fill="#52647d">उठान</text>
-
-        <!-- Weight -->
-        <g color="#c62828">
-          <line x1="320" y1="230" x2="320" y2="320" stroke="currentColor" stroke-width="8" marker-end="url(#ff-arrow)"/>
-        </g>
-        <text x="320" y="342" text-anchor="middle" font-size="16" font-weight="700" fill="#c62828">Weight</text>
-        <text x="320" y="358" text-anchor="middle" font-size="12" fill="#52647d">वज़न</text>
-
-        <!-- Thrust -->
-        <g color="#1565c0">
-          <line x1="390" y1="180" x2="540" y2="180" stroke="currentColor" stroke-width="8" marker-end="url(#ff-arrow)"/>
-        </g>
-        <text x="590" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#1565c0">Thrust</text>
-        <text x="590" y="194" text-anchor="middle" font-size="12" fill="#52647d">थ्रस्ट</text>
-
-        <!-- Drag -->
-        <g color="#ef6c00">
-          <line x1="250" y1="180" x2="100" y2="180" stroke="currentColor" stroke-width="8" marker-end="url(#ff-arrow)"/>
-        </g>
-        <text x="50" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#ef6c00">Drag</text>
-        <text x="50" y="194" text-anchor="middle" font-size="12" fill="#52647d">खिंचाव</text>
-      </svg>
-      <figcaption>
+<!-- ================= HERO ================= -->
+<!-- ================= STICKY TOC ================= -->
+<div class="dr-toc-wrap">
+<nav aria-label="Page sections" class="dr-toc">
+<a href="#glance">At a glance</a>
+<a href="#forces">Four forces</a>
+<a href="#newton">Newton’s laws</a>
+<a href="#bernoulli">Bernoulli</a>
+<a href="#aoa">Angle of attack</a>
+<a href="#propeller">Propeller size</a>
+<a href="#torque">Torque &amp; yaw</a>
+<a href="#thrust">Thrust example</a>
+<a href="#twr">Thrust-to-weight</a>
+<a href="#factors">What affects flight</a>
+<a href="#terms">Key terms</a>
+<a href="#quiz">Quick Quiz</a>
+<a href="#exam">Exam questions</a>
+</nav>
+</div>
+<!-- ================= AT A GLANCE ================= -->
+<section id="glance">
+<h2>At a glance <span lang="hi">एक नज़र में</span></h2>
+<div class="cards">
+<div class="card"><span class="ico">⬆️</span><b>Lift (उठान)</b>Pushes the drone up against gravity<span lang="hi">गुरुत्व के ख़िलाफ़ ऊपर उठाता है</span></div>
+<div class="card"><span class="ico">⬇️</span><b>Weight (वज़न)</b>Gravity pulls the drone downward<span lang="hi">पृथ्वी का गुरुत्व नीचे खींचता है</span></div>
+<div class="card"><span class="ico">➡️</span><b>Thrust (थ्रस्ट)</b>Moves the drone forward or sideways<span lang="hi">ड्रोन को आगे या बगल में ले जाता है</span></div>
+<div class="card"><span class="ico">⬅️</span><b>Drag (खिंचाव)</b>Air resistance opposing motion<span lang="hi">गति का विरोध करने वाली हवा</span></div>
+</div>
+</section>
+<!-- ================= FOUR FORCES ================= -->
+<section id="forces">
+<h2>Four forces of flight <span lang="hi">उड़ान के चार बल</span></h2>
+<figure>
+<svg aria-labelledby="ff-title ff-desc" role="img" viewbox="0 0 640 360">
+<title id="ff-title">Four forces on a drone</title>
+<desc id="ff-desc">A quadcopter in the centre with four arrows: lift pointing up, weight pointing down, thrust pointing forward, and drag pointing backward.</desc>
+<defs>
+<marker id="ff-arrow" markerheight="14" markerunits="userSpaceOnUse" markerwidth="14" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 Z" fill="currentColor"></path>
+</marker>
+</defs>
+<!-- quadcopter body -->
+<g transform="translate(320,180)">
+<path d="M-70 -40 L70 40 M70 -40 L-70 40" stroke="#37474f" stroke-linecap="round" stroke-width="10"></path>
+<circle cx="-70" cy="-40" fill="#e8f4fd" r="26" stroke="#42a5f5" stroke-width="2.5"></circle>
+<circle cx="70" cy="-40" fill="#e8f4fd" r="26" stroke="#42a5f5" stroke-width="2.5"></circle>
+<circle cx="-70" cy="40" fill="#e8f4fd" r="26" stroke="#42a5f5" stroke-width="2.5"></circle>
+<circle cx="70" cy="40" fill="#e8f4fd" r="26" stroke="#42a5f5" stroke-width="2.5"></circle>
+<circle cx="-70" cy="-40" fill="#ef6c00" r="8"></circle>
+<circle cx="70" cy="-40" fill="#ef6c00" r="8"></circle>
+<circle cx="-70" cy="40" fill="#ef6c00" r="8"></circle>
+<circle cx="70" cy="40" fill="#ef6c00" r="8"></circle>
+<rect fill="#ffd54f" height="36" rx="10" stroke="#f9a825" stroke-width="2" width="60" x="-30" y="-18"></rect>
+</g>
+<!-- Lift -->
+<g color="#2e7d32">
+<line marker-end="url(#ff-arrow)" stroke="currentColor" stroke-width="8" x1="320" x2="320" y1="130" y2="40"></line>
+</g>
+<text fill="#2e7d32" font-size="16" font-weight="700" text-anchor="middle" x="320" y="28">Lift</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="320" y="14">उठान</text>
+<!-- Weight -->
+<g color="#c62828">
+<line marker-end="url(#ff-arrow)" stroke="currentColor" stroke-width="8" x1="320" x2="320" y1="230" y2="320"></line>
+</g>
+<text fill="#c62828" font-size="16" font-weight="700" text-anchor="middle" x="320" y="342">Weight</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="320" y="358">वज़न</text>
+<!-- Thrust -->
+<g color="#1565c0">
+<line marker-end="url(#ff-arrow)" stroke="currentColor" stroke-width="8" x1="390" x2="540" y1="180" y2="180"></line>
+</g>
+<text fill="#1565c0" font-size="16" font-weight="700" text-anchor="middle" x="590" y="176">Thrust</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="590" y="194">थ्रस्ट</text>
+<!-- Drag -->
+<g color="#ef6c00">
+<line marker-end="url(#ff-arrow)" stroke="currentColor" stroke-width="8" x1="250" x2="100" y1="180" y2="180"></line>
+</g>
+<text fill="#ef6c00" font-size="16" font-weight="700" text-anchor="middle" x="50" y="176">Drag</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="50" y="194">खिंचाव</text>
+</svg>
+<figcaption>
         The four forces on a quadcopter / क्वाडकॉप्टर पर चार बल — in a steady hover, Lift = Weight and Thrust = Drag.
         <span lang="hi">स्थिर hover में, उठान = वज़न और थ्रस्ट = खिंचाव।</span>
-      </figcaption>
-    </figure>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Force / बल</th>
-            <th scope="col">Meaning / मतलब</th>
-            <th scope="col">Direction / दिशा</th>
-            <th scope="col">Made by / किससे बनता है</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Lift<span lang="hi">उठान</span></td><td>Pushes the drone up against gravity<span lang="hi">गुरुत्व के ख़िलाफ़ ड्रोन को ऊपर उठाता है</span></td><td>Up / ऊपर</td><td>Propellers pushing air down<span lang="hi">प्रोपेलर का हवा नीचे धकेलना</span></td></tr>
-          <tr><td>Weight<span lang="hi">वज़न</span></td><td>Gravity pulls the drone down<span lang="hi">गुरुत्व ड्रोन को नीचे खींचता है</span></td><td>Down / नीचे</td><td>Mass × gravity (m × g)<span lang="hi">द्रव्यमान × गुरुत्व (m × g)</span></td></tr>
-          <tr><td>Thrust<span lang="hi">थ्रस्ट</span></td><td>Forward or sideways push<span lang="hi">आगे या बगल में धकेलना</span></td><td>Forward / आगे</td><td>Propellers tilted by the flight controller<span lang="hi">फ़्लाइट कंट्रोलर से झुके प्रोपेलर</span></td></tr>
-          <tr><td>Drag<span lang="hi">खिंचाव</span></td><td>Air resists the drone’s motion<span lang="hi">हवा ड्रोन की गति का विरोध करती है</span></td><td>Backward / पीछे</td><td>Air resistance on the body<span lang="hi">बॉडी पर हवा का प्रतिरोध</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p>In a multirotor, propeller thrust does two jobs. When the drone is level, thrust holds it up. When the drone tilts, part of the thrust moves it forward or sideways, and part still holds it up.
+</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Force / बल</th>
+<th scope="col">Meaning / मतलब</th>
+<th scope="col">Direction / दिशा</th>
+<th scope="col">Made by / किससे बनता है</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Lift<span lang="hi">उठान</span></td><td>Pushes the drone up against gravity<span lang="hi">गुरुत्व के ख़िलाफ़ ड्रोन को ऊपर उठाता है</span></td><td>Up / ऊपर</td><td>Propellers pushing air down<span lang="hi">प्रोपेलर का हवा नीचे धकेलना</span></td></tr>
+<tr><td>Weight<span lang="hi">वज़न</span></td><td>Gravity pulls the drone down<span lang="hi">गुरुत्व ड्रोन को नीचे खींचता है</span></td><td>Down / नीचे</td><td>Mass × gravity (m × g)<span lang="hi">द्रव्यमान × गुरुत्व (m × g)</span></td></tr>
+<tr><td>Thrust<span lang="hi">थ्रस्ट</span></td><td>Forward or sideways push<span lang="hi">आगे या बगल में धकेलना</span></td><td>Forward / आगे</td><td>Propellers tilted by the flight controller<span lang="hi">फ़्लाइट कंट्रोलर से झुके प्रोपेलर</span></td></tr>
+<tr><td>Drag<span lang="hi">खिंचाव</span></td><td>Air resists the drone’s motion<span lang="hi">हवा ड्रोन की गति का विरोध करती है</span></td><td>Backward / पीछे</td><td>Air resistance on the body<span lang="hi">बॉडी पर हवा का प्रतिरोध</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>In a multirotor, propeller thrust does two jobs. When the drone is level, thrust holds it up. When the drone tilts, part of the thrust moves it forward or sideways, and part still holds it up.
       <span lang="hi">मल्टीरोटर में प्रोपेलर का थ्रस्ट दो काम करता है। ड्रोन सीधा हो तो थ्रस्ट उसे थामता है। झुकने पर थ्रस्ट का एक हिस्सा उसे आगे या बगल में ले जाता है, और बाकी हिस्सा उसे ऊपर थामे रहता है।</span>
-    </p>
-
-    <div class="formula">
+</p>
+<div class="formula">
       In a steady hover: Lift = Weight, Thrust = Drag
       <small>स्थिर hover में: उठान = वज़न, थ्रस्ट = खिंचाव</small>
-    </div>
-  </section>
-
-  <!-- ================= NEWTON ================= -->
-  <section id="newton">
-    <h2>Newton’s laws applied to a drone <span lang="hi">ड्रोन पर न्यूटन के नियम</span></h2>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Law / नियम</th>
-            <th scope="col">Statement / कथन</th>
-            <th scope="col">On a drone / ड्रोन पर</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>First law<span lang="hi">पहला नियम</span></td><td>A body keeps its state of rest or motion unless a net force acts on it<span lang="hi">कुल बल न लगे तो वस्तु अपनी अवस्था नहीं बदलती</span></td><td>In a steady hover, all forces are balanced; the drone stays still<span lang="hi">स्थिर hover में सभी बल संतुलित होते हैं; ड्रोन एक जगह रहता है</span></td></tr>
-          <tr><td>Second law<span lang="hi">दूसरा नियम</span></td><td>F = m × a<span lang="hi">F = m × a</span></td><td>A heavier drone needs more force for the same acceleration<span lang="hi">भारी ड्रोन को उतने ही त्वरण के लिए ज़्यादा बल चाहिए</span></td></tr>
-          <tr><td>Third law<span lang="hi">तीसरा नियम</span></td><td>Every action has an equal and opposite reaction<span lang="hi">हर क्रिया की बराबर और उल्टी प्रतिक्रिया होती है</span></td><td>Propellers push air down; air pushes the drone up<span lang="hi">प्रोपेलर हवा नीचे धकेलते हैं; हवा ड्रोन को ऊपर धकेलती है</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="formula">
+</div>
+</section>
+<!-- ================= NEWTON ================= -->
+<section id="newton">
+<h2>Newton’s laws applied to a drone <span lang="hi">ड्रोन पर न्यूटन के नियम</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Law / नियम</th>
+<th scope="col">Statement / कथन</th>
+<th scope="col">On a drone / ड्रोन पर</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>First law<span lang="hi">पहला नियम</span></td><td>A body keeps its state of rest or motion unless a net force acts on it<span lang="hi">कुल बल न लगे तो वस्तु अपनी अवस्था नहीं बदलती</span></td><td>In a steady hover, all forces are balanced; the drone stays still<span lang="hi">स्थिर hover में सभी बल संतुलित होते हैं; ड्रोन एक जगह रहता है</span></td></tr>
+<tr><td>Second law<span lang="hi">दूसरा नियम</span></td><td>F = m × a<span lang="hi">F = m × a</span></td><td>A heavier drone needs more force for the same acceleration<span lang="hi">भारी ड्रोन को उतने ही त्वरण के लिए ज़्यादा बल चाहिए</span></td></tr>
+<tr><td>Third law<span lang="hi">तीसरा नियम</span></td><td>Every action has an equal and opposite reaction<span lang="hi">हर क्रिया की बराबर और उल्टी प्रतिक्रिया होती है</span></td><td>Propellers push air down; air pushes the drone up<span lang="hi">प्रोपेलर हवा नीचे धकेलते हैं; हवा ड्रोन को ऊपर धकेलती है</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="formula">
       F = m × a
       <small>Force (N) = mass (kg) × acceleration (m/s²)</small>
-    </div>
-
-    <div class="note info">
-      <b>Example:</b> A 2 kg drone accelerating upward at 1 m/s² needs net force F = 2 × 1 = 2 N above its weight. Total thrust = weight + 2 N.
+</div>
+<div class="note info">
+<b>Example:</b> A 2 kg drone accelerating upward at 1 m/s² needs net force F = 2 × 1 = 2 N above its weight. Total thrust = weight + 2 N.
       <span lang="hi"><b>उदाहरण:</b> 2 kg का ड्रोन 1 m/s² से ऊपर त्वरित हो तो वज़न के ऊपर 2 N का शुद्ध बल चाहिए। कुल थ्रस्ट = वज़न + 2 N।</span>
-    </div>
-  </section>
-
-  <!-- ================= BERNOULLI ================= -->
-  <section id="bernoulli">
-    <h2>Bernoulli and the propeller blade <span lang="hi">बर्नूली और प्रोपेलर ब्लेड</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 680 320" role="img" aria-labelledby="b-title b-desc">
-        <title id="b-title">Airflow around a propeller blade section</title>
-        <desc id="b-desc">An airfoil cross-section with streamlines closer together above the blade (faster air, lower pressure) and farther apart below (slower air, higher pressure).</desc>
-        <defs>
-          <marker id="b-arrow" viewBox="0 0 10 10" refX="8" refY="5"
-                  markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 Z" fill="#1565c0"/>
-          </marker>
-        </defs>
-
-        <g transform="rotate(-8 340 180)">
-          <path d="M120 180 C 200 120, 400 120, 560 170 C 420 195, 260 200, 120 180 Z"
-                fill="#ffcc80" stroke="#14243a" stroke-width="3"/>
-        </g>
-
-        <path d="M40 90  C 200 40,  420 60,  640 130" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#b-arrow)"/>
-        <path d="M40 120 C 200 70,  420 90,  640 155" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#b-arrow)"/>
-        <path d="M40 235 C 220 225, 420 230, 640 235" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#b-arrow)"/>
-        <path d="M40 265 C 220 260, 420 262, 640 268" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#b-arrow)"/>
-
-        <rect x="180" y="14" width="290" height="44" rx="10" fill="#e8f1fd" stroke="#1565c0" stroke-width="1.5"/>
-        <text x="325" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0d47a1">Faster air · lower pressure</text>
-        <text x="325" y="51" text-anchor="middle" font-size="12" fill="#52647d">तेज़ हवा · कम दबाव</text>
-
-        <rect x="200" y="278" width="290" height="34" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
-        <text x="345" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5a00">Slower air · higher pressure (स्लो हवा · ज़्यादा दबाव)</text>
-
-        <line x1="340" y1="160" x2="340" y2="90" stroke="#2e7d32" stroke-width="6" marker-end="url(#b-arrow)"/>
-        <text x="378" y="120" font-size="13" font-weight="700" fill="#2e7d32">Lift</text>
-        <text x="60" y="170" font-size="13" font-weight="700" fill="#1565c0">Air →</text>
-      </svg>
-      <figcaption>
+</div>
+</section>
+<!-- ================= BERNOULLI ================= -->
+<section id="bernoulli">
+<h2>Bernoulli and the propeller blade <span lang="hi">बर्नूली और प्रोपेलर ब्लेड</span></h2>
+<figure>
+<svg aria-labelledby="b-title b-desc" role="img" viewbox="0 0 680 320">
+<title id="b-title">Airflow around a propeller blade section</title>
+<desc id="b-desc">An airfoil cross-section with streamlines closer together above the blade (faster air, lower pressure) and farther apart below (slower air, higher pressure).</desc>
+<defs>
+<marker id="b-arrow" markerheight="12" markerunits="userSpaceOnUse" markerwidth="12" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 Z" fill="#1565c0"></path>
+</marker>
+</defs>
+<g transform="rotate(-8 340 180)">
+<path d="M120 180 C 200 120, 400 120, 560 170 C 420 195, 260 200, 120 180 Z" fill="#ffcc80" stroke="#14243a" stroke-width="3"></path>
+</g>
+<path d="M40 90  C 200 40,  420 60,  640 130" fill="none" marker-end="url(#b-arrow)" stroke="#1565c0" stroke-width="3"></path>
+<path d="M40 120 C 200 70,  420 90,  640 155" fill="none" marker-end="url(#b-arrow)" stroke="#1565c0" stroke-width="3"></path>
+<path d="M40 235 C 220 225, 420 230, 640 235" fill="none" marker-end="url(#b-arrow)" stroke="#1565c0" stroke-width="3"></path>
+<path d="M40 265 C 220 260, 420 262, 640 268" fill="none" marker-end="url(#b-arrow)" stroke="#1565c0" stroke-width="3"></path>
+<rect fill="#e8f1fd" height="44" rx="10" stroke="#1565c0" stroke-width="1.5" width="290" x="180" y="14"></rect>
+<text fill="#0d47a1" font-size="14" font-weight="700" text-anchor="middle" x="325" y="34">Faster air · lower pressure</text>
+<text fill="#52647d" font-size="12" text-anchor="middle" x="325" y="51">तेज़ हवा · कम दबाव</text>
+<rect fill="#fff8e1" height="34" rx="10" stroke="#f9a825" stroke-width="1.5" width="290" x="200" y="278"></rect>
+<text fill="#8a5a00" font-size="13" font-weight="700" text-anchor="middle" x="345" y="300">Slower air · higher pressure (स्लो हवा · ज़्यादा दबाव)</text>
+<line marker-end="url(#b-arrow)" stroke="#2e7d32" stroke-width="6" x1="340" x2="340" y1="160" y2="90"></line>
+<text fill="#2e7d32" font-size="13" font-weight="700" x="378" y="120">Lift</text>
+<text fill="#1565c0" font-size="13" font-weight="700" x="60" y="170">Air →</text>
+</svg>
+<figcaption>
         A blade section is shaped like a small wing. Faster air above lowers the pressure; the pressure difference plus the downward push on air together give lift.
         <span lang="hi">ब्लेड का हिस्सा छोटे पंख जैसा होता है। ऊपर की तेज़ हवा दबाव घटाती है; दबाव का अंतर और हवा को नीचे धकेलना, दोनों मिलकर lift देते हैं।</span>
-      </figcaption>
-    </figure>
-
-    <p>Bernoulli’s principle says that where air moves faster, its pressure is lower (in a steady, incompressible flow). A propeller blade is curved so air moves faster over the top. The higher pressure below pushes the blade up. In practice, both the pressure difference (Bernoulli) and the downward deflection of air (Newton’s third law) work together to make lift.
+</figcaption>
+</figure>
+<p>Bernoulli’s principle says that where air moves faster, its pressure is lower (in a steady, incompressible flow). A propeller blade is curved so air moves faster over the top. The higher pressure below pushes the blade up. In practice, both the pressure difference (Bernoulli) and the downward deflection of air (Newton’s third law) work together to make lift.
       <span lang="hi">बर्नूली का सिद्धांत कहता है कि जहाँ हवा तेज़ चलती है, वहाँ दबाव कम होता है (स्थिर, असंपीड़ित प्रवाह में)। प्रोपेलर ब्लेड का ऊपरी हिस्सा मुड़ा होता है, इसलिए हवा ऊपर से तेज़ चलती है। नीचे का ज़्यादा दबाव ब्लेड को ऊपर धकेलता है। व्यवहार में दबाव का अंतर (बर्नूली) और हवा का नीचे मुड़ना (न्यूटन का तीसरा नियम) दोनों मिलकर lift बनाते हैं।</span>
-    </p>
-  </section>
-
-  <!-- ================= ANGLE OF ATTACK ================= -->
-  <section id="aoa">
-    <h2>Angle of attack and stall <span lang="hi">Angle of attack और stall</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 720 250" role="img" aria-labelledby="aoa-title aoa-desc">
-        <title id="aoa-title">Angle of attack: normal, maximum lift, stall</title>
-        <desc id="aoa-desc">Three airfoil sections at increasing angle of attack: small angle gives normal lift, medium angle gives maximum lift, large angle causes stall with turbulent airflow.</desc>
-
-        <g>
-          <line x1="20" y1="120" x2="200" y2="120" stroke="#1565c0" stroke-width="2" stroke-dasharray="4 4"/>
-          <g transform="rotate(-8 110 120)">
-            <path d="M30 120 C 60 100, 150 100, 190 118 C 140 128, 80 130, 30 120 Z" fill="#ffcc80" stroke="#14243a" stroke-width="2"/>
-          </g>
-          <text x="110" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Small AoA</text>
-          <text x="110" y="58" text-anchor="middle" font-size="11" fill="#52647d">Normal lift</text>
-          <text x="110" y="200" text-anchor="middle" font-size="11" fill="#52647d">Lift ↑</text>
-          <text x="110" y="216" text-anchor="middle" font-size="11" fill="#52647d">सामान्य lift</text>
-        </g>
-
-        <g>
-          <line x1="260" y1="120" x2="440" y2="120" stroke="#1565c0" stroke-width="2" stroke-dasharray="4 4"/>
-          <g transform="rotate(-16 350 120)">
-            <path d="M270 120 C 300 100, 390 100, 430 118 C 380 128, 320 130, 270 120 Z" fill="#ffcc80" stroke="#14243a" stroke-width="2"/>
-          </g>
-          <text x="350" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">Max lift</text>
-          <text x="350" y="58" text-anchor="middle" font-size="11" fill="#52647d">Best AoA</text>
-          <text x="350" y="200" text-anchor="middle" font-size="11" fill="#2e7d32">Lift ↑↑</text>
-          <text x="350" y="216" text-anchor="middle" font-size="11" fill="#2e7d32">सबसे ज़्यादा lift</text>
-        </g>
-
-        <g>
-          <line x1="500" y1="120" x2="680" y2="120" stroke="#1565c0" stroke-width="2" stroke-dasharray="4 4"/>
-          <g transform="rotate(-26 590 120)">
-            <path d="M510 120 C 540 100, 630 100, 670 118 C 620 128, 560 130, 510 120 Z" fill="#ffcc80" stroke="#14243a" stroke-width="2"/>
-          </g>
-          <path d="M480 80 C 520 60, 560 70, 600 55 C 630 45, 660 60, 690 50" fill="none" stroke="#c62828" stroke-width="2.5" stroke-dasharray="6 4"/>
-          <path d="M480 160 C 520 180, 560 170, 600 185 C 630 195, 660 180, 690 190" fill="none" stroke="#c62828" stroke-width="2.5" stroke-dasharray="6 4"/>
-          <text x="590" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#c62828">Stall</text>
-          <text x="590" y="58" text-anchor="middle" font-size="11" fill="#52647d">Too much AoA</text>
-          <text x="590" y="200" text-anchor="middle" font-size="11" fill="#c62828">Lift ↓↓</text>
-          <text x="590" y="216" text-anchor="middle" font-size="11" fill="#c62828">lift अचानक गिरती है</text>
-        </g>
-      </svg>
-      <figcaption>
+</p>
+</section>
+<!-- ================= ANGLE OF ATTACK ================= -->
+<section id="aoa">
+<h2>Angle of attack and stall <span lang="hi">Angle of attack और stall</span></h2>
+<figure>
+<svg aria-labelledby="aoa-title aoa-desc" role="img" viewbox="0 0 720 250">
+<title id="aoa-title">Angle of attack: normal, maximum lift, stall</title>
+<desc id="aoa-desc">Three airfoil sections at increasing angle of attack: small angle gives normal lift, medium angle gives maximum lift, large angle causes stall with turbulent airflow.</desc>
+<g>
+<line stroke="#1565c0" stroke-dasharray="4 4" stroke-width="2" x1="20" x2="200" y1="120" y2="120"></line>
+<g transform="rotate(-8 110 120)">
+<path d="M30 120 C 60 100, 150 100, 190 118 C 140 128, 80 130, 30 120 Z" fill="#ffcc80" stroke="#14243a" stroke-width="2"></path>
+</g>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="110" y="40">Small AoA</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="110" y="58">Normal lift</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="110" y="200">Lift ↑</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="110" y="216">सामान्य lift</text>
+</g>
+<g>
+<line stroke="#1565c0" stroke-dasharray="4 4" stroke-width="2" x1="260" x2="440" y1="120" y2="120"></line>
+<g transform="rotate(-16 350 120)">
+<path d="M270 120 C 300 100, 390 100, 430 118 C 380 128, 320 130, 270 120 Z" fill="#ffcc80" stroke="#14243a" stroke-width="2"></path>
+</g>
+<text fill="#2e7d32" font-size="13" font-weight="700" text-anchor="middle" x="350" y="40">Max lift</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="350" y="58">Best AoA</text>
+<text fill="#2e7d32" font-size="11" text-anchor="middle" x="350" y="200">Lift ↑↑</text>
+<text fill="#2e7d32" font-size="11" text-anchor="middle" x="350" y="216">सबसे ज़्यादा lift</text>
+</g>
+<g>
+<line stroke="#1565c0" stroke-dasharray="4 4" stroke-width="2" x1="500" x2="680" y1="120" y2="120"></line>
+<g transform="rotate(-26 590 120)">
+<path d="M510 120 C 540 100, 630 100, 670 118 C 620 128, 560 130, 510 120 Z" fill="#ffcc80" stroke="#14243a" stroke-width="2"></path>
+</g>
+<path d="M480 80 C 520 60, 560 70, 600 55 C 630 45, 660 60, 690 50" fill="none" stroke="#c62828" stroke-dasharray="6 4" stroke-width="2.5"></path>
+<path d="M480 160 C 520 180, 560 170, 600 185 C 630 195, 660 180, 690 190" fill="none" stroke="#c62828" stroke-dasharray="6 4" stroke-width="2.5"></path>
+<text fill="#c62828" font-size="13" font-weight="700" text-anchor="middle" x="590" y="40">Stall</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="590" y="58">Too much AoA</text>
+<text fill="#c62828" font-size="11" text-anchor="middle" x="590" y="200">Lift ↓↓</text>
+<text fill="#c62828" font-size="11" text-anchor="middle" x="590" y="216">lift अचानक गिरती है</text>
+</g>
+</svg>
+<figcaption>
         Angle of attack (AoA) / हमले का कोण — small AoA gives normal lift, the best AoA gives maximum lift, and too large an AoA causes the air to break away and the blade stalls.
         <span lang="hi">छोटा AoA सामान्य lift देता है, सबसे अच्छा AoA ज़्यादा से ज़्यादा lift देता है, और बहुत बड़ा AoA हवा को टूटने देता है और ब्लेड stall हो जाता है।</span>
-      </figcaption>
-    </figure>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Angle of attack / हमले का कोण</th>
-            <th scope="col">What happens / क्या होता है</th>
-            <th scope="col">Lift / उठान</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>0° – 10°<span lang="hi">0° – 10°</span></td><td>Air flows smoothly over the blade<span lang="hi">हवा ब्लेड पर आसानी से बहती है</span></td><td>Normal, increasing<span lang="hi">सामान्य, बढ़ती हुई</span></td></tr>
-          <tr><td>10° – 15°<span lang="hi">10° – 15°</span></td><td>Best lift; flow still smooth<span lang="hi">सबसे अच्छा lift; प्रवाह अभी भी साफ़</span></td><td>Maximum<span lang="hi">अधिकतम</span></td></tr>
-          <tr><td>Above ~15°–18°<span lang="hi">लगभग 15°–18° से ऊपर</span></td><td>Air breaks away and becomes turbulent<span lang="hi">हवा टूटकर turbulent हो जाती है</span></td><td>Drops suddenly (stall)<span lang="hi">अचानक गिरती है (stall)</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note danger">
-      <b>Why stall matters:</b> If the drone climbs too steeply or the propeller spins too slowly, the blade’s AoA becomes too large and lift drops suddenly. The drone can lose height quickly.
+</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Angle of attack / हमले का कोण</th>
+<th scope="col">What happens / क्या होता है</th>
+<th scope="col">Lift / उठान</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>0° – 10°<span lang="hi">0° – 10°</span></td><td>Air flows smoothly over the blade<span lang="hi">हवा ब्लेड पर आसानी से बहती है</span></td><td>Normal, increasing<span lang="hi">सामान्य, बढ़ती हुई</span></td></tr>
+<tr><td>10° – 15°<span lang="hi">10° – 15°</span></td><td>Best lift; flow still smooth<span lang="hi">सबसे अच्छा lift; प्रवाह अभी भी साफ़</span></td><td>Maximum<span lang="hi">अधिकतम</span></td></tr>
+<tr><td>Above ~15°–18°<span lang="hi">लगभग 15°–18° से ऊपर</span></td><td>Air breaks away and becomes turbulent<span lang="hi">हवा टूटकर turbulent हो जाती है</span></td><td>Drops suddenly (stall)<span lang="hi">अचानक गिरती है (stall)</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="note danger">
+<b>Why stall matters:</b> If the drone climbs too steeply or the propeller spins too slowly, the blade’s AoA becomes too large and lift drops suddenly. The drone can lose height quickly.
       <span lang="hi"><b>Stall क्यों मायने रखता है:</b> ड्रोन बहुत तेज़ चढ़े या प्रोपेलर बहुत धीमा घूमे, तो ब्लेड का AoA बहुत बड़ा हो जाता है और lift अचानक गिरती है। ड्रोन तेज़ी से ऊँचाई खो सकता है।</span>
-    </div>
-  </section>
-
-  <!-- ================= PROPELLER SIZE ================= -->
-  <section id="propeller">
-    <h2>Propeller size and markings <span lang="hi">प्रोपेलर का साइज़ और निशान</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 640 240" role="img" aria-labelledby="p-title p-desc">
-        <title id="p-title">Propeller diameter and pitch</title>
-        <desc id="p-desc">A two-blade propeller showing diameter as the full width of the spinning circle and pitch as the forward distance the blade would travel in one full turn.</desc>
-
-        <circle cx="180" cy="120" r="95" fill="none" stroke="#1565c0" stroke-width="2" stroke-dasharray="6 5"/>
-        <line x1="85" y1="120" x2="275" y2="120" stroke="#1565c0" stroke-width="2"/>
-        <text x="180" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">Diameter (10 in)</text>
-
-        <g transform="rotate(30 180 120)">
-          <rect x="176" y="30" width="8" height="90" rx="4" fill="#90caf9" stroke="#1565c0" stroke-width="1.5"/>
-        </g>
-        <g transform="rotate(210 180 120)">
-          <rect x="176" y="30" width="8" height="90" rx="4" fill="#90caf9" stroke="#1565c0" stroke-width="1.5"/>
-        </g>
-        <circle cx="180" cy="120" r="14" fill="#ef6c00" stroke="#14243a" stroke-width="2"/>
-
-        <g>
-          <path d="M420 180 C 440 170, 460 155, 480 150 C 500 145, 520 140, 540 132 C 560 124, 580 118, 600 112" fill="none" stroke="#2e7d32" stroke-width="4"/>
-          <line x1="420" y1="180" x2="600" y2="112" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 4"/>
-          <line x1="420" y1="180" x2="420" y2="120" stroke="#2e7d32" stroke-width="2" stroke-dasharray="3 3"/>
-          <line x1="600" y1="112" x2="600" y2="60"  stroke="#2e7d32" stroke-width="2" stroke-dasharray="3 3"/>
-          <text x="510" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">Pitch (4.5 in)</text>
-          <text x="510" y="200" text-anchor="middle" font-size="11" fill="#52647d">Forward distance in one turn / एक चक्कर में आगे की दूरी</text>
-        </g>
-      </svg>
-      <figcaption>
+</div>
+</section>
+<!-- ================= PROPELLER SIZE ================= -->
+<section id="propeller">
+<h2>Propeller size and markings <span lang="hi">प्रोपेलर का साइज़ और निशान</span></h2>
+<figure>
+<svg aria-labelledby="p-title p-desc" role="img" viewbox="0 0 640 240">
+<title id="p-title">Propeller diameter and pitch</title>
+<desc id="p-desc">A two-blade propeller showing diameter as the full width of the spinning circle and pitch as the forward distance the blade would travel in one full turn.</desc>
+<circle cx="180" cy="120" fill="none" r="95" stroke="#1565c0" stroke-dasharray="6 5" stroke-width="2"></circle>
+<line stroke="#1565c0" stroke-width="2" x1="85" x2="275" y1="120" y2="120"></line>
+<text fill="#1565c0" font-size="13" font-weight="700" text-anchor="middle" x="180" y="112">Diameter (10 in)</text>
+<g transform="rotate(30 180 120)">
+<rect fill="#90caf9" height="90" rx="4" stroke="#1565c0" stroke-width="1.5" width="8" x="176" y="30"></rect>
+</g>
+<g transform="rotate(210 180 120)">
+<rect fill="#90caf9" height="90" rx="4" stroke="#1565c0" stroke-width="1.5" width="8" x="176" y="30"></rect>
+</g>
+<circle cx="180" cy="120" fill="#ef6c00" r="14" stroke="#14243a" stroke-width="2"></circle>
+<g>
+<path d="M420 180 C 440 170, 460 155, 480 150 C 500 145, 520 140, 540 132 C 560 124, 580 118, 600 112" fill="none" stroke="#2e7d32" stroke-width="4"></path>
+<line stroke="#2e7d32" stroke-dasharray="5 4" stroke-width="2" x1="420" x2="600" y1="180" y2="112"></line>
+<line stroke="#2e7d32" stroke-dasharray="3 3" stroke-width="2" x1="420" x2="420" y1="180" y2="120"></line>
+<line stroke="#2e7d32" stroke-dasharray="3 3" stroke-width="2" x1="600" x2="600" y1="112" y2="60"></line>
+<text fill="#2e7d32" font-size="13" font-weight="700" text-anchor="middle" x="510" y="98">Pitch (4.5 in)</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="510" y="200">Forward distance in one turn / एक चक्कर में आगे की दूरी</text>
+</g>
+</svg>
+<figcaption>
         Diameter is the full width of the spinning circle. Pitch is how far the blade would move forward in one full turn (in theory).
         <span lang="hi">Diameter घूमते घेरे की पूरी चौड़ाई है। Pitch वह दूरी है जो ब्लेड एक पूरे चक्कर में सैद्धांतिक रूप से आगे बढ़ेगा।</span>
-      </figcaption>
-    </figure>
-
-    <p>A propeller marked <b>1045</b> usually means 10 inch diameter and 4.5 inch pitch. A bigger diameter or a higher pitch generally needs more motor torque and more power, and gives more thrust if the motor can handle it.
+</figcaption>
+</figure>
+<p>A propeller marked <b>1045</b> usually means 10 inch diameter and 4.5 inch pitch. A bigger diameter or a higher pitch generally needs more motor torque and more power, and gives more thrust if the motor can handle it.
       <span lang="hi"><b>1045</b> का आमतौर पर मतलब है 10 इंच व्यास और 4.5 इंच pitch। बड़ा व्यास या ज़्यादा pitch आमतौर पर मोटर को ज़्यादा टॉर्क और ज़्यादा पावर चाहिए, और अगर मोटर झेल सके तो ज़्यादा थ्रस्ट देता है।</span>
-    </p>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Marking / निशान</th>
-            <th scope="col">Diameter / व्यास</th>
-            <th scope="col">Pitch / पिच</th>
-            <th scope="col">Typical use / आम उपयोग</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>5045</td><td>5.0 in</td><td>4.5 in</td><td>Small racing, light drones<span lang="hi">छोटी रेसिंग, हल्के ड्रोन</span></td></tr>
-          <tr><td>7050</td><td>7.0 in</td><td>5.0 in</td><td>Small quadcopters<span lang="hi">छोटे क्वाडकॉप्टर</span></td></tr>
-          <tr><td>8045</td><td>8.0 in</td><td>4.5 in</td><td>Camera drones<span lang="hi">कैमरा ड्रोन</span></td></tr>
-          <tr><td>1045</td><td>10 in</td><td>4.5 in</td><td>Medium quadcopters (common)<span lang="hi">मध्यम क्वाडकॉप्टर (आम)</span></td></tr>
-          <tr><td>1245</td><td>12 in</td><td>4.5 in</td><td>Large quadcopters, heavy lift<span lang="hi">बड़े क्वाडकॉप्टर, भारी भार</span></td></tr>
-          <tr><td>1555</td><td>15 in</td><td>5.5 in</td><td>Large hexa/octo, survey<span lang="hi">बड़े हेक्सा/ऑक्टो, सर्वे</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note info">
-      <b>Tip:</b> When you change the propeller, check the motor’s thrust table. Too large a propeller can overheat the motor or ESC.
+</p>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Marking / निशान</th>
+<th scope="col">Diameter / व्यास</th>
+<th scope="col">Pitch / पिच</th>
+<th scope="col">Typical use / आम उपयोग</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>5045</td><td>5.0 in</td><td>4.5 in</td><td>Small racing, light drones<span lang="hi">छोटी रेसिंग, हल्के ड्रोन</span></td></tr>
+<tr><td>7050</td><td>7.0 in</td><td>5.0 in</td><td>Small quadcopters<span lang="hi">छोटे क्वाडकॉप्टर</span></td></tr>
+<tr><td>8045</td><td>8.0 in</td><td>4.5 in</td><td>Camera drones<span lang="hi">कैमरा ड्रोन</span></td></tr>
+<tr><td>1045</td><td>10 in</td><td>4.5 in</td><td>Medium quadcopters (common)<span lang="hi">मध्यम क्वाडकॉप्टर (आम)</span></td></tr>
+<tr><td>1245</td><td>12 in</td><td>4.5 in</td><td>Large quadcopters, heavy lift<span lang="hi">बड़े क्वाडकॉप्टर, भारी भार</span></td></tr>
+<tr><td>1555</td><td>15 in</td><td>5.5 in</td><td>Large hexa/octo, survey<span lang="hi">बड़े हेक्सा/ऑक्टो, सर्वे</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="note info">
+<b>Tip:</b> When you change the propeller, check the motor’s thrust table. Too large a propeller can overheat the motor or ESC.
       <span lang="hi"><b>सलाह:</b> प्रोपेलर बदलते समय मोटर की thrust table ज़रूर देखें। बहुत बड़ा प्रोपेलर मोटर या ESC को गरम कर सकता है।</span>
-    </div>
-  </section>
-
-  <!-- ================= TORQUE & YAW ================= -->
-  <section id="torque">
-    <h2>Torque and yaw <span lang="hi">टॉर्क और yaw</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 640 280" role="img" aria-labelledby="ty-title ty-desc">
-        <title id="ty-title">Torque reaction and yaw control in a quadcopter</title>
-        <desc id="ty-desc">Top view of a quadcopter with two CW and two CCW propellers. The pair of CW propellers speeds up and the pair of CCW propellers slows down, causing the drone to yaw.</desc>
-        <defs>
-          <marker id="ty-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 Z" fill="#1565c0"/>
-          </marker>
-          <marker id="ty-arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 Z" fill="#ef6c00"/>
-          </marker>
-          <marker id="ty-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 Z" fill="#2e7d32"/>
-          </marker>
-        </defs>
-
-        <path d="M130 110 L510 210 M510 110 L130 210" stroke="#37474f" stroke-width="10" stroke-linecap="round"/>
-
-        <g>
-          <circle cx="130" cy="110" r="44" fill="#e8f4fd" stroke="#1565c0" stroke-width="2.5"/>
-          <path d="M100 110 A30 30 0 0 1 160 110" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#ty-arrow)"/>
-          <text x="130" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1565c0">CW</text>
-        </g>
-        <g>
-          <circle cx="510" cy="210" r="44" fill="#e8f4fd" stroke="#1565c0" stroke-width="2.5"/>
-          <path d="M480 210 A30 30 0 0 1 540 210" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#ty-arrow)"/>
-          <text x="510" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#1565c0">CW</text>
-        </g>
-
-        <g>
-          <circle cx="510" cy="110" r="44" fill="#fff3e0" stroke="#ef6c00" stroke-width="2.5"/>
-          <path d="M540 110 A30 30 0 0 1 480 110" fill="none" stroke="#ef6c00" stroke-width="3" marker-end="url(#ty-arrow2)"/>
-          <text x="510" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#ef6c00">CCW</text>
-        </g>
-        <g>
-          <circle cx="130" cy="210" r="44" fill="#fff3e0" stroke="#ef6c00" stroke-width="2.5"/>
-          <path d="M160 210 A30 30 0 0 1 100 210" fill="none" stroke="#ef6c00" stroke-width="3" marker-end="url(#ty-arrow2)"/>
-          <text x="130" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#ef6c00">CCW</text>
-        </g>
-
-        <circle cx="320" cy="160" r="40" fill="#ffd54f" stroke="#f9a825" stroke-width="2.5"/>
-        <text x="320" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#14243a">Flight</text>
-        <text x="320" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#14243a">controller</text>
-
-        <path d="M320 120 A60 60 0 1 1 380 120" fill="none" stroke="#2e7d32" stroke-width="3" marker-end="url(#ty-arrow-green)" stroke-dasharray="6 4"/>
-        <text x="438" y="158" text-anchor="start" font-size="12" font-weight="700" fill="#2e7d32">Yaw</text>
-        <text x="438" y="174" text-anchor="start" font-size="11" fill="#52647d">मुड़ना</text>
-      </svg>
-      <figcaption>
+</div>
+</section>
+<!-- ================= TORQUE & YAW ================= -->
+<section id="torque">
+<h2>Torque and yaw <span lang="hi">टॉर्क और yaw</span></h2>
+<figure>
+<svg aria-labelledby="ty-title ty-desc" role="img" viewbox="0 0 640 280">
+<title id="ty-title">Torque reaction and yaw control in a quadcopter</title>
+<desc id="ty-desc">Top view of a quadcopter with two CW and two CCW propellers. The pair of CW propellers speeds up and the pair of CCW propellers slows down, causing the drone to yaw.</desc>
+<defs>
+<marker id="ty-arrow" markerheight="10" markerunits="userSpaceOnUse" markerwidth="10" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 Z" fill="#1565c0"></path>
+</marker>
+<marker id="ty-arrow2" markerheight="10" markerunits="userSpaceOnUse" markerwidth="10" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 Z" fill="#ef6c00"></path>
+</marker>
+<marker id="ty-arrow-green" markerheight="12" markerunits="userSpaceOnUse" markerwidth="12" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 Z" fill="#2e7d32"></path>
+</marker>
+</defs>
+<path d="M130 110 L510 210 M510 110 L130 210" stroke="#37474f" stroke-linecap="round" stroke-width="10"></path>
+<g>
+<circle cx="130" cy="110" fill="#e8f4fd" r="44" stroke="#1565c0" stroke-width="2.5"></circle>
+<path d="M100 110 A30 30 0 0 1 160 110" fill="none" marker-end="url(#ty-arrow)" stroke="#1565c0" stroke-width="3"></path>
+<text fill="#1565c0" font-size="12" font-weight="700" text-anchor="middle" x="130" y="60">CW</text>
+</g>
+<g>
+<circle cx="510" cy="210" fill="#e8f4fd" r="44" stroke="#1565c0" stroke-width="2.5"></circle>
+<path d="M480 210 A30 30 0 0 1 540 210" fill="none" marker-end="url(#ty-arrow)" stroke="#1565c0" stroke-width="3"></path>
+<text fill="#1565c0" font-size="12" font-weight="700" text-anchor="middle" x="510" y="268">CW</text>
+</g>
+<g>
+<circle cx="510" cy="110" fill="#fff3e0" r="44" stroke="#ef6c00" stroke-width="2.5"></circle>
+<path d="M540 110 A30 30 0 0 1 480 110" fill="none" marker-end="url(#ty-arrow2)" stroke="#ef6c00" stroke-width="3"></path>
+<text fill="#ef6c00" font-size="12" font-weight="700" text-anchor="middle" x="510" y="60">CCW</text>
+</g>
+<g>
+<circle cx="130" cy="210" fill="#fff3e0" r="44" stroke="#ef6c00" stroke-width="2.5"></circle>
+<path d="M160 210 A30 30 0 0 1 100 210" fill="none" marker-end="url(#ty-arrow2)" stroke="#ef6c00" stroke-width="3"></path>
+<text fill="#ef6c00" font-size="12" font-weight="700" text-anchor="middle" x="130" y="268">CCW</text>
+</g>
+<circle cx="320" cy="160" fill="#ffd54f" r="40" stroke="#f9a825" stroke-width="2.5"></circle>
+<text fill="#14243a" font-size="11" font-weight="700" text-anchor="middle" x="320" y="154">Flight</text>
+<text fill="#14243a" font-size="11" font-weight="700" text-anchor="middle" x="320" y="168">controller</text>
+<path d="M320 120 A60 60 0 1 1 380 120" fill="none" marker-end="url(#ty-arrow-green)" stroke="#2e7d32" stroke-dasharray="6 4" stroke-width="3"></path>
+<text fill="#2e7d32" font-size="12" font-weight="700" text-anchor="start" x="438" y="158">Yaw</text>
+<text fill="#52647d" font-size="11" text-anchor="start" x="438" y="174">मुड़ना</text>
+</svg>
+<figcaption>
         Torque reaction / टॉर्क प्रतिक्रिया — a spinning motor twists the frame the opposite way. CW and CCW pairs cancel this. Speeding up one pair and slowing the other makes the drone yaw.
         <span lang="hi">घूमती मोटर फ़्रेम को उल्टी दिशा में मरोड़ती है। CW और CCW जोड़ियाँ इसे संतुलित करती हैं। एक जोड़ी तेज़ और दूसरी धीमी करने से ड्रोन yaw करता है।</span>
-      </figcaption>
-    </figure>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Action / क्रिया</th>
-            <th scope="col">What happens / क्या होता है</th>
-            <th scope="col">Result / नतीजा</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>CW pair faster, CCW pair slower<span lang="hi">CW जोड़ी तेज़, CCW जोड़ी धीमी</span></td><td>Reaction torque is no longer balanced<span lang="hi">प्रतिक्रिया टॉर्क संतुलित नहीं रहता</span></td><td>Drone yaws to the left (counter-clockwise)<span lang="hi">ड्रोन बाएँ मुड़ता है (उल्टी दिशा)</span></td></tr>
-          <tr><td>CCW pair faster, CW pair slower<span lang="hi">CCW जोड़ी तेज़, CW जोड़ी धीमी</span></td><td>Reaction torque is no longer balanced<span lang="hi">प्रतिक्रिया टॉर्क संतुलित नहीं रहता</span></td><td>Drone yaws to the right (clockwise)<span lang="hi">ड्रोन दाएँ मुड़ता है (घड़ी की दिशा)</span></td></tr>
-          <tr><td>All four equal<span lang="hi">चारों बराबर</span></td><td>Torque cancels out<span lang="hi">टॉर्क कट जाता है</span></td><td>Drone holds heading<span lang="hi">ड्रोन दिशा बनाए रखता है</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= THRUST EXAMPLE ================= -->
-  <section id="thrust">
-    <h2>Solved example: thrust calculation <span lang="hi">हल किया उदाहरण: थ्रस्ट गणना</span></h2>
-
-    <div class="note info">
-      <b>Question:</b> A quadcopter weighs 2 kg. Each motor gives 500 g-force. Can it hover? What thrust-to-weight ratio does it have? What should each motor give for a 2:1 ratio?
+</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Action / क्रिया</th>
+<th scope="col">What happens / क्या होता है</th>
+<th scope="col">Result / नतीजा</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>CW pair faster, CCW pair slower<span lang="hi">CW जोड़ी तेज़, CCW जोड़ी धीमी</span></td><td>Reaction torque is no longer balanced<span lang="hi">प्रतिक्रिया टॉर्क संतुलित नहीं रहता</span></td><td>Drone yaws to the left (counter-clockwise)<span lang="hi">ड्रोन बाएँ मुड़ता है (उल्टी दिशा)</span></td></tr>
+<tr><td>CCW pair faster, CW pair slower<span lang="hi">CCW जोड़ी तेज़, CW जोड़ी धीमी</span></td><td>Reaction torque is no longer balanced<span lang="hi">प्रतिक्रिया टॉर्क संतुलित नहीं रहता</span></td><td>Drone yaws to the right (clockwise)<span lang="hi">ड्रोन दाएँ मुड़ता है (घड़ी की दिशा)</span></td></tr>
+<tr><td>All four equal<span lang="hi">चारों बराबर</span></td><td>Torque cancels out<span lang="hi">टॉर्क कट जाता है</span></td><td>Drone holds heading<span lang="hi">ड्रोन दिशा बनाए रखता है</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= THRUST EXAMPLE ================= -->
+<section id="thrust">
+<h2>Solved example: thrust calculation <span lang="hi">हल किया उदाहरण: थ्रस्ट गणना</span></h2>
+<div class="note info">
+<b>Question:</b> A quadcopter weighs 2 kg. Each motor gives 500 g-force. Can it hover? What thrust-to-weight ratio does it have? What should each motor give for a 2:1 ratio?
       <span lang="hi"><b>सवाल:</b> एक क्वाडकॉप्टर का वज़न 2 kg है। हर मोटर 500 g-force देती है। क्या यह hover कर सकता है? इसका thrust-to-weight ratio क्या है? 2:1 के लिए हर मोटर को कितना देना चाहिए?</span>
-    </div>
-
-    <ol class="steps">
-      <li><b>Weight in newtons:</b> W = m × g = 2 × 9.8 = <b>19.6 N</b> (about 2 kg-force)<span lang="hi">वज़न न्यूटन में: W = m × g = 2 × 9.8 = 19.6 N (लगभग 2 kg-force)</span></li>
-      <li><b>Total thrust available:</b> 4 motors × 500 g-force = 2000 g-force = <b>2 kg-force ≈ 19.6 N</b><span lang="hi">कुल उपलब्ध थ्रस्ट: 4 मोटर × 500 g-force = 2000 g-force = 2 kg-force ≈ 19.6 N</span></li>
-      <li><b>Hover check:</b> Total thrust (19.6 N) = Weight (19.6 N), so yes — it can hover, but only just.<span lang="hi">Hover जाँच: कुल थ्रस्ट (19.6 N) = वज़न (19.6 N), तो हाँ — hover कर सकता है, पर बस ठीक-ठीक।</span></li>
-      <li><b>Thrust-to-weight ratio:</b> TWR = Total thrust ÷ Weight = 2 ÷ 2 = <b>1 : 1</b><span lang="hi">थ्रस्ट-टू-वेट रेशियो: TWR = कुल थ्रस्ट ÷ वज़न = 2 ÷ 2 = 1 : 1</span></li>
-      <li><b>For 2:1 ratio:</b> Total thrust should be 2 × 2 = 4 kg-force, so each motor should give <b>about 1 kg-force (≈ 10 N)</b>.<span lang="hi">2:1 अनुपात के लिए: कुल थ्रस्ट 2 × 2 = 4 kg-force होना चाहिए, यानी हर मोटर लगभग 1 kg-force (≈ 10 N) दे।</span></li>
-    </ol>
-
-    <div class="formula">
+</div>
+<ol class="steps">
+<li><b>Weight in newtons:</b> W = m × g = 2 × 9.8 = <b>19.6 N</b> (about 2 kg-force)<span lang="hi">वज़न न्यूटन में: W = m × g = 2 × 9.8 = 19.6 N (लगभग 2 kg-force)</span></li>
+<li><b>Total thrust available:</b> 4 motors × 500 g-force = 2000 g-force = <b>2 kg-force ≈ 19.6 N</b><span lang="hi">कुल उपलब्ध थ्रस्ट: 4 मोटर × 500 g-force = 2000 g-force = 2 kg-force ≈ 19.6 N</span></li>
+<li><b>Hover check:</b> Total thrust (19.6 N) = Weight (19.6 N), so yes — it can hover, but only just.<span lang="hi">Hover जाँच: कुल थ्रस्ट (19.6 N) = वज़न (19.6 N), तो हाँ — hover कर सकता है, पर बस ठीक-ठीक।</span></li>
+<li><b>Thrust-to-weight ratio:</b> TWR = Total thrust ÷ Weight = 2 ÷ 2 = <b>1 : 1</b><span lang="hi">थ्रस्ट-टू-वेट रेशियो: TWR = कुल थ्रस्ट ÷ वज़न = 2 ÷ 2 = 1 : 1</span></li>
+<li><b>For 2:1 ratio:</b> Total thrust should be 2 × 2 = 4 kg-force, so each motor should give <b>about 1 kg-force (≈ 10 N)</b>.<span lang="hi">2:1 अनुपात के लिए: कुल थ्रस्ट 2 × 2 = 4 kg-force होना चाहिए, यानी हर मोटर लगभग 1 kg-force (≈ 10 N) दे।</span></li>
+</ol>
+<div class="formula">
       TWR = Total thrust ÷ Weight
       <small>थ्रस्ट-टू-वेट रेशियो = कुल थ्रस्ट ÷ वज़न</small>
-    </div>
-
-    <div class="note">
-      <b>Rule of thumb:</b> A TWR of 1:1 can hover but has no reserve for wind or climbing. 2:1 gives good control and safe margin. 3:1 or more is used for racing and aerobatics.
+</div>
+<div class="note">
+<b>Rule of thumb:</b> A TWR of 1:1 can hover but has no reserve for wind or climbing. 2:1 gives good control and safe margin. 3:1 or more is used for racing and aerobatics.
       <span lang="hi"><b>आम नियम:</b> 1:1 पर hover हो सकता है, पर हवा या चढ़ने के लिए कोई बचत नहीं। 2:1 अच्छा नियंत्रण और सुरक्षित मार्जिन देता है। 3:1 या ज़्यादा रेसिंग और एरोबैटिक्स में।</span>
-    </div>
-  </section>
-
-  <!-- ================= TWR TABLE ================= -->
-  <section id="twr">
-    <h2>Thrust-to-weight ratio guide <span lang="hi">थ्रस्ट-टू-वेट रेशियो गाइड</span></h2>
-
-    <figure>
-      <svg viewBox="0 0 720 175" role="img" aria-labelledby="twr-title twr-desc">
-        <title id="twr-title">Thrust-to-Weight Ratio (TWR) Visual Scale</title>
-        <desc id="twr-desc">Bar scale comparing TWR ranges: below 1:1 cannot lift, 1:1-1.5:1 heavy camera, 1.5:1-2:1 balanced training, 2:1-3:1 spraying and wind, and 3:1+ FPV racing.</desc>
-
-        <rect x="20" y="102" width="124" height="32" rx="6" fill="#ffcdd2" stroke="#c62828" stroke-width="1.5"/>
-        <text x="82" y="123" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c62828">&lt; 1:1</text>
-        <text x="82" y="154" text-anchor="middle" font-size="11" fill="#52647d">Cannot lift</text>
-
-        <rect x="156" y="84" width="124" height="50" rx="6" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5"/>
-        <text x="218" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">1:1 – 1.5:1</text>
-        <text x="218" y="154" text-anchor="middle" font-size="11" fill="#52647d">Slow / Heavy</text>
-
-        <rect x="292" y="64" width="124" height="70" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/>
-        <text x="354" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d47a1">1.5:1 – 2:1</text>
-        <text x="354" y="154" text-anchor="middle" font-size="11" fill="#52647d">Balanced</text>
-
-        <rect x="428" y="42" width="124" height="92" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
-        <text x="490" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e7d32">2:1 – 3:1</text>
-        <text x="490" y="154" text-anchor="middle" font-size="11" fill="#52647d">Spraying / Wind</text>
-
-        <rect x="564" y="20" width="136" height="114" rx="6" fill="#e1bee7" stroke="#6a1b9a" stroke-width="1.5"/>
-        <text x="632" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6a1b9a">3:1 +</text>
-        <text x="632" y="154" text-anchor="middle" font-size="11" fill="#52647d">FPV Racing</text>
-      </svg>
-      <figcaption>Thrust-to-Weight Ratio (TWR) guide / थ्रस्ट-टू-वेट रेशियो की तुलना</figcaption>
-    </figure>
-
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">TWR</th>
-            <th scope="col">Feeling / अनुभव</th>
-            <th scope="col">Good for / किसके लिए अच्छा</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Below 1:1</td><td>Cannot lift<span lang="hi">उठ नहीं सकता</span></td><td>Not flyable<span lang="hi">उड़ाने लायक नहीं</span></td></tr>
-          <tr><td>1:1 – 1.5:1</td><td>Slow, heavy feeling; needs care<span lang="hi">धीमा, भारी लगता है; ध्यान चाहिए</span></td><td>Camera drones with heavy battery<span lang="hi">भारी बैटरी वाले कैमरा ड्रोन</span></td></tr>
-          <tr><td>1.5:1 – 2:1</td><td>Balanced; good stability<span lang="hi">संतुलित; अच्छी स्थिरता</span></td><td>Training, mapping, survey<span lang="hi">ट्रेनिंग, मैपिंग, सर्वे</span></td></tr>
-          <tr><td>2:1 – 3:1</td><td>Quick climb; strong control<span lang="hi">तेज़ चढ़ाई; मज़बूत नियंत्रण</span></td><td>Spraying, windy areas<span lang="hi">छिड़काव, हवादार जगह</span></td></tr>
-          <tr><td>3:1 and above</td><td>Very fast; aggressive<span lang="hi">बहुत तेज़; आक्रामक</span></td><td>FPV racing, aerobatics<span lang="hi">FPV रेसिंग, एरोबैटिक्स</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Check the motor’s data sheet for thrust at your battery voltage and propeller. A motor may give different thrust with a 3S or 4S battery.
+</div>
+</section>
+<!-- ================= TWR TABLE ================= -->
+<section id="twr">
+<h2>Thrust-to-weight ratio guide <span lang="hi">थ्रस्ट-टू-वेट रेशियो गाइड</span></h2>
+<figure>
+<svg aria-labelledby="twr-title twr-desc" role="img" viewbox="0 0 720 175">
+<title id="twr-title">Thrust-to-Weight Ratio (TWR) Visual Scale</title>
+<desc id="twr-desc">Bar scale comparing TWR ranges: below 1:1 cannot lift, 1:1-1.5:1 heavy camera, 1.5:1-2:1 balanced training, 2:1-3:1 spraying and wind, and 3:1+ FPV racing.</desc>
+<rect fill="#ffcdd2" height="32" rx="6" stroke="#c62828" stroke-width="1.5" width="124" x="20" y="102"></rect>
+<text fill="#c62828" font-size="12.5" font-weight="700" text-anchor="middle" x="82" y="123">&lt; 1:1</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="82" y="154">Cannot lift</text>
+<rect fill="#ffe0b2" height="50" rx="6" stroke="#ef6c00" stroke-width="1.5" width="124" x="156" y="84"></rect>
+<text fill="#b45309" font-size="12.5" font-weight="700" text-anchor="middle" x="218" y="114">1:1 – 1.5:1</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="218" y="154">Slow / Heavy</text>
+<rect fill="#bbdefb" height="70" rx="6" stroke="#1565c0" stroke-width="1.5" width="124" x="292" y="64"></rect>
+<text fill="#0d47a1" font-size="12.5" font-weight="700" text-anchor="middle" x="354" y="104">1.5:1 – 2:1</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="354" y="154">Balanced</text>
+<rect fill="#c8e6c9" height="92" rx="6" stroke="#2e7d32" stroke-width="1.5" width="124" x="428" y="42"></rect>
+<text fill="#2e7d32" font-size="12.5" font-weight="700" text-anchor="middle" x="490" y="93">2:1 – 3:1</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="490" y="154">Spraying / Wind</text>
+<rect fill="#e1bee7" height="114" rx="6" stroke="#6a1b9a" stroke-width="1.5" width="136" x="564" y="20"></rect>
+<text fill="#6a1b9a" font-size="12.5" font-weight="700" text-anchor="middle" x="632" y="82">3:1 +</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="632" y="154">FPV Racing</text>
+</svg>
+<figcaption>Thrust-to-Weight Ratio (TWR) guide / थ्रस्ट-टू-वेट रेशियो की तुलना</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">TWR</th>
+<th scope="col">Feeling / अनुभव</th>
+<th scope="col">Good for / किसके लिए अच्छा</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Below 1:1</td><td>Cannot lift<span lang="hi">उठ नहीं सकता</span></td><td>Not flyable<span lang="hi">उड़ाने लायक नहीं</span></td></tr>
+<tr><td>1:1 – 1.5:1</td><td>Slow, heavy feeling; needs care<span lang="hi">धीमा, भारी लगता है; ध्यान चाहिए</span></td><td>Camera drones with heavy battery<span lang="hi">भारी बैटरी वाले कैमरा ड्रोन</span></td></tr>
+<tr><td>1.5:1 – 2:1</td><td>Balanced; good stability<span lang="hi">संतुलित; अच्छी स्थिरता</span></td><td>Training, mapping, survey<span lang="hi">ट्रेनिंग, मैपिंग, सर्वे</span></td></tr>
+<tr><td>2:1 – 3:1</td><td>Quick climb; strong control<span lang="hi">तेज़ चढ़ाई; मज़बूत नियंत्रण</span></td><td>Spraying, windy areas<span lang="hi">छिड़काव, हवादार जगह</span></td></tr>
+<tr><td>3:1 and above</td><td>Very fast; aggressive<span lang="hi">बहुत तेज़; आक्रामक</span></td><td>FPV racing, aerobatics<span lang="hi">FPV रेसिंग, एरोबैटिक्स</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>Check the motor’s data sheet for thrust at your battery voltage and propeller. A motor may give different thrust with a 3S or 4S battery.
       <span lang="hi">अपनी बैटरी वोल्टेज और प्रोपेलर पर मोटर की thrust data sheet देखें। 3S या 4S बैटरी पर मोटर अलग थ्रस्ट दे सकती है।</span>
-    </p>
-  </section>
-
-  <!-- ================= FACTORS ================= -->
-  <section id="factors">
-    <h2>What affects flight? <span lang="hi">उड़ान पर क्या असर डालता है?</span></h2>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Factor / कारक</th>
-            <th scope="col">Effect / असर</th>
-            <th scope="col">What to do / क्या करें</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Wind<span lang="hi">हवा</span></td><td>Needs extra power; pushes the drone off course<span lang="hi">ज़्यादा पावर लगती है; ड्रोन रास्ते से भटकता है</span></td><td>Keep TWR above 2:1; fly in calm hours<span lang="hi">TWR 2:1 से ऊपर रखें; शांत समय पर उड़ाएँ</span></td></tr>
-          <tr><td>High altitude<span lang="hi">ऊँचाई</span></td><td>Thin air gives less thrust<span lang="hi">पतली हवा में थ्रस्ट कम</span></td><td>Use larger propellers or a lighter payload<span lang="hi">बड़े प्रोपेलर या हल्का पेलोड</span></td></tr>
-          <tr><td>Hot day<span lang="hi">गर्म दिन</span></td><td>Warm air is less dense — thrust drops<span lang="hi">गर्म हवा कम घनी — थ्रस्ट घटता है</span></td><td>Fly in cooler hours; shorten flight time<span lang="hi">ठंडे समय पर उड़ाएँ; उड़ान समय घटाएँ</span></td></tr>
-          <tr><td>Extra payload<span lang="hi">ज़्यादा भार</span></td><td>Higher weight, lower flight time, more heat<span lang="hi">ज़्यादा वज़न, कम उड़ान समय, ज़्यादा गरमी</span></td><td>Stay within the TWR and battery limits<span lang="hi">TWR और बैटरी की सीमा में रहें</span></td></tr>
-          <tr><td>Damaged propellers<span lang="hi">खराब प्रोपेलर</span></td><td>Vibration, loss of lift, unstable flight<span lang="hi">कंपन, lift में कमी, अस्थिर उड़ान</span></td><td>Replace any chipped or bent blade<span lang="hi">चिपके या मुड़े ब्लेड तुरंत बदलें</span></td></tr>
-          <tr><td>Old battery<span lang="hi">पुरानी बैटरी</span></td><td>Lower voltage means lower motor speed and thrust<span lang="hi">कम वोल्टेज का मतलब कम मोटर गति और थ्रस्ट</span></td><td>Replace weak batteries; check voltage before flight<span lang="hi">कमज़ोर बैटरी बदलें; उड़ान से पहले वोल्टेज जाँचें</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= KEY TERMS ================= -->
-  <section id="terms">
-    <h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Term / शब्द</th>
-            <th scope="col">Meaning / मतलब</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Lift<span lang="hi">उठान</span></td><td>Upward force made by the propellers<span lang="hi">प्रोपेलर से बनने वाला ऊपर का बल</span></td></tr>
-          <tr><td>Thrust<span lang="hi">थ्रस्ट</span></td><td>Propeller force used to move forward or sideways<span lang="hi">आगे या बगल में ले जाने वाला प्रोपेलर बल</span></td></tr>
-          <tr><td>Drag<span lang="hi">खिंचाव</span></td><td>Air resistance against motion<span lang="hi">गति के ख़िलाफ़ हवा का प्रतिरोध</span></td></tr>
-          <tr><td>Torque<span lang="hi">टॉर्क</span></td><td>Turning force from a motor on the frame<span lang="hi">मोटर का फ़्रेम पर घुमाने वाला बल</span></td></tr>
-          <tr><td>Yaw<span lang="hi">यॉ</span></td><td>Turning left or right about the vertical axis<span lang="hi">खड़ी धुरी पर बाएँ या दाएँ मुड़ना</span></td></tr>
-          <tr><td>Pitch (of a propeller)<span lang="hi">प्रोपेलर की पिच</span></td><td>Forward distance in one full turn (in theory)<span lang="hi">एक पूरे चक्कर में आगे की दूरी (सैद्धांतिक)</span></td></tr>
-          <tr><td>Angle of attack<span lang="hi">हमले का कोण</span></td><td>Angle between the blade and the incoming air<span lang="hi">ब्लेड और आती हवा के बीच का कोण</span></td></tr>
-          <tr><td>Stall<span lang="hi">स्टॉल</span></td><td>Sudden loss of lift when AoA is too large<span lang="hi">AoA बहुत बड़ा होने पर lift का अचानक नुकसान</span></td></tr>
-          <tr><td>Thrust-to-weight ratio (TWR)<span lang="hi">थ्रस्ट-टू-वेट रेशियो</span></td><td>Total thrust ÷ total weight<span lang="hi">कुल थ्रस्ट ÷ कुल वज़न</span></td></tr>
-          <tr><td>KV rating<span lang="hi">KV रेटिंग</span></td><td>Motor speed per volt (RPM per volt)<span lang="hi">प्रति वोल्ट मोटर गति (RPM प्रति वोल्ट)</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= QUICK QUIZ ================= -->
-  <section id="quiz">
-    <h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
-
-    <div class="quiz-q" data-ans="2">
-      <p>1. Which Newton law explains why pushing air down lifts the drone? <span lang="hi">कौन सा न्यूटन नियम बताता है कि हवा नीचे धकेलने से ड्रोन ऊपर उठता है?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">First law</button>
-        <button class="quiz-btn" type="button">Second law</button>
-        <button class="quiz-btn" type="button">Third law</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-
-    <div class="quiz-q" data-ans="1">
-      <p>2. A propeller marked 1045 has what diameter and pitch? <span lang="hi">1045 लिखे प्रोपेलर का व्यास और पिच कितना होता है?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">4.5 in &amp; 10 in</button>
-        <button class="quiz-btn" type="button">10 in &amp; 4.5 in</button>
-        <button class="quiz-btn" type="button">10 cm &amp; 4.5 cm</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-
-    <div class="quiz-q" data-ans="0">
-      <p>3. What is a good target Thrust-to-Weight Ratio (TWR) for safe control and windy areas? <span lang="hi">सुरक्षित नियंत्रण और हवादार जगह के लिए अच्छा TWR क्या है?</span></p>
-      <div class="quiz-opts">
-        <button class="quiz-btn" type="button">2:1 or above</button>
-        <button class="quiz-btn" type="button">1:1</button>
-        <button class="quiz-btn" type="button">0.5:1</button>
-      </div>
-      <div class="quiz-msg"></div>
-    </div>
-  </section>
-
-  <!-- ================= EXAM ================= -->
-  <section id="exam">
-    <h2>Exam questions <span lang="hi">परीक्षा के सवाल</span></h2>
-
-    <details>
-      <summary>Name the four forces of flight.<span lang="hi">उड़ान के चार बलों के नाम बताइए।</span></summary>
-      <p>Lift, weight, thrust and drag.<span lang="hi">उठान, वज़न, थ्रस्ट और खिंचाव।</span></p>
-    </details>
-
-    <details>
-      <summary>What is the condition for a drone to hover?<span lang="hi">ड्रोन के hover होने की शर्त क्या है?</span></summary>
-      <p>Total lift must equal total weight, and thrust must equal drag. All forces are balanced.
+</p>
+</section>
+<!-- ================= FACTORS ================= -->
+<section id="factors">
+<h2>What affects flight? <span lang="hi">उड़ान पर क्या असर डालता है?</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Factor / कारक</th>
+<th scope="col">Effect / असर</th>
+<th scope="col">What to do / क्या करें</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Wind<span lang="hi">हवा</span></td><td>Needs extra power; pushes the drone off course<span lang="hi">ज़्यादा पावर लगती है; ड्रोन रास्ते से भटकता है</span></td><td>Keep TWR above 2:1; fly in calm hours<span lang="hi">TWR 2:1 से ऊपर रखें; शांत समय पर उड़ाएँ</span></td></tr>
+<tr><td>High altitude<span lang="hi">ऊँचाई</span></td><td>Thin air gives less thrust<span lang="hi">पतली हवा में थ्रस्ट कम</span></td><td>Use larger propellers or a lighter payload<span lang="hi">बड़े प्रोपेलर या हल्का पेलोड</span></td></tr>
+<tr><td>Hot day<span lang="hi">गर्म दिन</span></td><td>Warm air is less dense — thrust drops<span lang="hi">गर्म हवा कम घनी — थ्रस्ट घटता है</span></td><td>Fly in cooler hours; shorten flight time<span lang="hi">ठंडे समय पर उड़ाएँ; उड़ान समय घटाएँ</span></td></tr>
+<tr><td>Extra payload<span lang="hi">ज़्यादा भार</span></td><td>Higher weight, lower flight time, more heat<span lang="hi">ज़्यादा वज़न, कम उड़ान समय, ज़्यादा गरमी</span></td><td>Stay within the TWR and battery limits<span lang="hi">TWR और बैटरी की सीमा में रहें</span></td></tr>
+<tr><td>Damaged propellers<span lang="hi">खराब प्रोपेलर</span></td><td>Vibration, loss of lift, unstable flight<span lang="hi">कंपन, lift में कमी, अस्थिर उड़ान</span></td><td>Replace any chipped or bent blade<span lang="hi">चिपके या मुड़े ब्लेड तुरंत बदलें</span></td></tr>
+<tr><td>Old battery<span lang="hi">पुरानी बैटरी</span></td><td>Lower voltage means lower motor speed and thrust<span lang="hi">कम वोल्टेज का मतलब कम मोटर गति और थ्रस्ट</span></td><td>Replace weak batteries; check voltage before flight<span lang="hi">कमज़ोर बैटरी बदलें; उड़ान से पहले वोल्टेज जाँचें</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= KEY TERMS ================= -->
+<section id="terms">
+<h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Term / शब्द</th>
+<th scope="col">Meaning / मतलब</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Lift<span lang="hi">उठान</span></td><td>Upward force made by the propellers<span lang="hi">प्रोपेलर से बनने वाला ऊपर का बल</span></td></tr>
+<tr><td>Thrust<span lang="hi">थ्रस्ट</span></td><td>Propeller force used to move forward or sideways<span lang="hi">आगे या बगल में ले जाने वाला प्रोपेलर बल</span></td></tr>
+<tr><td>Drag<span lang="hi">खिंचाव</span></td><td>Air resistance against motion<span lang="hi">गति के ख़िलाफ़ हवा का प्रतिरोध</span></td></tr>
+<tr><td>Torque<span lang="hi">टॉर्क</span></td><td>Turning force from a motor on the frame<span lang="hi">मोटर का फ़्रेम पर घुमाने वाला बल</span></td></tr>
+<tr><td>Yaw<span lang="hi">यॉ</span></td><td>Turning left or right about the vertical axis<span lang="hi">खड़ी धुरी पर बाएँ या दाएँ मुड़ना</span></td></tr>
+<tr><td>Pitch (of a propeller)<span lang="hi">प्रोपेलर की पिच</span></td><td>Forward distance in one full turn (in theory)<span lang="hi">एक पूरे चक्कर में आगे की दूरी (सैद्धांतिक)</span></td></tr>
+<tr><td>Angle of attack<span lang="hi">हमले का कोण</span></td><td>Angle between the blade and the incoming air<span lang="hi">ब्लेड और आती हवा के बीच का कोण</span></td></tr>
+<tr><td>Stall<span lang="hi">स्टॉल</span></td><td>Sudden loss of lift when AoA is too large<span lang="hi">AoA बहुत बड़ा होने पर lift का अचानक नुकसान</span></td></tr>
+<tr><td>Thrust-to-weight ratio (TWR)<span lang="hi">थ्रस्ट-टू-वेट रेशियो</span></td><td>Total thrust ÷ total weight<span lang="hi">कुल थ्रस्ट ÷ कुल वज़न</span></td></tr>
+<tr><td>KV rating<span lang="hi">KV रेटिंग</span></td><td>Motor speed per volt (RPM per volt)<span lang="hi">प्रति वोल्ट मोटर गति (RPM प्रति वोल्ट)</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= QUICK QUIZ ================= -->
+<section id="quiz">
+<h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
+<div class="quiz-q" data-ans="2">
+<p>1. Which Newton law explains why pushing air down lifts the drone? <span lang="hi">कौन सा न्यूटन नियम बताता है कि हवा नीचे धकेलने से ड्रोन ऊपर उठता है?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">First law</button>
+<button class="quiz-btn" type="button">Second law</button>
+<button class="quiz-btn" type="button">Third law</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+<div class="quiz-q" data-ans="1">
+<p>2. A propeller marked 1045 has what diameter and pitch? <span lang="hi">1045 लिखे प्रोपेलर का व्यास और पिच कितना होता है?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">4.5 in &amp; 10 in</button>
+<button class="quiz-btn" type="button">10 in &amp; 4.5 in</button>
+<button class="quiz-btn" type="button">10 cm &amp; 4.5 cm</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+<div class="quiz-q" data-ans="0">
+<p>3. What is a good target Thrust-to-Weight Ratio (TWR) for safe control and windy areas? <span lang="hi">सुरक्षित नियंत्रण और हवादार जगह के लिए अच्छा TWR क्या है?</span></p>
+<div class="quiz-opts">
+<button class="quiz-btn" type="button">2:1 or above</button>
+<button class="quiz-btn" type="button">1:1</button>
+<button class="quiz-btn" type="button">0.5:1</button>
+</div>
+<div class="quiz-msg"></div>
+</div>
+</section>
+<!-- ================= EXAM ================= -->
+<section id="exam">
+<h2>Exam questions <span lang="hi">परीक्षा के सवाल</span></h2>
+<details>
+<summary>Name the four forces of flight.<span lang="hi">उड़ान के चार बलों के नाम बताइए।</span></summary>
+<p>Lift, weight, thrust and drag.<span lang="hi">उठान, वज़न, थ्रस्ट और खिंचाव।</span></p>
+</details>
+<details>
+<summary>What is the condition for a drone to hover?<span lang="hi">ड्रोन के hover होने की शर्त क्या है?</span></summary>
+<p>Total lift must equal total weight, and thrust must equal drag. All forces are balanced.
         <span lang="hi">कुल उठान कुल वज़न के बराबर हो, और थ्रस्ट खिंचाव के बराबर हो। सभी बल संतुलित हों।</span>
-      </p>
-    </details>
-
-    <details>
-      <summary>Which Newton law explains why pushing air down lifts the drone?<span lang="hi">कौन सा न्यूटन नियम समझाता है कि हवा नीचे धकेलने से ड्रोन ऊपर क्यों उठता है?</span></summary>
-      <p>The third law — every action has an equal and opposite reaction.
+</p>
+</details>
+<details>
+<summary>Which Newton law explains why pushing air down lifts the drone?<span lang="hi">कौन सा न्यूटन नियम समझाता है कि हवा नीचे धकेलने से ड्रोन ऊपर क्यों उठता है?</span></summary>
+<p>The third law — every action has an equal and opposite reaction.
         <span lang="hi">तीसरा नियम — हर क्रिया की बराबर और उल्टी प्रतिक्रिया होती है।</span>
-      </p>
-    </details>
-
-    <details>
-      <summary>What does a propeller marked 1045 mean?<span lang="hi">1045 लिखा प्रोपेलर क्या बताता है?</span></summary>
-      <p>10 inch diameter and 4.5 inch pitch.<span lang="hi">10 इंच व्यास और 4.5 इंच पिच।</span></p>
-    </details>
-
-    <details>
-      <summary>What is angle of attack? What happens if it becomes too large?<span lang="hi">Angle of attack क्या है? बहुत बड़ा हो जाए तो क्या होता है?</span></summary>
-      <p>It is the angle between the blade and the incoming air. If it is too large, air breaks away and the blade stalls — lift drops suddenly.
+</p>
+</details>
+<details>
+<summary>What does a propeller marked 1045 mean?<span lang="hi">1045 लिखा प्रोपेलर क्या बताता है?</span></summary>
+<p>10 inch diameter and 4.5 inch pitch.<span lang="hi">10 इंच व्यास और 4.5 इंच पिच।</span></p>
+</details>
+<details>
+<summary>What is angle of attack? What happens if it becomes too large?<span lang="hi">Angle of attack क्या है? बहुत बड़ा हो जाए तो क्या होता है?</span></summary>
+<p>It is the angle between the blade and the incoming air. If it is too large, air breaks away and the blade stalls — lift drops suddenly.
         <span lang="hi">यह ब्लेड और आती हवा के बीच का कोण है। बहुत बड़ा हो तो हवा टूट जाती है और ब्लेड stall हो जाता है — lift अचानक गिरती है।</span>
-      </p>
-    </details>
-
-    <details>
-      <summary>A drone of 2 kg has total thrust 30 N. What is its TWR?<span lang="hi">2 kg के ड्रोन का कुल थ्रस्ट 30 N है। इसका TWR क्या है?</span></summary>
-      <p>Weight = 2 × 9.8 = 19.6 N. TWR = 30 ÷ 19.6 ≈ 1.53 : 1.
+</p>
+</details>
+<details>
+<summary>A drone of 2 kg has total thrust 30 N. What is its TWR?<span lang="hi">2 kg के ड्रोन का कुल थ्रस्ट 30 N है। इसका TWR क्या है?</span></summary>
+<p>Weight = 2 × 9.8 = 19.6 N. TWR = 30 ÷ 19.6 ≈ 1.53 : 1.
         <span lang="hi">वज़न = 2 × 9.8 = 19.6 N। TWR = 30 ÷ 19.6 ≈ 1.53 : 1।</span>
-      </p>
-    </details>
-
-    <details>
-      <summary>How does a quadcopter yaw to the right?<span lang="hi">क्वाडकॉप्टर दाएँ कैसे मुड़ता है?</span></summary>
-      <p>By speeding up the CCW pair and slowing down the CW pair, so the reaction torque turns the drone clockwise.
+</p>
+</details>
+<details>
+<summary>How does a quadcopter yaw to the right?<span lang="hi">क्वाडकॉप्टर दाएँ कैसे मुड़ता है?</span></summary>
+<p>By speeding up the CCW pair and slowing down the CW pair, so the reaction torque turns the drone clockwise.
         <span lang="hi">CCW जोड़ी तेज़ और CW जोड़ी धीमी करके, जिससे प्रतिक्रिया टॉर्क ड्रोन को घड़ी की दिशा में घुमाता है।</span>
-      </p>
-    </details>
-
-    <details>
-      <summary>Why does a drone get less thrust on a hot day?<span lang="hi">गर्म दिन में ड्रोन का थ्रस्ट कम क्यों होता है?</span></summary>
-      <p>Warm air is less dense, so each propeller pushes less air and produces less thrust.
+</p>
+</details>
+<details>
+<summary>Why does a drone get less thrust on a hot day?<span lang="hi">गर्म दिन में ड्रोन का थ्रस्ट कम क्यों होता है?</span></summary>
+<p>Warm air is less dense, so each propeller pushes less air and produces less thrust.
         <span lang="hi">गर्म हवा कम घनी होती है, इसलिए हर प्रोपेलर कम हवा धकेलता है और कम थ्रस्ट बनता है।</span>
-      </p>
-    </details>
-  </section>
-
-  <!-- ================= REVISION ================= -->
-  <section id="revision">
-    <h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
-    <ul class="checks">
-      <li>Four forces: Lift up, Weight down, Thrust forward, Drag backward<span lang="hi">चार बल: उठान ऊपर, वज़न नीचे, थ्रस्ट आगे, खिंचाव पीछे</span></li>
-      <li>Hover: Lift = Weight and Thrust = Drag<span lang="hi">Hover: उठान = वज़न और थ्रस्ट = खिंचाव</span></li>
-      <li>Newton 1: forces balanced → no change; Newton 2: F = m × a; Newton 3: action = reaction<span lang="hi">न्यूटन 1: बल संतुलित → कोई बदलाव नहीं; न्यूटन 2: F = m × a; न्यूटन 3: क्रिया = प्रतिक्रिया</span></li>
-      <li>Bernoulli: faster air → lower pressure → lift<span lang="hi">बर्नूली: तेज़ हवा → कम दबाव → lift</span></li>
-      <li>Propeller 1045 = 10 in diameter, 4.5 in pitch<span lang="hi">प्रोपेलर 1045 = 10 इंच व्यास, 4.5 इंच पिच</span></li>
-      <li>TWR = total thrust ÷ weight; 2:1 is a good target<span lang="hi">TWR = कुल थ्रस्ट ÷ वज़न; 2:1 अच्छा लक्ष्य है</span></li>
-      <li>Hot day, high altitude, wind, extra payload → lower thrust or shorter flight<span lang="hi">गर्म दिन, ऊँचाई, हवा, ज़्यादा भार → कम थ्रस्ट या छोटी उड़ान</span></li>
-    </ul>
-  </section>
-
-  <!-- ================= ACTIONS ================= -->
-  <div class="dr-actions">
-    <a class="back" href="drone-types-and-uses.html">← Previous: Types and Uses</a>
-    <a class="back" href="drone-technology.html">← Drone Technology</a>
-    <a class="back" href="index.html">← Other</a>
-    <button class="print-btn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
-  </div>
-
+</p>
+</details>
+</section>
+<!-- ================= REVISION ================= -->
+<section id="revision">
+<h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
+<ul class="checks">
+<li>Four forces: Lift up, Weight down, Thrust forward, Drag backward<span lang="hi">चार बल: उठान ऊपर, वज़न नीचे, थ्रस्ट आगे, खिंचाव पीछे</span></li>
+<li>Hover: Lift = Weight and Thrust = Drag<span lang="hi">Hover: उठान = वज़न और थ्रस्ट = खिंचाव</span></li>
+<li>Newton 1: forces balanced → no change; Newton 2: F = m × a; Newton 3: action = reaction<span lang="hi">न्यूटन 1: बल संतुलित → कोई बदलाव नहीं; न्यूटन 2: F = m × a; न्यूटन 3: क्रिया = प्रतिक्रिया</span></li>
+<li>Bernoulli: faster air → lower pressure → lift<span lang="hi">बर्नूली: तेज़ हवा → कम दबाव → lift</span></li>
+<li>Propeller 1045 = 10 in diameter, 4.5 in pitch<span lang="hi">प्रोपेलर 1045 = 10 इंच व्यास, 4.5 इंच पिच</span></li>
+<li>TWR = total thrust ÷ weight; 2:1 is a good target<span lang="hi">TWR = कुल थ्रस्ट ÷ वज़न; 2:1 अच्छा लक्ष्य है</span></li>
+<li>Hot day, high altitude, wind, extra payload → lower thrust or shorter flight<span lang="hi">गर्म दिन, ऊँचाई, हवा, ज़्यादा भार → कम थ्रस्ट या छोटी उड़ान</span></li>
+</ul>
+</section>
+<!-- ================= ACTIONS ================= -->
+<div class="dr-actions">
+<a class="back" href="drone-types-and-uses.html">← Previous: Types and Uses</a>
+<a class="back" href="drone-technology.html">← Drone Technology</a>
+<a class="back" href="index.html">← Other</a>
+<button class="print-btn" onclick="window.print()" type="button">🖨️ Print / Save PDF</button>
+</div>
 </main>
-
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>
 <script>
