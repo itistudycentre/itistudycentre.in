@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV HVAC, Wiring, Lighting and Safety Systems / EV HVAC, वायरिंग, लाइट और सेफ़्टी सिस्टम | ITI Study Centre</title>
+<meta name="description" content="EV air conditioning and heating, thermal management, wiring harness, lighting, accessories, airbags, insulation monitoring and fault finding in English and Hindi.">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* ================= EV HVAC, Wiring, Lighting & Safety (scoped to .dr) ================= */
+.dr{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --warn:#b45309;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.75;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.dr *{box-sizing:border-box}
+.dr [lang="hi"]{
+  display:block;
+  color:var(--muted);
+  font-size:.94em;
+  font-weight:400;
+  margin-top:2px;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- Hero ---------- */
+.dr .dr-hero{
+  background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.dr .dr-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:190px;height:190px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(21,101,192,.14),transparent 70%);
+  pointer-events:none;
+}
+.dr .dr-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+.dr h1{
+  font-size:clamp(1.38rem,3.3vw,2rem);
+  line-height:1.25;
+  margin:.1em 0 .25em;
+  color:var(--ink);
+}
+.dr h1 [lang="hi"]{font-size:.76em;font-weight:600;margin-top:.3em;color:#2c4362}
+.dr .dr-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem;max-width:78ch}
+.dr .dr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dr .dr-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2);
+  box-shadow:0 1px 2px rgba(20,36,58,.04);
+}
+
+/* ---------- Sticky TOC ---------- */
+.dr .dr-toc-wrap{
+  position:sticky;top:6px;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+  margin:0 0 18px;
+  box-shadow:0 3px 10px rgba(20,36,58,.06);
+}
+.dr .dr-toc{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin;padding-bottom:2px;
+}
+.dr .dr-toc a{
+  flex:0 0 auto;display:inline-block;text-decoration:none;
+  color:var(--accent-2);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;
+  transition:all .15s ease;white-space:nowrap;
+}
+.dr .dr-toc a:hover,.dr .dr-toc a:focus{
+  background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);
+}
+
+/* ---------- Sections ---------- */
+.dr section{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.dr section > :last-child{margin-bottom:0}
+.dr h2{
+  font-size:clamp(1.08rem,2.3vw,1.33rem);
+  margin:0 0 .85em;
+  padding-bottom:.45em;
+  border-bottom:2px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+}
+.dr h2 [lang="hi"]{font-size:.82em;font-weight:600;color:var(--accent);margin-top:0}
+
+/* ---------- Tables ---------- */
+.dr .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.dr table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px;background:#fff}
+.dr th{
+  background:var(--accent-soft);color:var(--accent-2);
+  font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;padding:11px 13px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
+}
+.dr td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.dr tbody tr:nth-child(even){background:#f9fbff}
+.dr tbody tr:hover{background:#eef5fd}
+.dr td:first-child{font-weight:600;color:var(--accent-2)}
+
+/* ---------- Lists ---------- */
+.dr ul{margin:0 0 14px;padding-left:1.25em}
+.dr li{margin:.35em 0}
+.dr .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .checks li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;
+}
+.dr .checks li::before{
+  content:"✓";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+
+/* ---------- Figures ---------- */
+.dr figure{margin:0 0 16px}
+.dr svg{
+  width:100%;height:auto;display:block;
+  background:linear-gradient(180deg,#fcfdff 0%,#f4f8fd 100%);
+  border:1px solid var(--line);border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.dr figcaption{
+  margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center;line-height:1.68;
+}
+
+/* ---------- Callouts ---------- */
+.dr .note{
+  background:#f1f8f2;border-left:4px solid var(--ok);
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #c8e6c9;border-right:1px solid #c8e6c9;border-bottom:1px solid #c8e6c9;
+}
+.dr .note b{color:var(--ok)}
+.dr .note.danger{
+  background:#ffebee;border-left-color:var(--bad);
+  border-top-color:#ffcdd2;border-right-color:#ffcdd2;border-bottom-color:#ffcdd2;
+}
+.dr .note.danger b{color:#b71c1c}
+.dr .warn{
+  border-left:6px solid #e65100;padding:10px 14px;background:#fff8f0;
+  border-radius:8px;margin:0 0 12px;border-top:1px solid #ffe0b2;border-right:1px solid #ffe0b2;border-bottom:1px solid #ffe0b2;
+}
+
+/* ---------- FAQ / Details ---------- */
+.dr .qa-tools{display:flex;justify-content:flex-end;margin:0 0 10px}
+.dr .qa-btn{
+  background:var(--soft);color:var(--accent-2);border:1px solid var(--line);
+  border-radius:8px;padding:6px 12px;font-size:.84rem;font-weight:600;cursor:pointer;
+}
+.dr .qa-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dr details{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;margin:0 0 8px;transition:.15s;
+}
+.dr details[open]{background:#fff;border-color:#b6cceb;box-shadow:0 2px 6px rgba(20,36,58,.05)}
+.dr summary{cursor:pointer;font-weight:600;color:var(--accent-2);list-style:none}
+.dr summary::-webkit-details-marker{display:none}
+.dr summary::before{content:"＋ ";color:var(--accent);font-weight:700}
+.dr details[open] summary::before{content:"－ "}
+.dr details[open] summary{margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* ---------- Back links ---------- */
+.dr .dr-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.dr .back{
+  display:inline-block;text-decoration:none;
+  color:var(--accent-2);font-weight:600;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:9px 15px;
+  transition:.15s;
+}
+.dr .back:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+@media (max-width:560px){
+  .dr{padding:12px 10px 40px}
+  .dr section{padding:16px 13px;border-radius:12px}
+  .dr .dr-hero{padding:18px 15px}
+  .dr table{font-size:.88rem}
+  .dr .checks{grid-template-columns:1fr}
+}
+@media print{
+  .dr section{box-shadow:none;break-inside:avoid}
+  .dr .dr-toc-wrap,.dr .dr-links,.dr .qa-tools{display:none}
+}
+</style>
+</head>
+
+<body>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<main class="dr">
+
+  <!-- ===== SHARED SVG DEFS ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#b71c1c"/></linearGradient>
+      <linearGradient id="gBlu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90caf9"/><stop offset="1" stop-color="#0d47a1"/></linearGradient>
+      <linearGradient id="gGrn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d6a7"/><stop offset="1" stop-color="#1b5e20"/></linearGradient>
+      <linearGradient id="gMet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceff1"/><stop offset="1" stop-color="#78909c"/></linearGradient>
+      <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb74d"/><stop offset="1" stop-color="#e65100"/></linearGradient>
+      <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#455a64"/><stop offset="1" stop-color="#1c262b"/></linearGradient>
+      <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e1f5fe"/><stop offset="1" stop-color="#4f8fb8"/></linearGradient>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"/></marker>
+      <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c62828"/></marker>
+      <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1565c0"/></marker>
+      <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d32"/></marker>
+    </defs>
+  </svg>
+
+  <!-- ================= HERO ================= -->
+  <header class="dr-hero">
+    <span class="dr-kicker">ITI Study Centre · EV Systems</span>
+    <h1>EV HVAC, Wiring, Lighting and Safety Systems
+      <span lang="hi">EV HVAC, वायरिंग, लाइट और सेफ़्टी सिस्टम</span>
+    </h1>
+    <p class="dr-sub">Refrigerant cycle, thermal management loops, wiring harness faults, LED lighting, SRS airbags, HV interlock, insulation monitoring, fault finding and HV safety.
+      <span lang="hi">रेफ्रिजरेंट चक्र, थर्मल मैनेजमेंट लूप, वायरिंग हार्नेस फ़ॉल्ट, LED लाइटिंग, SRS एयरबैग, HV इंटरलॉक, इन्सुलेशन निगरानी, फ़ॉल्ट फाइंडिंग और HV सुरक्षा।</span>
+    </p>
+    <div class="dr-chips">
+      <span class="dr-chip">HVAC Cycle</span>
+      <span class="dr-chip">Thermal Loops</span>
+      <span class="dr-chip">Wiring Harness</span>
+      <span class="dr-chip">Lighting &amp; DRL</span>
+      <span class="dr-chip">SRS Airbags</span>
+      <span class="dr-chip">HV Interlock</span>
+    </div>
+  </header>
+
+  <!-- ================= TOC ================= -->
+  <div class="dr-toc-wrap">
+    <nav class="dr-toc" aria-label="Page sections">
+      <a href="#hvac">HVAC</a>
+      <a href="#thermal">Thermal</a>
+      <a href="#wiring">Wiring</a>
+      <a href="#lighting">Lighting</a>
+      <a href="#safety-sys">Safety systems</a>
+      <a href="#interlock">Interlock</a>
+      <a href="#faults">Fault finding</a>
+      <a href="#safety">Safety</a>
+      <a href="#practice">Practice</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+  </div>
+
+  <!-- ===== 1. HVAC ===== -->
+  <section id="hvac">
+    <h2>HVAC: cooling and heating <span lang="hi">HVAC: ठंडक और हीटिंग</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 310" role="img" aria-labelledby="hvac-title hvac-desc">
+        <title id="hvac-title">Air conditioning refrigerant cycle</title>
+        <desc id="hvac-desc">Compressor raises refrigerant pressure and temperature, condenser rejects heat, expansion valve drops pressure, and evaporator absorbs cabin heat.</desc>
+        <rect x="290" y="34" width="180" height="72" rx="14" fill="url(#gBlu)" stroke="#0d47a1" stroke-width="2"/>
+        <text x="380" y="66" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Compressor</text>
+        <text x="380" y="88" text-anchor="middle" font-size="11" fill="#e3f2fd">low P gas → high P, T</text>
+
+        <rect x="556" y="114" width="176" height="106" rx="12" fill="url(#gRed)" stroke="#b71c1c" stroke-width="2"/>
+        <text x="644" y="162" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Condenser</text>
+        <text x="644" y="184" text-anchor="middle" font-size="11" fill="#ffebee">heat out</text>
+
+        <rect x="290" y="218" width="180" height="66" rx="12" fill="url(#gOrange)" stroke="#c2410c" stroke-width="2"/>
+        <text x="380" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Expansion valve</text>
+        <text x="380" y="268" text-anchor="middle" font-size="11" fill="#fff7ed">P &amp; T drop</text>
+
+        <rect x="28" y="114" width="176" height="106" rx="12" fill="url(#gBlu)" stroke="#0d47a1" stroke-width="2"/>
+        <text x="116" y="162" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">Evaporator</text>
+        <text x="116" y="184" text-anchor="middle" font-size="11" fill="#e3f2fd">absorbs cabin heat</text>
+
+        <path d="M470 70 H644 V110" stroke="#c62828" stroke-width="6" fill="none"/>
+        <path d="M644 220 V251 H474" stroke="#e65100" stroke-width="6" fill="none" marker-end="url(#arr)"/>
+        <path d="M290 251 H116 V224" stroke="#1565c0" stroke-width="6" fill="none" marker-end="url(#arrB)"/>
+        <path d="M116 114 V70 H286" stroke="#0288d1" stroke-width="6" fill="none" marker-end="url(#arrB)"/>
+      </svg>
+      <figcaption>Air conditioning refrigerant cycle / AC रेफ्रिजरेंट चक्र.</figcaption>
+    </figure>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Part / पार्ट</th>
+            <th scope="col">Work / काम</th>
+            <th scope="col">State change / बदलाव</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Compressor</td><td>Raises gas pressure &amp; temperature</td><td>Low P gas → High P gas</td></tr>
+          <tr><td>Condenser</td><td>Releases heat outside</td><td>High P gas → High P liquid</td></tr>
+          <tr><td>Expansion valve</td><td>Lowers pressure &amp; temperature</td><td>High P liquid → Low P liquid</td></tr>
+          <tr><td>Evaporator</td><td>Absorbs cabin heat</td><td>Low P liquid → Low P gas</td></tr>
+          <tr><td>PTC / Heat pump</td><td>Heats cabin; heat pump uses less energy</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Common refrigerants: <b>R134a</b>, <b>R1234yf</b>, and <b>R744 (CO₂)</b>. Never mix refrigerants or open the circuit to air.
+      <span lang="hi">आम रेफ्रिजरेंट: <b>R134a</b>, <b>R1234yf</b>, और <b>R744 (CO₂)</b>। इन्हें मिलाएँ नहीं।</span>
+    </p>
+  </section>
+
+  <!-- ===== 2. THERMAL MANAGEMENT ===== -->
+  <section id="thermal">
+    <h2>Thermal management <span lang="hi">थर्मल मैनेजमेंट</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 270" role="img" aria-labelledby="th-title th-desc">
+        <title id="th-title">EV thermal management loops</title>
+        <desc id="th-desc">Cabin HVAC, battery pack, motor/inverter, heat exchanger and radiator connected by coolant loops.</desc>
+        <rect x="295" y="20" width="170" height="56" rx="10" fill="url(#gBlu)"/><text x="380" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Cabin HVAC</text>
+        <rect x="26" y="102" width="184" height="72" rx="10" fill="url(#gGrn)"/><text x="118" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Battery (25–40 °C)</text>
+        <rect x="550" y="102" width="184" height="72" rx="10" fill="url(#gRed)"/><text x="642" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Motor + Inverter</text>
+        <rect x="295" y="124" width="170" height="62" rx="10" fill="url(#gMet)" stroke="#546e7a"/><text x="380" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Heat exchanger</text>
+        <rect x="295" y="216" width="170" height="36" rx="8" fill="url(#gDark)"/><text x="380" y="239" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Radiator</text>
+        <path d="M210 132 H291" stroke="#2e7d32" stroke-width="3.5" fill="none" marker-end="url(#arrG)"/>
+        <path d="M550 132 H469" stroke="#c62828" stroke-width="3.5" fill="none" marker-end="url(#arrR)"/>
+        <path d="M380 76 V120" stroke="#1565c0" stroke-width="3.5" fill="none" marker-end="url(#arrB)"/>
+        <path d="M380 186 V212" stroke="#455a64" stroke-width="3.5" fill="none" marker-end="url(#arr)"/>
+      </svg>
+      <figcaption>EV thermal loops / EV थर्मल लूप.</figcaption>
+    </figure>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Loop / लूप</th>
+            <th scope="col">Medium / माध्यम</th>
+            <th scope="col">Purpose / मक़सद</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Cabin HVAC</td><td>Refrigerant + air</td><td>Cabin comfort</td></tr>
+          <tr><td>Battery loop</td><td>Coolant / refrigerant</td><td>Keep 25–40 °C for life &amp; fast charge</td></tr>
+          <tr><td>Motor / Inverter</td><td>Coolant</td><td>Remove power-electronics heat</td></tr>
+          <tr><td>Heat pump</td><td>Refrigerant</td><td>Move heat instead of generating it</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 3. WIRING HARNESS ===== -->
+  <section id="wiring">
+    <h2>Wiring harness <span lang="hi">वायरिंग हार्नेस</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Fault / खराबी</th>
+            <th scope="col">Meaning / मतलब</th>
+            <th scope="col">Check / जाँच</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Open circuit</td><td>Broken path</td><td>Continuity, pin push-back</td></tr>
+          <tr><td>Short circuit</td><td>Unwanted low-resistance path</td><td>Insulation damage, chafed wire</td></tr>
+          <tr><td>High resistance</td><td>Loose/corroded joint</td><td>Voltage drop under load</td></tr>
+          <tr><td>Intermittent</td><td>Vibration-related fault</td><td>Wiggle test with meter</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>Tip:</b> Disconnect HV before unplugging HV connectors; seat locks fully until click.
+      <span lang="hi"><b>टिप:</b> HV कनेक्टर निकालने से पहले सप्लाई अलग करें; लॉक क्लिक होने तक बैठाएँ।</span>
+    </div>
+  </section>
+
+  <!-- ===== 4. LIGHTING ===== -->
+  <section id="lighting">
+    <h2>Lighting and accessories <span lang="hi">लाइट और एक्सेसरीज़</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Lamp type / प्रकार</th>
+            <th scope="col">Feature / ख़ासियत</th>
+            <th scope="col">Note / टिप्पणी</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Halogen</td><td>Warm light, higher power</td><td>Do not touch glass with bare fingers</td></tr>
+          <tr><td>LED</td><td>Low power, long life, fast</td><td>Most modern EVs; check driver module</td></tr>
+          <tr><td>Xenon (HID)</td><td>High output, needs ballast</td><td>Selected vehicles</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 5. SAFETY SYSTEMS ===== -->
+  <section id="safety-sys">
+    <h2>Safety systems <span lang="hi">सेफ़्टी सिस्टम</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">System / सिस्टम</th>
+            <th scope="col">Job / काम</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Seat belt pretensioner</td><td>Holds occupant during crash</td></tr>
+          <tr><td>Airbag (SRS)</td><td>Cushions impact; never probe squib with multimeter</td></tr>
+          <tr><td>HV interlock loop</td><td>Detects opened HV connectors/covers</td></tr>
+          <tr><td>Insulation monitoring</td><td>Detects HV-to-body leakage</td></tr>
+          <tr><td>Acoustic warning (AVAS)</td><td>Alerts pedestrians at low speed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 6. INSULATION AND INTERLOCK ===== -->
+  <section id="interlock">
+    <h2>Insulation monitoring and HV interlock <span lang="hi">इन्सुलेशन निगरानी और HV इंटरलॉक</span></h2>
+    <p>Insulation monitoring checks resistance between HV and vehicle body (target typically ≥ 500 Ω/V). Never bypass the HV interlock loop.
+      <span lang="hi">इन्सुलेशन निगरानी HV और बॉडी के बीच रेज़िस्टेंस जाँचती है। इंटरलॉक लूप को कभी bypass न करें।</span>
+    </p>
+  </section>
+
+  <!-- ===== 7. FAULT FINDING ===== -->
+  <section id="faults">
+    <h2>Fault finding <span lang="hi">खराबी की पहचान</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Symptom / लक्षण</th>
+            <th scope="col">Check / क्या जाँचें</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>AC not cooling</td><td>Refrigerant, compressor, condenser fan, TXV</td></tr>
+          <tr><td>Weak heating</td><td>PTC, heat pump, coolant level, blend door</td></tr>
+          <tr><td>Lamp not working</td><td>Fuse, LED/driver, connector, ground</td></tr>
+          <tr><td>Airbag lamp on</td><td>DTC scan, under-seat plug, clock spring</td></tr>
+          <tr><td>HV warning on</td><td>Insulation resistance, interlock loop, HV plugs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 8. SAFETY ===== -->
+  <section id="safety">
+    <h2>Safety <span lang="hi">सावधानी</span></h2>
+    <div class="note danger">
+      <b>Airbag &amp; HV warning:</b> Follow maker discharge/wait time; never test airbag squibs with a multimeter.
+      <span lang="hi"><b>सावधानी:</b> इंतज़ार समय का पालन करें; एयरबैग पर मल्टीमीटर न लगाएँ।</span>
+    </div>
+    <div class="warn">
+      <b>Refrigerant safety:</b> Pressurized refrigerant can cause cold burns; wear gloves and eye protection.
+      <span lang="hi"><b>रेफ्रिजरेंट सुरक्षा:</b> दबाव वाली गैस से ठंड से जलन हो सकती है।</span>
+    </div>
+    <ul class="checks">
+      <li>Wear Class 0 insulating gloves for HV work</li>
+      <li>Use ESD strap when handling control modules</li>
+      <li>Keep CO₂ or dry-powder extinguisher nearby</li>
+    </ul>
+  </section>
+
+  <!-- ===== 9. PRACTICE QUESTIONS ===== -->
+  <section id="practice">
+    <h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
+    <div class="qa-tools">
+      <button type="button" class="qa-btn" id="toggleAllQa">Show all answers / सभी उत्तर दिखाएँ</button>
+    </div>
+    <details><summary>Which part raises refrigerant pressure? <span lang="hi">दबाव कौन बढ़ाता है?</span></summary><p>The compressor.</p></details>
+    <details><summary>Where does refrigerant release heat? <span lang="hi">गर्मी कहाँ निकलती है?</span></summary><p>In the condenser.</p></details>
+    <details><summary>Advantage of heat pump over PTC? <span lang="hi">हीट पंप का फ़ायदा?</span></summary><p>Moves heat instead of generating it, saving energy in mild weather.</p></details>
+    <details><summary>What does HV interlock do? <span lang="hi">HV इंटरलॉक क्या करता है?</span></summary><p>Disconnects HV if an HV connector or cover opens.</p></details>
+    <details><summary>Why avoid touching halogen glass? <span lang="hi">हैलोजन काँच क्यों न छुएँ?</span></summary><p>Skin oil shortens lamp life.</p></details>
+  </section>
+
+  <!-- ===== 10. GLOSSARY ===== -->
+  <section id="glossary">
+    <h2>Glossary <span lang="hi">शब्दावली</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Term / शब्द</th>
+            <th scope="col">Meaning / अर्थ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>HVAC</td><td>Heating, Ventilation and Air Conditioning</td></tr>
+          <tr><td>PTC</td><td>Positive Temperature Coefficient heater</td></tr>
+          <tr><td>DRL</td><td>Daytime Running Lamp</td></tr>
+          <tr><td>SRS</td><td>Supplemental Restraint System (Airbag)</td></tr>
+          <tr><td>ESD</td><td>Electrostatic Discharge</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= LINKS ================= -->
+  <div class="dr-links">
+    <a class="back" href="ev-bms-charging.html">← Previous <span lang="hi">पिछला पेज</span></a>
+    <a class="back" href="index.html">← Auto &amp; EV <span lang="hi">ऑटो और EV</span></a>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById("toggleAllQa");
+  var section = document.getElementById("practice");
+  if (!btn || !section) return;
+  btn.addEventListener("click", function(){
+    var items = section.querySelectorAll("details");
+    var openAll = Array.prototype.some.call(items, function(d){ return !d.open; });
+    items.forEach(function(d){ d.open = openAll; });
+    btn.textContent = openAll ? "Hide all answers / सभी उत्तर छिपाएँ" : "Show all answers / सभी उत्तर दिखाएँ";
+  });
+})();
+</script>
+</body>
+</html>

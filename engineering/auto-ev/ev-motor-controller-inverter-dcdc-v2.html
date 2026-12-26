@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Motor, Controller, Inverter and DC-DC Converter / EV मोटर, कंट्रोलर और इन्वर्टर | ITI Study Centre</title>
+<meta name="description" content="Electric vehicle traction motors, controllers, chopper, inverter, DC-DC converter, cooling and fault finding for EV students, in English and Hindi.">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* ================= EV Motor & Power Electronics page (scoped to .dr) ================= */
+.dr{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --warn:#b45309;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.75;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.dr *{box-sizing:border-box}
+.dr [lang="hi"]{
+  display:block;
+  color:var(--muted);
+  font-size:.94em;
+  font-weight:400;
+  margin-top:2px;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- Hero ---------- */
+.dr .dr-hero{
+  background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.dr .dr-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:190px;height:190px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(21,101,192,.14),transparent 70%);
+  pointer-events:none;
+}
+.dr .dr-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+.dr h1{
+  font-size:clamp(1.38rem,3.3vw,2rem);
+  line-height:1.25;
+  margin:.1em 0 .25em;
+  color:var(--ink);
+}
+.dr h1 [lang="hi"]{font-size:.76em;font-weight:600;margin-top:.3em;color:#2c4362}
+.dr .dr-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem;max-width:76ch}
+.dr .dr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dr .dr-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2);
+  box-shadow:0 1px 2px rgba(20,36,58,.04);
+}
+
+/* ---------- Sticky TOC ---------- */
+.dr .dr-toc-wrap{
+  position:sticky;top:6px;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+  margin:0 0 18px;
+  box-shadow:0 3px 10px rgba(20,36,58,.06);
+}
+.dr .dr-toc{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin;padding-bottom:2px;
+}
+.dr .dr-toc a{
+  flex:0 0 auto;display:inline-block;text-decoration:none;
+  color:var(--accent-2);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;
+  transition:all .15s ease;white-space:nowrap;
+}
+.dr .dr-toc a:hover,.dr .dr-toc a:focus{
+  background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);
+}
+
+/* ---------- Sections ---------- */
+.dr section{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.dr section > :last-child{margin-bottom:0}
+.dr h2{
+  font-size:clamp(1.08rem,2.3vw,1.33rem);
+  margin:0 0 .85em;
+  padding-bottom:.45em;
+  border-bottom:2px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+}
+.dr h2 [lang="hi"]{font-size:.82em;font-weight:600;color:var(--accent);margin-top:0}
+
+/* ---------- Tables ---------- */
+.dr .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.dr table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:480px;background:#fff}
+.dr th{
+  background:var(--accent-soft);color:var(--accent-2);
+  font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;padding:11px 13px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
+}
+.dr td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.dr tbody tr:nth-child(even){background:#f9fbff}
+.dr tbody tr:hover{background:#eef5fd}
+.dr td:first-child{font-weight:600;color:var(--accent-2)}
+
+/* ---------- Lists ---------- */
+.dr ul{margin:0 0 14px;padding-left:1.25em}
+.dr li{margin:.35em 0}
+.dr .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .checks li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;
+}
+.dr .checks li::before{
+  content:"✓";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+
+/* ---------- Figures ---------- */
+.dr figure{margin:0 0 16px}
+.dr svg{
+  width:100%;height:auto;display:block;
+  background:linear-gradient(180deg,#fcfdff 0%,#f4f8fd 100%);
+  border:1px solid var(--line);border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.dr figcaption{
+  margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center;line-height:1.68;
+}
+
+/* ---------- Formulas & Callouts ---------- */
+.dr .formula{
+  background:#e8f1fd;border:1px solid #b9d4f1;border-radius:10px;
+  padding:12px 16px;margin:0 0 14px;text-align:center;
+  font-size:1.06rem;font-weight:700;color:var(--accent-2);
+  font-family:"Cambria Math","Georgia",serif;
+}
+.dr .note{
+  background:#fff8e1;border-left:4px solid #f9a825;
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #fde68a;border-right:1px solid #fde68a;border-bottom:1px solid #fde68a;
+}
+.dr .note b{color:#8a5a00}
+.dr .note.danger{background:#ffebee;border-left-color:var(--bad);border-top-color:#ffcdd2;border-right-color:#ffcdd2;border-bottom-color:#ffcdd2}
+.dr .note.danger b{color:#b71c1c}
+
+/* ---------- FAQ / Details ---------- */
+.dr .qa-tools{display:flex;justify-content:flex-end;margin:0 0 10px}
+.dr .qa-btn{
+  background:var(--soft);color:var(--accent-2);border:1px solid var(--line);
+  border-radius:8px;padding:6px 12px;font-size:.84rem;font-weight:600;cursor:pointer;
+}
+.dr .qa-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dr details{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;margin:0 0 8px;transition:.15s;
+}
+.dr details[open]{background:#fff;border-color:#b6cceb;box-shadow:0 2px 6px rgba(20,36,58,.05)}
+.dr summary{cursor:pointer;font-weight:600;color:var(--accent-2);list-style:none}
+.dr summary::-webkit-details-marker{display:none}
+.dr summary::before{content:"＋ ";color:var(--accent);font-weight:700}
+.dr details[open] summary::before{content:"－ "}
+.dr details[open] summary{margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* ---------- Back links ---------- */
+.dr .dr-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.dr .back{
+  display:inline-block;text-decoration:none;
+  color:var(--accent-2);font-weight:600;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:9px 15px;
+  transition:.15s;
+}
+.dr .back:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+@media (max-width:560px){
+  .dr{padding:12px 10px 40px}
+  .dr section{padding:16px 13px;border-radius:12px}
+  .dr .dr-hero{padding:18px 15px}
+  .dr table{font-size:.88rem}
+  .dr .checks{grid-template-columns:1fr}
+}
+@media print{
+  .dr section{box-shadow:none;break-inside:avoid}
+  .dr .dr-toc-wrap,.dr .dr-links,.dr .qa-tools{display:none}
+}
+</style>
+</head>
+
+<body>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<main class="dr">
+
+  <!-- ===== SHARED SVG DEFS ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#b71c1c"/></linearGradient>
+      <linearGradient id="gBlu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90caf9"/><stop offset="1" stop-color="#0d47a1"/></linearGradient>
+      <linearGradient id="gGrn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d6a7"/><stop offset="1" stop-color="#1b5e20"/></linearGradient>
+      <linearGradient id="gMet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceff1"/><stop offset="1" stop-color="#78909c"/></linearGradient>
+      <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb74d"/><stop offset="1" stop-color="#e65100"/></linearGradient>
+      <linearGradient id="gCopper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcc80"/><stop offset="1" stop-color="#bf5b00"/></linearGradient>
+      <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#455a64"/><stop offset="1" stop-color="#1c262b"/></linearGradient>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"/></marker>
+      <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c62828"/></marker>
+      <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1565c0"/></marker>
+      <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e65100"/></marker>
+      <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d32"/></marker>
+      <marker id="arrW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker>
+    </defs>
+  </svg>
+
+  <!-- ================= HERO ================= -->
+  <header class="dr-hero">
+    <span class="dr-kicker">ITI Study Centre · EV Powertrain</span>
+    <h1>EV Motor, Controller, Inverter and DC-DC Converter
+      <span lang="hi">EV मोटर, कंट्रोलर, इन्वर्टर और DC-DC कन्वर्टर</span>
+    </h1>
+    <p class="dr-sub">Traction motors (BLDC, PMSM, induction), controller, chopper, 3-phase inverter bridge, PWM speed control, buck DC-DC converter, cooling loop, fault finding and HV safety — in English and Hindi.
+      <span lang="hi">ट्रैक्शन मोटर (BLDC, PMSM, इंडक्शन), कंट्रोलर, चॉपर, 3-फ़ेज़ इन्वर्टर ब्रिज, PWM गति नियंत्रण, DC-DC बक कन्वर्टर, कूलिंग लूप, फ़ॉल्ट फाइंडिंग और HV सुरक्षा — अंग्रेज़ी और हिंदी में।</span>
+    </p>
+    <div class="dr-chips">
+      <span class="dr-chip">BLDC · PMSM · Induction</span>
+      <span class="dr-chip">3-Phase Inverter</span>
+      <span class="dr-chip">PWM Control</span>
+      <span class="dr-chip">DC-DC Buck</span>
+      <span class="dr-chip">Liquid Cooling</span>
+      <span class="dr-chip">Fault Finding</span>
+    </div>
+  </header>
+
+  <!-- ================= TOC ================= -->
+  <div class="dr-toc-wrap">
+    <nav class="dr-toc" aria-label="Page sections">
+      <a href="#motors">Motors</a>
+      <a href="#inverter">Controller &amp; inverter</a>
+      <a href="#pwm">PWM</a>
+      <a href="#dcdc">DC-DC converter</a>
+      <a href="#cooling">Cooling</a>
+      <a href="#faults">Fault finding</a>
+      <a href="#safety">Safety</a>
+      <a href="#practice">Practice</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+  </div>
+
+  <!-- ===== 1. TRACTION MOTORS ===== -->
+  <section id="motors">
+    <h2>Traction motors <span lang="hi">ट्रैक्शन मोटर</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 320" role="img" aria-labelledby="mot-title mot-desc">
+        <title id="mot-title">Traction motor: side view and cross-section</title>
+        <desc id="mot-desc">Left panel shows side view with cooling fins, U/V/W terminal box and shaft; right panel shows cross-section with stator slots, copper windings, air gap and rotor magnets.</desc>
+        <rect x="14" y="14" width="356" height="292" rx="12" fill="#f8fbff" stroke="#c7d8ec"/>
+        <rect x="390" y="14" width="356" height="292" rx="12" fill="#f8fbff" stroke="#c7d8ec"/>
+        <text x="192" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Side view · साइड व्यू</text>
+        <text x="568" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Cross-section · क्रॉस-सेक्शन</text>
+
+        <rect x="278" y="162" width="76" height="26" rx="4" fill="#cbd5e1" stroke="#64748b"/>
+        <rect x="68" y="116" width="210" height="118" rx="22" fill="url(#gMet)" stroke="#475569" stroke-width="2"/>
+        <g stroke="#64748b" stroke-width="3">
+          <line x1="92" y1="124" x2="92" y2="226"/><line x1="114" y1="124" x2="114" y2="226"/>
+          <line x1="136" y1="124" x2="136" y2="226"/><line x1="158" y1="124" x2="158" y2="226"/>
+          <line x1="180" y1="124" x2="180" y2="226"/><line x1="202" y1="124" x2="202" y2="226"/>
+          <line x1="224" y1="124" x2="224" y2="226"/><line x1="246" y1="124" x2="246" y2="226"/>
+        </g>
+        <rect x="126" y="76" width="96" height="36" rx="7" fill="#334155"/>
+        <path d="M148 76 V52 M174 76 V52 M200 76 V52" stroke-width="5.5" stroke-linecap="round">
+          <animate attributeName="opacity" values="1;1;1" dur="1s" repeatCount="indefinite"/>
+        </path>
+        <line x1="148" y1="76" x2="148" y2="52" stroke="#c62828" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="174" y1="76" x2="174" y2="52" stroke="#eab308" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="200" y1="76" x2="200" y2="52" stroke="#1565c0" stroke-width="5.5" stroke-linecap="round"/>
+        <text x="148" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#c62828">U</text>
+        <text x="174" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">V</text>
+        <text x="200" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#1565c0">W</text>
+        <text x="174" y="99" text-anchor="middle" font-size="10.5" fill="#fff">3-phase</text>
+        <text x="148" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">Cooling fins</text>
+        <text x="316" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">Shaft</text>
+        <line x1="316" y1="252" x2="316" y2="194" stroke="#455a64" stroke-width="1.6" marker-end="url(#arr)"/>
+
+        <circle cx="568" cy="170" r="102" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <g fill="url(#gCopper)">
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(0 568 170)"/>
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(30 568 170)"/>
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(60 568 170)"/>
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(90 568 170)"/>
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(120 568 170)"/>
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(150 568 170)"/>
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(180 568 170)"/>
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(210 568 170)"/>
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(240 568 170)"/>
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(270 568 170)"/>
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(300 568 170)"/>
+          <rect x="561" y="75" width="14" height="18" rx="2" transform="rotate(330 568 170)"/>
+        </g>
+        <circle cx="568" cy="170" r="74" fill="#fff"/>
+        <circle cx="568" cy="170" r="68" fill="url(#gDark)"/>
+        <g>
+          <rect x="560" y="106" width="16" height="24" rx="3" fill="#c62828" transform="rotate(0 568 170)"/>
+          <rect x="560" y="106" width="16" height="24" rx="3" fill="#1565c0" transform="rotate(45 568 170)"/>
+          <rect x="560" y="106" width="16" height="24" rx="3" fill="#c62828" transform="rotate(90 568 170)"/>
+          <rect x="560" y="106" width="16" height="24" rx="3" fill="#1565c0" transform="rotate(135 568 170)"/>
+          <rect x="560" y="106" width="16" height="24" rx="3" fill="#c62828" transform="rotate(180 568 170)"/>
+          <rect x="560" y="106" width="16" height="24" rx="3" fill="#1565c0" transform="rotate(225 568 170)"/>
+          <rect x="560" y="106" width="16" height="24" rx="3" fill="#c62828" transform="rotate(270 568 170)"/>
+          <rect x="560" y="106" width="16" height="24" rx="3" fill="#1565c0" transform="rotate(315 568 170)"/>
+        </g>
+        <circle cx="568" cy="170" r="16" fill="#94a3b8"/>
+        <path d="M614 114 A 46 46 0 0 1 642 148" stroke="#fff" stroke-width="3" fill="none" marker-end="url(#arrW)"/>
+        <text x="568" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">Stator · स्टेटर</text>
+        <text x="568" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">Rotor + magnets · रोटर</text>
+      </svg>
+      <figcaption>Traction motor: side view and cross-section / ट्रैक्शन मोटर: साइड व्यू और क्रॉस-सेक्शन.</figcaption>
+    </figure>
+    <p>The stator is the fixed part and the rotor turns. Current in magnetic fields produces torque. The three phase leads U, V, W carry controlled AC from the inverter. Many motors also have a temperature sensor and a rotor position sensor inside.
+      <span lang="hi">स्टेटर स्थिर हिस्सा है और रोटर घूमता है। चुंबकीय क्षेत्र में करंट से टॉर्क बनता है। तीन फ़ेज़ तार U, V, W इन्वर्टर से नियंत्रित AC लाते हैं। कई मोटरों में तापमान सेंसर और रोटर पोज़ीशन सेंसर भी अंदर होता है।</span>
+    </p>
+    <p>The figure is simplified to 12 slots and 8 magnets; a real motor has more slots and poles to give smooth torque.
+      <span lang="hi">चित्र में 12 स्लॉट और 8 चुंबक दिखाए गए हैं; असली मोटर में चिकना टॉर्क देने के लिए ज़्यादा स्लॉट और पोल होते हैं।</span>
+    </p>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Motor / मोटर</th>
+            <th scope="col">Feature / ख़ासियत</th>
+            <th scope="col">Common use / आम उपयोग</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>BLDC</td><td>Magnets on rotor, no brushes, needs a controller <span lang="hi">रोटर पर चुंबक, ब्रश नहीं</span></td><td>Two and three wheelers <span lang="hi">दोपहिया, तिपहिया</span></td></tr>
+          <tr><td>PMSM</td><td>Efficient, smooth torque, magnets on rotor <span lang="hi">कुशल, चिकना टॉर्क</span></td><td>Many electric cars <span lang="hi">कई इलेक्ट्रिक कार</span></td></tr>
+          <tr><td>Induction</td><td>No magnets, rugged, rotor current induced <span lang="hi">चुंबक नहीं, मज़बूत</span></td><td>Cars and commercial vehicles <span lang="hi">कार व कमर्शियल</span></td></tr>
+          <tr><td>Brushed DC</td><td>Simple; brushes wear out <span lang="hi">सरल; ब्रश घिसते हैं</span></td><td>Older or small vehicles <span lang="hi">पुराने/छोटे वाहन</span></td></tr>
+          <tr><td>Switched reluctance</td><td>Simple rotor; can be noisy <span lang="hi">सरल रोटर; आवाज़ संभव</span></td><td>Special designs <span lang="hi">विशेष डिज़ाइन</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="formula">Power (kW) ≈ Torque (Nm) × RPM ÷ 9550</div>
+    <p>Example: 100 Nm at 3000 RPM is about 31.4 kW. A motor gives high torque from low speed, which is why most EVs do not need a multi-speed gearbox. Continuous power is long-term; peak power is short-time.
+      <span lang="hi">उदाहरण: 3000 RPM पर 100 Nm लगभग 31.4 kW है। मोटर कम गति से ज़्यादा टॉर्क देती है। continuous power लंबे समय के लिए और peak power थोड़े समय के लिए होती है।</span>
+    </p>
+  </section>
+
+  <!-- ===== 2. CONTROLLER / INVERTER ===== -->
+  <section id="inverter">
+    <h2>Controller, chopper and inverter <span lang="hi">कंट्रोलर, चॉपर और इन्वर्टर</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 280" role="img" aria-labelledby="pf-title pf-desc">
+        <title id="pf-title">Power and signal flow in an EV powertrain</title>
+        <desc id="pf-desc">HV Battery feeds Inverter/Controller which drives 3-phase AC Traction motor and DC-DC converter for 12 V loads, with pedal/ECU feedback.</desc>
+        <rect x="24" y="42" width="176" height="72" rx="12" fill="url(#gGrn)" stroke="#1b5e20" stroke-width="1.6"/>
+        <text x="112" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">HV Battery</text>
+        <text x="112" y="96" text-anchor="middle" font-size="11.5" fill="#e8f5e9">200–800 V DC</text>
+
+        <rect x="292" y="42" width="176" height="72" rx="12" fill="url(#gBlu)" stroke="#0d47a1" stroke-width="1.6"/>
+        <text x="380" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Inverter</text>
+        <text x="380" y="96" text-anchor="middle" font-size="11.5" fill="#e3f2fd">+ motor controller</text>
+
+        <rect x="560" y="42" width="176" height="72" rx="12" fill="url(#gRed)" stroke="#991b1b" stroke-width="1.6"/>
+        <text x="648" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Traction motor</text>
+        <text x="648" y="96" text-anchor="middle" font-size="11.5" fill="#ffebee">3-phase AC</text>
+
+        <rect x="24" y="176" width="176" height="72" rx="12" fill="url(#gOrange)" stroke="#c2410c" stroke-width="1.6"/>
+        <text x="112" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">12 V loads</text>
+        <text x="112" y="230" text-anchor="middle" font-size="11.5" fill="#fff7ed">lights, ECU, display</text>
+
+        <rect x="292" y="176" width="176" height="72" rx="12" fill="url(#gBlu)" stroke="#0d47a1" stroke-width="1.6"/>
+        <text x="380" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">DC-DC</text>
+        <text x="380" y="230" text-anchor="middle" font-size="11.5" fill="#e3f2fd">HV → 12 V</text>
+
+        <rect x="560" y="176" width="176" height="72" rx="12" fill="url(#gMet)" stroke="#475569" stroke-width="1.6"/>
+        <text x="648" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Pedal + ECU</text>
+        <text x="648" y="230" text-anchor="middle" font-size="11.5" fill="#334155">driver demand</text>
+
+        <line x1="200" y1="78" x2="288" y2="78" stroke="#c62828" stroke-width="4" marker-end="url(#arrR)"/>
+        <text x="244" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c62828">HV DC</text>
+
+        <line x1="468" y1="78" x2="556" y2="78" stroke="#1565c0" stroke-width="4" marker-end="url(#arrB)"/>
+        <text x="512" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1565c0">3-phase AC</text>
+
+        <line x1="380" y1="114" x2="380" y2="172" stroke="#c62828" stroke-width="4" marker-end="url(#arrR)"/>
+        <text x="422" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c62828">HV DC</text>
+
+        <line x1="292" y1="212" x2="204" y2="212" stroke="#e65100" stroke-width="4" marker-end="url(#arrO)"/>
+        <text x="248" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e65100">12 V</text>
+
+        <path d="M648 176 V146 H440 V118" stroke="#2e7d32" stroke-width="3" fill="none" stroke-dasharray="6 4" marker-end="url(#arrG)"/>
+        <text x="546" y="138" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2e7d32">pedal / brake signal</text>
+      </svg>
+      <figcaption>Power and signal flow / बिजली और सिग्नल का रास्ता.</figcaption>
+    </figure>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Unit / यूनिट</th>
+            <th scope="col">Job / काम</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Motor controller</td><td>Reads pedal, brake and sensors; sets torque <span lang="hi">टॉर्क तय करता है</span></td></tr>
+          <tr><td>Chopper</td><td>DC to adjustable DC, for DC motors <span lang="hi">DC मोटर के लिए</span></td></tr>
+          <tr><td>Inverter</td><td>DC to three-phase AC <span lang="hi">DC से थ्री-फ़ेज़ AC</span></td></tr>
+          <tr><td>DC-DC converter</td><td>Battery voltage to 12 V <span lang="hi">बैटरी वोल्टेज से 12 V</span></td></tr>
+          <tr><td>BMS</td><td>Monitors cells, temperature and limits current <span lang="hi">सेल व करंट निगरानी</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The inverter switches MOSFETs or IGBTs with PWM. Changing frequency changes motor speed; changing current changes torque. In regeneration, power flows from motor to battery.
+      <span lang="hi">इन्वर्टर MOSFET या IGBT को PWM से चलाता है। frequency बदलने से मोटर की गति और करंट बदलने से टॉर्क बदलता है। regeneration में बिजली मोटर से बैटरी की ओर जाती है।</span>
+    </p>
+    <figure>
+      <svg viewBox="0 0 760 270" role="img" aria-labelledby="inv-title inv-desc">
+        <title id="inv-title">Three-phase inverter bridge with six switches</title>
+        <desc id="inv-desc">Six-switch bridge showing Q1/Q2 for phase U, Q3/Q4 for phase V, and Q5/Q6 for phase W across positive and negative DC rails.</desc>
+        <rect x="132" y="42" width="496" height="184" rx="14" fill="#eef5fd" stroke="#94a3b8"/>
+        <line x1="56" y1="74" x2="628" y2="74" stroke="#c62828" stroke-width="3.5"/>
+        <text x="42" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="#c62828">+</text>
+        <line x1="56" y1="202" x2="628" y2="202" stroke="#475569" stroke-width="3.5"/>
+        <text x="42" y="207" text-anchor="middle" font-size="16" font-weight="700" fill="#475569">−</text>
+
+        <g transform="translate(226,0)">
+          <line x1="0" y1="74" x2="0" y2="86" stroke="#475569" stroke-width="2.5"/>
+          <rect x="-28" y="86" width="56" height="34" rx="6" fill="#1e293b"/><text x="0" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Q1</text>
+          <line x1="0" y1="120" x2="0" y2="158" stroke="#475569" stroke-width="2.5"/>
+          <rect x="-28" y="158" width="56" height="34" rx="6" fill="#1e293b"/><text x="0" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Q2</text>
+          <line x1="0" y1="192" x2="0" y2="202" stroke="#475569" stroke-width="2.5"/>
+          <line x1="0" y1="140" x2="40" y2="140" stroke="#c62828" stroke-width="3" marker-end="url(#arrR)"/>
+          <text x="56" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#c62828">U</text>
+        </g>
+
+        <g transform="translate(380,0)">
+          <line x1="0" y1="74" x2="0" y2="86" stroke="#475569" stroke-width="2.5"/>
+          <rect x="-28" y="86" width="56" height="34" rx="6" fill="#1e293b"/><text x="0" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Q3</text>
+          <line x1="0" y1="120" x2="0" y2="158" stroke="#475569" stroke-width="2.5"/>
+          <rect x="-28" y="158" width="56" height="34" rx="6" fill="#1e293b"/><text x="0" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Q4</text>
+          <line x1="0" y1="192" x2="0" y2="202" stroke="#475569" stroke-width="2.5"/>
+          <line x1="0" y1="140" x2="40" y2="140" stroke="#e65100" stroke-width="3" marker-end="url(#arrO)"/>
+          <text x="56" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#e65100">V</text>
+        </g>
+
+        <g transform="translate(534,0)">
+          <line x1="0" y1="74" x2="0" y2="86" stroke="#475569" stroke-width="2.5"/>
+          <rect x="-28" y="86" width="56" height="34" rx="6" fill="#1e293b"/><text x="0" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Q5</text>
+          <line x1="0" y1="120" x2="0" y2="158" stroke="#475569" stroke-width="2.5"/>
+          <rect x="-28" y="158" width="56" height="34" rx="6" fill="#1e293b"/><text x="0" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Q6</text>
+          <line x1="0" y1="192" x2="0" y2="202" stroke="#475569" stroke-width="2.5"/>
+          <line x1="0" y1="140" x2="40" y2="140" stroke="#1565c0" stroke-width="3" marker-end="url(#arrB)"/>
+          <text x="56" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#1565c0">W</text>
+        </g>
+        <text x="380" y="252" text-anchor="middle" font-size="11.5" fill="#52647d">Each switch = MOSFET or IGBT with an antiparallel diode</text>
+      </svg>
+      <figcaption>Three-phase inverter bridge / थ्री-फ़ेज़ इन्वर्टर ब्रिज.</figcaption>
+    </figure>
+    <p>Each pair Q1/Q2, Q3/Q4, Q5/Q6 is a half-bridge with dead time between top and bottom switches. Before the main contactor closes, a pre-charge resistor limits inrush current into the inverter capacitors.
+      <span lang="hi">Q1/Q2, Q3/Q4, Q5/Q6 की हर जोड़ी एक half-bridge है जिसमें dead time होता है। मुख्य कॉन्टैक्टर बंद होने से पहले pre-charge रेज़िस्टर कैपेसिटर में अचानक करंट सीमित करता है।</span>
+    </p>
+  </section>
+
+  <!-- ===== 3. PWM ===== -->
+  <section id="pwm">
+    <h2>PWM and speed control <span lang="hi">PWM और गति नियंत्रण</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 206" role="img" aria-labelledby="pwm-title pwm-desc">
+        <title id="pwm-title">PWM waveforms at 25, 50 and 75 percent duty</title>
+        <desc id="pwm-desc">Three square-wave traces illustrating 25%, 50% and 75% duty cycles.</desc>
+        <text x="46" y="48" font-size="13" font-weight="700" fill="#14243a">25%</text>
+        <path d="M96 58 V28 H134 V58 H222 V28 H260 V58 H348 V28 H386 V58 H474 V28 H512 V58 H600 V28 H638 V58 H726" stroke="#1565c0" stroke-width="3.2" fill="none"/>
+        <text x="46" y="98" font-size="13" font-weight="700" fill="#14243a">50%</text>
+        <path d="M96 108 V78 H172 V108 H222 V78 H298 V108 H348 V78 H424 V108 H474 V78 H550 V108 H600 V78 H676 V108 H726" stroke="#2e7d32" stroke-width="3.2" fill="none"/>
+        <text x="46" y="148" font-size="13" font-weight="700" fill="#14243a">75%</text>
+        <path d="M96 158 V128 H210 V158 H222 V128 H336 V158 H348 V128 H462 V158 H474 V128 H588 V158 H600 V128 H714 V158 H726" stroke="#e65100" stroke-width="3.2" fill="none"/>
+        <text x="411" y="188" text-anchor="middle" font-size="12" fill="#52647d">more on-time → more average voltage → higher motor speed / torque</text>
+      </svg>
+      <figcaption>Pulse Width Modulation / पल्स विड्थ मॉड्यूलेशन.</figcaption>
+    </figure>
+    <p>On a 48 V supply, 25% duty gives about 12 V average, 50% gives 24 V and 75% gives 36 V. Higher switching frequency gives smoother current but more heat.
+      <span lang="hi">48 V सप्लाई पर 25% duty से लगभग 12 V, 50% से 24 V और 75% से 36 V औसत मिलता है। ज़्यादा स्विचिंग frequency से करंट चिकना होता है पर गर्मी बढ़ती है।</span>
+    </p>
+  </section>
+
+  <!-- ===== 4. DC-DC CONVERTER ===== -->
+  <section id="dcdc">
+    <h2>DC-DC converter <span lang="hi">DC-DC कन्वर्टर</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 226" role="img" aria-labelledby="dc-title dc-desc">
+        <title id="dc-title">DC-DC buck converter: switch, diode, inductor and capacitor</title>
+        <desc id="dc-desc">Simplified buck topology converting HV DC input to smooth 12 V DC output.</desc>
+        <line x1="112" y1="78" x2="688" y2="78" stroke="#c62828" stroke-width="3.5"/>
+        <line x1="112" y1="188" x2="688" y2="188" stroke="#475569" stroke-width="3.5"/>
+        <circle cx="112" cy="78" r="6.5" fill="#fff" stroke="#c62828" stroke-width="2.5"/>
+        <circle cx="112" cy="188" r="6.5" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+        <text x="112" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#c62828">HV DC in</text>
+
+        <rect x="190" y="60" width="58" height="36" rx="6" fill="#1e293b"/>
+        <text x="219" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Q</text>
+        <text x="219" y="116" text-anchor="middle" font-size="11.5" fill="#52647d">Switch</text>
+
+        <line x1="286" y1="78" x2="286" y2="118" stroke="#475569" stroke-width="2.8"/>
+        <line x1="270" y1="118" x2="302" y2="118" stroke="#475569" stroke-width="3.2"/>
+        <polygon points="270,144 286,120 302,144" fill="#475569"/>
+        <line x1="286" y1="144" x2="286" y2="188" stroke="#475569" stroke-width="2.8"/>
+        <text x="330" y="158" font-size="11.5" fill="#52647d">Diode</text>
+
+        <path d="M316 78 A 18 18 0 0 1 352 78 A 18 18 0 0 1 388 78 A 18 18 0 0 1 424 78 A 18 18 0 0 1 460 78" stroke="#e65100" stroke-width="3.4" fill="none"/>
+        <text x="388" y="116" text-anchor="middle" font-size="11.5" fill="#52647d">Inductor</text>
+
+        <line x1="560" y1="78" x2="560" y2="126" stroke="#475569" stroke-width="2.8"/>
+        <line x1="534" y1="126" x2="586" y2="126" stroke="#475569" stroke-width="3.4"/>
+        <line x1="534" y1="148" x2="586" y2="148" stroke="#475569" stroke-width="3.4"/>
+        <line x1="560" y1="148" x2="560" y2="188" stroke="#475569" stroke-width="2.8"/>
+        <text x="614" y="142" font-size="11.5" fill="#52647d">Capacitor</text>
+
+        <circle cx="688" cy="78" r="6.5" fill="#fff" stroke="#e65100" stroke-width="2.5"/>
+        <circle cx="688" cy="188" r="6.5" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+        <text x="688" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#e65100">+ 12 V out</text>
+      </svg>
+      <figcaption>DC-DC buck converter (simplified) / DC-DC बक कन्वर्टर.</figcaption>
+    </figure>
+    <p>Steps HV DC down to 12 V for lights, ECU, display and 12 V battery. If it fails or its fuse blows, the 12 V battery drains and warnings appear.
+      <span lang="hi">HV DC को 12 V में बदलकर लाइट, ECU, डिस्प्ले और 12 V बैटरी को देता है। खराबी या फ़्यूज़ उड़ने पर 12 V बैटरी खाली हो जाती है।</span>
+    </p>
+  </section>
+
+  <!-- ===== 5. COOLING ===== -->
+  <section id="cooling">
+    <h2>Cooling <span lang="hi">कूलिंग</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 238" role="img" aria-labelledby="cl-title cl-desc">
+        <title id="cl-title">Liquid cooling loop for motor and inverter</title>
+        <desc id="cl-desc">Closed loop showing hot coolant leaving motor to radiator and cool coolant returning via pump.</desc>
+        <path d="M176 154 V184 H352" stroke="#1565c0" stroke-width="6.5" fill="none"/>
+        <path d="M408 184 H544 V150" stroke="#1565c0" stroke-width="6.5" fill="none"/>
+        <path d="M620 56 V30 H176 V52" stroke="#c62828" stroke-width="6.5" fill="none"/>
+        <path d="M250 184 H270" stroke="#1565c0" stroke-width="3.2" marker-end="url(#arrB)"/>
+        <path d="M472 184 H492" stroke="#1565c0" stroke-width="3.2" marker-end="url(#arrB)"/>
+        <path d="M398 30 H378" stroke="#c62828" stroke-width="3.2" marker-end="url(#arrR)"/>
+
+        <circle cx="176" cy="104" r="50" fill="url(#gMet)" stroke="#475569" stroke-width="2"/>
+        <text x="176" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Motor · मोटर</text>
+
+        <circle cx="380" cy="184" r="26" fill="url(#gBlu)" stroke="#0d47a1" stroke-width="2"/>
+        <text x="380" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Pump · पंप</text>
+
+        <rect x="544" y="56" width="152" height="94" rx="10" fill="#eceff1" stroke="#475569" stroke-width="2"/>
+        <g stroke="#64748b" stroke-width="2.2">
+          <line x1="564" y1="64" x2="564" y2="142"/><line x1="584" y1="64" x2="584" y2="142"/>
+          <line x1="604" y1="64" x2="604" y2="142"/><line x1="624" y1="64" x2="624" y2="142"/>
+          <line x1="644" y1="64" x2="644" y2="142"/><line x1="664" y1="64" x2="664" y2="142"/>
+          <line x1="684" y1="64" x2="684" y2="142"/>
+        </g>
+        <text x="620" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Radiator · रेडिएटर</text>
+        <text x="86" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c62828">hot out</text>
+        <text x="86" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1565c0">cool return</text>
+      </svg>
+      <figcaption>Liquid cooling loop / लिक्विड कूलिंग लूप.</figcaption>
+    </figure>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Cooling type</th>
+            <th scope="col">How / कैसे</th>
+            <th scope="col">Where / कहाँ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Air (natural)</td><td>Fins and airflow <span lang="hi">फ़िन और हवा</span></td><td>Small motors <span lang="hi">छोटी मोटर</span></td></tr>
+          <tr><td>Air (forced)</td><td>Fan blows air over fins <span lang="hi">फ़ैन से हवा</span></td><td>E-rickshaws, small EVs</td></tr>
+          <tr><td>Liquid</td><td>Pump, coolant, radiator <span lang="hi">पंप, कूलेंट, रेडिएटर</span></td><td>Cars, buses <span lang="hi">कार, बस</span></td></tr>
+          <tr><td>Oil</td><td>Oil directly around windings <span lang="hi">वाइंडिंग के पास तेल</span></td><td>High-power motors</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 6. FAULT FINDING ===== -->
+  <section id="faults">
+    <h2>Fault finding <span lang="hi">खराबी की पहचान</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Symptom / लक्षण</th>
+            <th scope="col">Check / क्या जाँचें</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Jerking at start</td><td>Hall sensor, phase connections, throttle signal <span lang="hi">हॉल सेंसर, फ़ेज़</span></td></tr>
+          <tr><td>No movement</td><td>Fault code, pedal signal, brake switch, contactor <span lang="hi">फ़ॉल्ट कोड, कॉन्टैक्टर</span></td></tr>
+          <tr><td>Power reduces</td><td>Temperature, low battery, derating <span lang="hi">तापमान, derating</span></td></tr>
+          <tr><td>Noise</td><td>Bearing, mounting, loose magnet <span lang="hi">बेयरिंग, माउंटिंग</span></td></tr>
+          <tr><td>Overheating</td><td>Coolant level, pump, fins blocked, high load <span lang="hi">कूलेंट, पंप</span></td></tr>
+          <tr><td>12 V battery drains</td><td>DC-DC output, fuse, 12 V load <span lang="hi">DC-DC आउटपुट, फ़्यूज़</span></td></tr>
+          <tr><td>No communication</td><td>CAN wires, connectors, controller supply <span lang="hi">CAN तार, कनेक्टर</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 7. SAFETY ===== -->
+  <section id="safety">
+    <h2>Safety <span lang="hi">सावधानी</span></h2>
+    <div class="note danger">
+      <b>Back-EMF &amp; capacitors:</b> A spinning permanent-magnet motor can generate voltage with battery off, and inverter capacitors stay charged after shutdown.
+      <span lang="hi"><b>सावधानी:</b> घूमती PM मोटर वोल्टेज बना सकती है और इन्वर्टर कैपेसिटर में चार्ज रहता है।</span>
+    </div>
+    <ul class="checks">
+      <li>Wear Class 0 insulating gloves &amp; use ESD strap on controller boards</li>
+      <li>Wait for discharge time and verify 0 V before touching DC bus</li>
+      <li>Inspect orange HV cables and connectors after any service</li>
+    </ul>
+  </section>
+
+  <!-- ===== 8. PRACTICE QUESTIONS ===== -->
+  <section id="practice">
+    <h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
+    <div class="qa-tools">
+      <button type="button" class="qa-btn" id="toggleAllQa">Show all answers / सभी उत्तर दिखाएँ</button>
+    </div>
+    <details><summary>Job of stator and rotor? <span lang="hi">स्टेटर और रोटर का काम?</span></summary><p>Stator is fixed with windings; rotor turns with magnets or induced current. <span lang="hi">स्टेटर स्थिर, रोटर घूमता है।</span></p></details>
+    <details><summary>Why single-speed gearbox in most EVs? <span lang="hi">एक-स्पीड गियरबॉक्स क्यों?</span></summary><p>Motor gives good torque over a wide speed range. <span lang="hi">मोटर चौड़ी गति में टॉर्क देती है।</span></p></details>
+    <details><summary>Power of 100 Nm at 3000 RPM? <span lang="hi">3000 RPM पर 100 Nm पावर?</span></summary><p>100 × 3000 ÷ 9550 ≈ 31.4 kW.</p></details>
+    <details><summary>What does the inverter do? <span lang="hi">इन्वर्टर क्या करता है?</span></summary><p>Converts DC battery power into three-phase AC for the motor. <span lang="hi">DC को 3-फ़ेज़ AC में बदलता है।</span></p></details>
+    <details><summary>How does controller change speed? <span lang="hi">कंट्रोलर गति कैसे बदलता है?</span></summary><p>By changing AC frequency; torque is set by current. <span lang="hi">frequency से गति, करंट से टॉर्क।</span></p></details>
+    <details><summary>Work of DC-DC converter? <span lang="hi">DC-DC कन्वर्टर का काम?</span></summary><p>Steps HV DC down to 12 V for low-voltage loads. <span lang="hi">HV को 12 V बनाता है।</span></p></details>
+    <details><summary>Work of pre-charge resistor? <span lang="hi">pre-charge रेज़िस्टर का काम?</span></summary><p>Limits inrush current into inverter capacitors. <span lang="hi">अचानक करंट सीमित करता है।</span></p></details>
+    <details><summary>What is dead time? <span lang="hi">dead time क्या है?</span></summary><p>Gap between top and bottom switch so they never shoot-through together. <span lang="hi">ऊपर-नीचे स्विच के बीच अंतराल।</span></p></details>
+    <details><summary>48 V, 25% PWM duty — average voltage? <span lang="hi">48 V, 25% PWM औसत वोल्टेज?</span></summary><p>About 12 V.</p></details>
+    <details><summary>Why liquid cooling in cars? <span lang="hi">कारों में लिक्विड कूलिंग क्यों?</span></summary><p>Removes heat more effectively from high-power units. <span lang="hi">ज़्यादा प्रभावी गर्मी निकासी।</span></p></details>
+    <details><summary>Why derating happens? <span lang="hi">derating क्यों होती है?</span></summary><p>Protects motor and switches from over-temperature. <span lang="hi">ओवरहीट से सुरक्षा के लिए।</span></p></details>
+    <details><summary>What is regeneration? <span lang="hi">रीजेनरेशन क्या है?</span></summary><p>Motor acts as generator and sends energy back to battery. <span lang="hi">मोटर जनरेटर बनकर बैटरी चार्ज करती है।</span></p></details>
+  </section>
+
+  <!-- ===== 9. GLOSSARY ===== -->
+  <section id="glossary">
+    <h2>Glossary <span lang="hi">शब्दावली</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Term / शब्द</th>
+            <th scope="col">Meaning / अर्थ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Stator / Rotor</td><td>Fixed / turning motor parts <span lang="hi">स्थिर / घूमने वाला भाग</span></td></tr>
+          <tr><td>BLDC</td><td>Brushless DC motor <span lang="hi">ब्रश रहित DC मोटर</span></td></tr>
+          <tr><td>PMSM</td><td>Permanent Magnet Synchronous Motor</td></tr>
+          <tr><td>Inverter <span lang="hi">इन्वर्टर</span></td><td>DC to 3-phase AC converter</td></tr>
+          <tr><td>Chopper <span lang="hi">चॉपर</span></td><td>DC to adjustable DC converter</td></tr>
+          <tr><td>DC-DC</td><td>HV to 12 V converter</td></tr>
+          <tr><td>PWM</td><td>Pulse Width Modulation</td></tr>
+          <tr><td>MOSFET / IGBT</td><td>Inverter power switches</td></tr>
+          <tr><td>Pre-charge</td><td>Inrush-limiting resistor</td></tr>
+          <tr><td>Derating</td><td>Power reduction for thermal protection</td></tr>
+          <tr><td>Regeneration</td><td>Energy recovery to battery</td></tr>
+          <tr><td>BMS</td><td>Battery Management System</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= LINKS ================= -->
+  <div class="dr-links">
+    <a class="back" href="ev-chassis-transmission-brakes.html">← Previous <span lang="hi">पिछला पेज</span></a>
+    <a class="back" href="index.html">← Auto &amp; EV <span lang="hi">ऑटो और EV</span></a>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById("toggleAllQa");
+  var section = document.getElementById("practice");
+  if (!btn || !section) return;
+  btn.addEventListener("click", function(){
+    var items = section.querySelectorAll("details");
+    var openAll = Array.prototype.some.call(items, function(d){ return !d.open; });
+    items.forEach(function(d){ d.open = openAll; });
+    btn.textContent = openAll ? "Hide all answers / सभी उत्तर छिपाएँ" : "Show all answers / सभी उत्तर दिखाएँ";
+  });
+})();
+</script>
+</body>
+</html>

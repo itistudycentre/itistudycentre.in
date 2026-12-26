@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV ECU, CAN, Diagnosis, Rules and New Technology / EV ECU, CAN, डायग्नोसिस और नियम | ITI Study Centre</title>
+<meta name="description" content="EV control units, CAN and LIN bus, drive-by-wire, fault diagnosis, India EV standards, battery recycling, ADAS and new technology for EV students, in English and Hindi.">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* ================= EV ECU, CAN, Diagnosis, Rules & New Tech (scoped to .dr) ================= */
+.dr{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --warn:#b45309;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.75;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.dr *{box-sizing:border-box}
+.dr [lang="hi"]{
+  display:block;
+  color:var(--muted);
+  font-size:.94em;
+  font-weight:400;
+  margin-top:2px;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- Hero ---------- */
+.dr .dr-hero{
+  background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.dr .dr-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:190px;height:190px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(21,101,192,.14),transparent 70%);
+  pointer-events:none;
+}
+.dr .dr-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+.dr h1{
+  font-size:clamp(1.38rem,3.3vw,2rem);
+  line-height:1.25;
+  margin:.1em 0 .25em;
+  color:var(--ink);
+}
+.dr h1 [lang="hi"]{font-size:.76em;font-weight:600;margin-top:.3em;color:#2c4362}
+.dr .dr-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem;max-width:78ch}
+.dr .dr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dr .dr-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2);
+  box-shadow:0 1px 2px rgba(20,36,58,.04);
+}
+
+/* ---------- Sticky TOC ---------- */
+.dr .dr-toc-wrap{
+  position:sticky;top:6px;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+  margin:0 0 18px;
+  box-shadow:0 3px 10px rgba(20,36,58,.06);
+}
+.dr .dr-toc{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin;padding-bottom:2px;
+}
+.dr .dr-toc a{
+  flex:0 0 auto;display:inline-block;text-decoration:none;
+  color:var(--accent-2);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;
+  transition:all .15s ease;white-space:nowrap;
+}
+.dr .dr-toc a:hover,.dr .dr-toc a:focus{
+  background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);
+}
+
+/* ---------- Sections ---------- */
+.dr section{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.dr section > :last-child{margin-bottom:0}
+.dr h2{
+  font-size:clamp(1.08rem,2.3vw,1.33rem);
+  margin:0 0 .85em;
+  padding-bottom:.45em;
+  border-bottom:2px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+}
+.dr h2 [lang="hi"]{font-size:.82em;font-weight:600;color:var(--accent);margin-top:0}
+
+/* ---------- Tables ---------- */
+.dr .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.dr table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px;background:#fff}
+.dr th{
+  background:var(--accent-soft);color:var(--accent-2);
+  font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;padding:11px 13px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
+}
+.dr td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.dr tbody tr:nth-child(even){background:#f9fbff}
+.dr tbody tr:hover{background:#eef5fd}
+.dr td:first-child{font-weight:600;color:var(--accent-2)}
+
+/* ---------- Lists & Steps ---------- */
+.dr ul,.dr ol{margin:0 0 14px;padding-left:1.3em}
+.dr li{margin:.35em 0}
+.dr .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .checks li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;
+}
+.dr .checks li::before{
+  content:"✓";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+
+/* ---------- Figures ---------- */
+.dr figure{margin:0 0 16px}
+.dr svg{
+  width:100%;height:auto;display:block;
+  background:linear-gradient(180deg,#fcfdff 0%,#f4f8fd 100%);
+  border:1px solid var(--line);border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.dr figcaption{
+  margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center;line-height:1.68;
+}
+
+/* ---------- Callouts ---------- */
+.dr .note{
+  background:#f1f8f2;border-left:4px solid var(--ok);
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #c8e6c9;border-right:1px solid #c8e6c9;border-bottom:1px solid #c8e6c9;
+}
+.dr .note b{color:var(--ok)}
+.dr .warn{
+  border-left:6px solid #e65100;padding:10px 14px;background:#fff8f0;
+  border-radius:8px;margin:0 0 12px;border-top:1px solid #ffe0b2;border-right:1px solid #ffe0b2;border-bottom:1px solid #ffe0b2;
+}
+
+/* ---------- FAQ / Details ---------- */
+.dr .qa-tools{display:flex;justify-content:flex-end;margin:0 0 10px}
+.dr .qa-btn{
+  background:var(--soft);color:var(--accent-2);border:1px solid var(--line);
+  border-radius:8px;padding:6px 12px;font-size:.84rem;font-weight:600;cursor:pointer;
+}
+.dr .qa-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dr details{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;margin:0 0 8px;transition:.15s;
+}
+.dr details[open]{background:#fff;border-color:#b6cceb;box-shadow:0 2px 6px rgba(20,36,58,.05)}
+.dr summary{cursor:pointer;font-weight:600;color:var(--accent-2);list-style:none}
+.dr summary::-webkit-details-marker{display:none}
+.dr summary::before{content:"＋ ";color:var(--accent);font-weight:700}
+.dr details[open] summary::before{content:"－ "}
+.dr details[open] summary{margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* ---------- Back links ---------- */
+.dr .dr-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.dr .back{
+  display:inline-block;text-decoration:none;
+  color:var(--accent-2);font-weight:600;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:9px 15px;
+  transition:.15s;
+}
+.dr .back:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+@media (max-width:560px){
+  .dr{padding:12px 10px 40px}
+  .dr section{padding:16px 13px;border-radius:12px}
+  .dr .dr-hero{padding:18px 15px}
+  .dr table{font-size:.88rem}
+  .dr .checks{grid-template-columns:1fr}
+}
+@media print{
+  .dr section{box-shadow:none;break-inside:avoid}
+  .dr .dr-toc-wrap,.dr .dr-links,.dr .qa-tools{display:none}
+}
+</style>
+</head>
+
+<body>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<main class="dr">
+
+  <!-- ===== SHARED SVG DEFS ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#b71c1c"/></linearGradient>
+      <linearGradient id="gBlu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90caf9"/><stop offset="1" stop-color="#0d47a1"/></linearGradient>
+      <linearGradient id="gGrn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d6a7"/><stop offset="1" stop-color="#1b5e20"/></linearGradient>
+      <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb74d"/><stop offset="1" stop-color="#e65100"/></linearGradient>
+      <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ce93d8"/><stop offset="1" stop-color="#6a1b9a"/></linearGradient>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"/></marker>
+      <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c62828"/></marker>
+      <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1565c0"/></marker>
+      <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e65100"/></marker>
+      <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d32"/></marker>
+      <marker id="arrY" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f9a825"/></marker>
+    </defs>
+  </svg>
+
+  <!-- ================= HERO ================= -->
+  <header class="dr-hero">
+    <span class="dr-kicker">ITI Study Centre · EV Electronics &amp; Rules</span>
+    <h1>EV ECU, CAN, Diagnosis, Rules and New Technology
+      <span lang="hi">EV ECU, CAN, डायग्नोसिस, नियम और नई तकनीक</span>
+    </h1>
+    <p class="dr-sub">Electronic Control Units, CAN and LIN networks, drive-by-wire, 5-step fault diagnosis, India EV standards, battery recycling, ADAS and next-gen EV tech.
+      <span lang="hi">इलेक्ट्रॉनिक कंट्रोल यूनिट, CAN और LIN नेटवर्क, ड्राइव-बाय-वायर, 5-चरण डायग्नोसिस, भारत के EV मानक, बैटरी रीसाइक्लिंग, ADAS और नई EV तकनीक।</span>
+    </p>
+    <div class="dr-chips">
+      <span class="dr-chip">ECUs · VCU/MCU/BMS</span>
+      <span class="dr-chip">CAN &amp; LIN Bus</span>
+      <span class="dr-chip">Drive-by-Wire</span>
+      <span class="dr-chip">DTC Diagnosis</span>
+      <span class="dr-chip">AIS-156 · AIS-038</span>
+      <span class="dr-chip">ADAS &amp; 800V</span>
+    </div>
+  </header>
+
+  <!-- ================= TOC ================= -->
+  <div class="dr-toc-wrap">
+    <nav class="dr-toc" aria-label="Page sections">
+      <a href="#ecu">ECUs</a>
+      <a href="#can">CAN / LIN</a>
+      <a href="#dbw">Drive-by-wire</a>
+      <a href="#diagnosis">Diagnosis</a>
+      <a href="#india">India rules</a>
+      <a href="#recycling">Recycling</a>
+      <a href="#tech">New tech</a>
+      <a href="#safety">Safety</a>
+      <a href="#practice">Practice</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+  </div>
+
+  <!-- ===== 1. ECUs ===== -->
+  <section id="ecu">
+    <h2>Electronic Control Units <span lang="hi">इलेक्ट्रॉनिक कंट्रोल यूनिट</span></h2>
+    <p>An ECU reads sensors, decides actions and drives actuators over CAN.
+      <span lang="hi">ECU सेंसर पढ़कर फ़ैसला लेता है और CAN पर डेटा साझा करता है।</span>
+    </p>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">ECU</th>
+            <th scope="col">Controls / काम</th>
+            <th scope="col">Typical inputs / इनपुट</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>VCU</td><td>Vehicle &amp; driver demand</td><td>Pedal, gear, brake, key</td></tr>
+          <tr><td>MCU</td><td>Motor &amp; inverter</td><td>Torque request, rotor pos., temp.</td></tr>
+          <tr><td>BMS</td><td>Battery pack</td><td>Cell V, current, temperature</td></tr>
+          <tr><td>BCM</td><td>Lights, windows, locks, wipers</td><td>Switches, rain sensor</td></tr>
+          <tr><td>ABS / ESP</td><td>Brake slip control</td><td>Wheel speed, yaw sensor</td></tr>
+          <tr><td>OBC controller</td><td>Charging</td><td>CP signal, BMS limits, temp.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 2. CAN / LIN ===== -->
+  <section id="can">
+    <h2>CAN and LIN <span lang="hi">CAN और LIN</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 310" role="img" aria-labelledby="can-title can-desc">
+        <title id="can-title">CAN bus network with termination resistors</title>
+        <desc id="can-desc">VCU, BMS, MCU, OBC, ABS, Dashboard and Gateway on CAN High and CAN Low with 120 ohm termination resistors at both ends.</desc>
+        <line x1="56" y1="146" x2="704" y2="146" stroke="#f9a825" stroke-width="5"/>
+        <line x1="56" y1="174" x2="704" y2="174" stroke="#2e7d32" stroke-width="5"/>
+        <rect x="28" y="144" width="32" height="34" rx="5" fill="#fff" stroke="#455a64" stroke-width="2"/><text x="44" y="165" text-anchor="middle" font-size="10" font-weight="700">120Ω</text>
+        <rect x="700" y="144" width="32" height="34" rx="5" fill="#fff" stroke="#455a64" stroke-width="2"/><text x="716" y="165" text-anchor="middle" font-size="10" font-weight="700">120Ω</text>
+
+        <rect x="92" y="34" width="104" height="48" rx="8" fill="url(#gBlu)"/><text x="144" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">VCU</text>
+        <rect x="252" y="34" width="104" height="48" rx="8" fill="url(#gGrn)"/><text x="304" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">BMS</text>
+        <rect x="412" y="34" width="104" height="48" rx="8" fill="url(#gRed)"/><text x="464" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">MCU</text>
+        <rect x="572" y="34" width="104" height="48" rx="8" fill="url(#gOrange)"/><text x="624" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">OBC</text>
+
+        <rect x="172" y="232" width="114" height="48" rx="8" fill="url(#gRed)"/><text x="229" y="261" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ABS</text>
+        <rect x="336" y="232" width="124" height="48" rx="8" fill="url(#gBlu)"/><text x="398" y="261" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Dashboard</text>
+        <rect x="510" y="232" width="124" height="48" rx="8" fill="url(#gPurple)"/><text x="572" y="261" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Gateway</text>
+
+        <line x1="144" y1="82" x2="144" y2="146" stroke="#455a64" stroke-width="2.5"/>
+        <line x1="304" y1="82" x2="304" y2="146" stroke="#455a64" stroke-width="2.5"/>
+        <line x1="464" y1="82" x2="464" y2="146" stroke="#455a64" stroke-width="2.5"/>
+        <line x1="624" y1="82" x2="624" y2="146" stroke="#455a64" stroke-width="2.5"/>
+        <line x1="229" y1="232" x2="229" y2="174" stroke="#455a64" stroke-width="2.5"/>
+        <line x1="398" y1="232" x2="398" y2="174" stroke="#455a64" stroke-width="2.5"/>
+        <line x1="572" y1="232" x2="572" y2="174" stroke="#455a64" stroke-width="2.5"/>
+      </svg>
+      <figcaption>CAN bus with 120 Ω terminators (≈ 60 Ω across CAN H &amp; CAN L with power off).</figcaption>
+    </figure>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Protocol</th>
+            <th scope="col">Wires</th>
+            <th scope="col">Speed</th>
+            <th scope="col">Typical use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>CAN HS</td><td>2 (twisted)</td><td>250 kbps – 1 Mbps</td><td>Powertrain, BMS, ABS</td></tr>
+          <tr><td>CAN FD</td><td>2</td><td>Up to 5 Mbps</td><td>New EVs, faster data</td></tr>
+          <tr><td>LIN</td><td>1</td><td>Up to 20 kbps</td><td>Mirrors, seats, wipers</td></tr>
+          <tr><td>Ethernet</td><td>4</td><td>100 Mbps+</td><td>ADAS, cameras, OTA</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 3. DRIVE-BY-WIRE ===== -->
+  <section id="dbw">
+    <h2>Drive-by-wire <span lang="hi">ड्राइव-बाय-वायर</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">System</th>
+            <th scope="col">Sensor</th>
+            <th scope="col">Backup / Fail-safe</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Accelerator</td><td>Dual potentiometer / Hall</td><td>Second channel, plausibility check</td></tr>
+          <tr><td>Brake</td><td>Travel + pressure sensors</td><td>Hydraulic fallback</td></tr>
+          <tr><td>Steering</td><td>Torque + angle sensors</td><td>Mechanical shaft backup</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 4. FAULT DIAGNOSIS ===== -->
+  <section id="diagnosis">
+    <h2>Fault diagnosis <span lang="hi">खराबी की जाँच</span></h2>
+    <ol>
+      <li>Ask when and how the fault occurs (cold, hot, wet, charging).</li>
+      <li>Read DTCs and freeze-frame data with a scan tool.</li>
+      <li>Inspect live data, fuses, connectors, earth and wiring.</li>
+      <li>Repair per service manual, clear codes and verify.</li>
+    </ol>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Code</th>
+            <th scope="col">System</th>
+            <th scope="col">Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>P</td><td>Powertrain</td><td>P0A1F — battery fault</td></tr>
+          <tr><td>B</td><td>Body</td><td>B0001 — driver airbag</td></tr>
+          <tr><td>C</td><td>Chassis</td><td>C0035 — wheel speed</td></tr>
+          <tr><td>U</td><td>Network</td><td>U0100 — lost ECU comms</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>Tip:</b> Never replace an ECU solely from a DTC; verify with live data and wiring checks.
+      <span lang="hi"><b>टिप:</b> केवल कोड देखकर ECU न बदलें; live data और तार जाँचें।</span>
+    </div>
+  </section>
+
+  <!-- ===== 5. INDIA STANDARDS ===== -->
+  <section id="india">
+    <h2>India: standards and rules <span lang="hi">भारत: मानक और नियम</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">About</th>
+            <th scope="col">Applies to</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>AIS-156</td><td>Battery safety</td><td>L-category EVs (2W, 3W)</td></tr>
+          <tr><td>AIS-038 (Rev. 2)</td><td>Electric powertrain safety</td><td>M &amp; N category vehicles</td></tr>
+          <tr><td>Battery Waste Rules, 2022</td><td>Producer collection &amp; recycling EPR</td><td>EV &amp; battery producers</td></tr>
+          <tr><td>Battery Pack Aadhaar</td><td>Unique pack ID (draft Dec 2026; phased from Apr 2028)</td><td>Battery packs</td></tr>
+          <tr><td>Charging standards</td><td>AC Type 2, DC CCS2</td><td>Public chargers</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 6. RECYCLING ===== -->
+  <section id="recycling">
+    <h2>Recycling and second life <span lang="hi">रीसाइक्लिंग और दूसरा उपयोग</span></h2>
+    <p>Packs at 70–80% SoH may go to tested second-life storage; end-of-life packs must go to authorised recyclers.
+      <span lang="hi">70–80% SoH वाले पैक जाँच के बाद storage में और अंत में अधिकृत recycler को दें।</span>
+    </p>
+  </section>
+
+  <!-- ===== 7. NEW TECHNOLOGY ===== -->
+  <section id="tech">
+    <h2>New technology <span lang="hi">नई तकनीक</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Technology</th>
+            <th scope="col">Idea / काम</th>
+            <th scope="col">Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ADAS</td><td>Driver assistance (L0–L5)</td><td>AEB, lane assist, ACC</td></tr>
+          <tr><td>V2L / V2G</td><td>Vehicle powers loads or grid</td><td>Tools, home backup</td></tr>
+          <tr><td>V2V / V2I</td><td>Vehicle-to-vehicle / infrastructure</td><td>Signal alerts</td></tr>
+          <tr><td>Sodium-ion / Solid-state</td><td>Next-gen battery chemistries</td><td>Lower cost, higher density</td></tr>
+          <tr><td>OTA updates</td><td>Remote firmware/software updates</td><td>Feature &amp; bug fixes</td></tr>
+          <tr><td>SiC &amp; 800 V</td><td>Lower loss, faster charging, thinner cables</td><td>Modern HV inverters</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 8. SAFETY ===== -->
+  <section id="safety">
+    <h2>Safety <span lang="hi">सावधानी</span></h2>
+    <div class="warn"><b>Clearing DTCs does not fix faults;</b> always resolve the root cause first.</div>
+    <div class="warn"><b>ADAS calibration:</b> Sensors may require recalibration after repair or glass replacement.</div>
+    <ul class="checks">
+      <li>Wear Class 0 insulating gloves for HV work</li>
+      <li>Use ESD strap when handling ECUs</li>
+      <li>Follow damaged-pack handling rules</li>
+    </ul>
+  </section>
+
+  <!-- ===== 9. PRACTICE QUESTIONS ===== -->
+  <section id="practice">
+    <h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
+    <div class="qa-tools">
+      <button type="button" class="qa-btn" id="toggleAllQa">Show all answers / सभी उत्तर दिखाएँ</button>
+    </div>
+    <details><summary>CAN H to CAN L resistance (power off)? <span lang="hi">CAN रेज़िस्टेंस?</span></summary><p>About 60 Ω (two 120 Ω resistors in parallel).</p></details>
+    <details><summary>Meaning of U code? <span lang="hi">U कोड क्या है?</span></summary><p>Network / CAN bus communication fault.</p></details>
+    <details><summary>AIS-156 vs AIS-038? <span lang="hi">AIS-156 और AIS-038?</span></summary><p>AIS-156 covers L-category battery safety; AIS-038 covers M/N powertrain safety.</p></details>
+    <details><summary>What is V2G? <span lang="hi">V2G क्या है?</span></summary><p>Vehicle-to-Grid power export.</p></details>
+  </section>
+
+  <!-- ===== 10. GLOSSARY ===== -->
+  <section id="glossary">
+    <h2>Glossary <span lang="hi">शब्दावली</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Term</th>
+            <th scope="col">Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ECU / VCU / MCU</td><td>Electronic / Vehicle / Motor Control Unit</td></tr>
+          <tr><td>CAN / LIN</td><td>2-wire high-speed bus / 1-wire low-speed bus</td></tr>
+          <tr><td>DTC</td><td>Diagnostic Trouble Code</td></tr>
+          <tr><td>ADAS</td><td>Advanced Driver Assistance Systems</td></tr>
+          <tr><td>SiC</td><td>Silicon Carbide semiconductor</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= LINKS ================= -->
+  <div class="dr-links">
+    <a class="back" href="ev-hvac-wiring-safety.html">← Previous <span lang="hi">पिछला पेज</span></a>
+    <a class="back" href="index.html">← Auto &amp; EV <span lang="hi">ऑटो और EV</span></a>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById("toggleAllQa");
+  var section = document.getElementById("practice");
+  if (!btn || !section) return;
+  btn.addEventListener("click", function(){
+    var items = section.querySelectorAll("details");
+    var openAll = Array.prototype.some.call(items, function(d){ return !d.open; });
+    items.forEach(function(d){ d.open = openAll; });
+    btn.textContent = openAll ? "Hide all answers / सभी उत्तर छिपाएँ" : "Show all answers / सभी उत्तर दिखाएँ";
+  });
+})();
+</script>
+</body>
+</html>

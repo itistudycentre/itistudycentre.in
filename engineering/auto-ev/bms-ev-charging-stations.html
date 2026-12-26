@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMS, EV Charging and Charging Stations / BMS, EV चार्जिंग और चार्जिंग स्टेशन | ITI Study Centre</title>
+<meta name="description" content="Battery management system, SoC and SoH, AC and DC charging, connectors, charging time, charging stations and fault finding for EV students, in English and Hindi.">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.dr{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.75;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+}
+.dr *{box-sizing:border-box}
+.dr [lang="hi"]{display:block;color:var(--muted);font-size:.94em;font-weight:400;margin-top:2px}
+html{scroll-behavior:smooth}
+.dr .dr-hero{background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);border:1px solid var(--line);border-radius:18px;padding:26px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.dr .dr-kicker{display:inline-flex;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.dr h1{font-size:clamp(1.38rem,3.3vw,2rem);line-height:1.25;margin:.1em 0 .25em;color:var(--ink)}
+.dr .dr-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem}
+.dr .dr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dr .dr-chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2)}
+.dr .dr-toc-wrap{position:sticky;top:6px;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:0 0 18px}
+.dr .dr-toc{display:flex;overflow-x:auto;gap:6px}
+.dr .dr-toc a{flex:0 0 auto;text-decoration:none;color:var(--accent-2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.dr section{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin:0 0 18px;box-shadow:var(--shadow)}
+.dr h2{font-size:clamp(1.08rem,2.3vw,1.33rem);margin:0 0 .85em;padding-bottom:.45em;border-bottom:2px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.dr .sc{overflow-x:auto;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.dr table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:480px}
+.dr th{background:var(--accent-soft);color:var(--accent-2);font-size:.78rem;text-transform:uppercase;text-align:left;padding:11px 13px;border-bottom:2px solid var(--line)}
+.dr td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.dr figure{margin:0 0 16px}
+.dr svg{width:100%;height:auto;display:block;background:#f8fbff;border:1px solid var(--line);border-radius:12px}
+.dr figcaption{margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center}
+.dr .formula{background:#e8f1fd;border:1px solid #b9d4f1;border-radius:10px;padding:12px 16px;margin:0 0 14px;text-align:center;font-size:1.06rem;font-weight:700;color:var(--accent-2)}
+.dr .note{background:#f1f8f2;border-left:4px solid var(--ok);border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px}
+.dr .note.danger{background:#ffebee;border-left-color:var(--bad)}
+.dr details{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:0 0 8px}
+.dr summary{cursor:pointer;font-weight:600;color:var(--accent-2)}
+.dr .qa-tools{display:flex;justify-content:flex-end;margin:0 0 10px}
+.dr .qa-btn{background:var(--soft);color:var(--accent-2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.84rem;font-weight:600;cursor:pointer}
+.dr .dr-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.dr .back{display:inline-block;text-decoration:none;color:var(--accent-2);font-weight:600;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 15px}
+</style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+<main class="dr">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#b71c1c"/></linearGradient>
+      <linearGradient id="gBlu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90caf9"/><stop offset="1" stop-color="#0d47a1"/></linearGradient>
+      <linearGradient id="gGrn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d6a7"/><stop offset="1" stop-color="#1b5e20"/></linearGradient>
+      <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb74d"/><stop offset="1" stop-color="#e65100"/></linearGradient>
+      <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#455a64"/><stop offset="1" stop-color="#1c262b"/></linearGradient>
+      <radialGradient id="gRim" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#607d8b"/></radialGradient>
+      <radialGradient id="gScreen" cx="40%" cy="30%" r="70%"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#01579b"/></radialGradient>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"/></marker>
+      <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c62828"/></marker>
+      <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1565c0"/></marker>
+      <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e65100"/></marker>
+    </defs>
+  </svg>
+  <header class="dr-hero">
+    <span class="dr-kicker">ITI Study Centre · EV Charging</span>
+    <h1>BMS, EV Charging and Charging Stations<span lang="hi">BMS, EV चार्जिंग और चार्जिंग स्टेशन</span></h1>
+    <p class="dr-sub">Battery Management System, AC vs DC charging, Type 2 &amp; CCS2 pinouts, CC-CV curve, charging stations, fault finding and HV safety.</p>
+    <div class="dr-chips">
+      <span class="dr-chip">BMS · SoC &amp; SoH</span>
+      <span class="dr-chip">AC &amp; DC Charging</span>
+      <span class="dr-chip">Type 2 · CCS2</span>
+      <span class="dr-chip">CC-CV Curve</span>
+      <span class="dr-chip">EVSE Station</span>
+      <span class="dr-chip">Fault Finding</span>
+    </div>
+  </header>
+  <div class="dr-toc-wrap">
+    <nav class="dr-toc" aria-label="Page sections">
+      <a href="#bms">BMS</a><a href="#acdc">AC / DC</a><a href="#connectors">Connectors</a>
+      <a href="#curve">CC-CV</a><a href="#station">Station</a><a href="#faults">Faults</a>
+      <a href="#safety">Safety</a><a href="#practice">Practice</a><a href="#glossary">Glossary</a>
+    </nav>
+  </div>
+  <section id="bms">
+    <h2>Battery Management System<span lang="hi">बैटरी मैनेजमेंट सिस्टम</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 280" role="img" aria-label="BMS block diagram">
+        <rect x="20" y="60" width="180" height="150" rx="12" fill="#e8f5e9" stroke="#2e7d32"/>
+        <text x="110" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">Battery Pack</text>
+        <rect x="280" y="50" width="190" height="170" rx="12" fill="#1e293b"/>
+        <text x="375" y="135" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">BMS</text>
+        <rect x="550" y="45" width="185" height="55" rx="10" fill="url(#gRed)"/>
+        <text x="642" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Main Contactor</text>
+        <rect x="550" y="115" width="185" height="55" rx="10" fill="url(#gBlu)"/>
+        <text x="642" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Charger (OBC)</text>
+        <rect x="550" y="185" width="185" height="55" rx="10" fill="url(#gOrange)"/>
+        <text x="642" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Display · CAN</text>
+      </svg>
+      <figcaption>BMS connections / BMS कनेक्शन</figcaption>
+    </figure>
+    <div class="sc"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td>Monitoring</td><td>Cell V, I, T</td></tr>
+      <tr><td>Protection</td><td>Disconnects on fault</td></tr>
+      <tr><td>Balancing</td><td>Passive / active cell balancing</td></tr>
+      <tr><td>SoC / SoH</td><td>Charge % / health vs new</td></tr>
+    </tbody></table></div>
+  </section>
+  <section id="acdc"><h2>AC and DC charging<span lang="hi">AC और DC चार्जिंग</span></h2><p>AC uses OBC (3–22 kW); DC fast bypasses OBC (50–350 kW).</p></section>
+  <section id="connectors"><h2>Connector pinouts<span lang="hi">कनेक्टर पिनआउट</span></h2><p>Type 2 (7-pin AC) and CCS2 (Type 2 + DC+/DC−).</p></section>
+  <section id="curve"><h2>CC-CV curve<span lang="hi">CC-CV चार्जिंग कर्व</span></h2><div class="formula">Charging time ≈ Energy ÷ (Power × Efficiency)</div></section>
+  <section id="station"><h2>Charging station<span lang="hi">चार्जिंग स्टेशन</span></h2><p>EVSE supply, protection, metering, earthing and communication.</p></section>
+  <section id="faults"><h2>Fault finding<span lang="hi">खराबी की पहचान</span></h2><p>Check supply, earthing, pins, temperature, CAN bus and fault codes.</p></section>
+  <section id="safety"><h2>Safety<span lang="hi">सावधानी</span></h2><div class="note danger">Use earthed supply; wear Class 0 gloves; never open HV packs.</div></section>
+  <section id="practice"><h2>Practice questions<span lang="hi">अभ्यास के सवाल</span></h2>
+    <div class="qa-tools"><button type="button" class="qa-btn" id="toggleAllQa">Toggle answers</button></div>
+    <details><summary>SoC vs SoH?</summary><p>SoC is charge %; SoH is health vs new.</p></details>
+    <details><summary>Type 2 pins?</summary><p>7 pins: L1, L2, L3, N, PE, CP, PP.</p></details>
+  </section>
+  <section id="glossary"><h2>Glossary<span lang="hi">शब्दावली</span></h2><p>BMS, SoC, SoH, CC/CV, OBC, EVSE, CCS2.</p></section>
+  <div class="dr-links">
+    <a class="back" href="ev-motor-controller.html">← Previous</a>
+    <a class="back" href="index.html">← Auto &amp; EV</a>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+(function(){
+  var btn=document.getElementById("toggleAllQa"),sec=document.getElementById("practice");
+  if(!btn||!sec)return;
+  btn.addEventListener("click",function(){
+    var items=sec.querySelectorAll("details"),openAll=Array.prototype.some.call(items,function(d){return !d.open;});
+    items.forEach(function(d){d.open=openAll;});
+  });
+})();
+</script>
+</body>
+</html>
