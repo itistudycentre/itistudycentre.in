@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic Electricity for EV / EV के लिए बेसिक इलेक्ट्रिसिटी | ITI Study Centre</title>
+<meta name="description" content="AC and DC, Ohm's law, series and parallel circuits, cables, fuses, relays, contactors, battery basics, multimeter testing and EV safety — in English and Hindi.">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* ================= EV Basic Electricity page (scoped to .dr) ================= */
+.dr{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --warn:#b45309;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.75;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.dr *{box-sizing:border-box}
+.dr [lang="hi"]{
+  display:block;
+  color:var(--muted);
+  font-size:.94em;
+  font-weight:400;
+  margin-top:2px;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- Hero ---------- */
+.dr .dr-hero{
+  background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.dr .dr-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:190px;height:190px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(21,101,192,.14),transparent 70%);
+  pointer-events:none;
+}
+.dr .dr-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+.dr h1{
+  font-size:clamp(1.38rem,3.3vw,2rem);
+  line-height:1.25;
+  margin:.1em 0 .25em;
+  color:var(--ink);
+}
+.dr h1 [lang="hi"]{font-size:.76em;font-weight:600;margin-top:.3em;color:#2c4362}
+.dr .dr-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem;max-width:76ch}
+.dr .dr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dr .dr-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2);
+  box-shadow:0 1px 2px rgba(20,36,58,.04);
+}
+
+/* ---------- Sticky TOC ---------- */
+.dr .dr-toc-wrap{
+  position:sticky;top:6px;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+  margin:0 0 18px;
+  box-shadow:0 3px 10px rgba(20,36,58,.06);
+}
+.dr .dr-toc{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin;padding-bottom:2px;
+}
+.dr .dr-toc a{
+  flex:0 0 auto;display:inline-block;text-decoration:none;
+  color:var(--accent-2);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;
+  transition:all .15s ease;white-space:nowrap;
+}
+.dr .dr-toc a:hover,.dr .dr-toc a:focus{
+  background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);
+}
+
+/* ---------- Sections ---------- */
+.dr section{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.dr section > :last-child{margin-bottom:0}
+.dr h2{
+  font-size:clamp(1.08rem,2.3vw,1.33rem);
+  margin:0 0 .85em;
+  padding-bottom:.45em;
+  border-bottom:2px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+}
+.dr h2 [lang="hi"]{font-size:.82em;font-weight:600;color:var(--accent);margin-top:0}
+
+/* ---------- Tables ---------- */
+.dr .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.dr table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:480px;background:#fff}
+.dr th{
+  background:var(--accent-soft);color:var(--accent-2);
+  font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;padding:11px 13px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
+}
+.dr td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.dr tbody tr:nth-child(even){background:#f9fbff}
+.dr tbody tr:hover{background:#eef5fd}
+.dr td:first-child{font-weight:600;color:var(--accent-2)}
+
+/* ---------- Lists ---------- */
+.dr ul{margin:0 0 14px;padding-left:1.25em}
+.dr li{margin:.35em 0}
+.dr .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .checks li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;
+}
+.dr .checks li::before{
+  content:"✓";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+.dr .donts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .donts li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:#ffebee;border:1px solid #ffcdd2;border-radius:10px;
+}
+.dr .donts li::before{
+  content:"✕";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--bad);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+
+/* ---------- Figures ---------- */
+.dr figure{margin:0 0 16px}
+.dr svg{
+  width:100%;height:auto;display:block;
+  background:linear-gradient(180deg,#fcfdff 0%,#f4f8fd 100%);
+  border:1px solid var(--line);border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.dr figcaption{
+  margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center;line-height:1.68;
+}
+
+/* ---------- Formula boxes ---------- */
+.dr .formula{
+  background:#e8f1fd;border:1px solid #b9d4f1;border-radius:10px;
+  padding:12px 16px;margin:0 0 14px;text-align:center;
+  font-size:1.05rem;font-weight:700;color:var(--accent-2);
+  font-family:"Cambria Math","Georgia",serif;
+}
+.dr .formula small{
+  display:block;font-family:inherit;font-weight:400;
+  font-size:.82rem;color:var(--muted);margin-top:4px;
+}
+.dr .formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 14px}
+.dr .formula-grid div{
+  background:#f4f8fd;border:1px solid var(--line);border-radius:10px;
+  padding:10px;text-align:center;font-weight:700;color:var(--accent-2);
+  font-family:"Cambria Math","Georgia",serif;
+}
+
+/* ---------- Callouts ---------- */
+.dr .note{
+  background:#fff8e1;border-left:4px solid #f9a825;
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #fde68a;border-right:1px solid #fde68a;border-bottom:1px solid #fde68a;
+}
+.dr .note b{color:#8a5a00}
+.dr .note.info{background:#e8f1fd;border-left-color:var(--accent);border-top-color:#c5daf3;border-right-color:#c5daf3;border-bottom-color:#c5daf3}
+.dr .note.info b{color:var(--accent-2)}
+.dr .note.danger{background:#ffebee;border-left-color:var(--bad);border-top-color:#ffcdd2;border-right-color:#ffcdd2;border-bottom-color:#ffcdd2}
+.dr .note.danger b{color:#b71c1c}
+.dr .note.ok{background:#e8f5e9;border-left-color:var(--ok);border-top-color:#c8e6c9;border-right-color:#c8e6c9;border-bottom-color:#c8e6c9}
+.dr .note.ok b{color:#1b5e20}
+
+/* ---------- FAQ / Details ---------- */
+.dr .qa-tools{display:flex;justify-content:flex-end;margin:0 0 10px}
+.dr .qa-btn{
+  background:var(--soft);color:var(--accent-2);border:1px solid var(--line);
+  border-radius:8px;padding:6px 12px;font-size:.84rem;font-weight:600;cursor:pointer;
+}
+.dr .qa-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dr details{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;margin:0 0 8px;transition:.15s;
+}
+.dr details[open]{background:#fff;border-color:#b6cceb;box-shadow:0 2px 6px rgba(20,36,58,.05)}
+.dr summary{cursor:pointer;font-weight:600;color:var(--accent-2);list-style:none}
+.dr summary::-webkit-details-marker{display:none}
+.dr summary::before{content:"＋ ";color:var(--accent);font-weight:700}
+.dr details[open] summary::before{content:"－ "}
+.dr details[open] summary{margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* ---------- Back links ---------- */
+.dr .dr-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.dr .back{
+  display:inline-block;text-decoration:none;
+  color:var(--accent-2);font-weight:600;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:9px 15px;
+  transition:.15s;
+}
+.dr .back:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+@media (max-width:560px){
+  .dr{padding:12px 10px 40px}
+  .dr section{padding:16px 13px;border-radius:12px}
+  .dr .dr-hero{padding:18px 15px}
+  .dr table{font-size:.88rem}
+  .dr .formula{font-size:.98rem}
+  .dr .checks,.dr .donts{grid-template-columns:1fr}
+}
+@media print{
+  .dr section{box-shadow:none;break-inside:avoid}
+  .dr .dr-toc-wrap,.dr .dr-links,.dr .qa-tools{display:none}
+}
+</style>
+</head>
+
+<body>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<main class="dr">
+
+  <!-- Shared SVG defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#b71c1c"/>
+      </linearGradient>
+      <linearGradient id="gBlu" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#90caf9"/><stop offset="1" stop-color="#0d47a1"/>
+      </linearGradient>
+      <linearGradient id="gMet" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fafafa"/><stop offset="1" stop-color="#78909c"/>
+      </linearGradient>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#455a64"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- ================= HERO ================= -->
+  <header class="dr-hero">
+    <span class="dr-kicker">ITI Study Centre · EV Fundamentals</span>
+    <h1>Basic Electricity for Electric Vehicles
+      <span lang="hi">EV के लिए बेसिक इलेक्ट्रिसिटी</span>
+    </h1>
+    <p class="dr-sub">AC and DC, electrical units, Ohm's law, series and parallel circuits, EV power flow, battery basics, HV cables, fuses, relays, contactors, multimeter testing and safety — in English and Hindi.
+      <span lang="hi">AC और DC, विद्युत इकाइयाँ, ओम का नियम, सीरीज़ और पैरेलल सर्किट, EV पावर फ़्लो, बैटरी बेसिक्स, HV केबल, फ़्यूज़, रिले, कॉन्टैक्टर, मल्टीमीटर जाँच और सुरक्षा — अंग्रेज़ी और हिंदी में।</span>
+    </p>
+    <div class="dr-chips">
+      <span class="dr-chip">AC &amp; DC</span>
+      <span class="dr-chip">Ohm's Law</span>
+      <span class="dr-chip">Series / Parallel</span>
+      <span class="dr-chip">Battery &amp; C-rate</span>
+      <span class="dr-chip">HV Cables &amp; Relays</span>
+      <span class="dr-chip">EV Safety</span>
+    </div>
+  </header>
+
+  <!-- ================= TOC ================= -->
+  <div class="dr-toc-wrap">
+    <nav class="dr-toc" aria-label="Page sections">
+      <a href="#ac-dc">AC &amp; DC</a>
+      <a href="#units">Units</a>
+      <a href="#ohm">Ohm's law</a>
+      <a href="#circuits">Series &amp; parallel</a>
+      <a href="#ev-flow">EV power flow</a>
+      <a href="#battery">Battery basics</a>
+      <a href="#cables">Cables &amp; wires</a>
+      <a href="#fuse-relay">Fuse &amp; relay</a>
+      <a href="#meter">Multimeter</a>
+      <a href="#safety">Safety</a>
+      <a href="#practice">Practice</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+  </div>
+
+  <!-- ================= AC & DC ================= -->
+  <section id="ac-dc">
+    <h2>AC and DC <span lang="hi">AC और DC</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 245" role="img" aria-labelledby="acdc-title acdc-desc">
+        <title id="acdc-title">DC and AC waveforms</title>
+        <desc id="acdc-desc">Left panel shows steady DC in one direction; right panel shows alternating AC changing polarity over time.</desc>
+        <rect x="20" y="18" width="348" height="196" rx="14" fill="#f5f9ff" stroke="#c7d8ec"/>
+        <rect x="392" y="18" width="348" height="196" rx="14" fill="#f5f9ff" stroke="#c7d8ec"/>
+        <line x1="48" y1="108" x2="340" y2="108" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+        <line x1="420" y1="108" x2="712" y2="108" stroke="#94a3b8" stroke-dasharray="4 4"/>
+        <path d="M52 78 H336" stroke="#c62828" stroke-width="6" stroke-linecap="round"/>
+        <path d="M424 108 Q460 36 496 108 T568 108 T640 108 T708 108" stroke="#0d47a1" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <text x="194" y="168" text-anchor="middle" font-size="18" font-weight="700" fill="#14243a">DC: one direction</text>
+        <text x="194" y="192" text-anchor="middle" font-size="13" fill="#52647d">एक दिशा में प्रवाह (बैटरी)</text>
+        <text x="566" y="168" text-anchor="middle" font-size="18" font-weight="700" fill="#14243a">AC: changes direction</text>
+        <text x="566" y="192" text-anchor="middle" font-size="13" fill="#52647d">दिशा बदलती धारा (ग्रिड 50 Hz)</text>
+      </svg>
+      <figcaption>Waveforms / तरंग रूप — DC vs AC.</figcaption>
+    </figure>
+    <p>A battery gives DC. The grid gives AC, in India at 50 Hz. An EV uses a charger to make DC from AC, and an inverter to make AC for an AC motor.
+      <span lang="hi">बैटरी DC देती है। ग्रिड AC देता है, भारत में 50 Hz पर। EV में चार्जर AC से DC बनाता है और इन्वर्टर AC मोटर के लिए AC बनाता है।</span>
+    </p>
+  </section>
+
+  <!-- ================= UNITS ================= -->
+  <section id="units">
+    <h2>Electrical quantities and units <span lang="hi">विद्युत राशियाँ और इकाइयाँ</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Quantity / राशि</th>
+            <th scope="col">Symbol</th>
+            <th scope="col">Unit / इकाई</th>
+            <th scope="col">Meaning / अर्थ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Voltage <span lang="hi">वोल्टेज</span></td><td>V</td><td>volt (V) <span lang="hi">वोल्ट</span></td><td>Electrical pressure, potential difference <span lang="hi">विद्युत दबाव, विभवांतर</span></td></tr>
+          <tr><td>Current <span lang="hi">करंट</span></td><td>I</td><td>ampere (A) <span lang="hi">एम्पियर</span></td><td>Flow of electric charge <span lang="hi">चार्ज का प्रवाह</span></td></tr>
+          <tr><td>Resistance <span lang="hi">रेज़िस्टेंस</span></td><td>R</td><td>ohm (Ω) <span lang="hi">ओम</span></td><td>Opposition to current <span lang="hi">करंट में रुकावट</span></td></tr>
+          <tr><td>Power <span lang="hi">पावर</span></td><td>P</td><td>watt (W) <span lang="hi">वाट</span></td><td>Rate of energy use <span lang="hi">ऊर्जा उपयोग की दर</span></td></tr>
+          <tr><td>Energy <span lang="hi">ऊर्जा</span></td><td>E</td><td>Wh, kWh <span lang="hi">वाट-घंटा, kWh</span></td><td>Energy used over time <span lang="hi">समय के साथ उपयोग हुई ऊर्जा</span></td></tr>
+          <tr><td>Frequency <span lang="hi">फ़्रीक्वेंसी</span></td><td>f</td><td>hertz (Hz) <span lang="hi">हर्ट्ज़</span></td><td>AC cycles per second <span lang="hi">प्रति सेकंड AC चक्र</span></td></tr>
+          <tr><td>Charge <span lang="hi">चार्ज</span></td><td>Q</td><td>coulomb (C) <span lang="hi">कूलॉम</span></td><td>Quantity of electricity <span lang="hi">बिजली की मात्रा</span></td></tr>
+          <tr><td>Capacitance <span lang="hi">कैपेसिटेंस</span></td><td>C</td><td>farad (F) <span lang="hi">फैराड</span></td><td>Charge stored per volt <span lang="hi">प्रति वोल्ट संचित चार्ज</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= OHM'S LAW ================= -->
+  <section id="ohm">
+    <h2>Voltage, current, resistance <span lang="hi">वोल्टेज, करंट, रेज़िस्टेंस</span></h2>
+    <div class="formula-grid">
+      <div>V = I × R</div>
+      <div>P = V × I</div>
+      <div>P = I² × R</div>
+      <div>P = V² ÷ R</div>
+    </div>
+    <p>Example: a 12 V lamp drawing 2 A has 6 Ω resistance while lit and uses 24 W.
+      <span lang="hi">उदाहरण: 2 A लेने वाले 12 V लैंप का जलते समय रेज़िस्टेंस 6 Ω और पावर 24 W है।</span>
+    </p>
+    <figure>
+      <svg viewBox="0 0 760 235" role="img" aria-labelledby="ohm-title ohm-desc">
+        <title id="ohm-title">Ohm's law triangle and power formulas</title>
+        <desc id="ohm-desc">Left panel shows the V-I-R Ohm's law triangle; right panel lists power formulas.</desc>
+        <rect x="20" y="18" width="348" height="198" rx="14" fill="#f5f9ff" stroke="#c7d8ec"/>
+        <rect x="392" y="18" width="348" height="198" rx="14" fill="#f5f9ff" stroke="#c7d8ec"/>
+        <polygon points="194,42 96,178 292,178" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+        <line x1="132" y1="128" x2="256" y2="128" stroke="#1565c0" stroke-width="3"/>
+        <line x1="194" y1="42" x2="194" y2="128" stroke="#1565c0" stroke-width="3"/>
+        <text x="194" y="106" text-anchor="middle" font-size="28" font-weight="700" fill="#0d47a1">V</text>
+        <text x="154" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#0d47a1">I</text>
+        <text x="234" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#0d47a1">R</text>
+        <text x="566" y="84" text-anchor="middle" font-size="24" font-weight="700" fill="#14243a">P = V × I</text>
+        <text x="566" y="126" text-anchor="middle" font-size="24" font-weight="700" fill="#14243a">P = I² × R</text>
+        <text x="566" y="168" text-anchor="middle" font-size="24" font-weight="700" fill="#14243a">P = V² ÷ R</text>
+      </svg>
+      <figcaption>Ohm's law triangle and power formulas / ओम के नियम का त्रिकोण और पावर के सूत्र.</figcaption>
+    </figure>
+    <p>Cover the quantity you want in the triangle: V = I × R, I = V ÷ R, R = V ÷ I.
+      <span lang="hi">त्रिकोण में जो राशि चाहिए उसे ढकें: V = I × R, I = V ÷ R, R = V ÷ I।</span>
+    </p>
+  </section>
+
+  <!-- ================= SERIES & PARALLEL ================= -->
+  <section id="circuits">
+    <h2>Series and parallel <span lang="hi">सीरीज़ और पैरेलल</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Point / बात</th>
+            <th scope="col">Series / सीरीज़</th>
+            <th scope="col">Parallel / पैरेलल</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Current <span lang="hi">करंट</span></td><td>Same in all <span lang="hi">सब में समान</span></td><td>Divides <span lang="hi">बँटता है</span></td></tr>
+          <tr><td>Voltage <span lang="hi">वोल्टेज</span></td><td>Divides <span lang="hi">बँटता है</span></td><td>Same across all <span lang="hi">सब पर समान</span></td></tr>
+          <tr><td>One part opens <span lang="hi">एक पार्ट खुले</span></td><td>All stop <span lang="hi">सब बंद</span></td><td>Others keep working <span lang="hi">बाकी चलते हैं</span></td></tr>
+          <tr><td>Resistance <span lang="hi">रेज़िस्टेंस</span></td><td>Adds: R = R₁ + R₂ <span lang="hi">जुड़ता है</span></td><td>Decreases: 1/R = 1/R₁ + 1/R₂ <span lang="hi">घटता है</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <svg viewBox="0 0 760 235" role="img" aria-labelledby="sp-title sp-desc">
+        <title id="sp-title">Cells in series and parallel</title>
+        <desc id="sp-desc">Left panel shows three 12 V cells in series totaling 36 V; right panel shows three 12 V 50 Ah cells in parallel totaling 12 V 150 Ah.</desc>
+        <rect x="20" y="18" width="348" height="198" rx="14" fill="#f5f9ff" stroke="#c7d8ec"/>
+        <rect x="392" y="18" width="348" height="198" rx="14" fill="#f5f9ff" stroke="#c7d8ec"/>
+        <text x="194" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Series · सीरीज़</text>
+        <text x="566" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Parallel · पैरेलल</text>
+        <rect x="44" y="66" width="76" height="40" rx="7" fill="url(#gBlu)"/>
+        <rect x="156" y="66" width="76" height="40" rx="7" fill="url(#gBlu)"/>
+        <rect x="268" y="66" width="76" height="40" rx="7" fill="url(#gBlu)"/>
+        <text x="82" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">12V</text>
+        <text x="194" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">12V</text>
+        <text x="306" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">12V</text>
+        <path d="M120 86 H156 M232 86 H268" stroke="#455a64" stroke-width="3"/>
+        <text x="194" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">3 × 12 V = 36 V</text>
+        <text x="194" y="178" text-anchor="middle" font-size="13" fill="#52647d">Capacity stays 50 Ah</text>
+        <rect x="478" y="64" width="140" height="28" rx="6" fill="url(#gBlu)"/>
+        <rect x="478" y="98" width="140" height="28" rx="6" fill="url(#gBlu)"/>
+        <rect x="478" y="132" width="140" height="28" rx="6" fill="url(#gBlu)"/>
+        <text x="548" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">12V 50Ah</text>
+        <text x="548" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">12V 50Ah</text>
+        <text x="548" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">12V 50Ah</text>
+        <path d="M452 78 V146 M452 78 H478 M452 112 H478 M452 146 H478" stroke="#455a64" stroke-width="3" fill="none"/>
+        <path d="M644 78 V146 M618 78 H644 M618 112 H644 M618 146 H644" stroke="#455a64" stroke-width="3" fill="none"/>
+        <text x="566" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">12 V, 3 × 50 = 150 Ah</text>
+      </svg>
+      <figcaption>Cells in series and parallel / सीरीज़ और पैरेलल में सेल.</figcaption>
+    </figure>
+    <p>Series adds voltage, parallel adds capacity (Ah). Two 12 V 50 Ah batteries in series give 24 V 50 Ah; in parallel they give 12 V 100 Ah.
+      <span lang="hi">सीरीज़ में वोल्टेज जुड़ता है, पैरेलल में क्षमता (Ah) जुड़ती है। 12 V 50 Ah की दो बैटरियाँ सीरीज़ में 24 V 50 Ah और पैरेलल में 12 V 100 Ah देती हैं।</span>
+    </p>
+  </section>
+
+  <!-- ================= EV FLOW ================= -->
+  <section id="ev-flow">
+    <h2>AC and DC inside an EV <span lang="hi">EV के अंदर AC और DC</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 235" role="img" aria-labelledby="evf-title evf-desc">
+        <title id="evf-title">Power flow inside an electric vehicle</title>
+        <desc id="evf-desc">Block diagram from Grid AC through OBC to HV Battery, then Inverter to 3-phase AC Motor, plus DC-DC converter to 12 V loads.</desc>
+        <rect x="18" y="56" width="112" height="58" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+        <text x="74" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d47a1">Grid AC</text>
+        <text x="74" y="100" text-anchor="middle" font-size="11.5" fill="#0d47a1">230 V, 50 Hz</text>
+
+        <rect x="154" y="56" width="112" height="58" rx="10" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+        <text x="210" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#bf360c">OBC</text>
+        <text x="210" y="100" text-anchor="middle" font-size="11.5" fill="#bf360c">AC → DC</text>
+
+        <rect x="290" y="56" width="132" height="58" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+        <text x="356" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b5e20">Battery</text>
+        <text x="356" y="100" text-anchor="middle" font-size="11.5" fill="#1b5e20">DC (HV)</text>
+
+        <rect x="446" y="56" width="126" height="58" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="509" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a148c">Inverter</text>
+        <text x="509" y="100" text-anchor="middle" font-size="11.5" fill="#4a148c">DC → AC</text>
+
+        <rect x="596" y="56" width="146" height="58" rx="10" fill="#e0f7fa" stroke="#00695c" stroke-width="2"/>
+        <text x="669" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#004d40">Motor</text>
+        <text x="669" y="100" text-anchor="middle" font-size="11.5" fill="#004d40">3-phase AC</text>
+
+        <path d="M130 85 H154 M266 85 H290 M422 85 H446 M572 85 H596" stroke="#455a64" stroke-width="2.5" marker-end="url(#arr)"/>
+        <path d="M356 114 V168 H446" stroke="#455a64" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+
+        <rect x="446" y="140" width="126" height="56" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+        <text x="509" y="164" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8d6e00">DC-DC</text>
+        <text x="509" y="184" text-anchor="middle" font-size="11.5" fill="#8d6e00">HV → 12 V</text>
+
+        <rect x="596" y="140" width="146" height="56" rx="10" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+        <text x="669" y="164" text-anchor="middle" font-size="13.5" font-weight="700" fill="#263238">12 V loads</text>
+        <text x="669" y="184" text-anchor="middle" font-size="11.5" fill="#263238">lights, ECU</text>
+
+        <path d="M572 168 H596" stroke="#455a64" stroke-width="2.5" marker-end="url(#arr)"/>
+      </svg>
+      <figcaption>Power flow inside an EV / EV के अंदर पावर का प्रवाह.</figcaption>
+    </figure>
+    <p>The on-board charger (OBC) turns grid AC into DC for the battery. The inverter turns battery DC into 3-phase AC for the motor. A DC-DC converter steps HV DC down to 12 V for lights, display and ECUs.
+      <span lang="hi">ऑन-बोर्ड चार्जर (OBC) ग्रिड AC को बैटरी के लिए DC बनाता है। इन्वर्टर बैटरी DC को मोटर के लिए 3-फेज़ AC बनाता है। DC-DC कन्वर्टर HV DC को 12 V में बदलकर लाइट, डिस्प्ले और ECU को देता है।</span>
+    </p>
+    <p>During regenerative braking the motor works as a generator; the inverter converts the AC back to DC and charges the battery.
+      <span lang="hi">रीजनरेटिव ब्रेकिंग में मोटर जनरेटर की तरह काम करती है; इन्वर्टर AC को वापस DC में बदलकर बैटरी चार्ज करता है।</span>
+    </p>
+  </section>
+
+  <!-- ================= BATTERY ================= -->
+  <section id="battery">
+    <h2>Battery basics <span lang="hi">बैटरी की बेसिक बातें</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Level / स्तर</th>
+            <th scope="col">What it is / क्या है</th>
+            <th scope="col">Example / उदाहरण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Cell <span lang="hi">सेल</span></td><td>Smallest unit <span lang="hi">सबसे छोटी इकाई</span></td><td>Li-ion 3.2–3.7 V, lead-acid 2 V <span lang="hi">लिथियम 3.2–3.7 V, लेड-एसिड 2 V</span></td></tr>
+          <tr><td>Module <span lang="hi">मॉड्यूल</span></td><td>Cells joined together <span lang="hi">सेल जोड़े गए</span></td><td>4 cells in series = 12.8 V <span lang="hi">4 सेल सीरीज़ = 12.8 V</span></td></tr>
+          <tr><td>Pack <span lang="hi">पैक</span></td><td>Modules + BMS + housing <span lang="hi">मॉड्यूल + BMS + बॉक्स</span></td><td>48 V 100 Ah <span lang="hi">48 V 100 Ah</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="formula">
+      E (kWh) = V × Ah ÷ 1000
+      <small>Example: 48 V × 100 Ah = 4800 Wh = 4.8 kWh · उदाहरण: 48 V × 100 Ah = 4800 Wh = 4.8 kWh</small>
+    </div>
+    <div class="note info">
+      <b>C-rate:</b> Tells how fast a battery charges or discharges. 1C = full Ah in 1 hour, 0.5C = 2 hours, 2C = 30 minutes.
+      <span lang="hi"><b>C-rate:</b> बताता है बैटरी कितनी तेज़ी से चार्ज/डिस्चार्ज होती है। 1C = 1 घंटे में पूरा Ah, 0.5C = 2 घंटे, 2C = 30 मिनट।</span>
+    </div>
+  </section>
+
+  <!-- ================= CABLES ================= -->
+  <section id="cables">
+    <h2>Cables and wires <span lang="hi">केबल और तार</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 225" role="img" aria-labelledby="cab-title cab-desc">
+        <title id="cab-title">High-voltage cable layers</title>
+        <desc id="cab-desc">Cutaway showing orange insulation, metallic shield braid, and copper conductors.</desc>
+        <ellipse cx="380" cy="158" rx="310" ry="9" fill="#0f172a" opacity=".12"/>
+        <rect x="74" y="64" width="420" height="76" rx="34" fill="url(#gRed)" stroke="#7f1d1d" stroke-width="2"/>
+        <rect x="466" y="79" width="102" height="46" rx="8" fill="url(#gMet)" stroke="#334155" stroke-width="1.8"/>
+        <path d="M566 86 H684 M566 94 H684 M566 102 H684 M566 110 H684 M566 118 H684" stroke="#d97706" stroke-width="5.5" stroke-linecap="round"/>
+        <text x="274" y="196" text-anchor="middle" font-size="17" font-weight="700" fill="#14243a">Insulation · इंसुलेशन</text>
+        <text x="517" y="196" text-anchor="middle" font-size="17" font-weight="700" fill="#14243a">Shield · शील्ड</text>
+        <text x="634" y="196" text-anchor="middle" font-size="17" font-weight="700" fill="#14243a">Copper · कॉपर</text>
+      </svg>
+      <figcaption>High-voltage cable layers / हाई-वोल्टेज केबल की परतें.</figcaption>
+    </figure>
+    <p>A thicker wire has lower resistance and can carry more current. Choose by current, length, temperature and voltage rating. In EVs, orange covering marks high-voltage cable.
+      <span lang="hi">मोटे तार का रेज़िस्टेंस कम होता है और वह ज़्यादा करंट ले सकता है। करंट, लंबाई, तापमान और वोल्टेज रेटिंग देखकर चुनें। EV में नारंगी कवर हाई-वोल्टेज केबल की पहचान है।</span>
+    </p>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Size (mm²)</th>
+            <th scope="col">Approx. current (A)</th>
+            <th scope="col">Typical use / सामान्य उपयोग</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0.5</td><td>3–6</td><td>Signals, sensors <span lang="hi">सिग्नल, सेंसर</span></td></tr>
+          <tr><td>1.0</td><td>8–12</td><td>Small lamps <span lang="hi">छोटी लाइटें</span></td></tr>
+          <tr><td>1.5</td><td>10–16</td><td>12 V accessories <span lang="hi">12 V एक्सेसरीज़</span></td></tr>
+          <tr><td>2.5</td><td>16–25</td><td>12 V loads <span lang="hi">12 V लोड</span></td></tr>
+          <tr><td>4</td><td>25–32</td><td>12 V heavy loads <span lang="hi">12 V भारी लोड</span></td></tr>
+          <tr><td>6</td><td>32–40</td><td>Charging leads <span lang="hi">चार्जिंग लीड</span></td></tr>
+          <tr><td>10</td><td>40–55</td><td>Battery cables <span lang="hi">बैटरी केबल</span></td></tr>
+          <tr><td>16</td><td>55–70</td><td>HV auxiliary <span lang="hi">HV सहायक</span></td></tr>
+          <tr><td>25</td><td>70–95</td><td>HV cables <span lang="hi">HV केबल</span></td></tr>
+          <tr><td>35</td><td>95–120</td><td>HV cables <span lang="hi">HV केबल</span></td></tr>
+          <tr><td>50</td><td>120–150</td><td>HV main cables <span lang="hi">HV मुख्य केबल</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>These values are approximate. Real capacity depends on insulation temperature rating, bundling, length and ambient temperature. Always follow the vehicle manufacturer's cable size and torque.
+      <span lang="hi">ये मान लगभग हैं। असली क्षमता इंसुलेशन की तापमान रेटिंग, बंडलिंग, लंबाई और वातावरण के तापमान पर निर्भर करती है। वाहन निर्माता का केबल साइज़ और टॉर्क हमेशा पालन करें।</span>
+    </p>
+  </section>
+
+  <!-- ================= FUSE & RELAY ================= -->
+  <section id="fuse-relay">
+    <h2>Fuse and relay <span lang="hi">फ़्यूज़ और रिले</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 238" role="img" aria-labelledby="fr-title fr-desc">
+        <title id="fr-title">Blade fuse and automotive relay</title>
+        <desc id="fr-desc">Left side shows a blue blade fuse; right side shows a 4-pin automotive relay with pins 30, 85, 86 and 87.</desc>
+        <ellipse cx="195" cy="176" rx="88" ry="8" fill="#0f172a" opacity=".12"/>
+        <ellipse cx="560" cy="176" rx="126" ry="8" fill="#0f172a" opacity=".12"/>
+        <path d="M166 124 v52 M224 124 v52" stroke="#90a4ae" stroke-width="14"/>
+        <rect x="132" y="38" width="126" height="94" rx="14" fill="url(#gBlu)" opacity=".9"/>
+        <path d="M166 102 q29 -62 58 0" stroke="#eceff1" stroke-width="7" fill="none"/>
+        <text x="195" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#14243a">Blade fuse · ब्लेड फ़्यूज़</text>
+
+        <rect x="464" y="28" width="192" height="132" rx="14" fill="#263238"/>
+        <path d="M495 160 v22 M538 160 v22 M582 160 v22 M625 160 v22" stroke="#cfd8dc" stroke-width="9"/>
+        <text x="560" y="102" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">RELAY</text>
+        <text x="560" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#14243a">30 · 85 · 86 · 87</text>
+      </svg>
+      <figcaption>Fuse and relay / फ़्यूज़ और रिले.</figcaption>
+    </figure>
+    <p>A fuse melts on excess current and protects the wiring. Replace it only with the same rating and type, after finding the cause.
+      <span lang="hi">फ़्यूज़ ज़्यादा करंट पर पिघलकर वायरिंग बचाता है। खराबी का कारण ढूँढने के बाद उसी रेटिंग और प्रकार का फ़्यूज़ लगाएँ।</span>
+    </p>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Relay pin</th>
+            <th scope="col">Job / काम</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>85, 86</td><td>Coil, controlled by a small current <span lang="hi">कॉइल, छोटे करंट से नियंत्रित</span></td></tr>
+          <tr><td>30</td><td>Supply input <span lang="hi">सप्लाई इनपुट</span></td></tr>
+          <tr><td>87</td><td>Output when the relay is on <span lang="hi">रिले चालू होने पर आउटपुट</span></td></tr>
+          <tr><td>87a</td><td>Output when the relay is off (5-pin relay) <span lang="hi">रिले बंद होने पर आउटपुट (5-पिन रिले)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Device / डिवाइस</th>
+            <th scope="col">Function / काम</th>
+            <th scope="col">Reusable?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Fuse <span lang="hi">फ़्यूज़</span></td><td>Melts on overcurrent, protects wiring <span lang="hi">ओवरकरंट पर पिघलकर वायरिंग बचाता है</span></td><td>No <span lang="hi">नहीं</span></td></tr>
+          <tr><td>Relay <span lang="hi">रिले</span></td><td>Small current switches a large current <span lang="hi">छोटा करंट बड़ा करंट चलाता है</span></td><td>Yes <span lang="hi">हाँ</span></td></tr>
+          <tr><td>Contactor <span lang="hi">कॉन्टैक्टर</span></td><td>Heavy-duty relay for the HV battery <span lang="hi">HV बैटरी के लिए भारी रिले</span></td><td>Yes <span lang="hi">हाँ</span></td></tr>
+          <tr><td>MCB</td><td>Resettable circuit breaker <span lang="hi">रीसेट होने वाला ब्रेकर</span></td><td>Yes <span lang="hi">हाँ</span></td></tr>
+          <tr><td>Pre-charge resistor <span lang="hi">प्री-चार्ज रेज़िस्टर</span></td><td>Limits inrush current when HV battery connects to inverter capacitors <span lang="hi">इनरश करंट सीमित करता है</span></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= MULTIMETER ================= -->
+  <section id="meter">
+    <h2>Multimeter and testing <span lang="hi">मल्टीमीटर और जाँच</span></h2>
+    <p>A multimeter measures voltage, current, resistance and continuity. Use the correct range and the correct socket, and check the meter's CAT rating before touching a high-voltage circuit.
+      <span lang="hi">मल्टीमीटर वोल्टेज, करंट, रेज़िस्टेंस और कंटीन्यूटी मापता है। सही रेंज और सही सॉकेट चुनें, और हाई-वोल्टेज सर्किट छूने से पहले मीटर की CAT रेटिंग जाँचें।</span>
+    </p>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Test / जाँच</th>
+            <th scope="col">How / कैसे</th>
+            <th scope="col">Use / उपयोग</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Continuity <span lang="hi">कंटीन्यूटी</span></td><td>Meter in Ω / beep mode, circuit off</td><td>Wire, fuse, switch <span lang="hi">तार, फ़्यूज़, स्विच</span></td></tr>
+          <tr><td>DC voltage <span lang="hi">DC वोल्टेज</span></td><td>Probes across the points, meter in V⎓</td><td>Battery, 12 V supply <span lang="hi">बैटरी, 12 V सप्लाई</span></td></tr>
+          <tr><td>AC voltage <span lang="hi">AC वोल्टेज</span></td><td>Meter in V~</td><td>Charger input <span lang="hi">चार्जर इनपुट</span></td></tr>
+          <tr><td>Resistance <span lang="hi">रेज़िस्टेंस</span></td><td>Circuit off, meter in Ω</td><td>Sensor, heater, coil <span lang="hi">सेंसर, हीटर, कॉइल</span></td></tr>
+          <tr><td>Current <span lang="hi">करंट</span></td><td>Meter in series, correct A socket</td><td>Load current <span lang="hi">लोड करंट</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note ok">
+      <b>Tip:</b> Use a true-RMS meter for AC, and a CAT III / CAT IV rated meter for HV work. Never use a cheap low-rated meter on an EV battery.
+      <span lang="hi"><b>टिप:</b> AC के लिए true-RMS मीटर और HV काम के लिए CAT III / CAT IV रेटेड मीटर इस्तेमाल करें। EV बैटरी पर सस्ता कम रेटिंग वाला मीटर कभी न लगाएँ।</span>
+    </div>
+  </section>
+
+  <!-- ================= SAFETY ================= -->
+  <section id="safety">
+    <h2>Safety <span lang="hi">सावधानी</span></h2>
+    <div class="note danger">
+      <b>Treat every circuit as live until tested.</b> Remove rings, watches and metal items. Never touch damaged orange cables.
+      <span lang="hi"><b>जाँच होने तक हर सर्किट को चालू मानें।</b> अंगूठी, घड़ी और धातु की चीज़ें उतारें। टूटी नारंगी केबल न छुएँ।</span>
+    </div>
+    <ul class="checks">
+      <li>Wear Class 0 insulating gloves (1000 V) and use insulated tools for HV work</li>
+      <li>Switch off, isolate and lock out before working; verify zero voltage with a meter</li>
+      <li>Use the two-person rule for high-voltage work</li>
+    </ul>
+    <ul class="donts">
+      <li>Never short the battery terminals or pierce a battery pack</li>
+      <li>Keep a CO₂ or dry-powder extinguisher nearby; evacuate and call trained help for battery fires</li>
+    </ul>
+  </section>
+
+  <!-- ================= PRACTICE ================= -->
+  <section id="practice">
+    <h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
+    <div class="qa-tools">
+      <button type="button" class="qa-btn" id="toggleAllQa">Show all answers / सभी उत्तर दिखाएँ</button>
+    </div>
+    <details><summary>Grid frequency in India? <span lang="hi">भारत में ग्रिड की frequency?</span></summary><p>50 Hz. <span lang="hi">50 Hz।</span></p></details>
+    <details><summary>Power of 48 V at 10 A? <span lang="hi">48 V, 10 A पर पावर?</span></summary><p>480 W. <span lang="hi">480 W।</span></p></details>
+    <details><summary>Resistance of a 12 V lamp drawing 2 A? <span lang="hi">2 A लेने वाले 12 V लैंप का रेज़िस्टेंस?</span></summary><p>R = V ÷ I = 12 ÷ 2 = 6 Ω. <span lang="hi">R = V ÷ I = 12 ÷ 2 = 6 Ω।</span></p></details>
+    <details><summary>Two 12 V 50 Ah batteries in series? <span lang="hi">12 V 50 Ah की दो बैटरियाँ सीरीज़ में?</span></summary><p>24 V, 50 Ah. <span lang="hi">24 V, 50 Ah।</span></p></details>
+    <details><summary>Two 12 V 50 Ah batteries in parallel? <span lang="hi">12 V 50 Ah की दो बैटरियाँ पैरेलल में?</span></summary><p>12 V, 100 Ah. <span lang="hi">12 V, 100 Ah।</span></p></details>
+    <details><summary>Energy of a 48 V 100 Ah pack? <span lang="hi">48 V 100 Ah पैक की ऊर्जा?</span></summary><p>48 × 100 = 4800 Wh = 4.8 kWh. <span lang="hi">48 × 100 = 4800 Wh = 4.8 kWh।</span></p></details>
+    <details><summary>Which colour marks HV cable in an EV? <span lang="hi">EV में HV केबल का रंग?</span></summary><p>Orange. <span lang="hi">नारंगी।</span></p></details>
+    <details><summary>What does a fuse do? <span lang="hi">फ़्यूज़ क्या करता है?</span></summary><p>It melts on excess current and protects the wiring. <span lang="hi">ज़्यादा करंट पर पिघलकर वायरिंग बचाता है।</span></p></details>
+    <details><summary>Pins 85 and 86 of a relay? <span lang="hi">रिले के पिन 85 और 86?</span></summary><p>The coil. <span lang="hi">कॉइल।</span></p></details>
+    <details><summary>What converts AC to DC in an EV? <span lang="hi">EV में AC को DC कौन बदलता है?</span></summary><p>The on-board charger (OBC). <span lang="hi">ऑन-बोर्ड चार्जर (OBC)।</span></p></details>
+    <details><summary>What converts DC to AC for the motor? <span lang="hi">मोटर के लिए DC को AC कौन बदलता है?</span></summary><p>The inverter. <span lang="hi">इन्वर्टर।</span></p></details>
+    <details><summary>What is C-rate? <span lang="hi">C-rate क्या है?</span></summary><p>Charge or discharge current relative to capacity. 1C means the full Ah in 1 hour. <span lang="hi">क्षमता के सापेक्ष चार्ज या डिस्चार्ज करंट। 1C का मतलब पूरा Ah 1 घंटे में।</span></p></details>
+  </section>
+
+  <!-- ================= GLOSSARY ================= -->
+  <section id="glossary">
+    <h2>Glossary <span lang="hi">शब्दावली</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Term / शब्द</th>
+            <th scope="col">Meaning / अर्थ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>AC</td><td>Alternating Current <span lang="hi">प्रत्यावर्ती धारा</span></td></tr>
+          <tr><td>DC</td><td>Direct Current <span lang="hi">दिष्ट धारा</span></td></tr>
+          <tr><td>OBC</td><td>On-Board Charger, AC to DC <span lang="hi">ऑन-बोर्ड चार्जर, AC से DC</span></td></tr>
+          <tr><td>HV / LV</td><td>High Voltage / Low Voltage <span lang="hi">हाई वोल्टेज / लो वोल्टेज</span></td></tr>
+          <tr><td>Inverter <span lang="hi">इन्वर्टर</span></td><td>DC to AC converter <span lang="hi">DC से AC कन्वर्टर</span></td></tr>
+          <tr><td>Rectifier <span lang="hi">रेक्टिफायर</span></td><td>AC to DC converter <span lang="hi">AC से DC कन्वर्टर</span></td></tr>
+          <tr><td>DC-DC</td><td>DC voltage converter <span lang="hi">DC वोल्टेज कन्वर्टर</span></td></tr>
+          <tr><td>Ah</td><td>Ampere-hour, battery capacity <span lang="hi">एम्पियर-घंटा, बैटरी क्षमता</span></td></tr>
+          <tr><td>kWh</td><td>Kilowatt-hour, energy unit <span lang="hi">किलोवाट-घंटा, ऊर्जा इकाई</span></td></tr>
+          <tr><td>C-rate</td><td>Charge/discharge rate relative to capacity <span lang="hi">क्षमता के सापेक्ष चार्ज/डिस्चार्ज दर</span></td></tr>
+          <tr><td>Contactor <span lang="hi">कॉन्टैक्टर</span></td><td>Heavy-duty relay for HV <span lang="hi">HV के लिए भारी रिले</span></td></tr>
+          <tr><td>MCB</td><td>Miniature Circuit Breaker <span lang="hi">मिनिएचर सर्किट ब्रेकर</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= LINKS ================= -->
+  <div class="dr-links">
+    <a class="back" href="workshop-tools-vehicle-types.html">← Previous <span lang="hi">पिछला पेज</span></a>
+    <a class="back" href="index.html">← Auto &amp; EV <span lang="hi">ऑटो और EV</span></a>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById("toggleAllQa");
+  var section = document.getElementById("practice");
+  if (!btn || !section) return;
+  btn.addEventListener("click", function(){
+    var items = section.querySelectorAll("details");
+    var openAll = Array.prototype.some.call(items, function(d){ return !d.open; });
+    items.forEach(function(d){ d.open = openAll; });
+    btn.textContent = openAll ? "Hide all answers / सभी उत्तर छिपाएँ" : "Show all answers / सभी उत्तर दिखाएँ";
+  });
+})();
+</script>
+</body>
+</html>
