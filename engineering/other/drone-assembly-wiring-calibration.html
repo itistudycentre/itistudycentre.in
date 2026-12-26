@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Assembly, Wiring and Calibration / ड्रोन असेंबली, वायरिंग और कैलिब्रेशन | ITI Study Centre</title>
+<meta name="description" content="Step-by-step drone assembly, wiring layout, soldering, motor order and direction, wiring checks before power, calibration of accelerometer, compass, radio, ESC and battery monitor, first power-up and final checklist — in English and Hindi.">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* ================= Drone assembly page (scoped to .dr) ================= */
+.dr{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --warn:#b45309;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.72;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.dr *{box-sizing:border-box}
+.dr [lang="hi"]{
+  display:block;
+  color:var(--muted);
+  font-size:.94em;
+  font-weight:400;
+  margin-top:2px;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- Hero ---------- */
+.dr .dr-hero{
+  background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.dr .dr-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(21,101,192,.12),transparent 70%);
+  pointer-events:none;
+}
+.dr .dr-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+.dr h1{
+  font-size:clamp(1.38rem,3.3vw,2rem);
+  line-height:1.25;
+  margin:.1em 0 .25em;
+  color:var(--ink);
+}
+.dr h1 [lang="hi"]{font-size:.76em;font-weight:600;margin-top:.3em;color:#2c4362}
+.dr .dr-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem;max-width:74ch}
+.dr .dr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dr .dr-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2);
+  box-shadow:0 1px 2px rgba(20,36,58,.04);
+}
+
+/* ---------- Sticky TOC ---------- */
+.dr .dr-toc-wrap{
+  position:sticky;top:6px;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+  margin:0 0 18px;
+  box-shadow:0 3px 10px rgba(20,36,58,.06);
+}
+.dr .dr-toc{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin;padding-bottom:2px;
+}
+.dr .dr-toc a{
+  flex:0 0 auto;display:inline-block;text-decoration:none;
+  color:var(--accent-2);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;
+  transition:all .15s ease;white-space:nowrap;
+}
+.dr .dr-toc a:hover,.dr .dr-toc a:focus{
+  background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);
+}
+
+/* ---------- Sections ---------- */
+.dr section{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.dr section > :last-child{margin-bottom:0}
+.dr h2{
+  font-size:clamp(1.08rem,2.3vw,1.33rem);
+  margin:0 0 .85em;
+  padding-bottom:.45em;
+  border-bottom:2px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+}
+.dr h2 [lang="hi"]{font-size:.82em;font-weight:600;color:var(--accent);margin-top:0}
+.dr h3{font-size:1.02rem;margin:1.25em 0 .5em;color:var(--accent-2)}
+
+/* ---------- Tables ---------- */
+.dr .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.dr table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:480px;background:#fff}
+.dr th{
+  background:var(--accent-soft);color:var(--accent-2);
+  font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;padding:11px 13px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
+}
+.dr td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.dr tbody tr:nth-child(even){background:#f9fbff}
+.dr tbody tr:hover{background:#eef5fd}
+.dr td:first-child{font-weight:600;color:var(--accent-2)}
+
+/* ---------- Lists ---------- */
+.dr ul{margin:0 0 14px;padding-left:1.25em}
+.dr li{margin:.35em 0}
+.dr .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .checks li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;
+}
+.dr .checks li::before{
+  content:"✓";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+
+/* ---------- Figures ---------- */
+.dr figure{margin:0 0 16px}
+.dr svg{
+  width:100%;height:auto;display:block;
+  background:#fcfdff;border:1px solid var(--line);border-radius:12px;
+}
+.dr figcaption{
+  margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center;line-height:1.65;
+}
+
+/* ---------- Steps ---------- */
+.dr ol.steps{margin:0 0 14px;padding-left:1.3em}
+.dr ol.steps li{margin:.55em 0;padding-left:.25em}
+.dr ol.steps li b{color:var(--accent-2)}
+
+/* ---------- Callouts ---------- */
+.dr .note{
+  background:#fff9e6;border-left:4px solid #f59e0b;
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #fde68a;border-right:1px solid #fde68a;border-bottom:1px solid #fde68a;
+}
+.dr .note b{color:var(--warn)}
+.dr .note.info{background:#e8f1fd;border-left-color:var(--accent);border-top-color:#c5daf3;border-right-color:#c5daf3;border-bottom-color:#c5daf3}
+.dr .note.info b{color:var(--accent-2)}
+.dr .note.danger{background:#ffebee;border-left-color:var(--bad);border-top-color:#ffcdd2;border-right-color:#ffcdd2;border-bottom-color:#ffcdd2}
+.dr .note.danger b{color:#b71c1c}
+.dr .note.ok{background:#e8f5e9;border-left-color:var(--ok);border-top-color:#c8e6c9;border-right-color:#c8e6c9;border-bottom-color:#c8e6c9}
+.dr .note.ok b{color:#1b5e20}
+
+/* ---------- FAQ ---------- */
+.dr details{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;margin:0 0 9px;transition:.15s;
+}
+.dr details[open]{background:#fff;border-color:#b6cceb;box-shadow:0 2px 6px rgba(20,36,58,.05)}
+.dr summary{cursor:pointer;font-weight:600;color:var(--accent-2);list-style:none}
+.dr summary::-webkit-details-marker{display:none}
+.dr summary::before{content:"＋ ";color:var(--accent);font-weight:700}
+.dr details[open] summary::before{content:"－ "}
+.dr details[open] summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* ---------- Interactive Checklist Progress ---------- */
+.dr .prog-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:11px 14px;margin:0 0 12px;font-size:.9rem;font-weight:600;color:var(--accent-2);
+}
+.dr .chk-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.dr .chk-item{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;padding:10px 12px;
+}
+.dr .chk-item input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px;flex:0 0 auto;cursor:pointer}
+.dr .chk-item.done{background:#eef7f0;border-color:#bfe3c7;opacity:.88}
+.dr .reset-btn{
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 11px;
+  font-size:.82rem;font-weight:600;color:var(--accent-2);cursor:pointer;
+}
+.dr .reset-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ---------- Filter & Quiz ---------- */
+.dr .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.dr .filter-inp{
+  flex:1 1 220px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;
+  font-size:.92rem;color:var(--ink);background:#fff;
+}
+.dr .quiz-q{
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:14px;margin-bottom:10px;
+}
+.dr .quiz-q p{margin:0 0 8px;font-weight:600}
+.dr .quiz-opts{display:flex;flex-wrap:wrap;gap:8px}
+.dr .quiz-btn{
+  background:#fff;border:1px solid #b9cde6;border-radius:8px;
+  padding:6px 12px;font-size:.88rem;color:var(--ink);cursor:pointer;transition:.15s;
+}
+.dr .quiz-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.dr .quiz-btn.right{background:#e8f5e9;border-color:var(--ok);color:var(--ok);font-weight:700}
+.dr .quiz-btn.wrong{background:#ffebee;border-color:var(--bad);color:var(--bad)}
+.dr .quiz-msg{font-size:.86rem;margin-top:6px;min-height:1.2em;font-weight:600}
+
+/* ---------- Footer Actions ---------- */
+.dr .dr-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.dr .back,.dr .print-btn{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  color:var(--accent-2);font-weight:600;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:8px 15px;
+  cursor:pointer;font-size:.9rem;transition:.15s;
+}
+.dr .back:hover,.dr .print-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+@media (max-width:560px){
+  .dr{padding:12px 10px 40px}
+  .dr section{padding:16px 13px;border-radius:12px}
+  .dr .dr-hero{padding:18px 15px}
+  .dr table{font-size:.88rem}
+  .dr .checks{grid-template-columns:1fr}
+}
+@media print{
+  .dr section{box-shadow:none;break-inside:avoid}
+  .dr .dr-toc-wrap,.dr .dr-actions,.dr #quiz,.dr .filter-row,.dr .reset-btn{display:none !important}
+}
+</style>
+</head>
+
+<body>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<main class="dr">
+
+  <!-- ================= HERO ================= -->
+  <header class="dr-hero">
+    <span class="dr-kicker">ITI Study Centre · Final Guide</span>
+    <h1>Drone Assembly, Wiring and Calibration
+      <span lang="hi">ड्रोन असेंबली, वायरिंग और कैलिब्रेशन</span>
+    </h1>
+    <p class="dr-sub">Tools and preparation, the full assembly sequence, soldering and wiring, motor order and direction, wiring checks before power, sensor and radio calibration, first power-up, first hover and the final checklist — in English and Hindi.
+      <span lang="hi">औज़ार और तैयारी, असेंबली का पूरा क्रम, सोल्डरिंग और वायरिंग, मोटर क्रम और दिशा, बिजली से पहले वायरिंग जाँच, सेंसर और रेडियो कैलिब्रेशन, पहली बार बिजली, पहला hover और अंतिम जाँच — अंग्रेज़ी और हिंदी में।</span>
+    </p>
+    <div class="dr-chips">
+      <span class="dr-chip">Tools</span>
+      <span class="dr-chip">Assembly</span>
+      <span class="dr-chip">Wiring</span>
+      <span class="dr-chip">Motor order</span>
+      <span class="dr-chip">Calibration</span>
+      <span class="dr-chip">First hover</span>
+      <span class="dr-chip">Interactive Checklist</span>
+    </div>
+  </header>
+
+  <!-- ================= STICKY TOC ================= -->
+  <div class="dr-toc-wrap">
+    <nav class="dr-toc" aria-label="Page sections">
+      <a href="#tools">Tools</a>
+      <a href="#assembly">Assembly steps</a>
+      <a href="#layout">Wiring layout</a>
+      <a href="#soldering">Soldering</a>
+      <a href="#prepower">Before power</a>
+      <a href="#motor-order">Motor order</a>
+      <a href="#calibration">Calibration</a>
+      <a href="#first-power">First power-up</a>
+      <a href="#first-hover">First hover</a>
+      <a href="#checklist">Final checklist</a>
+      <a href="#troubleshoot">Troubleshooting</a>
+      <a href="#terms">Key terms</a>
+      <a href="#quiz">Quick Quiz</a>
+      <a href="#exam">Exam questions</a>
+    </nav>
+  </div>
+
+  <!-- ================= TOOLS ================= -->
+  <section id="tools">
+    <h2>Tools and preparation <span lang="hi">औज़ार और तैयारी</span></h2>
+
+    <p>Good work starts with an organised bench. Before you open a single bag, put every tool, screw and manual in one place, and work with the battery disconnected.
+      <span lang="hi">अच्छा काम साफ़-सुथरे बेंच से शुरू होता है। कोई थैला खोलने से पहले हर औज़ार, पेच और मैनुअल एक जगह रखें, और बैटरी निकालकर काम करें।</span>
+    </p>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Tool / औज़ार</th>
+            <th scope="col">Used for / किस काम में</th>
+            <th scope="col">Note / ध्यान</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hex key set<br><span lang="hi">हेक्स की सेट</span></td>
+            <td>Tightening frame and motor screws<br><span lang="hi">फ़्रेम और मोटर के पेच कसना</span></td>
+            <td>Use the exact size; a loose key chews screw heads<br><span lang="hi">सही साइज़ इस्तेमाल करें; ढीली चाबी पेच सिरा बिगाड़ती है</span></td>
+          </tr>
+          <tr>
+            <td>Soldering iron<br><span lang="hi">सोल्डरिंग आयरन</span></td>
+            <td>ESC, PDB and connector joints<br><span lang="hi">ESC, PDB और कनेक्टर के जोड़</span></td>
+            <td>25–40 W for drone work; keep the tip clean and tinned<br><span lang="hi">ड्रोन के काम के लिए 25–40 W; टिप साफ़ और टिन की हुई रखें</span></td>
+          </tr>
+          <tr>
+            <td>Multimeter<br><span lang="hi">मल्टीमीटर</span></td>
+            <td>Continuity, voltage, polarity checks<br><span lang="hi">continuity, वोल्टेज, पोलैरिटी जाँच</span></td>
+            <td>Continuity beep is your best friend<br><span lang="hi">continuity बीप आपका सबसे अच्छा साथी है</span></td>
+          </tr>
+          <tr>
+            <td>Cutter and stripper<br><span lang="hi">कटर और स्ट्रिपर</span></td>
+            <td>Cutting wire and removing insulation<br><span lang="hi">तार काटना और इंसुलेशन हटाना</span></td>
+            <td>Never bite wire with teeth<br><span lang="hi">तार को दाँतों से कभी न काटें</span></td>
+          </tr>
+          <tr>
+            <td>Heat-shrink tube<br><span lang="hi">हीट-श्रिंक ट्यूब</span></td>
+            <td>Insulating solder joints<br><span lang="hi">सोल्डर जोड़ों की इंसुलेशन</span></td>
+            <td>Slide it on BEFORE soldering<br><span lang="hi">सोल्डर से पहले ही चढ़ा लें</span></td>
+          </tr>
+          <tr>
+            <td>Thread locker (blue)<br><span lang="hi">थ्रेड लॉकर (नीला)</span></td>
+            <td>Stopping screws from loosening<br><span lang="hi">पेच ढीले होने से रोकना</span></td>
+            <td>Never use red on small drone screws<br><span lang="hi">छोटे ड्रोन पेच पर लाल कभी नहीं</span></td>
+          </tr>
+          <tr>
+            <td>Smoke stopper<br><span lang="hi">स्मोक स्टॉपर</span></td>
+            <td>First power-up safety<br><span lang="hi">पहली बार बिजली देने में सुरक्षा</span></td>
+            <td>Small fuse or bulb in series with the battery<br><span lang="hi">बैटरी के साथ सीरीज़ में छोटा फ़्यूज़ या बल्ब</span></td>
+          </tr>
+          <tr>
+            <td>Manual and diagram<br><span lang="hi">मैनुअल और diagram</span></td>
+            <td>Wiring, motor order, firmware<br><span lang="hi">वायरिंग, मोटर क्रम, फ़र्मवेयर</span></td>
+            <td>Print it; keep it beside you<br><span lang="hi">प्रिंट करें; पास रखें</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note info">
+      <b>Bench rule:</b> Keep a clean tray for screws, tape wires flat to the bench so they do not roll off, and never leave a powered battery on the bench unattended.
+      <span lang="hi"><b>बेंच नियम:</b> पेच के लिए साफ़ ट्रे रखें, तारों को मेज़ पर चिपका दें ताकि लुढ़कें नहीं, और चालू बैटरी को बिना निगरानी बेंच पर कभी न छोड़ें।</span>
+    </div>
+  </section>
+
+  <!-- ================= ASSEMBLY STEPS ================= -->
+  <section id="assembly">
+    <h2>Assembly steps <span lang="hi">असेंबली के चरण</span></h2>
+
+    <p>Follow the sequence below. Doing it in the wrong order usually means unscrewing half of your work. The rule is simple: build the frame first, then add parts from the bottom up, and always leave the propellers for last.
+      <span lang="hi">नीचे दिया क्रम अपनाएँ। गलत क्रम से अक्सर आधा काम खोलना पड़ता है। नियम आसान है: पहले फ़्रेम बनाएँ, फिर नीचे से ऊपर पार्ट जोड़ें, और प्रोपेलर हमेशा सबसे आख़िर में लगाएँ।</span>
+    </p>
+
+    <ol class="steps">
+      <li><b>Assemble the frame.</b> Fit the arms to the centre plates and tighten screws evenly in a cross pattern. Do not fully tighten one screw before the others.
+        <span lang="hi">फ़्रेम जोड़ें। आर्म को सेंटर प्लेट से लगाएँ और पेच क्रॉस क्रम में बराबर कसें। एक पेच पूरा कसने से पहले दूसरों को भी थोड़ा-थोड़ा कसें।</span></li>
+
+      <li><b>Mount the motors.</b> Screws should go through the arm and into the motor base, but must not touch the windings inside. Check that the motor turns freely by hand.
+        <span lang="hi">मोटर लगाएँ। पेच आर्म से होकर मोटर बेस तक जाएँ, पर अंदर की वाइंडिंग को न छुएँ। हाथ से मोटर घुमाकर देखें कि आसानी से घूमती है।</span></li>
+
+      <li><b>Fix the PDB and ESCs.</b> Solder the ESC power leads to the PDB. Insulate every joint with heat-shrink. Keep the PDB high-current traces away from the flight controller.
+        <span lang="hi">PDB और ESC लगाएँ। ESC के पावर तार PDB पर सोल्डर करें। हर जोड़ पर हीट-श्रिंक चढ़ाएँ। PDB की ज़्यादा करंट वाली पट्टियाँ फ़्लाइट कंट्रोलर से दूर रखें।</span></li>
+
+      <li><b>Mount the flight controller.</b> Use the rubber or foam vibration mount. The arrow printed on the board must point toward the front of the drone. Fix it firmly but not so tight that it compresses the damper.
+        <span lang="hi">फ़्लाइट कंट्रोलर लगाएँ। रबर या फ़ोम कंपन रोकने वाले माउंट पर रखें। बोर्ड पर छपा तीर ड्रोन के आगे की ओर होना चाहिए। मज़बूती से लगाएँ, पर इतना कसें नहीं कि डैम्पर दब जाए।</span></li>
+
+      <li><b>Fit the GPS and compass.</b> Place the GPS mast as high as practical, away from the ESCs and battery. The compass arrow must point forward.
+        <span lang="hi">GPS और कम्पास लगाएँ। GPS मास्ट जितना ऊँचा हो सके लगाएँ, ESC और बैटरी से दूर। कम्पास का तीर आगे की ओर हो।</span></li>
+
+      <li><b>Fit the receiver and antennas.</b> The receiver antenna wires should hang at the bottom or side of the drone. Do not place them under the battery or behind carbon fibre.
+        <span lang="hi">रिसीवर और एंटेना लगाएँ। रिसीवर के एंटेना तार ड्रोन के नीचे या बगल में लटकें। बैटरी के नीचे या कार्बन के पीछे न रखें।</span></li>
+
+      <li><b>Tie all wires away from moving parts.</b> Use zip ties and tape. No wire should be able to reach the propeller arc.
+        <span lang="hi">सभी तार चलने वाले हिस्सों से दूर बाँधें। ज़िप टाई और टेप इस्तेमाल करें। कोई तार प्रोपेलर तक न पहुँचे।</span></li>
+
+      <li><b>Mount the payload, camera or gimbal.</b> Check the centre of gravity again after adding the payload. Move the battery to correct it.
+        <span lang="hi">पेलोड, कैमरा या गिम्बल लगाएँ। पेलोड लगाने के बाद गुरुत्व केंद्र फिर जाँचें। बैटरी को हिलाकर ठीक करें।</span></li>
+
+      <li><b>Fit the propellers LAST,</b> only after all bench tests have passed. Match CW and CCW propellers to the correct motors.
+        <span lang="hi">प्रोपेलर सबसे आख़िर में लगाएँ, सभी बेंच जाँच पास होने के बाद ही। CW और CCW प्रोपेलर सही मोटर पर लगाएँ।</span></li>
+    </ol>
+
+    <div class="note danger">
+      <b>Never fit propellers early.</b> A powered drone with propellers on the bench can start up if a switch is bumped or a radio fails. Test everything with propellers removed, then fit them as the very last step.
+      <span lang="hi"><b>प्रोपेलर जल्दी कभी न लगाएँ।</b> बेंच पर प्रोपेलर लगे ड्रोन में बिजली हो तो कोई स्विच टकराने या रेडियो गड़बड़ाने पर वह चालू हो सकता है। सब कुछ प्रोपेलर निकालकर जाँचें, फिर सबसे आख़िरी कदम में लगाएँ।</span>
+    </div>
+  </section>
+
+  <!-- ================= WIRING LAYOUT ================= -->
+  <section id="layout">
+    <h2>Wiring layout <span lang="hi">वायरिंग का नक़्शा</span></h2>
+
+    <figure>
+      <svg viewBox="0 0 760 420" role="img" aria-labelledby="wl-title wl-desc">
+        <title id="wl-title">Drone wiring layout (top view)</title>
+        <desc id="wl-desc">Top view of a quadcopter showing four motors, four ESCs connected to a PDB, the PDB connected to the battery, the flight controller in the centre connected to the receiver, GPS and ESCs.</desc>
+        <defs>
+          <marker id="wl-arrow" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#c62828"/>
+          </marker>
+        </defs>
+
+        <!-- arms -->
+        <path d="M380 200 L150 90 M380 200 L610 90 M380 200 L150 310 M380 200 L610 310"
+              stroke="#37474f" stroke-width="14" stroke-linecap="round"/>
+
+        <!-- motors -->
+        <circle cx="150" cy="90"  r="42" fill="#e8f4fd" stroke="#1565c0" stroke-width="3"/>
+        <text x="150" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">M3</text>
+        <text x="150" y="98" text-anchor="middle" font-size="11" fill="#52647d">CW</text>
+
+        <circle cx="610" cy="90"  r="42" fill="#e8f4fd" stroke="#1565c0" stroke-width="3"/>
+        <text x="610" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">M1</text>
+        <text x="610" y="98" text-anchor="middle" font-size="11" fill="#52647d">CCW</text>
+
+        <circle cx="150" cy="310" r="42" fill="#e8f4fd" stroke="#1565c0" stroke-width="3"/>
+        <text x="150" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">M2</text>
+        <text x="150" y="318" text-anchor="middle" font-size="11" fill="#52647d">CCW</text>
+
+        <circle cx="610" cy="310" r="42" fill="#e8f4fd" stroke="#1565c0" stroke-width="3"/>
+        <text x="610" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">M4</text>
+        <text x="610" y="318" text-anchor="middle" font-size="11" fill="#52647d">CW</text>
+
+        <!-- ESCs -->
+        <rect x="240" y="120" width="80" height="40" rx="6" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
+        <text x="280" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#14243a">ESC 3</text>
+
+        <rect x="440" y="120" width="80" height="40" rx="6" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
+        <text x="480" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#14243a">ESC 1</text>
+
+        <rect x="240" y="240" width="80" height="40" rx="6" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
+        <text x="280" y="266" text-anchor="middle" font-size="11" font-weight="700" fill="#14243a">ESC 2</text>
+
+        <rect x="440" y="240" width="80" height="40" rx="6" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
+        <text x="480" y="266" text-anchor="middle" font-size="11" font-weight="700" fill="#14243a">ESC 4</text>
+
+        <!-- PDB in the middle -->
+        <rect x="330" y="170" width="100" height="60" rx="8" fill="#fff59d" stroke="#f9a825" stroke-width="2"/>
+        <text x="380" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">PDB</text>
+        <text x="380" y="218" text-anchor="middle" font-size="10" fill="#52647d">power distribution</text>
+
+        <!-- FC on top -->
+        <rect x="330" y="100" width="100" height="46" rx="8" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>
+        <text x="380" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">Flight</text>
+        <text x="380" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">controller</text>
+
+        <!-- GPS on a mast behind -->
+        <rect x="330" y="20" width="100" height="40" rx="8" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
+        <text x="380" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">GPS</text>
+
+        <!-- receiver -->
+        <rect x="620" y="180" width="120" height="40" rx="8" fill="#90caf9" stroke="#1565c0" stroke-width="2"/>
+        <text x="680" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">Receiver</text>
+
+        <!-- battery below -->
+        <rect x="330" y="330" width="100" height="46" rx="8" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
+        <text x="380" y="356" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">Battery</text>
+
+        <!-- power wires -->
+        <line x1="330" y1="140" x2="320" y2="140" stroke="#c62828" stroke-width="4"/>
+        <line x1="320" y1="140" x2="320" y2="260" stroke="#c62828" stroke-width="4"/>
+        <line x1="330" y1="230" x2="320" y2="230" stroke="#c62828" stroke-width="4"/>
+        <line x1="320" y1="240" x2="240" y2="240" stroke="#c62828" stroke-width="4"/>
+        <line x1="430" y1="200" x2="440" y2="200" stroke="#c62828" stroke-width="4"/>
+        <line x1="440" y1="200" x2="440" y2="140" stroke="#c62828" stroke-width="4"/>
+        <line x1="440" y1="200" x2="440" y2="260" stroke="#c62828" stroke-width="4"/>
+        <line x1="380" y1="330" x2="380" y2="230" stroke="#c62828" stroke-width="4" marker-end="url(#wl-arrow)"/>
+
+        <!-- signal wires -->
+        <line x1="360" y1="146" x2="280" y2="120" stroke="#1565c0" stroke-width="2"/>
+        <line x1="400" y1="146" x2="480" y2="120" stroke="#1565c0" stroke-width="2"/>
+        <line x1="360" y1="146" x2="280" y2="240" stroke="#1565c0" stroke-width="2"/>
+        <line x1="400" y1="146" x2="480" y2="240" stroke="#1565c0" stroke-width="2"/>
+        <line x1="380" y1="60" x2="380" y2="96" stroke="#1565c0" stroke-width="2"/>
+        <line x1="620" y1="200" x2="430" y2="140" stroke="#1565c0" stroke-width="2"/>
+
+        <text x="380" y="404" text-anchor="middle" font-size="11" fill="#52647d">
+          Thick red = DC power · thin blue = signal wires · FC arrow points forward
+        </text>
+      </svg>
+      <figcaption>
+        Wiring layout / वायरिंग का नक़्शा — high-current power wires go from the battery through the PDB to each ESC; signal wires go from the flight controller to each ESC.
+        <span lang="hi">ज़्यादा करंट वाले तार बैटरी से PDB होकर हर ESC तक जाते हैं; सिग्नल तार फ़्लाइट कंट्रोलर से हर ESC तक जाते हैं।</span>
+      </figcaption>
+    </figure>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Wire / तार</th>
+            <th scope="col">Goes from → to / कहाँ से → कहाँ</th>
+            <th scope="col">Note / ध्यान</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Main power<br><span lang="hi">मुख्य पावर</span></td><td>Battery → PDB</td><td>Thickest wire; keep short; secure with tape</td></tr>
+          <tr><td>ESC power<br><span lang="hi">ESC पावर</span></td><td>PDB → each ESC</td><td>Check polarity twice before soldering</td></tr>
+          <tr><td>Motor phase<br><span lang="hi">मोटर फ़ेज़</span></td><td>ESC → motor</td><td>3 wires; swap any two to reverse rotation</td></tr>
+          <tr><td>ESC signal<br><span lang="hi">ESC सिग्नल</span></td><td>FC → ESC</td><td>Signal, 5 V, GND — match FC pinout</td></tr>
+          <tr><td>BEC 5 V<br><span lang="hi">BEC 5 V</span></td><td>PDB or ESC → FC</td><td>Feeds the FC; do not connect two BECs at once</td></tr>
+          <tr><td>GPS<br><span lang="hi">GPS</span></td><td>GPS → FC UART</td><td>Check TX/RX crossover</td></tr>
+          <tr><td>Receiver<br><span lang="hi">रिसीवर</span></td><td>RX → FC</td><td>One signal wire per channel, or one wire for SBUS</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>Keep high-current wires away from the flight controller and GPS.</b> The battery, PDB and ESC power wires carry a lot of current and create magnetic fields that can upset the compass and add noise to the sensors.
+      <span lang="hi"><b>ज़्यादा करंट वाले तारों को फ़्लाइट कंट्रोलर और GPS से दूर रखें।</b> बैटरी, PDB और ESC के पावर तार बहुत करंट ले जाते हैं और चुंबकीय क्षेत्र बनाते हैं जो कम्पास को बिगाड़ सकते हैं और सेंसर में शोर डाल सकते हैं।</span>
+    </div>
+  </section>
+
+  <!-- ================= SOLDERING ================= -->
+  <section id="soldering">
+    <h2>Soldering tips <span lang="hi">सोल्डरिंग के सुझाव</span></h2>
+
+    <p>Most drone faults come from bad solder joints. A cold or loose joint causes intermittent power, motor stutter and burned ESCs. Take your time and make each joint clean.
+      <span lang="hi">ड्रोन की ज़्यादातर खराबियाँ खराब सोल्डर जोड़ से आती हैं। ठंडा या ढीला जोड़ कभी-कभी बिजली, मोटर का अटकना और ESC का जलना पैदा करता है। आराम से हर जोड़ साफ़ बनाएँ।</span>
+    </p>
+
+    <ol class="steps">
+      <li><b>Tin the pad and the wire</b> separately before joining them. Both should shine.</li>
+      <li><b>Slide the heat-shrink on first,</b> then solder.</li>
+      <li><b>Heat the joint, not the solder.</b> Touch solder to the joint, not to the iron tip.</li>
+      <li><b>Use the right iron temperature.</b> 350 °C for most drone work. Too hot burns the flux; too cold makes a cold joint.</li>
+      <li><b>Hold still while the solder cools.</b> Movement while cooling makes a brittle joint.</li>
+      <li><b>Check with a gentle tug.</b> A good joint does not move.</li>
+      <li><b>Insulate with heat-shrink.</b> Never leave a bare joint near another pad.</li>
+    </ol>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Good joint / अच्छा जोड़</th>
+            <th scope="col">Bad joint / खराब जोड़</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Shiny, smooth, cone shape</td><td>Dull, grey, ball-shaped (cold joint)</td></tr>
+          <tr><td>Solder flows into the pad</td><td>Solder sits on top without sticking</td></tr>
+          <tr><td>No bridge to the next pad</td><td>Solder bridge (short circuit)</td></tr>
+          <tr><td>Wire does not move when pulled gently</td><td>Wire lifts off or is brittle</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note danger">
+      <b>Safety while soldering:</b> Solder smoke is harmful. Work near a window or use a small fan to blow the smoke away from your face. Wear safety glasses so flux splatter cannot reach your eyes. Always disconnect the battery first.
+      <span lang="hi"><b>सोल्डरिंग में सुरक्षा:</b> सोल्डर का धुआँ हानिकारक है। खिड़की के पास काम करें या छोटा पंखा धुआँ चेहरे से दूर करे। सुरक्षा चश्मा पहनें ताकि flux की छींटें आँख में न पड़ें। पहले हमेशा बैटरी निकालें।</span>
+    </div>
+  </section>
+
+  <!-- ================= BEFORE POWER ================= -->
+  <section id="prepower">
+    <h2>Wiring checks before power <span lang="hi">बिजली देने से पहले वायरिंग जाँच</span></h2>
+
+    <p>Before connecting a battery, run these checks with a multimeter. They take two minutes and can save an ESC, a flight controller and even a fire.
+      <span lang="hi">बैटरी जोड़ने से पहले मल्टीमीटर से ये जाँच करें। इनमें दो मिनट लगते हैं और ये ESC, फ़्लाइट कंट्रोलर और आग से भी बचा सकते हैं।</span>
+    </p>
+
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Check / जाँच</th>
+            <th scope="col">How / कैसे</th>
+            <th scope="col">Pass / पास</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>No short between + and −</td><td>Multimeter in continuity mode, probes on the battery connector</td><td>No beep (open circuit)</td></tr>
+          <tr><td>Correct polarity</td><td>Red to +, black to −; trace each wire to the board</td><td>Matches the board marks</td></tr>
+          <tr><td>ESC power polarity</td><td>Check red and black at each ESC's battery input</td><td>Red to +, black to − on every ESC</td></tr>
+          <tr><td>Signal wires to the right ESC</td><td>Trace each signal wire from FC output to ESC input</td><td>Matches the motor order diagram</td></tr>
+          <tr><td>BEC voltage</td><td>Power the BEC from a current-limited source and read with the multimeter</td><td>5 V (±0.2 V) for the flight controller</td></tr>
+          <tr><td>Motor screws clear of windings</td><td>Look inside each motor and turn it by hand</td><td>Smooth spin, no scrape</td></tr>
+          <tr><td>Propellers off</td><td>Look at all four motors</td><td>Bare motor shafts, no propellers</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note danger">
+      <b>Never skip the short check.</b> A single solder bridge on the PDB can short the battery and start a fire in seconds. A two-second continuity check prevents that.
+      <span lang="hi"><b>शॉर्ट जाँच कभी न छोड़ें।</b> PDB पर एक सोल्डर पुल बैटरी को शॉर्ट कर सकता है और कुछ सेकंड में आग लगा सकता है। दो सेकंड की continuity जाँच उसे रोक देती है।</span>
+    </div>
+  </section>
+
+  <!-- ================= MOTOR ORDER ================= -->
+  <section id="motor-order">
+    <h2>Motor order and direction <span lang="hi">मोटर क्रम और दिशा</span></h2>
+
+    <figure>
+      <svg viewBox="0 0 720 380" role="img" aria-labelledby="mo-title mo-desc">
+        <title id="mo-title">ArduPilot Quad X motor order, top view</title>
+        <desc id="mo-desc">Top view of a quadcopter. Motor 3 is front-left turning clockwise. Motor 1 is front-right turning anticlockwise. Motor 2 is rear-left turning anticlockwise. Motor 4 is rear-right turning clockwise. Front is at the top.</desc>
+
+        <path d="M200 100 L520 280 M520 100 L200 280" stroke="#37474f" stroke-width="14" stroke-linecap="round"/>
+
+        <circle cx="200" cy="100" r="62" fill="#ffcc80" stroke="#ef6c00" stroke-width="3"/>
+        <text x="200" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Motor 3</text>
+        <text x="200" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">CW</text>
+        <text x="200" y="128" text-anchor="middle" font-size="11" fill="#52647d">घड़ी दिशा</text>
+        <path d="M158 100 A 42 42 0 0 1 242 100" fill="none" stroke="#ef6c00" stroke-width="3" marker-end="url(#mo-arrow-cw)"/>
+
+        <circle cx="520" cy="100" r="62" fill="#a5d6a7" stroke="#2e7d32" stroke-width="3"/>
+        <text x="520" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Motor 1</text>
+        <text x="520" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">CCW</text>
+        <text x="520" y="128" text-anchor="middle" font-size="11" fill="#52647d">उल्टी दिशा</text>
+        <path d="M562 100 A 42 42 0 0 0 478 100" fill="none" stroke="#2e7d32" stroke-width="3" marker-end="url(#mo-arrow-ccw)"/>
+
+        <circle cx="200" cy="280" r="62" fill="#a5d6a7" stroke="#2e7d32" stroke-width="3"/>
+        <text x="200" y="270" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Motor 2</text>
+        <text x="200" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">CCW</text>
+        <text x="200" y="308" text-anchor="middle" font-size="11" fill="#52647d">उल्टी दिशा</text>
+        <path d="M242 280 A 42 42 0 0 0 158 280" fill="none" stroke="#2e7d32" stroke-width="3" marker-end="url(#mo-arrow-ccw)"/>
+
+        <circle cx="520" cy="280" r="62" fill="#ffcc80" stroke="#ef6c00" stroke-width="3"/>
+        <text x="520" y="270" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Motor 4</text>
+        <text x="520" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">CW</text>
+        <text x="520" y="308" text-anchor="middle" font-size="11" fill="#52647d">घड़ी दिशा</text>
+        <path d="M478 280 A 42 42 0 0 1 562 280" fill="none" stroke="#ef6c00" stroke-width="3" marker-end="url(#mo-arrow-cw)"/>
+
+        <rect x="300" y="150" width="120" height="66" rx="10" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>
+        <text x="360" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">Flight</text>
+        <text x="360" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">controller</text>
+        <polygon points="360,204 344,196 376,196" fill="#0d47a1"/>
+
+        <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#14243a">▲ Front / आगे</text>
+
+        <g transform="translate(60, 340)">
+          <rect x="0" y="0" width="18" height="18" fill="#ffcc80" stroke="#ef6c00" stroke-width="1.5"/>
+          <text x="26" y="14" font-size="12" fill="#14243a">CW</text>
+          <rect x="80" y="0" width="18" height="18" fill="#a5d6a7" stroke="#2e7d32" stroke-width="1.5"/>
+          <text x="106" y="14" font-size="12" fill="#14243a">CCW</text>
+        </g>
+
+        <defs>
+          <marker id="mo-arrow-cw" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#ef6c00"/>
+          </marker>
+          <marker id="mo-arrow-ccw" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#2e7d32"/>
+          </marker>
+        </defs>
+      </svg>
+      <figcaption>
+        Example: ArduPilot Quad X, top view / उदाहरण: ArduPilot Quad X, ऊपर से — orange motors spin clockwise (CW), green motors spin anticlockwise (CCW).
+        <span lang="hi">नारंगी मोटर घड़ी की दिशा (CW) में, हरी मोटर उल्टी दिशा (CCW) में घूमती हैं।</span>
+      </figcaption>
+    </figure>
+
+    <div class="note info">
+      <b>Important:</b> Numbering differs between firmware — ArduPilot, PX4 and Betaflight each have their own diagram. Always follow the diagram for your own controller, not a random online picture.
+      <span lang="hi"><b>ज़रूरी:</b> अलग-अलग फ़र्मवेयर में नंबर अलग होते हैं — ArduPilot, PX4 और Betaflight का अपना diagram होता है। हमेशा अपने कंट्रोलर का diagram मानें, इंटरनेट की कोई भी तस्वीर नहीं।</span>
+    </div>
+
+    <h3>How to check motor direction with propellers off <span lang="hi">बिना प्रोपेलर मोटर दिशा कैसे जाँचें</span></h3>
+    <ol class="steps">
+      <li><b>Remove all propellers.</b> This is non-negotiable.</li>
+      <li><b>Arm the drone</b> per the firmware method, then raise the throttle a little so each motor spins slowly.</li>
+      <li><b>Look at the top of each motor</b> and note the direction it turns. Compare with the diagram.</li>
+      <li><b>If a motor turns the wrong way, swap any two of its three wires</b> (between ESC and motor). Turn off power before swapping.</li>
+      <li><b>Check again</b> until all four motors match the diagram.</li>
+      <li><b>Only then fit propellers.</b> CW propellers on CW motors, CCW propellers on CCW motors.</li>
+    </ol>
+  </section>
+
+  <!-- ================= CALIBRATION ================= -->
+  <section id="calibration">
+    <h2>Calibration <span lang="hi">कैलिब्रेशन</span></h2>
+
+    <p>Calibration tells the flight controller what “level”, “north” and “full stick” mean for this drone. Do all five calibrations before the first flight and again after a crash or after moving to a new area.
+      <span lang="hi">कैलिब्रेशन बताता है कि इस ड्रोन के लिए “समतल”, “उत्तर” और “पूरी स्टिक” का क्या मतलब है। पहली उड़ान से पहले और क्रैश या नई जगह जाने के बाद पाँचों कैलिब्रेशन करें।</span>
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 720 260" role="img" aria-labelledby="cl-title cl-desc">
+        <title id="cl-title">Six accelerometer calibration orientations</title>
+        <desc id="cl-desc">Six diagrams of a drone in different orientations: level (front up), nose up, nose down, left side, right side and upside down.</desc>
+
+        <g>
+          <rect x="20" y="40" width="200" height="180" rx="10" fill="#e8f1fd" stroke="#1565c0" stroke-width="1.5"/>
+          <text x="120" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">Level</text>
+          <text x="120" y="82" text-anchor="middle" font-size="11" fill="#52647d">समतल</text>
+          <ellipse cx="120" cy="160" rx="70" ry="14" fill="#37474f"/>
+          <line x1="60" y1="160" x2="180" y2="160" stroke="#90caf9" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="120,140 108,152 132,152" fill="#0d47a1"/>
+          <text x="120" y="200" text-anchor="middle" font-size="11" fill="#52647d">Arrow up ↑</text>
+        </g>
+
+        <g>
+          <rect x="240" y="40" width="200" height="180" rx="10" fill="#e8f1fd" stroke="#1565c0" stroke-width="1.5"/>
+          <text x="340" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">Nose up</text>
+          <text x="340" y="82" text-anchor="middle" font-size="11" fill="#52647d">नाक ऊपर</text>
+          <g transform="rotate(-75 340 160)">
+            <ellipse cx="340" cy="160" rx="70" ry="14" fill="#37474f"/>
+            <line x1="280" y1="160" x2="400" y2="160" stroke="#90caf9" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <text x="340" y="200" text-anchor="middle" font-size="11" fill="#52647d">Nose pointing up</text>
+        </g>
+
+        <g>
+          <rect x="460" y="40" width="200" height="180" rx="10" fill="#e8f1fd" stroke="#1565c0" stroke-width="1.5"/>
+          <text x="560" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">Nose down</text>
+          <text x="560" y="82" text-anchor="middle" font-size="11" fill="#52647d">नाक नीचे</text>
+          <g transform="rotate(75 560 160)">
+            <ellipse cx="560" cy="160" rx="70" ry="14" fill="#37474f"/>
+            <line x1="500" y1="160" x2="620" y2="160" stroke="#90caf9" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <text x="560" y="200" text-anchor="middle" font-size="11" fill="#52647d">Nose pointing down</text>
+        </g>
+      </svg>
+      <figcaption>
+        Accelerometer calibration asks you to place the drone in several positions: level, nose up, nose down, left, right and upside down. Follow the software’s on-screen pictures.
+        <span lang="hi">एक्सेलेरोमीटर कैलिब्रेशन कई स्थितियों में ड्रोन रखने को कहता है: समतल, नाक ऊपर, नाक नीचे, बाएँ, दाएँ और उल्टा। सॉफ़्टवेयर की स्क्रीन पर दिख रही तस्वीरें मानें।</span>
+      </figcaption>
+    </figure>
+
+    <h3>Accelerometer <span lang="hi">एक्सेलेरोमीटर</span></h3>
+    <p>Place the drone in each position the software shows and hold it still for about a second. Move smoothly between positions. If you move while the software is reading, the calibration is wrong and the drone will drift in flight.</p>
+
+    <h3>Compass <span lang="hi">कम्पास</span></h3>
+    <p>Stand away from metal — cars, fences, buildings, power lines, metal roofs. Hold the drone in the air and rotate it through 360° along each axis as the software asks. If calibration fails, walk a few metres and try again.</p>
+
+    <h3>Radio / RC <span lang="hi">रेडियो / RC</span></h3>
+    <p>With the transmitter on and bound to the receiver, move every stick and switch through its full travel as the software asks. The screen should show each channel reaching about 1000–2000 (or 1100–1900). Adjust the travel on the transmitter if it stops short.</p>
+
+    <h3>ESC <span lang="hi">ESC</span></h3>
+    <p>Follow the ESC manufacturer’s method — usually throttle to maximum, power on, wait for the tones, throttle to minimum. Some digital protocols (DShot) need no calibration at all. Propellers off during ESC calibration.</p>
+
+    <h3>Battery monitor <span lang="hi">बैटरी मॉनिटर</span></h3>
+    <p>Use a multimeter to measure the battery’s real voltage. Then adjust the voltage scale in the flight controller software until the reading matches. This helps the low-battery warning and the fail-safe act at the right time.</p>
+
+    <div class="note info">
+      <b>Calibration order:</b> Do accelerometer first, then compass, then radio, then ESC, then battery monitor. Save the settings and back up the parameter file after each major step.
+      <span lang="hi"><b>कैलिब्रेशन का क्रम:</b> पहले एक्सेलेरोमीटर, फिर कम्पास, फिर रेडियो, फिर ESC, फिर बैटरी मॉनिटर। हर बड़े कदम के बाद सेटिंग सेव करें और पैरामीटर फ़ाइल का बैकअप लें।</span>
+    </div>
+  </section>
+
+  <!-- ================= FIRST POWER-UP ================= -->
+  <section id="first-power">
+    <h2>First power-up <span lang="hi">पहली बार बिजली देना</span></h2>
+
+    <p>The first time you connect the battery is the riskiest moment. A single wrong wire can burn a board. Use a smoke stopper — a small fuse or bulb in series with the battery — so that a short does not damage anything.</p>
+
+    <ol class="steps">
+      <li><b>Propellers off.</b> Confirm all four motors are bare.</li>
+      <li><b>Smoke stopper fitted</b> between the battery and the drone.</li>
+      <li><b>Connect the battery</b> and watch the smoke stopper’s light or fuse.</li>
+      <li><b>If the fuse blows or the light stays bright,</b> there is a short. Disconnect immediately and recheck wiring.</li>
+      <li><b>If all is well,</b> listen for the ESC start-up tones and check that the flight controller LED lights.</li>
+      <li><b>Connect to the ground station</b> and check that all sensors show healthy readings.</li>
+      <li><b>Remove the smoke stopper</b> and connect the battery directly. Look for any unusual smell, smoke or heat.</li>
+    </ol>
+
+    <div class="note danger">
+      <b>If anything smells burnt, disconnect at once.</b> Do not touch ESCs or motors with bare fingers right after power-up — they can be hot. Let the board cool before touching.
+      <span lang="hi"><b>जलने की गंध आए तो तुरंत बैटरी निकालें।</b> बिजली देने के तुरंत बाद ESC या मोटर खाली हाथों से न छुएँ — वे गरम हो सकते हैं। छूने से पहले बोर्ड ठंडा होने दें।</span>
+    </div>
+  </section>
+
+  <!-- ================= FIRST HOVER ================= -->
+  <section id="first-hover">
+    <h2>First hover <span lang="hi">पहला hover</span></h2>
+
+    <p>The first hover should be short, low and in an open, permitted area with no people nearby. The aim is to confirm the drone is stable and responds correctly, not to fly far.</p>
+
+    <ul class="checks">
+      <li>Check the digital sky map and confirm the area is permitted</li>
+      <li>Check that the drone is armed and the flight mode is Stabilize or Angle</li>
+      <li>Raise the throttle slowly until the drone just lifts off the ground — about 30 cm</li>
+      <li>Hold it steady for 5–10 seconds; watch for drift, shake or wobble</li>
+      <li>Land gently and disarm; check motor and ESC temperature by hand</li>
+      <li>If anything feels wrong, land at once — do not try to correct it in the air</li>
+    </ul>
+
+    <div class="note">
+      <b>What you are checking:</b> If the drone drifts to one side, the accelerometer calibration or CG may be off. If it shakes, the PIDs are wrong. If it flips, a motor direction or propeller is wrong. Land and fix the cause before flying higher.
+      <span lang="hi"><b>आप क्या जाँच रहे हैं:</b> ड्रोन एक तरफ़ बहे तो एक्सेलेरोमीटर कैलिब्रेशन या CG गलत हो सकता है। हिले तो PID गलत हैं। पलटे तो मोटर दिशा या प्रोपेलर गलत है। ऊँचा उड़ाने से पहले उतारें और कारण ठीक करें।</span>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CHECKLIST ================= -->
+  <section id="checklist">
+    <h2>Final checklist before every flight <span lang="hi">हर उड़ान से पहले अंतिम जाँच</span></h2>
+
+    <div class="prog-bar">
+      <span id="chk-status">Completed: 0 / 7</span>
+      <button class="reset-btn" id="chk-reset" type="button">Reset checklist</button>
+    </div>
+
+    <ul class="chk-list" id="preflight-list">
+      <li class="chk-item"><input type="checkbox"><div><b>Motor rotation correct</b> — checked with props off, confirmed with a quick throttle blip.<span lang="hi">मोटर की दिशा सही — बिना प्रोप जाँची, प्रोप लगाकर छोटे थ्रॉटल ब्लिप से पुष्टि।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>Propellers tight and in correct CW/CCW positions.</b><span lang="hi">प्रोपेलर कसे हुए और सही CW/CCW जगह पर।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>Flight modes and fail-safe set.</b> RTL height above nearby obstacles.<span lang="hi">फ़्लाइट मोड और फ़ेल-सेफ़ सेट; RTL ऊँचाई सुरक्षित।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>Battery voltage good</b> and battery strap tight.<span lang="hi">बैटरी वोल्टेज ठीक और स्ट्रैप कसी हुई।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>GPS lock acquired</b> (if using GPS modes). Home point recorded.<span lang="hi">GPS लॉक मिला और होम पॉइंट याद।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>Area clear</b> of people, animals and vehicles. Airspace permitted.<span lang="hi">क्षेत्र साफ़ और हवाई क्षेत्र अनुमत।</span></div></li>
+      <li class="chk-item"><input type="checkbox"><div><b>First hover low</b>, in an open permitted area, then fly further.<span lang="hi">पहला hover कम ऊँचाई पर, फिर आगे उड़ाएँ।</span></div></li>
+    </ul>
+  </section>
+
+  <!-- ================= TROUBLESHOOTING ================= -->
+  <section id="troubleshoot">
+    <h2>Troubleshooting <span lang="hi">खराबी की पहचान</span></h2>
+
+    <div class="filter-row">
+      <input class="filter-inp" id="ts-filter" type="search" placeholder="Search problem, cause or fix... / समस्या या उपाय खोजें">
+    </div>
+
+    <div class="sc">
+      <table id="ts-table">
+        <thead>
+          <tr>
+            <th scope="col">Problem / समस्या</th>
+            <th scope="col">Likely cause / संभावित कारण</th>
+            <th scope="col">What to do / क्या करें</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>No lights, no sound</td><td>Battery not connected, blown fuse, bad joint</td><td>Check battery voltage, fuse, solder joints</td></tr>
+          <tr><td>Smoke stopper light stays bright</td><td>Short circuit</td><td>Disconnect, check continuity, find the short</td></tr>
+          <tr><td>ESC beeps but motor does not turn</td><td>ESC not calibrated, wrong protocol, bad solder, motor wire open</td><td>Recalibrate ESC, match FC protocol, check wires, swap any two motor wires</td></tr>
+          <tr><td>Motor spins the wrong way</td><td>Two motor wires swapped, or propeller wrong</td><td>Swap any two motor wires, or swap CW/CCW propeller</td></tr>
+          <tr><td>Drone flips on take-off</td><td>Motor order wrong, direction wrong, propeller misplaced</td><td>Recheck motor order in FC software, direction with props off, CW/CCW positions</td></tr>
+          <tr><td>Drone drifts in a hover</td><td>CG off, accelerometer calibration wrong, compass error</td><td>Recheck CG, recalibrate accelerometer and compass</td></tr>
+          <tr><td>Drone vibrates or shakes</td><td>Bent propeller, damaged motor, wrong PIDs</td><td>Replace propeller, check motor by hand, re-tune PIDs</td></tr>
+          <tr><td>Compass error / toilet-bowling</td><td>Compass too close to wires or battery</td><td>Move compass to GPS mast; recalibrate away from metal</td></tr>
+          <tr><td>Radio fails to arm</td><td>Stick values not at min, switch wrong, receiver not bound</td><td>Recalibrate radio, check mode switch, rebind receiver</td></tr>
+          <tr><td>Battery drains too fast</td><td>Old battery, extra payload, wrong propeller, high wind</td><td>Check battery, reduce payload, match prop, fly in calm weather</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note ok">
+      <b>Systematic approach:</b> Change one thing at a time and test again. If two things were changed and the problem is fixed, you will not know which change actually solved it.
+      <span lang="hi"><b>व्यवस्थित तरीका:</b> एक बार में एक ही चीज़ बदलें और फिर जाँचें। अगर दो चीज़ें बदलकर समस्या ठीक हो गई, तो आप नहीं जानेंगे कि असल में किस बदलाव ने हल किया।</span>
+    </div>
+  </section>
+
+  <!-- ================= KEY TERMS ================= -->
+  <section id="terms">
+    <h2>Key terms <span lang="hi">मुख्य शब्द</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Term / शब्द</th>
+            <th scope="col">Meaning / मतलब</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>PDB</td><td>Power Distribution Board — splits battery power to the ESCs</td></tr>
+          <tr><td>BEC</td><td>Battery Eliminator Circuit — makes 5 V for the flight controller</td></tr>
+          <tr><td>Continuity</td><td>A complete path exists; the meter beeps</td></tr>
+          <tr><td>Polarity</td><td>Red = +, black = −; wrong polarity burns boards</td></tr>
+          <tr><td>Smoke stopper</td><td>A small fuse or bulb in series with the battery for first power-up</td></tr>
+          <tr><td>Motor order</td><td>Which motor number goes in which position and direction</td></tr>
+          <tr><td>CW / CCW</td><td>Clockwise / anticlockwise rotation</td></tr>
+          <tr><td>Calibration</td><td>Teaching the controller the true level, north, and stick range</td></tr>
+          <tr><td>Arm / Disarm</td><td>Enable or disable the motors</td></tr>
+          <tr><td>Thread lock</td><td>Liquid that stops screws from loosening</td></tr>
+          <tr><td>First hover</td><td>The first low, short test flight after assembly</td></tr>
+          <tr><td>RTL</td><td>Return to Launch — back to the home point</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= QUICK QUIZ ================= -->
+  <section id="quiz">
+    <h2>Quick practice quiz <span lang="hi">छोटा अभ्यास क्विज़</span></h2>
+
+    <div class="quiz-q" data-ans="1">
+      <p>1. What should you do if the smoke stopper light stays bright on first power-up?</p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">Arm the motors immediately</button>
+        <button class="quiz-btn" type="button">Disconnect immediately and check continuity for a short</button>
+        <button class="quiz-btn" type="button">Fit the propellers and test</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+
+    <div class="quiz-q" data-ans="0">
+      <p>2. Which calibration order is recommended?</p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">Accelerometer → Compass → Radio → ESC → Battery monitor</button>
+        <button class="quiz-btn" type="button">Battery monitor → Propellers → Arm → Compass</button>
+        <button class="quiz-btn" type="button">ESC → Take-off → Radio → Accelerometer</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+
+    <div class="quiz-q" data-ans="2">
+      <p>3. How do you reverse a brushless motor spinning the wrong way?</p>
+      <div class="quiz-opts">
+        <button class="quiz-btn" type="button">Swap the battery leads</button>
+        <button class="quiz-btn" type="button">Cut the 5 V BEC wire</button>
+        <button class="quiz-btn" type="button">Swap any two of its three motor wires (power off)</button>
+      </div>
+      <div class="quiz-msg"></div>
+    </div>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section id="exam">
+    <h2>Exam questions <span lang="hi">परीक्षा के सवाल</span></h2>
+
+    <details>
+      <summary>Why must propellers be fitted last? <span lang="hi">प्रोपेलर सबसे आख़िर में क्यों लगाने चाहिए?</span></summary>
+      <p>Because with propellers on and power connected, a bumped switch or a radio glitch can start the motors. Test everything with propellers off, then fit them as the very last step.</p>
+    </details>
+
+    <details>
+      <summary>What is a smoke stopper and why is it used? <span lang="hi">smoke stopper क्या है और क्यों इस्तेमाल करते हैं?</span></summary>
+      <p>It is a small fuse or bulb placed in series with the battery on first power-up. If there is a short, it lights up or blows, protecting the electronics.</p>
+    </details>
+
+    <details>
+      <summary>How do you check for a short before connecting the battery? <span lang="hi">बैटरी जोड़ने से पहले शॉर्ट कैसे जाँचें?</span></summary>
+      <p>Set the multimeter to continuity mode and touch the probes to the battery connector. If there is no beep, there is no short.</p>
+    </details>
+
+    <details>
+      <summary>What is the difference between CW and CCW motors? <span lang="hi">CW और CCW मोटर में क्या अंतर है?</span></summary>
+      <p>CW motors turn clockwise and CCW motors turn anticlockwise. In a quadcopter two motors are CW and two are CCW so the body does not spin.</p>
+    </details>
+
+    <details>
+      <summary>How do you reverse a brushless motor's direction? <span lang="hi">ब्रशलेस मोटर की दिशा कैसे उलटें?</span></summary>
+      <p>Swap any two of the three motor wires (between the ESC and the motor). Always disconnect power before swapping.</p>
+    </details>
+
+    <details>
+      <summary>Why must compass calibration be done away from metal? <span lang="hi">कम्पास कैलिब्रेशन धातु से दूर क्यों करना चाहिए?</span></summary>
+      <p>Metal objects distort the Earth's magnetic field. If calibrated near metal, the compass will give wrong heading and the drone will fly in circles in GPS modes.</p>
+    </details>
+
+    <details>
+      <summary>Why does the drone flip on take-off? <span lang="hi">ड्रोन उड़ते ही क्यों पलटता है?</span></summary>
+      <p>Most likely because a motor turns the wrong way, a propeller is on the wrong motor, or the motor order in the flight controller software is wrong. Check with propellers off first.</p>
+    </details>
+
+    <details>
+      <summary>What should you do if a motor does not start? <span lang="hi">मोटर चालू न हो तो क्या करें?</span></summary>
+      <p>Check the wiring, confirm the ESC is calibrated and the flight controller arming sequence is complete. Also check that the signal wire from the FC to that ESC is connected and the motor phase wires are not broken.</p>
+    </details>
+
+    <details>
+      <summary>What is the purpose of the first hover? <span lang="hi">पहले hover का मकसद क्या है?</span></summary>
+      <p>To confirm the drone is stable and responds correctly at low height in an open area. If anything is wrong, land immediately and fix it on the bench.</p>
+    </details>
+
+    <details>
+      <summary>Name five items on the final checklist before every flight. <span lang="hi">हर उड़ान से पहले अंतिम जाँच की पाँच चीज़ें बताइए।</span></summary>
+      <p>Motor rotation correct, propellers tight and in the right CW/CCW position, flight modes and fail-safe set, battery voltage good and strap tight, GPS lock and home point recorded, area clear and airspace permitted.</p>
+    </details>
+  </section>
+
+  <!-- ================= REVISION ================= -->
+  <section id="revision">
+    <h2>Quick revision <span lang="hi">झटपट दोहराव</span></h2>
+    <ul class="checks">
+      <li>Assembly order: frame → motors → ESCs → PDB → FC → GPS → receiver → payload → propellers last</li>
+      <li>High-current power wires away from FC and GPS; antennas on plastic, not carbon</li>
+      <li>Before power: continuity check, polarity check, motor screws clear, propellers off</li>
+      <li>First power-up: use a smoke stopper; disconnect at once if any smell or smoke</li>
+      <li>Motor order and direction: follow the diagram for your own firmware, not any random picture</li>
+      <li>Calibration: accelerometer → compass → radio → ESC → battery monitor</li>
+      <li>First hover: low, short, in an open permitted area; land at once if anything is wrong</li>
+      <li>Final checklist: motor direction, props, modes and fail-safe, battery, GPS, area clear</li>
+    </ul>
+  </section>
+
+  <!-- ================= ACTIONS ================= -->
+  <div class="dr-actions">
+    <a class="back" href="drone-frame-design-3d-printing.html">← Previous: Frame, Design &amp; 3D Printing</a>
+    <a class="back" href="drone-flight-controller.html">← Flight Controller</a>
+    <a class="back" href="drone-technology.html">← Drone Technology</a>
+    <a class="back" href="index.html">← Other</a>
+    <button class="print-btn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+(function(){
+  var items = document.querySelectorAll('#preflight-list .chk-item');
+  var status = document.getElementById('chk-status');
+  var resetBtn = document.getElementById('chk-reset');
+
+  function updateChecklist(){
+    var done = 0;
+    items.forEach(function(item){
+      var cb = item.querySelector('input[type="checkbox"]');
+      if(cb.checked){
+        done++;
+        item.classList.add('done');
+      } else {
+        item.classList.remove('done');
+      }
+    });
+    status.textContent = 'Completed: ' + done + ' / ' + items.length;
+  }
+
+  items.forEach(function(item){
+    item.querySelector('input[type="checkbox"]').addEventListener('change', updateChecklist);
+  });
+  resetBtn.addEventListener('click', function(){
+    items.forEach(function(item){ item.querySelector('input[type="checkbox"]').checked = false; });
+    updateChecklist();
+  });
+
+  var filterInp = document.getElementById('ts-filter');
+  var rows = document.querySelectorAll('#ts-table tbody tr');
+  filterInp.addEventListener('input', function(){
+    var q = filterInp.value.trim().toLowerCase();
+    rows.forEach(function(row){
+      row.style.display = row.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+    });
+  });
+
+  document.querySelectorAll('.quiz-q').forEach(function(box){
+    var ans = Number(box.getAttribute('data-ans'));
+    var btns = box.querySelectorAll('.quiz-btn');
+    var msg = box.querySelector('.quiz-msg');
+    btns.forEach(function(btn, idx){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.classList.remove('right','wrong'); });
+        if(idx === ans){
+          btn.classList.add('right');
+          msg.textContent = '✓ Correct! / सही जवाब!';
+          msg.style.color = '#2e7d32';
+        } else {
+          btn.classList.add('wrong');
+          msg.textContent = '✗ Try again / फिर से कोशिश करें';
+          msg.style.color = '#c62828';
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
