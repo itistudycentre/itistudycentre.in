@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop Tools &amp; EV Vehicle Types / वर्कशॉप औज़ार व वाहन प्रकार | ITI Study Centre</title>
+<meta name="description" content="Hand tools, power tools, PPE, diagnostic gear and 2W, 3W, 4W and bus electric vehicle categories for ITI students, in English and Hindi.">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* ================= EV Workshop Tools page (scoped to .dr) ================= */
+.dr{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --warn:#b45309;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.75;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.dr *{box-sizing:border-box}
+.dr [lang="hi"]{
+  display:block;
+  color:var(--muted);
+  font-size:.94em;
+  font-weight:400;
+  margin-top:2px;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- Hero ---------- */
+.dr .dr-hero{
+  background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.dr .dr-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:190px;height:190px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(21,101,192,.14),transparent 70%);
+  pointer-events:none;
+}
+.dr .dr-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+.dr h1{
+  font-size:clamp(1.38rem,3.3vw,2rem);
+  line-height:1.25;
+  margin:.1em 0 .25em;
+  color:var(--ink);
+}
+.dr h1 [lang="hi"]{font-size:.76em;font-weight:600;margin-top:.3em;color:#2c4362}
+.dr .dr-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem;max-width:76ch}
+.dr .dr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dr .dr-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2);
+  box-shadow:0 1px 2px rgba(20,36,58,.04);
+}
+
+/* ---------- Sticky TOC ---------- */
+.dr .dr-toc-wrap{
+  position:sticky;top:6px;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+  margin:0 0 18px;
+  box-shadow:0 3px 10px rgba(20,36,58,.06);
+}
+.dr .dr-toc{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin;padding-bottom:2px;
+}
+.dr .dr-toc a{
+  flex:0 0 auto;display:inline-block;text-decoration:none;
+  color:var(--accent-2);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;
+  transition:all .15s ease;white-space:nowrap;
+}
+.dr .dr-toc a:hover,.dr .dr-toc a:focus{
+  background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);
+}
+
+/* ---------- Sections ---------- */
+.dr section{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.dr section > :last-child{margin-bottom:0}
+.dr h2{
+  font-size:clamp(1.08rem,2.3vw,1.33rem);
+  margin:0 0 .85em;
+  padding-bottom:.45em;
+  border-bottom:2px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+}
+.dr h2 [lang="hi"]{font-size:.82em;font-weight:600;color:var(--accent);margin-top:0}
+
+/* ---------- Tables ---------- */
+.dr .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.dr table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px;background:#fff}
+.dr th{
+  background:var(--accent-soft);color:var(--accent-2);
+  font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;padding:11px 13px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
+}
+.dr td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:middle}
+.dr tbody tr:nth-child(even){background:#f9fbff}
+.dr tbody tr:hover{background:#eef5fd}
+.dr td:first-child{font-weight:600;color:var(--accent-2)}
+
+.dr .tool-cell{display:flex;align-items:center;gap:12px}
+.dr .tool-thumb{
+  flex:0 0 58px;width:58px;height:40px;
+  background:#f4f8fd;border:1px solid var(--line);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;padding:3px;
+}
+.dr .tool-thumb svg{width:100%;height:100%;display:block;background:none;border:none;border-radius:0;box-shadow:none}
+
+/* ---------- Lists ---------- */
+.dr ul{margin:0 0 14px;padding-left:1.25em}
+.dr li{margin:.35em 0}
+.dr .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .checks li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:var(--soft);border:1px solid #e1ebf7;border-radius:10px;
+}
+.dr .checks li::before{
+  content:"✓";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+.dr .donts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.dr .donts li{
+  position:relative;margin:0;padding:11px 13px 11px 40px;
+  background:#ffebee;border:1px solid #ffcdd2;border-radius:10px;
+}
+.dr .donts li::before{
+  content:"✕";position:absolute;left:12px;top:13px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--bad);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+
+/* ---------- Figures ---------- */
+.dr figure{margin:0 0 16px}
+.dr figure > svg{
+  width:100%;height:auto;display:block;
+  background:linear-gradient(180deg,#fcfdff 0%,#f4f8fd 100%);
+  border:1px solid var(--line);border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.dr figcaption{
+  margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center;line-height:1.68;
+}
+
+/* ---------- Callouts ---------- */
+.dr .note{
+  background:#fff8e1;border-left:4px solid #f9a825;
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #fde68a;border-right:1px solid #fde68a;border-bottom:1px solid #fde68a;
+}
+.dr .note b{color:#8a5a00}
+.dr .note.info{background:#e8f1fd;border-left-color:var(--accent);border-top-color:#c5daf3;border-right-color:#c5daf3;border-bottom-color:#c5daf3}
+.dr .note.info b{color:var(--accent-2)}
+.dr .note.danger{background:#ffebee;border-left-color:var(--bad);border-top-color:#ffcdd2;border-right-color:#ffcdd2;border-bottom-color:#ffcdd2}
+.dr .note.danger b{color:#b71c1c}
+
+/* ---------- FAQ / Details ---------- */
+.dr details{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;margin:0 0 8px;transition:.15s;
+}
+.dr details[open]{background:#fff;border-color:#b6cceb;box-shadow:0 2px 6px rgba(20,36,58,.05)}
+.dr summary{cursor:pointer;font-weight:600;color:var(--accent-2);list-style:none}
+.dr summary::-webkit-details-marker{display:none}
+.dr summary::before{content:"＋ ";color:var(--accent);font-weight:700}
+.dr details[open] summary::before{content:"－ "}
+.dr details[open] summary{margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* ---------- Back links ---------- */
+.dr .dr-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.dr .back{
+  display:inline-block;text-decoration:none;
+  color:var(--accent-2);font-weight:600;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:9px 15px;
+  transition:.15s;
+}
+.dr .back:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+@media (max-width:560px){
+  .dr{padding:12px 10px 40px}
+  .dr section{padding:16px 13px;border-radius:12px}
+  .dr .dr-hero{padding:18px 15px}
+  .dr table{font-size:.88rem}
+  .dr .checks,.dr .donts{grid-template-columns:1fr}
+}
+@media print{
+  .dr section{box-shadow:none;break-inside:avoid}
+  .dr .dr-toc-wrap,.dr .dr-links{display:none}
+}
+</style>
+</head>
+
+<body>
+<div id="header-placeholder"></div>
+<script defer src="/js/header-loader.js"></script>
+
+<main class="dr">
+
+  <!-- Shared SVG symbols & gradients -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f8fafc"/><stop offset="0.5" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/>
+      </linearGradient>
+      <linearGradient id="gGripRed" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/>
+      </linearGradient>
+      <linearGradient id="gGripYel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/>
+      </linearGradient>
+      <linearGradient id="gGripBlu" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/>
+      </linearGradient>
+      <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#c2410c"/>
+      </linearGradient>
+      <linearGradient id="gMeter" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#facc15"/><stop offset="1" stop-color="#ca8a04"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Proper Open-End Spanner (स्पैनर / पाना) symbol -->
+    <symbol id="ic-spanner" viewBox="0 0 120 72">
+      <!-- Shaft -->
+      <rect x="28" y="30" width="64" height="12" rx="4" fill="url(#gSteel)" stroke="#334155" stroke-width="2"/>
+      <!-- Left open-end jaw (C-shaped jaw facing left) -->
+      <path d="M34 30 L24 17 A18 18 0 1 0 24 55 L34 42 L20 40 A5 5 0 0 1 20 32 Z" fill="url(#gSteel)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Right open-end jaw (15-deg angled jaw facing right) -->
+      <path d="M86 30 L96 17 A18 18 0 1 1 96 55 L86 42 L100 40 A5 5 0 0 0 100 32 Z" fill="url(#gSteel)" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Highlight line -->
+      <line x1="36" y1="33.5" x2="84" y2="33.5" stroke="#ffffff" stroke-width="1.8" opacity=".75"/>
+    </symbol>
+
+    <!-- Ratchet Socket Wrench -->
+    <symbol id="ic-ratchet" viewBox="0 0 120 72">
+      <rect x="44" y="31" width="62" height="10" rx="5" fill="url(#gGripBlu)" stroke="#1e3a8a" stroke-width="1.8"/>
+      <circle cx="30" cy="36" r="17" fill="url(#gSteel)" stroke="#334155" stroke-width="2"/>
+      <circle cx="30" cy="36" r="9" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+      <rect x="25" y="31" width="10" height="10" rx="1.5" fill="#475569"/>
+    </symbol>
+
+    <!-- Torque Wrench -->
+    <symbol id="ic-torque" viewBox="0 0 120 72">
+      <rect x="42" y="30" width="66" height="12" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+      <rect x="76" y="30" width="16" height="12" fill="url(#gSteel)" stroke="#334155" stroke-width="1.4"/>
+      <circle cx="28" cy="36" r="16" fill="url(#gSteel)" stroke="#334155" stroke-width="2"/>
+      <rect x="22" y="30" width="12" height="12" rx="2" fill="#475569"/>
+    </symbol>
+
+    <!-- Insulated Screwdriver -->
+    <symbol id="ic-screwdriver" viewBox="0 0 120 72">
+      <rect x="12" y="25" width="38" height="22" rx="6" fill="url(#gGripRed)" stroke="#7f1d1d" stroke-width="1.8"/>
+      <rect x="50" y="33" width="44" height="6" fill="url(#gOrange)" stroke="#9a3412" stroke-width="1.2"/>
+      <polygon points="94,33 110,35 110,37 94,39" fill="url(#gSteel)" stroke="#334155" stroke-width="1.2"/>
+    </symbol>
+
+    <!-- Insulated Pliers -->
+    <symbol id="ic-pliers" viewBox="0 0 120 72">
+      <path d="M12 22 C28 20 44 26 56 33 L56 39 C44 46 28 52 12 50 Z" fill="url(#gGripRed)" stroke="#7f1d1d" stroke-width="1.8"/>
+      <circle cx="62" cy="36" r="8" fill="url(#gSteel)" stroke="#334155" stroke-width="1.8"/>
+      <path d="M68 31 L108 25 L96 36 L108 47 L68 41 Z" fill="url(#gSteel)" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Multimeter -->
+    <symbol id="ic-multimeter" viewBox="0 0 120 72">
+      <rect x="34" y="6" width="52" height="60" rx="8" fill="url(#gMeter)" stroke="#713f12" stroke-width="2"/>
+      <rect x="42" y="13" width="36" height="15" rx="2" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="60" cy="44" r="11" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+      <line x1="60" y1="44" x2="67" y2="37" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Insulation Tester (Megger) -->
+    <symbol id="ic-megger" viewBox="0 0 120 72">
+      <rect x="24" y="10" width="72" height="52" rx="7" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+      <rect x="32" y="17" width="44" height="16" rx="2" fill="#ecfeff" stroke="#134e4a" stroke-width="1.4"/>
+      <circle cx="84" cy="25" r="5" fill="#ef4444"/>
+      <circle cx="48" cy="47" r="8" fill="#cbd5e1" stroke="#334155" stroke-width="1.4"/>
+      <rect x="64" y="42" width="24" height="10" rx="3" fill="#f59e0b"/>
+    </symbol>
+
+    <!-- Impact Wrench -->
+    <symbol id="ic-impact" viewBox="0 0 120 72">
+      <rect x="16" y="18" width="58" height="24" rx="6" fill="url(#gGripYel)" stroke="#78350f" stroke-width="1.8"/>
+      <path d="M36 42 L30 62 L48 62 L52 42 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.6"/>
+      <rect x="74" y="23" width="16" height="14" rx="2" fill="url(#gSteel)" stroke="#334155" stroke-width="1.6"/>
+      <rect x="90" y="25" width="16" height="10" rx="2" fill="#334155"/>
+    </symbol>
+
+    <!-- Hydraulic Jack -->
+    <symbol id="ic-jack" viewBox="0 0 120 72">
+      <rect x="14" y="54" width="92" height="8" rx="3" fill="#1e293b"/>
+      <polygon points="22,54 38,34 86,34 98,54" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+      <circle cx="30" cy="57" r="6" fill="#475569"/>
+      <circle cx="90" cy="57" r="6" fill="#475569"/>
+      <rect x="72" y="26" width="24" height="8" rx="3" fill="url(#gSteel)" stroke="#334155" stroke-width="1.5"/>
+    </symbol>
+
+    <!-- Insulated Gloves -->
+    <symbol id="ic-gloves" viewBox="0 0 120 72">
+      <path d="M36 62 L36 34 L28 24 Q25 20 30 18 L40 28 L42 12 Q43 8 48 9 L50 26 L55 10 Q57 7 61 9 L60 27 L67 13 Q70 11 73 14 L69 32 L78 26 Q82 25 83 30 L72 46 L72 62 Z" fill="url(#gOrange)" stroke="#7c2d12" stroke-width="1.8" stroke-linejoin="round"/>
+      <rect x="34" y="54" width="40" height="10" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+    </symbol>
+  </svg>
+
+  <!-- ================= HERO ================= -->
+  <header class="dr-hero">
+    <span class="dr-kicker">ITI Study Centre · EV Workshop</span>
+    <h1>Workshop Tools &amp; Electric Vehicle Types
+      <span lang="hi">वर्कशॉप औज़ार और इलेक्ट्रिक वाहन के प्रकार</span>
+    </h1>
+    <p class="dr-sub">Hand tools, insulated EV tools, diagnostic instruments, power tools, PPE and 2W, 3W, 4W and bus electric vehicle categories — with corrected SVG diagrams in English and Hindi.
+      <span lang="hi">हैंड टूल्स, इंसुलेटेड EV औज़ार, जाँच उपकरण, पावर टूल्स, PPE और 2W, 3W, 4W व बस EV श्रेणियाँ — सुधरे हुए SVG चित्रों के साथ अंग्रेज़ी और हिंदी में।</span>
+    </p>
+    <div class="dr-chips">
+      <span class="dr-chip">Open-End Spanner</span>
+      <span class="dr-chip">Insulated Tools</span>
+      <span class="dr-chip">CAT III / IV Meters</span>
+      <span class="dr-chip">2W · 3W · 4W · Bus</span>
+      <span class="dr-chip">LOTO &amp; PPE</span>
+    </div>
+  </header>
+
+  <!-- ================= TOC ================= -->
+  <div class="dr-toc-wrap">
+    <nav class="dr-toc" aria-label="Page sections">
+      <a href="#hand-tools">Hand tools</a>
+      <a href="#ev-tools">EV &amp; test tools</a>
+      <a href="#power-tools">Power tools</a>
+      <a href="#vehicle-types">Vehicle types</a>
+      <a href="#ppe">PPE &amp; safety</a>
+      <a href="#practice">Practice</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+  </div>
+
+  <!-- ================= HAND TOOLS ================= -->
+  <section id="hand-tools">
+    <h2>Hand tools <span lang="hi">हैंड टूल्स (हाथ के औज़ार)</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 220" role="img" aria-labelledby="ht-title ht-desc">
+        <title id="ht-title">Corrected open-end spanner, ratchet and insulated screwdriver</title>
+        <desc id="ht-desc">Three clean workshop tool illustrations: open-end spanner with C-shaped jaws, socket ratchet wrench, and insulated screwdriver.</desc>
+        <rect x="18" y="16" width="230" height="186" rx="12" fill="#f5f9ff" stroke="#c7d8ec"/>
+        <rect x="265" y="16" width="230" height="186" rx="12" fill="#f5f9ff" stroke="#c7d8ec"/>
+        <rect x="512" y="16" width="230" height="186" rx="12" fill="#f5f9ff" stroke="#c7d8ec"/>
+        <use href="#ic-spanner" x="53" y="42" width="160" height="96"/>
+        <use href="#ic-ratchet" x="300" y="42" width="160" height="96"/>
+        <use href="#ic-screwdriver" x="547" y="42" width="160" height="96"/>
+        <text x="133" y="168" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Open-End Spanner</text>
+        <text x="133" y="188" text-anchor="middle" font-size="12.5" fill="#52647d">स्पैनर / पाना</text>
+        <text x="380" y="168" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Ratchet Wrench</text>
+        <text x="380" y="188" text-anchor="middle" font-size="12.5" fill="#52647d">रैचेट सॉकेट रिंच</text>
+        <text x="627" y="168" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Insulated Driver</text>
+        <text x="627" y="188" text-anchor="middle" font-size="12.5" fill="#52647d">इंसुलेटेड पेचकस</text>
+      </svg>
+      <figcaption>Corrected tool drawings / सुधरे हुए औज़ार चित्र (खुले मुँह का स्पैनर, रैचेट और पेचकस).</figcaption>
+    </figure>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Tool / औज़ार</th>
+            <th scope="col">Use / उपयोग</th>
+            <th scope="col">EV Bay Note / EV नोट</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="tool-cell">
+                <span class="tool-thumb"><svg viewBox="0 0 120 72"><use href="#ic-spanner" width="120" height="72"/></svg></span>
+                <span>Spanner / Wrench <span lang="hi">स्पैनर / पाना</span></span>
+              </div>
+            </td>
+            <td>Loosen and tighten nuts &amp; bolts <span lang="hi">नट-बोल्ट कसना व खोलना</span></td>
+            <td>Use 1000 V insulated spanners near HV <span lang="hi">HV के पास 1000 V इंसुलेटेड पाना</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tool-cell">
+                <span class="tool-thumb"><svg viewBox="0 0 120 72"><use href="#ic-ratchet" width="120" height="72"/></svg></span>
+                <span>Socket &amp; Ratchet <span lang="hi">सॉकेट व रैचेट</span></span>
+              </div>
+            </td>
+            <td>Fast fastener work in tight spaces <span lang="hi">तंग जगह में तेज़ काम</span></td>
+            <td>Keep extensions insulated <span lang="hi">एक्सटेंशन इंसुलेटेड रखें</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tool-cell">
+                <span class="tool-thumb"><svg viewBox="0 0 120 72"><use href="#ic-torque" width="120" height="72"/></svg></span>
+                <span>Torque Wrench <span lang="hi">टॉर्क रिंच</span></span>
+              </div>
+            </td>
+            <td>Tighten to exact manufacturer Nm <span lang="hi">निर्धारित टॉर्क (Nm) पर कसना</span></td>
+            <td>Critical for busbars &amp; wheel nuts <span lang="hi">बसबार व पहियों के लिए ज़रूरी</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tool-cell">
+                <span class="tool-thumb"><svg viewBox="0 0 120 72"><use href="#ic-screwdriver" width="120" height="72"/></svg></span>
+                <span>Screwdriver <span lang="hi">पेचकस</span></span>
+              </div>
+            </td>
+            <td>Terminal screws, covers, clips <span lang="hi">टर्मिनल स्क्रू, कवर व क्लिप</span></td>
+            <td>IEC 60900 1000 V rated shaft <span lang="hi">1000 V रेटेड शॉफ़्ट</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tool-cell">
+                <span class="tool-thumb"><svg viewBox="0 0 120 72"><use href="#ic-pliers" width="120" height="72"/></svg></span>
+                <span>Pliers &amp; Cutters <span lang="hi">प्लायर व कटर</span></span>
+              </div>
+            </td>
+            <td>Grip wires, strip/cut cable ties <span lang="hi">तार पकड़ना व टाई काटना</span></td>
+            <td>Do not cut live HV cables <span lang="hi">चालू HV केबल न काटें</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= EV & TEST TOOLS ================= -->
+  <section id="ev-tools">
+    <h2>EV diagnostic &amp; test tools <span lang="hi">EV जाँच व टेस्टिंग उपकरण</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Instrument / उपकरण</th>
+            <th scope="col">Measures / क्या मापता है</th>
+            <th scope="col">Rating / मानक</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="tool-cell">
+                <span class="tool-thumb"><svg viewBox="0 0 120 72"><use href="#ic-multimeter" width="120" height="72"/></svg></span>
+                <span>Digital Multimeter <span lang="hi">डिजिटल मल्टीमीटर</span></span>
+              </div>
+            </td>
+            <td>DC/AC voltage, resistance, continuity <span lang="hi">वोल्टेज, रेज़िस्टेंस, कंटीन्यूटी</span></td>
+            <td>True-RMS, CAT III / CAT IV <span lang="hi">HV काम के लिए अनिवार्य</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tool-cell">
+                <span class="tool-thumb"><svg viewBox="0 0 120 72"><use href="#ic-megger" width="120" height="72"/></svg></span>
+                <span>Insulation Tester <span lang="hi">इंसुलेशन टेस्टर (मेगर)</span></span>
+              </div>
+            </td>
+            <td>HV to chassis isolation resistance (MΩ) <span lang="hi">बॉडी से इंसुलेशन रेज़िस्टेंस</span></td>
+            <td>500 V / 1000 V test mode <span lang="hi">बैटरी डिस्कनेक्ट रखकर जाँचें</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note info">
+      <b>Scan tool &amp; BMS:</b> Always read DTC fault codes, pack voltage, cell balance and isolation status before opening any HV cover.
+      <span lang="hi"><b>स्कैन टूल व BMS:</b> HV कवर खोलने से पहले फ़ॉल्ट कोड, पैक वोल्टेज, सेल बैलेंस और आइसोलेशन स्थिति ज़रूर देखें।</span>
+    </div>
+  </section>
+
+  <!-- ================= POWER TOOLS ================= -->
+  <section id="power-tools">
+    <h2>Power &amp; lifting equipment <span lang="hi">पावर व लिफ़्टिंग उपकरण</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Equipment / उपकरण</th>
+            <th scope="col">Use / उपयोग</th>
+            <th scope="col">Caution / सावधानी</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="tool-cell">
+                <span class="tool-thumb"><svg viewBox="0 0 120 72"><use href="#ic-impact" width="120" height="72"/></svg></span>
+                <span>Impact Wrench <span lang="hi">इम्पैक्ट रिंच</span></span>
+              </div>
+            </td>
+            <td>Fast wheel lug &amp; subframe bolts <span lang="hi">पहिए व फ़्रेम के बोल्ट</span></td>
+            <td>Never use on battery pack terminals <span lang="hi">बैटरी टर्मिनल पर न चलाएँ</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tool-cell">
+                <span class="tool-thumb"><svg viewBox="0 0 120 72"><use href="#ic-jack" width="120" height="72"/></svg></span>
+                <span>Hydraulic Jack &amp; Lift <span lang="hi">हाइड्रोलिक जैक / लिफ़्ट</span></span>
+              </div>
+            </td>
+            <td>Raise vehicle or lower battery tray <span lang="hi">वाहन या बैटरी ट्रे उठाना/उतारना</span></td>
+            <td>Always support with jack stands <span lang="hi">जैक स्टैंड के बिना नीचे न जाएँ</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= VEHICLE TYPES ================= -->
+  <section id="vehicle-types">
+    <h2>Electric vehicle types <span lang="hi">इलेक्ट्रिक वाहनों के प्रकार</span></h2>
+    <figure>
+      <svg viewBox="0 0 760 190" role="img" aria-labelledby="vt-title vt-desc">
+        <title id="vt-title">EV categories overview</title>
+        <desc id="vt-desc">Four cards showing 2W scooters/bikes, 3W e-rickshaws/cargo, 4W cars/SUVs, and electric buses.</desc>
+        <rect x="16" y="18" width="172" height="154" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+        <rect x="202" y="18" width="172" height="154" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+        <rect x="388" y="18" width="172" height="154" rx="12" fill="#fefce8" stroke="#fde047"/>
+        <rect x="574" y="18" width="170" height="154" rx="12" fill="#faf5ff" stroke="#d8b4fe"/>
+        <text x="102" y="64" text-anchor="middle" font-size="24" font-weight="800" fill="#1d4ed8">2W</text>
+        <text x="102" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Scooter / Bike</text>
+        <text x="102" y="124" text-anchor="middle" font-size="12.5" fill="#52647d">48 V – 72 V · Hub/Mid</text>
+
+        <text x="288" y="64" text-anchor="middle" font-size="24" font-weight="800" fill="#15803d">3W</text>
+        <text x="288" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">E-Rickshaw / Auto</text>
+        <text x="288" y="124" text-anchor="middle" font-size="12.5" fill="#52647d">48 V – 60 V · Cargo/Pax</text>
+
+        <text x="474" y="64" text-anchor="middle" font-size="24" font-weight="800" fill="#a16207">4W</text>
+        <text x="474" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Car / SUV</text>
+        <text x="474" y="124" text-anchor="middle" font-size="12.5" fill="#52647d">300 V – 800 V HV</text>
+
+        <text x="659" y="64" text-anchor="middle" font-size="24" font-weight="800" fill="#7e22ce">BUS</text>
+        <text x="659" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">City / Coach EV</text>
+        <text x="659" y="124" text-anchor="middle" font-size="12.5" fill="#52647d">600 V+ · Liquid cooled</text>
+      </svg>
+      <figcaption>EV categories by voltage &amp; duty / वोल्टेज और उपयोग के अनुसार EV श्रेणियाँ.</figcaption>
+    </figure>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Category / श्रेणी</th>
+            <th scope="col">Typical Pack / पैक</th>
+            <th scope="col">Common Motor / मोटर</th>
+            <th scope="col">Key Workshop Feature / विशेषता</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2-Wheeler (2W) <span lang="hi">दोपहिया</span></td><td>48–72 V (LFP / NMC)</td><td>BLDC Hub / PMSM Mid</td><td>Swappable or fixed battery <span lang="hi">स्वैपेबल या फिक्स्ड पैक</span></td></tr>
+          <tr><td>3-Wheeler (3W) <span lang="hi">तिपहिया</span></td><td>48–60 V (LFP / Lead-acid)</td><td>BLDC / AC Induction</td><td>High payload &amp; daily charging <span lang="hi">भारी लोड व रोज़ चार्जिंग</span></td></tr>
+          <tr><td>4-Wheeler (4W) <span lang="hi">कार / SUV</span></td><td>300–800 V HV</td><td>PMSM / Induction</td><td>OBC, DC-DC, thermal loop <span lang="hi">HV इंटरलॉक व कूलिंग</span></td></tr>
+          <tr><td>Electric Bus <span lang="hi">ई-बस</span></td><td>600 V+ HV</td><td>Central / Wheel-hub AC</td><td>Pantograph/CCS2, LOTO rules <span lang="hi">कड़े LOTO व क्रेन नियम</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= PPE & SAFETY ================= -->
+  <section id="ppe">
+    <h2>PPE &amp; workshop safety <span lang="hi">PPE और वर्कशॉप सुरक्षा</span></h2>
+    <div class="note danger">
+      <b>High-voltage rule:</b> De-energize, apply LOTO, wait for capacitor discharge and verify zero voltage before touching any HV component.
+      <span lang="hi"><b>HV नियम:</b> किसी भी HV हिस्से को छूने से पहले सप्लाई बंद करें, LOTO लगाएँ, डिस्चार्ज समय दें और मीटर से शून्य वोल्टेज जाँचें।</span>
+    </div>
+    <ul class="checks">
+      <li>
+        <div class="tool-cell">
+          <span class="tool-thumb"><svg viewBox="0 0 120 72"><use href="#ic-gloves" width="120" height="72"/></svg></span>
+          <span>Class 0 insulated gloves (1000 V) + leather protectors <span lang="hi">1000 V दस्ताने व लेदर कवर</span></span>
+        </div>
+      </li>
+      <li>Safety glasses / face shield &amp; safety shoes <span lang="hi">चश्मा / फ़ेस शील्ड व सेफ़्टी शूज़</span></li>
+      <li>Insulated floor mat &amp; Lockout-Tagout (LOTO) kit <span lang="hi">इंसुलेटेड मैट व LOTO किट</span></li>
+    </ul>
+    <ul class="donts">
+      <li>Do not wear rings, watches, chains or loose metal <span lang="hi">अंगूठी, घड़ी या धातु की चीज़ें न पहनें</span></li>
+      <li>Do not use wet rags or unrated tools on HV packs <span lang="hi">HV पैक पर गीला कपड़ा या साधारण औज़ार न लगाएँ</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= PRACTICE ================= -->
+  <section id="practice">
+    <h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
+    <details><summary>Which standard covers 1000 V insulated hand tools? <span lang="hi">1000 V इंसुलेटेड औज़ारों का मानक?</span></summary><p>IEC 60900.</p></details>
+    <details><summary>Why use a torque wrench on HV busbars? <span lang="hi">HV बसबार पर टॉर्क रिंच क्यों?</span></summary><p>Loose joints overheat and arc; over-tightening cracks terminals. <span lang="hi">ढीला जोड़ गर्म होता है और ज़्यादा कसने से टर्मिनल टूट सकता है।</span></p></details>
+    <details><summary>Which meter checks HV isolation to chassis? <span lang="hi">बॉडी से HV आइसोलेशन किससे जाँचते हैं?</span></summary><p>Insulation tester (Megger) in MΩ. <span lang="hi">इंसुलेशन टेस्टर (मेगर) से।</span></p></details>
+  </section>
+
+  <!-- ================= GLOSSARY ================= -->
+  <section id="glossary">
+    <h2>Glossary <span lang="hi">शब्दावली</span></h2>
+    <div class="sc">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Term / शब्द</th>
+            <th scope="col">Meaning / अर्थ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>LOTO</td><td>Lockout-Tagout safety isolation <span lang="hi">लॉकआउट-टैगआउट सुरक्षा</span></td></tr>
+          <tr><td>PPE</td><td>Personal Protective Equipment <span lang="hi">व्यक्तिगत सुरक्षा उपकरण</span></td></tr>
+          <tr><td>Torque (Nm)</td><td>Rotational tightening force <span lang="hi">कसने का बल (न्यूटन-मीटर)</span></td></tr>
+          <tr><td>DTC</td><td>Diagnostic Trouble Code <span lang="hi">फ़ॉल्ट डायग्नोस्टिक कोड</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= LINKS ================= -->
+  <div class="dr-links">
+    <a class="back" href="index.html">← Auto &amp; EV <span lang="hi">ऑटो और EV</span></a>
+    <a class="back" href="basic-electricity-ev.html">Next: Basic Electricity → <span lang="hi">अगला: बेसिक इलेक्ट्रिसिटी</span></a>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+</body>
+</html>
