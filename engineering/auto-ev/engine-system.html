@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Engine System / इंजन सिस्टम | ITI Study Centre</title>
+<meta content="Engine parts, 4-stroke cycle, petrol vs diesel, 2-stroke, valve timing, firing order, Otto/Diesel cycles, performance calculation, Morse test, heat balance and overhauling in English and Hindi." name="description"/>
+<link href="/css/style.css" rel="stylesheet"/>
+<style>
+/* ================= Engine System Guide (scoped to .pg) ================= */
+.pg{
+  --ink:#14243a;
+  --muted:#52647d;
+  --line:#d2e0f0;
+  --soft:#f3f7fd;
+  --accent:#1565c0;
+  --accent-2:#0d47a1;
+  --accent-soft:#e6f0fc;
+  --ok:#2e7d32;
+  --warn:#b45309;
+  --bad:#c62828;
+  --radius:14px;
+  --shadow:0 4px 14px rgba(20,36,58,.06);
+  max-width:940px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  line-height:1.75;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.pg *{box-sizing:border-box}
+.pg [lang="hi"]{
+  display:block;
+  color:var(--muted);
+  font-size:.94em;
+  font-weight:400;
+  margin-top:2px;
+}
+
+html{scroll-behavior:smooth}
+
+/* ---------- Hero ---------- */
+.pg .pg-hero{
+  background:linear-gradient(135deg,#e3effd 0%,#f8fbff 52%,#e9f6ec 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.pg .pg-hero::after{
+  content:"";
+  position:absolute;
+  right:-40px;top:-40px;
+  width:190px;height:190px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(21,101,192,.14),transparent 70%);
+  pointer-events:none;
+}
+.pg .pg-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+.pg h1{
+  font-size:clamp(1.38rem,3.3vw,2rem);
+  line-height:1.25;
+  margin:.1em 0 .25em;
+  color:var(--ink);
+}
+.pg h1 [lang="hi"]{font-size:.76em;font-weight:600;margin-top:.3em;color:#2c4362}
+.pg .pg-sub{margin:.45em 0 0;color:var(--muted);font-size:.96rem;max-width:78ch}
+.pg .pg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pg .pg-chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.84rem;font-weight:600;color:var(--accent-2);
+  box-shadow:0 1px 2px rgba(20,36,58,.04);
+}
+
+/* ---------- Sticky TOC ---------- */
+.pg .pg-toc-wrap{
+  position:sticky;top:6px;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+  margin:0 0 18px;
+  box-shadow:0 3px 10px rgba(20,36,58,.06);
+}
+.pg .pg-toc{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+  scrollbar-width:thin;padding-bottom:2px;
+}
+.pg .pg-toc a{
+  flex:0 0 auto;display:inline-block;text-decoration:none;
+  color:var(--accent-2);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;
+  transition:all .15s ease;white-space:nowrap;
+}
+.pg .pg-toc a:hover,.pg .pg-toc a:focus{
+  background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px);
+}
+
+/* ---------- Sections ---------- */
+.pg section{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin:0 0 18px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:70px;
+}
+.pg section > :last-child{margin-bottom:0}
+.pg h2{
+  font-size:clamp(1.08rem,2.3vw,1.33rem);
+  margin:0 0 .85em;
+  padding-bottom:.45em;
+  border-bottom:2px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;
+}
+.pg h2 [lang="hi"]{font-size:.82em;font-weight:600;color:var(--accent);margin-top:0}
+
+/* ---------- Tables ---------- */
+.pg .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+.pg table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px;background:#fff}
+.pg th{
+  background:var(--accent-soft);color:var(--accent-2);
+  font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;padding:11px 13px;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
+}
+.pg td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top}
+.pg tbody tr:nth-child(even){background:#f9fbff}
+.pg tbody tr:hover{background:#eef5fd}
+.pg td:first-child{font-weight:600;color:var(--accent-2)}
+
+/* ---------- Figures ---------- */
+.pg figure{margin:0 0 16px}
+.pg svg{
+  width:100%;height:auto;display:block;
+  background:linear-gradient(180deg,#fcfdff 0%,#f4f8fd 100%);
+  border:1px solid var(--line);border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.pg figcaption{
+  margin-top:8px;font-size:.84rem;color:var(--muted);text-align:center;line-height:1.68;
+}
+
+/* ---------- Formulas & Callouts ---------- */
+.pg .formula{
+  background:var(--accent-soft);border:1px solid #bbdefb;border-radius:10px;
+  padding:11px 15px;margin:0 0 14px;text-align:center;
+  font-size:1.05rem;font-weight:700;color:var(--accent-2);
+}
+.pg .tip{
+  background:#f1f8f2;border-left:4px solid var(--ok);
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #c8e6c9;border-right:1px solid #c8e6c9;border-bottom:1px solid #c8e6c9;
+}
+.pg .warn{
+  background:#fff8f0;border-left:5px solid #e65100;
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;
+  border-top:1px solid #ffe0b2;border-right:1px solid #ffe0b2;border-bottom:1px solid #ffe0b2;
+}
+
+/* ---------- Lists ---------- */
+.pg ul{margin:0 0 14px;padding-left:1.3em}
+.pg li{margin:.35em 0}
+
+/* ---------- FAQ / Details ---------- */
+.pg .qa-tools{display:flex;justify-content:flex-end;margin:0 0 10px}
+.pg .qa-btn{
+  background:var(--soft);color:var(--accent-2);border:1px solid var(--line);
+  border-radius:8px;padding:6px 12px;font-size:.84rem;font-weight:600;cursor:pointer;
+}
+.pg .qa-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pg details{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;margin:0 0 8px;transition:.15s;
+}
+.pg details[open]{background:#fff;border-color:#b6cceb;box-shadow:0 2px 6px rgba(20,36,58,.05)}
+.pg summary{cursor:pointer;font-weight:600;color:var(--accent-2);list-style:none}
+.pg summary::-webkit-details-marker{display:none}
+.pg summary::before{content:"＋ ";color:var(--accent);font-weight:700}
+.pg details[open] summary::before{content:"－ "}
+.pg details[open] summary{margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* ---------- Back links ---------- */
+.pg .pg-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pg .back{
+  display:inline-block;text-decoration:none;
+  color:var(--accent-2);font-weight:600;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:9px 15px;
+  transition:.15s;
+}
+.pg .back:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+@media (max-width:560px){
+  .pg{padding:12px 10px 40px}
+  .pg section{padding:16px 13px;border-radius:12px}
+  .pg .pg-hero{padding:18px 15px}
+  .pg table{font-size:.88rem}
+}
+@media print{
+  .pg section{box-shadow:none;break-inside:avoid}
+  .pg .pg-toc-wrap,.pg .pg-links,.pg .qa-tools{display:none}
+}
+</style>
+<style>.pg section h2{background:linear-gradient(90deg,#1565c0,#00897b);color:#fff;border-radius:12px;padding:10px 16px}.pg section h2 [lang=hi]{color:#fff}
+.pg h3{background:#fff3e0;border-left:7px solid #ef6c00;border-radius:8px;padding:6px 12px}.pg figure{background:linear-gradient(135deg,#eef6ff,#fff8e1);border:1px solid #d2e0f0;border-radius:16px;padding:10px;margin:16px 0}.pg figure svg{display:block;width:100%;height:auto;max-width:600px;margin:auto}.pg figcaption{text-align:center;font-weight:700}
+html,body{overflow-x:clip}.pg{overflow-x:clip}.pg .sc{overflow-x:auto}.ex-chart{background:#fff;border:2px solid #d2e0f0;border-radius:16px;padding:14px;margin:16px 0}.ex-row{display:grid;grid-template-columns:110px 1fr 54px;gap:8px;align-items:center;margin:10px 0}.ex-track{background:#eceff1;border-radius:8px}.ex-track i{display:block;height:24px;border-radius:8px}.ex-row em{font-style:normal;font-weight:700}</style></head>
+<body>
+<div id="header-placeholder"></div>
+<script defer="" src="/js/header-loader.js"></script>
+<main class="pg">
+<!-- ===== SHARED SVG DEFS ===== -->
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
+<defs>
+<lineargradient id="pgMetal" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eceff1"></stop><stop offset="1" stop-color="#78909c"></stop></lineargradient>
+<lineargradient id="pgFlame" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff59d"></stop><stop offset=".5" stop-color="#ff9800"></stop><stop offset="1" stop-color="#c62828"></stop></lineargradient>
+<lineargradient id="pgFly" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#607d8b"></stop><stop offset="1" stop-color="#263238"></stop></lineargradient>
+<radialgradient cx="50%" cy="50%" id="pgSpark" r="50%"><stop offset="0" stop-color="#fff"></stop><stop offset=".5" stop-color="#ffd54f"></stop><stop offset="1" stop-color="#e65100" stop-opacity="0"></stop></radialgradient>
+<marker id="pgArr" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"></path></marker>
+<marker id="pgArrB" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#1565c0"></path></marker>
+<marker id="pgArrR" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#c62828"></path></marker>
+</defs>
+</svg>
+<!-- ================= HERO ================= -->
+<div class="pg-hero">
+<span class="pg-kicker">ITI Study Centre · Automobile &amp; IC Engines</span>
+<h1>Engine System
+      <span lang="hi">इंजन सिस्टम</span>
+</h1>
+<div class="pg-chips">
+<span class="pg-chip">4-Stroke Cycle<span lang="hi">4-स्ट्रोक चक्र</span></span>
+<span class="pg-chip">SI vs CI</span>
+<span class="pg-chip">Valve Timing<span lang="hi">वाल्व टाइमिंग</span></span>
+<span class="pg-chip">Overhauling<span lang="hi">ओवरहॉलिंग</span></span>
+</div>
+</div>
+<!-- ================= TOC ================= -->
+<div class="pg-toc-wrap">
+<nav aria-label="Page sections" class="pg-toc">
+<a href="#intro">Overview / परिचय</a>
+<a href="#parts">Main parts / मुख्य पार्ट्स</a><a href="#detail">Parts detail / पार्ट विस्तार</a><a href="#more-parts">More parts / अन्य पार्ट</a>
+<a href="#strokes">4-stroke / 4-स्ट्रोक</a><a href="#four-strokes">4 strokes / चार स्ट्रोक</a><a href="#two-working">2-stroke working / 2-स्ट्रोक वर्किंग</a>
+<a href="#si-ci">Petrol vs Diesel / पेट्रोल बनाम डीज़ल</a>
+<a href="#two-four">2 vs 4-stroke / 2 बनाम 4-स्ट्रोक</a>
+<a href="#timing">Timing &amp; firing / टाइमिंग, फ़ायरिंग</a><a href="#combustion">Combustion / दहन</a><a href="#faults">Faults / खराबी</a><a href="#charts">Graphs / ग्राफ़</a>
+<a href="#overhaul">Overhauling / ओवरहॉलिंग</a>
+<a href="#practice">Practice / अभ्यास</a>
+<a href="#glossary">Glossary / शब्दावली</a>
+<a href="#safety">Safety / सावधानी</a>
+</nav>
+</div>
+<!-- ===== 1. WHAT IS AN ENGINE ===== -->
+<section id="intro">
+<h2>What is an engine? <span lang="hi">इंजन क्या है?</span></h2>
+<p>An internal combustion engine burns fuel inside its cylinders and turns heat energy into rotation. The piston takes gas pressure, the connecting rod converts it, and the crankshaft delivers rotational output to the flywheel and gearbox.
+      <span lang="hi">आंतरिक दहन इंजन सिलेंडर के अंदर ईंधन जलाकर ऊष्मा ऊर्जा को घुमाव में बदलता है। पिस्टन गैस का दबाव लेता है, कनेक्टिंग रॉड उसे बदलती है और क्रैंकशाफ़्ट फ़्लाईव्हील व गियरबॉक्स को घुमाव देती है।</span>
+</p>
+<div class="sc">
+<table>
+<thead><tr><th scope="col">Basis / आधार</th><th scope="col">Types / प्रकार</th></tr></thead>
+<tbody>
+<tr><td>Fuel<span lang="hi">ईंधन</span></td><td>Petrol, diesel, CNG, LPG<span lang="hi">पेट्रोल, डीज़ल, CNG, LPG</span></td></tr>
+<tr><td>Ignition<span lang="hi">इग्निशन</span></td><td>Spark (SI), compression (CI)<span lang="hi">स्पार्क (SI), कम्प्रेशन (CI)</span></td></tr>
+<tr><td>Strokes<span lang="hi">स्ट्रोक</span></td><td>2-stroke, 4-stroke<span lang="hi">2-स्ट्रोक, 4-स्ट्रोक</span></td></tr>
+<tr><td>Layout<span lang="hi">बनावट</span></td><td>Inline, V, boxer<span lang="hi">इनलाइन, V, बॉक्सर</span></td></tr>
+<tr><td>Cooling<span lang="hi">कूलिंग</span></td><td>Air, liquid<span lang="hi">हवा, तरल</span></td></tr>
+<tr><td>Valves<span lang="hi">वाल्व</span></td><td>Side valve, OHV, OHC, DOHC<span lang="hi">साइड वाल्व, OHV, OHC, DOHC</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ===== 2. MAIN PARTS ===== -->
+<section id="parts">
+<h2>Main parts <span lang="hi">मुख्य पार्ट्स</span></h2>
+<figure>
+<svg aria-label="Cutaway of a single-cylinder 4-stroke petrol engine with labelled parts" role="img" viewBox="0 0 620 440">
+<rect fill="#f8fbff" height="424" rx="14" stroke="#b0bec5" width="604" x="8" y="8"></rect>
+<rect fill="url(#pgMetal)" height="66" rx="8" stroke="#546e7a" stroke-width="2" width="240" x="140" y="60"></rect>
+<rect fill="#263238" height="10" rx="2" width="240" x="140" y="126"></rect>
+<rect fill="#90a4ae" height="230" rx="8" stroke="#546e7a" stroke-width="2" width="260" x="130" y="136"></rect>
+<rect fill="#eceff1" height="210" rx="4" stroke="#607d8b" stroke-width="1.5" width="216" x="152" y="146"></rect>
+<path d="M156 136 Q260 104 364 136 Z" fill="#fff59d" opacity=".55"></path>
+<path d="M70 82 H152 V116 H70 Z" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"></path>
+<line stroke="#1565c0" stroke-width="6" x1="112" x2="112" y1="82" y2="122"></line><ellipse cx="112" cy="122" fill="#1565c0" rx="20" ry="7"></ellipse>
+<text fill="#1565c0" font-size="10" font-weight="700" x="78" y="76">inlet</text>
+<path d="M368 82 H450 V116 H368 Z" fill="#ffebee" stroke="#c62828" stroke-width="1.5"></path>
+<line stroke="#c62828" stroke-width="6" x1="408" x2="408" y1="82" y2="122"></line><ellipse cx="408" cy="122" fill="#c62828" rx="20" ry="7"></ellipse>
+<text fill="#c62828" font-size="10" font-weight="700" x="410" y="76">exhaust</text>
+<rect fill="#ffd54f" height="46" rx="3" stroke="#e65100" stroke-width="1.5" width="16" x="252" y="34"></rect>
+<text fill="#e65100" font-size="10" font-weight="700" text-anchor="middle" x="260" y="22">spark plug</text>
+<rect fill="url(#pgMetal)" height="96" rx="6" stroke="#455a64" stroke-width="2" width="208" x="156" y="196"></rect>
+<line stroke="#263238" stroke-width="3" x1="156" x2="364" y1="210" y2="210"></line>
+<line stroke="#263238" stroke-width="3" x1="156" x2="364" y1="220" y2="220"></line>
+<line stroke="#263238" stroke-width="3" x1="156" x2="364" y1="230" y2="230"></line>
+<circle cx="260" cy="258" fill="#37474f" r="14"></circle><circle cx="260" cy="258" fill="#cfd8dc" r="6"></circle>
+<line stroke="#546e7a" stroke-linecap="round" stroke-width="18" x1="260" x2="260" y1="272" y2="352"></line>
+<circle cx="260" cy="368" fill="#263238" r="14"></circle><circle cx="260" cy="368" fill="#cfd8dc" r="7"></circle>
+<ellipse cx="500" cy="368" fill="url(#pgFly)" rx="70" ry="66" stroke="#263238" stroke-width="3"></ellipse>
+<ellipse cx="500" cy="368" fill="#263238" rx="14" ry="13"></ellipse>
+<line stroke="#455a64" stroke-width="8" x1="340" x2="430" y1="368" y2="368"></line>
+<g fill="#14243a" font-size="10" font-weight="700">
+<text text-anchor="end" x="90" y="60">Cylinder head</text>
+<text text-anchor="end" x="90" y="150">Head gasket</text>
+<text text-anchor="end" x="90" y="250">Cylinder block</text>
+<text x="410" y="210">Piston</text>
+<text x="410" y="250">Piston rings</text>
+<text x="410" y="310">Connecting rod</text>
+<text x="410" y="390">Crankshaft</text>
+<text text-anchor="middle" x="500" y="294">Flywheel</text>
+</g>
+</svg>
+<figcaption>Cutaway of a single-cylinder 4-stroke petrol engine / एक सिलेंडर 4-स्ट्रोक पेट्रोल इंजन का कटाव.</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead><tr><th scope="col">Part<span lang="hi">पार्ट</span></th><th scope="col">Work<span lang="hi">काम</span></th><th scope="col">Note<span lang="hi">टिप्पणी</span></th></tr></thead>
+<tbody>
+<tr><td>Cylinder block &amp; liner<span lang="hi">सिलेंडर ब्लॉक और लाइनर</span></td><td>Holds cylinders &amp; guides piston<span lang="hi">सिलेंडर थामता और पिस्टन को दिशा देता है</span></td><td>Wet or dry liner<span lang="hi">वेट या ड्राई लाइनर</span></td></tr>
+<tr><td>Cylinder head &amp; gasket<span lang="hi">सिलेंडर हेड और गैस्केट</span></td><td>Seals combustion chamber<span lang="hi">दहन कक्ष को सील करते हैं</span></td><td>Replace gasket after opening<span lang="hi">खोलने के बाद गैस्केट बदलें</span></td></tr>
+<tr><td>Piston &amp; rings<span lang="hi">पिस्टन और रिंग</span></td><td>Takes gas pressure; seals &amp; controls oil<span lang="hi">गैस का दबाव लेते; सील और तेल नियंत्रण</span></td><td>2 compression + 1 oil ring<span lang="hi">2 कम्प्रेशन + 1 ऑयल रिंग</span></td></tr>
+<tr><td>Connecting rod<span lang="hi">कनेक्टिंग रॉड</span></td><td>Joins piston to crankshaft<span lang="hi">पिस्टन को क्रैंकशाफ़्ट से जोड़ती है</span></td><td>Small &amp; big end bearings<span lang="hi">स्मॉल और बिग एंड बेयरिंग</span></td></tr>
+<tr><td>Crankshaft<span lang="hi">क्रैंकशाफ़्ट</span></td><td>Converts reciprocating to rotary motion<span lang="hi">ऊपर-नीचे गति को घुमाव में बदलती है</span></td><td>Counterweights balance loads<span lang="hi">काउंटरवेट संतुलन देते हैं</span></td></tr>
+<tr><td>Camshaft &amp; valves<span lang="hi">कैमशाफ़्ट और वाल्व</span></td><td>Open and close ports<span lang="hi">पोर्ट खोलते-बंद करते हैं</span></td><td>0.5× crank speed in 4-stroke<span lang="hi">4-स्ट्रोक में क्रैंक की आधी गति</span></td></tr>
+<tr><td>Flywheel<span lang="hi">फ़्लाईव्हील</span></td><td>Stores energy; ring gear for starter<span lang="hi">ऊर्जा जमा करता; स्टार्टर के लिए रिंग गियर</span></td><td>Smooths torque pulses<span lang="hi">टॉर्क के झटके कम करता है</span></td></tr>
+<tr><td>Spark plug / injector<span lang="hi">स्पार्क प्लग / इंजेक्टर</span></td><td>Ignites charge (SI) / sprays fuel (CI)<span lang="hi">मिश्रण जलाता (SI) / ईंधन छिड़कता (CI)</span></td><td>Torque per service manual<span lang="hi">सर्विस मैनुअल के टॉर्क पर कसें</span></td></tr>
+</tbody>
+</table>
+</div>
+</section><figure><svg aria-label="Engine layouts" role="img" viewBox="0 0 720 270"><g transform="translate(55 170) rotate(0)"><rect fill="#e3f2fd" height="78" stroke="#0d47a1" stroke-width="3" width="30" x="-15" y="-108"></rect><rect fill="#ef6c00" height="20" rx="3" width="24" x="-12" y="-94"></rect><path d="M0 -74 V0" stroke="#546e7a" stroke-width="7"></path></g><g transform="translate(95 170) rotate(0)"><rect fill="#e3f2fd" height="78" stroke="#0d47a1" stroke-width="3" width="30" x="-15" y="-108"></rect><rect fill="#ef6c00" height="20" rx="3" width="24" x="-12" y="-94"></rect><path d="M0 -74 V0" stroke="#546e7a" stroke-width="7"></path></g><g transform="translate(135 170) rotate(0)"><rect fill="#e3f2fd" height="78" stroke="#0d47a1" stroke-width="3" width="30" x="-15" y="-108"></rect><rect fill="#ef6c00" height="20" rx="3" width="24" x="-12" y="-94"></rect><path d="M0 -74 V0" stroke="#546e7a" stroke-width="7"></path></g><g transform="translate(175 170) rotate(0)"><rect fill="#e3f2fd" height="78" stroke="#0d47a1" stroke-width="3" width="30" x="-15" y="-108"></rect><rect fill="#ef6c00" height="20" rx="3" width="24" x="-12" y="-94"></rect><path d="M0 -74 V0" stroke="#546e7a" stroke-width="7"></path></g><path d="M35 170 H195" stroke="#6d4c41" stroke-width="12"></path><g transform="translate(360 170) rotate(-35)"><rect fill="#e3f2fd" height="78" stroke="#0d47a1" stroke-width="3" width="30" x="-15" y="-108"></rect><rect fill="#ef6c00" height="20" rx="3" width="24" x="-12" y="-94"></rect><path d="M0 -74 V0" stroke="#546e7a" stroke-width="7"></path></g><g transform="translate(360 170) rotate(35)"><rect fill="#e3f2fd" height="78" stroke="#0d47a1" stroke-width="3" width="30" x="-15" y="-108"></rect><rect fill="#ef6c00" height="20" rx="3" width="24" x="-12" y="-94"></rect><path d="M0 -74 V0" stroke="#546e7a" stroke-width="7"></path></g><circle cx="360" cy="170" fill="#6d4c41" r="17" stroke="#3e2723" stroke-width="3"></circle><circle cx="360" cy="170" fill="#fff" r="5"></circle><g transform="translate(605 130) rotate(-90)"><rect fill="#e3f2fd" height="78" stroke="#0d47a1" stroke-width="3" width="30" x="-15" y="-108"></rect><rect fill="#ef6c00" height="20" rx="3" width="24" x="-12" y="-94"></rect><path d="M0 -74 V0" stroke="#546e7a" stroke-width="7"></path></g><g transform="translate(605 130) rotate(90)"><rect fill="#e3f2fd" height="78" stroke="#0d47a1" stroke-width="3" width="30" x="-15" y="-108"></rect><rect fill="#ef6c00" height="20" rx="3" width="24" x="-12" y="-94"></rect><path d="M0 -74 V0" stroke="#546e7a" stroke-width="7"></path></g><circle cx="605" cy="130" fill="#6d4c41" r="17" stroke="#3e2723" stroke-width="3"></circle><circle cx="605" cy="130" fill="#fff" r="5"></circle><text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="115" y="212">Inline / इनलाइन</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="115" y="234">Cylinders in one line</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="115" y="252">सिलेंडर एक लाइन में</text><text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="360" y="212">V type / V प्रकार</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="360" y="234">Two banks in V shape</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="360" y="252">V आकार में दो कतारें</text><text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="605" y="212">Boxer / बॉक्सर</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="605" y="234">Opposite, lying flat</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="605" y="252">आमने-सामने, लेटे हुए</text></svg><figcaption>Engine layouts<br/><span lang="hi">इंजन की बनावट</span></figcaption></figure><section id="detail"><h2>Engine parts in detail<span lang="hi">इंजन के पार्ट विस्तार से</span></h2><h3>1. Cylinder block and head<span lang="hi">सिलेंडर ब्लॉक और हेड</span></h3><figure><svg aria-label="Block and head" role="img" viewBox="0 0 400 200"><defs><lineargradient id="m" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#607d8b"></stop><stop offset=".5" stop-color="#fafafa"></stop><stop offset="1" stop-color="#607d8b"></stop></lineargradient></defs><rect fill="url(#m)" height="110" rx="6" stroke="#37474f" stroke-width="2" width="280" x="60" y="70"></rect><circle cx="105" cy="105" fill="#37474f" r="26" stroke="#37474f" stroke-width="2"></circle><circle cx="169" cy="105" fill="#37474f" r="26" stroke="#37474f" stroke-width="2"></circle><circle cx="233" cy="105" fill="#37474f" r="26" stroke="#37474f" stroke-width="2"></circle><circle cx="297" cy="105" fill="#37474f" r="26" stroke="#37474f" stroke-width="2"></circle><rect fill="#b0bec5" height="34" rx="6" stroke="#37474f" stroke-width="2" width="280" x="60" y="20"></rect><path d="M360 37 L340 37" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="360" y="42">Head</text><path d="M30 105 L80 105" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="30" y="110">Liner</text><path d="M200 192 L200 175" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="200" y="197">Block with water jacket</text></svg><figcaption>Block and head<span lang="hi">ब्लॉक और हेड</span></figcaption></figure><p>The block is the main body, usually cast iron or aluminium alloy. It holds the cylinders, crankshaft and water and oil passages. The head closes the cylinders and carries the valves and spark plugs or injectors. A gasket between them seals gas, water and oil. The oil sump closes the bottom.<span lang="hi">ब्लॉक इंजन का मुख्य ढाँचा है, आमतौर पर कास्ट आयरन या एल्युमिनियम का। इसमें सिलेंडर, क्रैंकशाफ़्ट और पानी-तेल के रास्ते होते हैं। हेड सिलेंडर को ऊपर से बंद करता है और उसमें वाल्व व स्पार्क प्लग या इंजेक्टर लगते हैं। बीच की गैस्केट गैस, पानी और तेल को रोकती है। नीचे ऑयल संप होता है।</span></p><div class="sc"><table><tr><th>Item<span lang="hi">भाग / खराबी</span></th><th>Detail<span lang="hi">विवरण</span></th></tr><tr><td>Dry liner<span lang="hi">ड्राई लाइनर</span></td><td>Does not touch coolant<span lang="hi">पानी को नहीं छूता</span></td></tr><tr><td>Wet liner<span lang="hi">वेट लाइनर</span></td><td>Coolant touches it; better cooling<span lang="hi">पानी छूता है; बेहतर ठंडक</span></td></tr><tr><td>Blown gasket<span lang="hi">गैस्केट ख़राब</span></td><td>Overheating, bubbles in radiator, oil mixed with water<span lang="hi">गर्म होना, रेडिएटर में बुलबुले, तेल-पानी मिलना</span></td></tr></table></div><h3>2. Piston<span lang="hi">पिस्टन</span></h3><figure><svg aria-label="Piston and rings" role="img" viewBox="0 0 400 200"><defs><lineargradient id="m" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#607d8b"></stop><stop offset=".5" stop-color="#fafafa"></stop><stop offset="1" stop-color="#607d8b"></stop></lineargradient></defs><rect fill="url(#m)" height="140" rx="14" stroke="#37474f" stroke-width="2" width="120" x="140" y="20"></rect><path d="M140 42 H260" stroke="#c62828" stroke-width="6"></path><path d="M140 58 H260" stroke="#ef6c00" stroke-width="6"></path><path d="M140 74 H260" stroke="#2e7d32" stroke-width="6"></path><circle cx="200" cy="115" fill="#37474f" r="20" stroke="#37474f" stroke-width="2"></circle><path d="M60 25 L150 24" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="60" y="30">Crown</text><path d="M60 57 L140 45" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="60" y="62">Compression rings</text><path d="M340 75 L260 74" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="340" y="80">Oil ring</text><path d="M340 120 L218 115" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="340" y="125">Pin boss</text><path d="M340 160 L260 145" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="340" y="165">Skirt</text></svg><figcaption>Piston and rings<span lang="hi">पिस्टन और रिंग</span></figcaption></figure><p>The piston moves up and down and passes gas pressure to the connecting rod. It is usually aluminium alloy: light and quick to carry heat away. The gudgeon pin joins it to the rod. A small clearance allows for expansion when hot.<span lang="hi">पिस्टन ऊपर-नीचे चलता है और गैस का दबाव कनेक्टिंग रॉड तक पहुँचाता है। यह आमतौर पर एल्युमिनियम मिश्रधातु का होता है: हल्का और गर्मी जल्दी निकालने वाला। गजन पिन इसे रॉड से जोड़ती है। गर्म होकर फैलने के लिए थोड़ी क्लीयरेंस रखी जाती है।</span></p><div class="sc"><table><tr><th>Item<span lang="hi">भाग / खराबी</span></th><th>Detail<span lang="hi">विवरण</span></th></tr><tr><td>Crown<span lang="hi">क्राउन</span></td><td>Top face; flat, dome or bowl<span lang="hi">ऊपरी सतह; सपाट, उभरी या कटोरी जैसी</span></td></tr><tr><td>Skirt<span lang="hi">स्कर्ट</span></td><td>Guides the piston<span lang="hi">पिस्टन को सीधा चलाता है</span></td></tr><tr><td>Piston slap<span lang="hi">पिस्टन स्लैप</span></td><td>Knocking sound from excess clearance<span lang="hi">ज़्यादा क्लीयरेंस से खट-खट</span></td></tr></table></div><h3>3. Piston rings<span lang="hi">पिस्टन रिंग</span></h3><p><b>Compression rings</b> (red and orange above) seal combustion gas and pass heat to the wall. The <b>oil control ring</b> (green) scrapes extra oil back to the sump. Stagger the ring gaps while fitting.<span lang="hi"><b>कम्प्रेशन रिंग</b> (ऊपर लाल और नारंगी) गैस को रोकती और गर्मी दीवार तक पहुँचाती हैं। <b>ऑयल रिंग</b> (हरी) फ़ालतू तेल खुरचकर संप में लौटाती है। फ़िटिंग में रिंग के गैप एक सीध में न रखें।</span></p><div class="sc"><table><tr><th>Symptom<span lang="hi">लक्षण</span></th><th>Likely cause<span lang="hi">संभावित कारण</span></th></tr><tr><td>Blue smoke, oil use<span lang="hi">नीला धुआँ, तेल खपत</span></td><td>Worn rings or valve seals<span lang="hi">घिसी रिंग या वाल्व सील</span></td></tr><tr><td>Low compression<span lang="hi">कम कम्प्रेशन</span></td><td>Worn or stuck rings, leaking valves<span lang="hi">घिसी या चिपकी रिंग, वाल्व लीक</span></td></tr></table></div><h3>4. Connecting rod<span lang="hi">कनेक्टिंग रॉड</span></h3><figure><svg aria-label="Connecting rod" role="img" viewBox="0 0 400 200"><defs><lineargradient id="m" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#607d8b"></stop><stop offset=".5" stop-color="#fafafa"></stop><stop offset="1" stop-color="#607d8b"></stop></lineargradient></defs><path d="M95 88 L300 78 V122 L95 112Z" fill="url(#m)" stroke="#37474f"></path><circle cx="85" cy="100" fill="url(#m)" r="28" stroke="#37474f" stroke-width="2"></circle><circle cx="85" cy="100" fill="#f5f9ff" r="13" stroke="#37474f" stroke-width="2"></circle><circle cx="310" cy="100" fill="url(#m)" r="48" stroke="#37474f" stroke-width="2"></circle><circle cx="310" cy="100" fill="#f5f9ff" r="28" stroke="#37474f" stroke-width="2"></circle><path d="M85 35 L85 72" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="85" y="40">Small end</text><path d="M200 155 L200 115" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="200" y="160">I-section shank</text><path d="M310 175 L310 148" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="310" y="180">Big end + bearing</text></svg><figcaption>Connecting rod<span lang="hi">कनेक्टिंग रॉड</span></figcaption></figure><p>It joins the piston to the crankpin and changes straight motion into rotation together with the crankshaft. It is usually forged steel with an I-section for strength with low weight.<span lang="hi">यह पिस्टन को क्रैंकपिन से जोड़ती है और क्रैंकशाफ़्ट के साथ सीधी गति को घुमाव में बदलती है। कम वज़न में मज़बूती के लिए यह आमतौर पर I-आकार की फ़ोर्ज्ड स्टील की होती है।</span></p><div class="sc"><table><tr><th>Item<span lang="hi">भाग / खराबी</span></th><th>Detail<span lang="hi">विवरण</span></th></tr><tr><td>Small end<span lang="hi">स्मॉल एंड</span></td><td>Bush, holds gudgeon pin<span lang="hi">बुश; गजन पिन लगती है</span></td></tr><tr><td>Big end<span lang="hi">बिग एंड</span></td><td>Split cap, shell bearings, bolts<span lang="hi">अलग होने वाली कैप, शेल बेयरिंग, बोल्ट</span></td></tr><tr><td>Bent rod / worn bearing<span lang="hi">मुड़ी रॉड / घिसा बेयरिंग</span></td><td>Uneven piston wear; deep knock<span lang="hi">पिस्टन का असमान घिसाव; भारी आवाज़</span></td></tr></table></div><h3>5. Crankshaft and flywheel<span lang="hi">क्रैंकशाफ़्ट और फ़्लाईव्हील</span></h3><figure><svg aria-label="Crankshaft of 4 cylinder engine" role="img" viewBox="0 0 640 225"><rect fill="#90a4ae" height="16" rx="6" stroke="#263238" stroke-width="2" width="590" x="10" y="92"></rect><rect fill="#1e88e5" height="28" rx="6" stroke="#263238" stroke-width="2" width="30" x="50" y="86"></rect><rect fill="#1e88e5" height="28" rx="6" stroke="#263238" stroke-width="2" width="30" x="170" y="86"></rect><rect fill="#1e88e5" height="28" rx="6" stroke="#263238" stroke-width="2" width="30" x="290" y="86"></rect><rect fill="#1e88e5" height="28" rx="6" stroke="#263238" stroke-width="2" width="30" x="410" y="86"></rect><rect fill="#1e88e5" height="28" rx="6" stroke="#263238" stroke-width="2" width="30" x="530" y="86"></rect><rect fill="#8d6e63" height="66" rx="6" stroke="#263238" stroke-width="2" width="20" x="80" y="42"></rect><rect fill="#8d6e63" height="66" rx="6" stroke="#263238" stroke-width="2" width="20" x="150" y="42"></rect><rect fill="#ef6c00" height="22" rx="6" stroke="#263238" stroke-width="2" width="50" x="100" y="42"></rect><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="125" y="34">Pin 1</text><rect fill="#8d6e63" height="80" rx="6" stroke="#263238" stroke-width="2" width="20" x="200" y="86"></rect><rect fill="#8d6e63" height="80" rx="6" stroke="#263238" stroke-width="2" width="20" x="270" y="86"></rect><rect fill="#ef6c00" height="22" rx="6" stroke="#263238" stroke-width="2" width="50" x="220" y="138"></rect><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="245" y="180">Pin 2</text><rect fill="#8d6e63" height="80" rx="6" stroke="#263238" stroke-width="2" width="20" x="320" y="86"></rect><rect fill="#8d6e63" height="80" rx="6" stroke="#263238" stroke-width="2" width="20" x="390" y="86"></rect><rect fill="#ef6c00" height="22" rx="6" stroke="#263238" stroke-width="2" width="50" x="340" y="138"></rect><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="365" y="180">Pin 3</text><rect fill="#8d6e63" height="66" rx="6" stroke="#263238" stroke-width="2" width="20" x="440" y="42"></rect><rect fill="#8d6e63" height="66" rx="6" stroke="#263238" stroke-width="2" width="20" x="510" y="42"></rect><rect fill="#ef6c00" height="22" rx="6" stroke="#263238" stroke-width="2" width="50" x="460" y="42"></rect><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="485" y="34">Pin 4</text><rect fill="#546e7a" height="76" rx="6" stroke="#263238" stroke-width="2" width="16" x="600" y="62"></rect><text fill="#14243a" font-size="12" font-weight="700" text-anchor="middle" x="65" y="142">Main journal</text><text fill="#14243a" font-size="12" font-weight="700" text-anchor="middle" x="585" y="160">Flange</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="320" y="210">Blue: main journal, Orange: crankpin, Brown: web/counterweight</text></svg><figcaption>Crankshaft of an inline 4-cylinder engine<br/><span lang="hi">इनलाइन 4 सिलेंडर इंजन की क्रैंकशाफ़्ट</span></figcaption></figure><p>The crankshaft collects power from all pistons and turns it into rotation. Oil holes feed the bearings. Counterweights balance it. The flywheel on the rear flange stores energy in the power stroke and gives it back in the other three.<span lang="hi">क्रैंकशाफ़्ट सभी पिस्टन की ताक़त को घुमाव में बदलती है। तेल के छेद बेयरिंग तक तेल पहुँचाते हैं। काउंटरवेट संतुलन देते हैं। पिछले फ़्लेंज पर लगा फ़्लाईव्हील पावर स्ट्रोक में ऊर्जा जमा करता और बाकी तीन में लौटाता है।</span></p><div class="sc"><table><tr><th>Item<span lang="hi">भाग / खराबी</span></th><th>Detail<span lang="hi">विवरण</span></th></tr><tr><td>Main journal<span lang="hi">मेन जर्नल</span></td><td>Rests in block bearings<span lang="hi">ब्लॉक के बेयरिंग में घूमता है</span></td></tr><tr><td>Crankpin<span lang="hi">क्रैंकपिन</span></td><td>Connecting rod fits here<span lang="hi">यहाँ कनेक्टिंग रॉड लगती है</span></td></tr><tr><td>Wear<span lang="hi">घिसाव</span></td><td>Low oil pressure; measure with micrometer<span lang="hi">तेल का दबाव कम; माइक्रोमीटर से नापें</span></td></tr></table></div><h3>6. Camshaft, valves and timing drive<span lang="hi">कैमशाफ़्ट, वाल्व और टाइमिंग ड्राइव</span></h3><figure><svg aria-label="Cam lobes, valve and spring" role="img" viewBox="0 0 400 200"><defs><lineargradient id="m" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#607d8b"></stop><stop offset=".5" stop-color="#fafafa"></stop><stop offset="1" stop-color="#607d8b"></stop></lineargradient></defs><rect fill="url(#m)" height="18" rx="6" stroke="#37474f" stroke-width="2" width="200" x="40" y="95"></rect><ellipse cx="80" cy="104" fill="url(#m)" rx="22" ry="36" stroke="#37474f"></ellipse><ellipse cx="190" cy="104" fill="url(#m)" rx="36" ry="22" stroke="#37474f"></ellipse><rect fill="url(#m)" height="125" rx="6" stroke="#37474f" stroke-width="2" width="14" x="312" y="25"></rect><path d="M290 150 H348 L362 172 H276Z" fill="url(#m)" stroke="#37474f"></path><path d="M298 40 L340 49" stroke="#c62828" stroke-width="5"></path><path d="M298 54 L340 63" stroke="#c62828" stroke-width="5"></path><path d="M298 68 L340 77" stroke="#c62828" stroke-width="5"></path><path d="M298 82 L340 91" stroke="#c62828" stroke-width="5"></path><path d="M298 96 L340 105" stroke="#c62828" stroke-width="5"></path><path d="M135 35 L185 82" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="135" y="40">Camshaft lobes</text><path d="M375 55 L340 66" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="375" y="60">Spring</text><path d="M250 180 L290 165" stroke="#ef6c00" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="250" y="185">Valve face</text></svg><figcaption>Cam lobes, valve and spring<span lang="hi">कैम, वाल्व और स्प्रिंग</span></figcaption></figure><figure><svg aria-label="Camshaft" role="img" viewBox="0 0 660 170"><rect fill="#90a4ae" height="14" rx="6" stroke="#263238" stroke-width="2" width="570" x="15" y="83"></rect><ellipse cx="75" cy="78" fill="#fbc02d" rx="14" ry="36" stroke="#5d4037" stroke-width="2"></ellipse><ellipse cx="120" cy="102" fill="#fbc02d" rx="14" ry="36" stroke="#5d4037" stroke-width="2"></ellipse><ellipse cx="195" cy="100" fill="#fbc02d" rx="14" ry="36" stroke="#5d4037" stroke-width="2"></ellipse><ellipse cx="240" cy="80" fill="#fbc02d" rx="14" ry="36" stroke="#5d4037" stroke-width="2"></ellipse><ellipse cx="335" cy="84" fill="#fbc02d" rx="14" ry="36" stroke="#5d4037" stroke-width="2"></ellipse><ellipse cx="380" cy="104" fill="#fbc02d" rx="14" ry="36" stroke="#5d4037" stroke-width="2"></ellipse><ellipse cx="455" cy="104" fill="#fbc02d" rx="14" ry="36" stroke="#5d4037" stroke-width="2"></ellipse><ellipse cx="500" cy="84" fill="#fbc02d" rx="14" ry="36" stroke="#5d4037" stroke-width="2"></ellipse><rect fill="#1e88e5" height="36" rx="6" stroke="#263238" stroke-width="2" width="22" x="40" y="72"></rect><rect fill="#1e88e5" height="36" rx="6" stroke="#263238" stroke-width="2" width="22" x="147" y="72"></rect><rect fill="#1e88e5" height="36" rx="6" stroke="#263238" stroke-width="2" width="22" x="277" y="72"></rect><rect fill="#1e88e5" height="36" rx="6" stroke="#263238" stroke-width="2" width="22" x="413" y="72"></rect><rect fill="#1e88e5" height="36" rx="6" stroke="#263238" stroke-width="2" width="22" x="540" y="72"></rect><circle cx="610" cy="90" fill="#cfd8dc" r="34" stroke="#263238" stroke-dasharray="7 5" stroke-width="8"></circle><circle cx="610" cy="90" fill="#263238" r="8"></circle><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="98" y="155">Cam lobes / कैम लोब</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="290" y="155">Journal / जर्नल</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="585" y="155">Timing gear</text></svg><figcaption>Camshaft with 8 lobes<br/><span lang="hi">8 कैम वाली कैमशाफ़्ट</span></figcaption></figure><figure><svg aria-label="Flywheel" role="img" viewBox="0 0 600 240"><circle cx="170" cy="120" fill="none" r="104" stroke="#546e7a" stroke-dasharray="7 5" stroke-width="14"></circle><circle cx="170" cy="120" fill="#b0bec5" r="94" stroke="#263238" stroke-width="3"></circle><circle cx="170" cy="120" fill="#cfd8dc" r="62" stroke="#607d8b" stroke-width="3"></circle><circle cx="170" cy="120" fill="#37474f" r="18"></circle><circle cx="208" cy="120" fill="#ef6c00" r="7"></circle><circle cx="189" cy="153" fill="#ef6c00" r="7"></circle><circle cx="151" cy="153" fill="#ef6c00" r="7"></circle><circle cx="132" cy="120" fill="#ef6c00" r="7"></circle><circle cx="151" cy="87" fill="#ef6c00" r="7"></circle><circle cx="189" cy="87" fill="#ef6c00" r="7"></circle><path d="M250 54 L340 34" stroke="#14243a" stroke-width="2"></path><path d="M225 120 L340 105" stroke="#14243a" stroke-width="2"></path><path d="M196 148 L340 180" stroke="#14243a" stroke-width="2"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="start" x="345" y="38">Ring gear (starter) / रिंग गियर</text><text fill="#14243a" font-size="14" font-weight="700" text-anchor="start" x="345" y="109">Clutch face / क्लच सतह</text><text fill="#14243a" font-size="14" font-weight="700" text-anchor="start" x="345" y="184">Bolt holes / बोल्ट छेद</text></svg><figcaption>Flywheel<br/><span lang="hi">फ़्लाईव्हील</span></figcaption></figure><p>The crankshaft drives the camshaft by gear, chain or belt at half its speed. Each lobe pushes a valve open, directly or through a tappet, push rod and rocker arm. The spring closes it. A wrong timing mark setting causes poor running or damage.<span lang="hi">क्रैंकशाफ़्ट गियर, चेन या बेल्ट से कैमशाफ़्ट को आधी गति पर घुमाती है। हर लोब वाल्व को सीधे या टैपेट, पुश रॉड और रॉकर आर्म से खोलता है। स्प्रिंग उसे बंद करती है। टाइमिंग के निशान गलत हों, तो इंजन ठीक नहीं चलता या टूट-फूट होती है।</span></p><div class="sc"><table><tr><th>Item<span lang="hi">भाग / खराबी</span></th><th>Detail<span lang="hi">विवरण</span></th></tr><tr><td>OHV<span lang="hi">OHV</span></td><td>Cam in block; push rods<span lang="hi">कैम ब्लॉक में; पुश रॉड</span></td></tr><tr><td>SOHC / DOHC<span lang="hi">SOHC / DOHC</span></td><td>One / two camshafts in head<span lang="hi">हेड में एक / दो कैमशाफ़्ट</span></td></tr><tr><td>Tappet clearance<span lang="hi">टैपेट क्लीयरेंस</span></td><td>Too much: noise. Too little: valve may not seal<span lang="hi">ज़्यादा: आवाज़। कम: वाल्व पूरा बंद न हो</span></td></tr></table></div></section>
+<!-- ===== 3. 4-STROKE CYCLE ===== -->
+<section id="strokes">
+<h2>How a 4-stroke engine works <span lang="hi">4-स्ट्रोक इंजन कैसे काम करता है</span></h2><figure><svg aria-label="Animated four stroke engine with camshaft and flywheel" role="img" viewBox="0 0 420 430"><g><circle cx="210" cy="300" fill="#b0bec5" r="78" stroke="#455a64" stroke-dasharray="6 4" stroke-width="7"></circle><circle cx="210" cy="300" fill="#eceff1" r="66" stroke="#607d8b" stroke-width="4"></circle><circle cx="262" cy="300" fill="#607d8b" r="7"></circle><circle cx="236" cy="345" fill="#607d8b" r="7"></circle><circle cx="184" cy="345" fill="#607d8b" r="7"></circle><circle cx="158" cy="300" fill="#607d8b" r="7"></circle><circle cx="184" cy="255" fill="#607d8b" r="7"></circle><circle cx="236" cy="255" fill="#607d8b" r="7"></circle><animatetransform attributename="transform" dur="8s" from="0 210 300" repeatcount="indefinite" to="720 210 300" type="rotate"></animatetransform></g><rect fill="#90caf9" height="18" opacity=".85" width="96" x="162" y="114"><animate attributename="height" dur="8s" repeatcount="indefinite" values="18;19;22;27;33;40;48;55;63;70;77;82;86;90;92;94;94;94;92;90;86;82;77;70;63;55;48;40;33;27;22;19;18;19;22;27;33;40;48;55;63;70;77;82;86;90;92;94;94;94;92;90;86;82;77;70;63;55;48;40;33;27;22;19;18"></animate><animate attributename="fill" calcmode="discrete" dur="8s" repeatcount="indefinite" values="#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#90caf9;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5;#b0bec5"></animate></rect><path d="M158 112 V262 M262 112 V262" stroke="#37474f" stroke-width="9"></path><path d="M110 112 H310" stroke="#37474f" stroke-width="7"></path><g><path d="M198 300 L201 262 H219 L222 300 Q252 318 238 338 Q210 356 182 338 Q168 318 198 300Z" fill="#6d4c41" stroke="#3e2723" stroke-width="2"></path><animatetransform attributename="transform" dur="8s" from="0 210 300" repeatcount="indefinite" to="720 210 300" type="rotate"></animatetransform></g><line stroke="#546e7a" stroke-linecap="round" stroke-width="15" x1="210" x2="210" y1="157" y2="262"><animate attributename="y1" dur="8s" repeatcount="indefinite" values="157;158;161;166;172;179;187;194;202;209;216;221;225;229;231;233;233;233;231;229;225;221;216;209;202;194;187;179;172;166;161;158;157;158;161;166;172;179;187;194;202;209;216;221;225;229;231;233;233;233;231;229;225;221;216;209;202;194;187;179;172;166;161;158;157"></animate><animate attributename="x2" dur="8s" repeatcount="indefinite" values="210;217;225;231;237;242;245;247;248;247;245;242;237;231;225;217;210;203;195;189;183;178;175;173;172;173;175;178;183;189;195;203;210;217;225;231;237;242;245;247;248;247;245;242;237;231;225;217;210;203;195;189;183;178;175;173;172;173;175;178;183;189;195;203;210"></animate><animate attributename="y2" dur="8s" repeatcount="indefinite" values="262;263;265;268;273;279;285;293;300;307;315;321;327;332;335;337;338;337;335;332;327;321;315;307;300;293;285;279;273;268;265;263;262;263;265;268;273;279;285;293;300;307;315;321;327;332;335;337;338;337;335;332;327;321;315;307;300;293;285;279;273;268;265;263;262"></animate></line><g><rect fill="#cfd8dc" height="50" rx="6" stroke="#37474f" stroke-width="2" width="92" x="164" y="-25"></rect><path d="M165 -15 H255 M165 -7 H255 M165 1 H255" stroke="#c62828" stroke-width="3"></path><circle cx="210" cy="0" fill="#37474f" r="8"></circle><animatetransform attributename="transform" dur="8s" repeatcount="indefinite" type="translate" values="0 157;0 158;0 161;0 166;0 172;0 179;0 187;0 194;0 202;0 209;0 216;0 221;0 225;0 229;0 231;0 233;0 233;0 233;0 231;0 229;0 225;0 221;0 216;0 209;0 202;0 194;0 187;0 179;0 172;0 166;0 161;0 158;0 157;0 158;0 161;0 166;0 172;0 179;0 187;0 194;0 202;0 209;0 216;0 221;0 225;0 229;0 231;0 233;0 233;0 233;0 231;0 229;0 225;0 221;0 216;0 209;0 202;0 194;0 187;0 179;0 172;0 166;0 161;0 158;0 157"></animatetransform></g><circle cx="210" cy="300" fill="#14243a" r="9"></circle><g><path d="M185 58 V112" stroke="#455a64" stroke-width="7"></path><path d="M173 58 H197" stroke="#455a64" stroke-width="6"></path><path d="M165 116 H205" stroke="#1565c0" stroke-width="9"></path><animatetransform attributename="transform" dur="8s" repeatcount="indefinite" type="translate" values="0 0.0;0 2.7;0 5.4;0 7.8;0 9.9;0 11.6;0 12.9;0 13.7;0 14.0;0 13.7;0 12.9;0 11.6;0 9.9;0 7.8;0 5.4;0 2.7;0 0.0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0"></animatetransform></g><g><path d="M169 40 A16 16 0 0 1 201 40 Q197 66 185 70 Q173 66 169 40Z" fill="#fbc02d" stroke="#5d4037" stroke-width="2"></path><animatetransform attributename="transform" dur="8s" from="-45 185 40" repeatcount="indefinite" to="315 185 40" type="rotate"></animatetransform></g><circle cx="185" cy="40" fill="#37474f" r="6"></circle><g><path d="M235 58 V112" stroke="#455a64" stroke-width="7"></path><path d="M223 58 H247" stroke="#455a64" stroke-width="6"></path><path d="M215 116 H255" stroke="#c62828" stroke-width="9"></path><animatetransform attributename="transform" dur="8s" repeatcount="indefinite" type="translate" values="0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0;0 0.0;0 2.7;0 5.4;0 7.8;0 9.9;0 11.6;0 12.9;0 13.7;0 14.0;0 13.7;0 12.9;0 11.6;0 9.9;0 7.8;0 5.4;0 2.7;0 0.0"></animatetransform></g><g><path d="M219 40 A16 16 0 0 1 251 40 Q247 66 235 70 Q223 66 219 40Z" fill="#fbc02d" stroke="#5d4037" stroke-width="2"></path><animatetransform attributename="transform" dur="8s" from="-315 235 40" repeatcount="indefinite" to="45 235 40" type="rotate"></animatetransform></g><circle cx="235" cy="40" fill="#37474f" r="6"></circle><circle cx="210" cy="124" fill="#ff1744" opacity="0" r="13"><animate attributename="opacity" dur="8s" keytimes="0;0.49;0.5;0.57;1" repeatcount="indefinite" values="0;0;1;0;0"></animate></circle><path d="M210 80 V112" stroke="#f9a825" stroke-width="8"></path><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="100" y="45">Camshaft</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="100" y="62">कैमशाफ़्ट</text><text fill="#1565c0" font-size="13" font-weight="700" text-anchor="middle" x="108" y="135">Inlet valve</text><text fill="#c62828" font-size="13" font-weight="700" text-anchor="middle" x="322" y="135">Exhaust valve</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="322" y="190">Piston</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="322" y="207">पिस्टन</text><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="70" y="300">Flywheel</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="70" y="317">फ़्लाईव्हील</text><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="352" y="300">Crankshaft</text><text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="352" y="317">क्रैंकशाफ़्ट</text><g opacity="1"><text fill="#1565c0" font-size="20" font-weight="700" text-anchor="middle" x="210" y="405">1. Intake</text><text fill="#1565c0" font-size="17" font-weight="700" text-anchor="middle" x="210" y="425">सक्शन: हवा-ईंधन अंदर</text><animate attributename="opacity" calcmode="discrete" dur="8s" repeatcount="indefinite" values="1;0;0;0"></animate></g><g opacity="0"><text fill="#7b1fa2" font-size="20" font-weight="700" text-anchor="middle" x="210" y="405">2. Compression</text><text fill="#7b1fa2" font-size="17" font-weight="700" text-anchor="middle" x="210" y="425">कम्प्रेशन: मिश्रण दबता है</text><animate attributename="opacity" calcmode="discrete" dur="8s" repeatcount="indefinite" values="0;1;0;0"></animate></g><g opacity="0"><text fill="#e65100" font-size="20" font-weight="700" text-anchor="middle" x="210" y="405">3. Power</text><text fill="#e65100" font-size="17" font-weight="700" text-anchor="middle" x="210" y="425">पावर: स्पार्क और धक्का</text><animate attributename="opacity" calcmode="discrete" dur="8s" repeatcount="indefinite" values="0;0;1;0"></animate></g><g opacity="0"><text fill="#455a64" font-size="20" font-weight="700" text-anchor="middle" x="210" y="405">4. Exhaust</text><text fill="#455a64" font-size="17" font-weight="700" text-anchor="middle" x="210" y="425">एग्ज़ॉस्ट: धुआँ बाहर</text><animate attributename="opacity" calcmode="discrete" dur="8s" repeatcount="indefinite" values="0;0;0;1"></animate></g></svg><figcaption>4-stroke engine working: watch cam, valves, piston, crank and flywheel<br/><span lang="hi">4-स्ट्रोक वर्किंग: कैम, वाल्व, पिस्टन, क्रैंक और फ़्लाईव्हील देखें</span></figcaption></figure>
+<div class="sc">
+<table>
+<thead><tr><th scope="col">Stroke<span lang="hi">स्ट्रोक</span></th><th scope="col">Piston<span lang="hi">पिस्टन</span></th><th scope="col">Inlet<span lang="hi">इनलेट</span></th><th scope="col">Exhaust<span lang="hi">एग्ज़ॉस्ट</span></th><th scope="col">Crank angle<span lang="hi">क्रैंक कोण</span></th></tr></thead>
+<tbody>
+<tr><td>Intake<span lang="hi">सक्शन</span></td><td>Down<span lang="hi">नीचे</span></td><td>Open<span lang="hi">खुला</span></td><td>Closed<span lang="hi">बंद</span></td><td>0° → 180°</td></tr>
+<tr><td>Compression<span lang="hi">कम्प्रेशन</span></td><td>Up</td><td>Closed<span lang="hi">बंद</span></td><td>Closed<span lang="hi">बंद</span></td><td>180° → 360°</td></tr>
+<tr><td>Power<span lang="hi">पावर</span></td><td>Down<span lang="hi">नीचे</span></td><td>Closed<span lang="hi">बंद</span></td><td>Closed<span lang="hi">बंद</span></td><td>360° → 540°</td></tr>
+<tr><td>Exhaust<span lang="hi">एग्ज़ॉस्ट</span></td><td>Up</td><td>Closed<span lang="hi">बंद</span></td><td>Open<span lang="hi">खुला</span></td><td>540° → 720°</td></tr>
+</tbody>
+</table>
+</div>
+<p>One cycle takes 720° (two crankshaft turns; one camshaft turn). Only the power stroke delivers positive work.<span lang="hi">एक चक्र 720° का है (क्रैंकशाफ़्ट के दो और कैमशाफ़्ट का एक चक्कर)। काम सिर्फ़ पावर स्ट्रोक में मिलता है।</span></p>
+</section><section id="four-strokes"><h2>The four strokes one by one<span lang="hi">चारों स्ट्रोक एक-एक करके</span></h2><p>A stroke is one movement of the piston between top dead centre (TDC) and bottom dead centre (BDC). A four-stroke engine needs four strokes, in this order: suction, compression, power and exhaust. Figures below describe a petrol engine; values are approximate.<span lang="hi">पिस्टन का TDC (सबसे ऊपरी स्थान) और BDC (सबसे निचले स्थान) के बीच एक बार चलना स्ट्रोक कहलाता है। 4-स्ट्रोक इंजन में क्रम से चार स्ट्रोक होते हैं: सक्शन, कम्प्रेशन, पावर और एग्ज़ॉस्ट। नीचे पेट्रोल इंजन का वर्णन है; मान लगभग हैं।</span></p><h3>1. Suction (intake) stroke<span lang="hi">सक्शन स्ट्रोक</span></h3><figure><svg aria-label="Stroke" role="img" style="max-width:260px" viewBox="0 0 300 200"><rect fill="#bbdefb" height="88" width="94" x="103" y="42"></rect><path d="M100 40 V185 M200 40 V185 M100 40 H200" fill="none" stroke="#37474f" stroke-width="7"></path><path d="M113 48 h30" stroke="#1565c0" stroke-width="9"></path><path d="M157 40 h30" stroke="#c62828" stroke-width="9"></path><rect fill="#90a4ae" height="34" rx="5" stroke="#37474f" width="92" x="104" y="130"></rect><path d="M150 147 V190" stroke="#546e7a" stroke-width="10"></path><path d="M235 125 v45 m-9 -12 l9 12 l9 -12" fill="none" stroke="#ef6c00" stroke-width="6"></path></svg></figure><p>The piston moves down and the inlet valve opens. The space above the piston grows, so its pressure falls below atmospheric pressure and charge flows in. A port-injection petrol engine draws an air-fuel mixture; a diesel or GDI engine draws only air. A clean air filter and correct valve opening help the cylinder fill well.<span lang="hi">पिस्टन नीचे आता है और इनलेट वाल्व खुलता है। पिस्टन के ऊपर जगह बढ़ने से दबाव वायुमंडल से कम हो जाता है और चार्ज अंदर आता है। पोर्ट-इंजेक्शन पेट्रोल इंजन हवा-ईंधन मिश्रण लेता है; डीज़ल या GDI इंजन सिर्फ़ हवा। साफ़ एयर फ़िल्टर और सही वाल्व खुलने से सिलेंडर अच्छी तरह भरता है।</span></p><div class="sc"><table><tr><th>Point<span lang="hi">बात</span></th><th>Condition<span lang="hi">स्थिति</span></th></tr><tr><td>Piston<span lang="hi">पिस्टन</span></td><td>TDC → BDC<span lang="hi">TDC → BDC</span></td></tr><tr><td>Inlet / exhaust valve<span lang="hi">इनलेट / एग्ज़ॉस्ट वाल्व</span></td><td>Open / Closed<span lang="hi">खुला / बंद</span></td></tr><tr><td>Crank angle<span lang="hi">क्रैंक कोण</span></td><td>0° – 180°<span lang="hi">0° – 180°</span></td></tr></table></div><h3>2. Compression stroke<span lang="hi">कम्प्रेशन स्ट्रोक</span></h3><figure><svg aria-label="Stroke" role="img" style="max-width:260px" viewBox="0 0 300 200"><rect fill="#ce93d8" height="23" width="94" x="103" y="42"></rect><path d="M100 40 V185 M200 40 V185 M100 40 H200" fill="none" stroke="#37474f" stroke-width="7"></path><path d="M113 40 h30" stroke="#1565c0" stroke-width="9"></path><path d="M157 40 h30" stroke="#c62828" stroke-width="9"></path><rect fill="#90a4ae" height="34" rx="5" stroke="#37474f" width="92" x="104" y="65"></rect><path d="M150 82 V190" stroke="#546e7a" stroke-width="10"></path><path d="M235 120 v-45 m-9 12 l9 -12 l9 12" fill="none" stroke="#ef6c00" stroke-width="6"></path></svg></figure><p>Both valves are closed and the piston moves up, squeezing the charge. Pressure and temperature rise: about 10–15 bar in a petrol engine and much higher in a diesel. Better compression gives better efficiency. Leaking valves or worn rings lower it, causing hard starting and weak power.<span lang="hi">दोनों वाल्व बंद रहते हैं और पिस्टन ऊपर जाकर चार्ज को दबाता है। दबाव और तापमान बढ़ते हैं: पेट्रोल इंजन में लगभग 10–15 bar, डीज़ल में कहीं ज़्यादा। अच्छा कम्प्रेशन बेहतर दक्षता देता है। वाल्व लीक या घिसी रिंग से यह घटता है, जिससे स्टार्टिंग में दिक्कत और ताक़त कम होती है।</span></p><div class="sc"><table><tr><th>Point<span lang="hi">बात</span></th><th>Condition<span lang="hi">स्थिति</span></th></tr><tr><td>Piston<span lang="hi">पिस्टन</span></td><td>BDC → TDC<span lang="hi">BDC → TDC</span></td></tr><tr><td>Inlet / exhaust valve<span lang="hi">इनलेट / एग्ज़ॉस्ट वाल्व</span></td><td>Closed / Closed<span lang="hi">बंद / बंद</span></td></tr><tr><td>Crank angle<span lang="hi">क्रैंक कोण</span></td><td>180° – 360°<span lang="hi">180° – 360°</span></td></tr></table></div><h3>3. Power (expansion) stroke<span lang="hi">पावर स्ट्रोक</span></h3><figure><svg aria-label="Stroke" role="img" style="max-width:260px" viewBox="0 0 300 200"><rect fill="#ffab40" height="83" width="94" x="103" y="42"></rect><path d="M100 40 V185 M200 40 V185 M100 40 H200" fill="none" stroke="#37474f" stroke-width="7"></path><path d="M113 40 h30" stroke="#1565c0" stroke-width="9"></path><path d="M157 40 h30" stroke="#c62828" stroke-width="9"></path><rect fill="#90a4ae" height="34" rx="5" stroke="#37474f" width="92" x="104" y="125"></rect><path d="M150 142 V190" stroke="#546e7a" stroke-width="10"></path><path d="M235 120 v45 m-9 -12 l9 12 l9 -12" fill="none" stroke="#ef6c00" stroke-width="6"></path><circle cx="150" cy="52" fill="#ff1744" r="11"></circle></svg></figure><p>Just before TDC the spark plug fires (in a diesel, fuel is injected into hot air). The burning gas expands and pushes the piston down. This is the only stroke that produces work. The flywheel stores part of the energy and carries the engine through the other three strokes.<span lang="hi">TDC से थोड़ा पहले स्पार्क प्लग चिंगारी देता है (डीज़ल में गर्म हवा में ईंधन छिड़का जाता है)। जलती गैस फैलकर पिस्टन को नीचे धकेलती है। काम सिर्फ़ इसी स्ट्रोक में मिलता है। फ़्लाईव्हील कुछ ऊर्जा जमा करके बाकी तीन स्ट्रोक पूरे कराता है।</span></p><div class="sc"><table><tr><th>Point<span lang="hi">बात</span></th><th>Condition<span lang="hi">स्थिति</span></th></tr><tr><td>Piston<span lang="hi">पिस्टन</span></td><td>TDC → BDC<span lang="hi">TDC → BDC</span></td></tr><tr><td>Inlet / exhaust valve<span lang="hi">इनलेट / एग्ज़ॉस्ट वाल्व</span></td><td>Closed / Closed<span lang="hi">बंद / बंद</span></td></tr><tr><td>Crank angle<span lang="hi">क्रैंक कोण</span></td><td>360° – 540°<span lang="hi">360° – 540°</span></td></tr></table></div><h3>4. Exhaust stroke<span lang="hi">एग्ज़ॉस्ट स्ट्रोक</span></h3><figure><svg aria-label="Stroke" role="img" style="max-width:260px" viewBox="0 0 300 200"><rect fill="#cfd8dc" height="23" width="94" x="103" y="42"></rect><path d="M100 40 V185 M200 40 V185 M100 40 H200" fill="none" stroke="#37474f" stroke-width="7"></path><path d="M113 40 h30" stroke="#1565c0" stroke-width="9"></path><path d="M157 48 h30" stroke="#c62828" stroke-width="9"></path><rect fill="#90a4ae" height="34" rx="5" stroke="#37474f" width="92" x="104" y="65"></rect><path d="M150 82 V190" stroke="#546e7a" stroke-width="10"></path><path d="M235 120 v-45 m-9 12 l9 -12 l9 12" fill="none" stroke="#ef6c00" stroke-width="6"></path></svg></figure><p>The exhaust valve opens and the rising piston pushes burnt gas out to the exhaust manifold. Near TDC the inlet valve starts opening before the exhaust valve fully closes (valve overlap), and the cycle begins again.<span lang="hi">एग्ज़ॉस्ट वाल्व खुलता है और ऊपर जाता पिस्टन जली गैस को एग्ज़ॉस्ट मैनिफ़ोल्ड में धकेलता है। TDC के पास एग्ज़ॉस्ट वाल्व पूरा बंद होने से पहले इनलेट खुलने लगता है (वाल्व ओवरलैप), और चक्र फिर शुरू होता है।</span></p><div class="sc"><table><tr><th>Point<span lang="hi">बात</span></th><th>Condition<span lang="hi">स्थिति</span></th></tr><tr><td>Piston<span lang="hi">पिस्टन</span></td><td>BDC → TDC<span lang="hi">BDC → TDC</span></td></tr><tr><td>Inlet / exhaust valve<span lang="hi">इनलेट / एग्ज़ॉस्ट वाल्व</span></td><td>Closed / Open<span lang="hi">बंद / खुला</span></td></tr><tr><td>Crank angle<span lang="hi">क्रैंक कोण</span></td><td>540° – 720°<span lang="hi">540° – 720°</span></td></tr></table></div></section>
+<!-- ===== 4. PETROL VS DIESEL ===== -->
+<section id="more-parts"><h2>Other engine parts<span lang="hi">इंजन के अन्य पार्ट</span></h2><div class="sc"><table><tr><th>Part<span lang="hi">पार्ट</span></th><th>Function and theory<span lang="hi">काम और सिद्धांत</span></th></tr><tr><td>Intake manifold<span lang="hi">इनटेक मैनिफ़ोल्ड</span></td><td>Shares air or mixture equally among cylinders<span lang="hi">हवा या मिश्रण सब सिलेंडर में बराबर बाँटता है</span></td></tr><tr><td>Exhaust manifold<span lang="hi">एग्ज़ॉस्ट मैनिफ़ोल्ड</span></td><td>Collects hot gas and leads it to the exhaust pipe<span lang="hi">गर्म गैस इकट्ठी करके पाइप तक ले जाता है</span></td></tr><tr><td>Oil sump and oil pump<span lang="hi">ऑयल संप और पंप</span></td><td>Store oil and send it under pressure to moving parts<span lang="hi">तेल रखते और दबाव से चलते पार्ट तक भेजते हैं</span></td></tr><tr><td>Bearings<span lang="hi">बेयरिंग</span></td><td>Soft shells that reduce friction and wear on journals<span lang="hi">नरम शेल, जो घर्षण और घिसाव घटाते हैं</span></td></tr><tr><td>Timing belt, chain or gears<span lang="hi">टाइमिंग बेल्ट, चेन, गियर</span></td><td>Keep crankshaft and camshaft in step<span lang="hi">क्रैंकशाफ़्ट और कैमशाफ़्ट का तालमेल रखते हैं</span></td></tr><tr><td>Tappet, push rod, rocker arm<span lang="hi">टैपेट, पुश रॉड, रॉकर आर्म</span></td><td>Carry cam motion to the valve<span lang="hi">कैम की गति वाल्व तक पहुँचाते हैं</span></td></tr><tr><td>Valve seat, guide and seal<span lang="hi">वाल्व सीट, गाइड, सील</span></td><td>Seal the port, guide the stem, stop oil entry<span lang="hi">पोर्ट सील करना, स्टेम को दिशा, तेल रोकना</span></td></tr><tr><td>Water pump, thermostat<span lang="hi">वाटर पंप, थर्मोस्टैट</span></td><td>Circulate coolant and control temperature<span lang="hi">कूलेंट घुमाना और तापमान नियंत्रित करना</span></td></tr><tr><td>Vibration damper<span lang="hi">वाइब्रेशन डैम्पर</span></td><td>Reduces twisting vibration of the crankshaft<span lang="hi">क्रैंकशाफ़्ट का मरोड़ वाला कंपन घटाता है</span></td></tr></table></div></section><section id="two-working"><h2>How a 2-stroke engine works<span lang="hi">2-स्ट्रोक इंजन कैसे काम करता है</span></h2><figure><svg aria-label="Animated two stroke engine" role="img" viewBox="0 0 420 430"><g><circle cx="210" cy="300" fill="#b0bec5" r="78" stroke="#455a64" stroke-dasharray="6 4" stroke-width="7"></circle><circle cx="210" cy="300" fill="#eceff1" r="66" stroke="#607d8b" stroke-width="4"></circle><circle cx="262" cy="300" fill="#607d8b" r="7"></circle><circle cx="236" cy="345" fill="#607d8b" r="7"></circle><circle cx="184" cy="345" fill="#607d8b" r="7"></circle><circle cx="158" cy="300" fill="#607d8b" r="7"></circle><circle cx="184" cy="255" fill="#607d8b" r="7"></circle><circle cx="236" cy="255" fill="#607d8b" r="7"></circle><animatetransform attributename="transform" dur="4s" from="0 210 300" repeatcount="indefinite" to="360 210 300" type="rotate"></animatetransform></g><rect fill="#ffab40" height="18" opacity=".85" width="96" x="162" y="114"><animate attributename="height" dur="4s" repeatcount="indefinite" values="18;19;22;27;33;40;48;55;63;70;77;82;86;90;92;94;94;94;92;90;86;82;77;70;63;55;48;40;33;27;22;19;18"></animate><animate attributename="fill" calcmode="discrete" dur="4s" repeatcount="indefinite" values="#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ffab40;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8;#ce93d8"></animate></rect><path d="M158 112 V190 M158 214 V262 M262 112 V177 M262 206 V214 M262 236 V262 M152 112 H268" stroke="#37474f" stroke-width="9"></path><path d="M162 244 H132 V202 H158" fill="none" opacity=".45" stroke="#2e7d32" stroke-width="9"></path><path d="M262 191 H330 M262 225 H330" opacity=".5" stroke="#90a4ae" stroke-width="20"></path><g><path d="M198 300 L201 262 H219 L222 300 Q252 318 238 338 Q210 356 182 338 Q168 318 198 300Z" fill="#6d4c41" stroke="#3e2723" stroke-width="2"></path><animatetransform attributename="transform" dur="4s" from="0 210 300" repeatcount="indefinite" to="360 210 300" type="rotate"></animatetransform></g><line stroke="#546e7a" stroke-linecap="round" stroke-width="15" x1="210" x2="210" y1="157" y2="262"><animate attributename="y1" dur="4s" repeatcount="indefinite" values="157;158;161;166;172;179;187;194;202;209;216;221;225;229;231;233;233;233;231;229;225;221;216;209;202;194;187;179;172;166;161;158;157"></animate><animate attributename="x2" dur="4s" repeatcount="indefinite" values="210;217;225;231;237;242;245;247;248;247;245;242;237;231;225;217;210;203;195;189;183;178;175;173;172;173;175;178;183;189;195;203;210"></animate><animate attributename="y2" dur="4s" repeatcount="indefinite" values="262;263;265;268;273;279;285;293;300;307;315;321;327;332;335;337;338;337;335;332;327;321;315;307;300;293;285;279;273;268;265;263;262"></animate></line><g><rect fill="#cfd8dc" height="50" rx="6" stroke="#37474f" stroke-width="2" width="92" x="164" y="-25"></rect><path d="M165 -15 H255 M165 -7 H255 M165 1 H255" stroke="#c62828" stroke-width="3"></path><circle cx="210" cy="0" fill="#37474f" r="8"></circle><animatetransform attributename="transform" dur="4s" repeatcount="indefinite" type="translate" values="0 157;0 158;0 161;0 166;0 172;0 179;0 187;0 194;0 202;0 209;0 216;0 221;0 225;0 229;0 231;0 233;0 233;0 233;0 231;0 229;0 225;0 221;0 216;0 209;0 202;0 194;0 187;0 179;0 172;0 166;0 161;0 158;0 157"></animatetransform></g><circle cx="210" cy="300" fill="#14243a" r="9"></circle><path d="M264 191 H335" fill="none" opacity="0" stroke="#c62828" stroke-dasharray="10 7" stroke-width="7"><animate attributename="stroke-dashoffset" dur=".6s" from="34" repeatcount="indefinite" to="0"></animate><animate attributename="opacity" calcmode="discrete" dur="4s" repeatcount="indefinite" values="0;1;1;0"></animate></path><path d="M162 244 H132 V202 H166" fill="none" opacity="0" stroke="#2e7d32" stroke-dasharray="10 7" stroke-width="7"><animate attributename="stroke-dashoffset" dur=".6s" from="34" repeatcount="indefinite" to="0"></animate><animate attributename="opacity" calcmode="discrete" dur="4s" repeatcount="indefinite" values="0;1;1;0"></animate></path><path d="M335 225 H266" fill="none" opacity="0" stroke="#1565c0" stroke-dasharray="10 7" stroke-width="7"><animate attributename="stroke-dashoffset" dur=".6s" from="34" repeatcount="indefinite" to="0"></animate><animate attributename="opacity" calcmode="discrete" dur="4s" repeatcount="indefinite" values="1;0;0;1"></animate></path><path d="M210 75 V112" stroke="#f9a825" stroke-width="8"></path><circle cx="210" cy="124" fill="#ff1744" r="13"><animate attributename="opacity" dur="4s" keytimes="0;0.1;0.93;1" repeatcount="indefinite" values="1;0;0;1"></animate></circle><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="210" y="65">Spark plug / स्पार्क प्लग</text><text fill="#c62828" font-size="12" font-weight="700" text-anchor="middle" x="372" y="182">Exhaust port</text><text fill="#1565c0" font-size="12" font-weight="700" text-anchor="middle" x="372" y="247">Inlet port</text><text fill="#2e7d32" font-size="12" font-weight="700" text-anchor="middle" x="92" y="230">Transfer port</text><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="70" y="300">Flywheel</text><text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="360" y="300">Crankshaft</text><g opacity="1"><text fill="#e65100" font-size="20" font-weight="700" text-anchor="middle" x="210" y="405">Downstroke: Power + Exhaust</text><text fill="#e65100" font-size="17" font-weight="700" text-anchor="middle" x="210" y="425">नीचे: पावर, धुआँ बाहर, ताज़ा मिश्रण ऊपर</text><animate attributename="opacity" calcmode="discrete" dur="4s" repeatcount="indefinite" values="1;0"></animate></g><g opacity="0"><text fill="#7b1fa2" font-size="20" font-weight="700" text-anchor="middle" x="210" y="405">Upstroke: Intake + Compression</text><text fill="#7b1fa2" font-size="17" font-weight="700" text-anchor="middle" x="210" y="425">ऊपर: सक्शन और कम्प्रेशन</text><animate attributename="opacity" calcmode="discrete" dur="4s" repeatcount="indefinite" values="0;1"></animate></g></svg><figcaption>2-stroke engine working<br/><span lang="hi">2-स्ट्रोक इंजन की वर्किंग</span></figcaption></figure><p><b>Upstroke:</b> the piston closes the transfer and exhaust ports and compresses the charge above. Below it, suction draws fresh charge into the crankcase through the inlet.<span lang="hi"><b>ऊपर जाते समय:</b> पिस्टन ट्रांसफ़र और एग्ज़ॉस्ट पोर्ट बंद करके ऊपर का मिश्रण दबाता है। नीचे बने खिंचाव से इनलेट से ताज़ा मिश्रण क्रैंककेस में आता है।</span></p><p><b>Downstroke:</b> the spark fires near the top and gas pushes the piston down. It first opens the exhaust port, then the transfer port; fresh charge from the crankcase rises and helps push burnt gas out (scavenging).<span lang="hi"><b>नीचे आते समय:</b> ऊपर स्पार्क होता है और गैस पिस्टन को नीचे धकेलती है। पहले एग्ज़ॉस्ट, फिर ट्रांसफ़र पोर्ट खुलता है; क्रैंककेस का ताज़ा मिश्रण ऊपर आकर जली गैस बाहर निकालने में मदद करता है (स्कैवेंजिंग)।</span></p><p>Lubricating oil is mixed with petrol or injected separately, because the crankcase handles the charge.<span lang="hi">क्रैंककेस से मिश्रण गुज़रता है, इसलिए तेल पेट्रोल में मिलाया जाता है या अलग से इंजेक्ट होता है।</span></p></section><section id="si-ci">
+<h2>Petrol (SI) vs diesel (CI) <span lang="hi">पेट्रोल (SI) बनाम डीज़ल (CI)</span></h2>
+<div class="sc">
+<table>
+<thead><tr><th scope="col">Point<span lang="hi">बात</span></th><th scope="col">Petrol (SI)<span lang="hi">पेट्रोल (SI)</span></th><th scope="col">Diesel (CI)<span lang="hi">डीज़ल (CI)</span></th></tr></thead>
+<tbody>
+<tr><td>Drawn in<span lang="hi">अंदर क्या जाता है</span></td><td>Air-fuel mix (air in GDI)<span lang="hi">हवा-ईंधन मिश्रण (GDI में हवा)</span></td><td>Air only<span lang="hi">सिर्फ़ हवा</span></td></tr>
+<tr><td>Ignition<span lang="hi">इग्निशन</span></td><td>Spark plug<span lang="hi">स्पार्क प्लग</span></td><td>Hot compressed air<span lang="hi">गर्म दबी हवा</span></td></tr>
+<tr><td>Compression ratio<span lang="hi">कम्प्रेशन अनुपात</span></td><td>8–12</td><td>14–22</td></tr>
+<tr><td>Efficiency &amp; torque<span lang="hi">दक्षता और टॉर्क</span></td><td>Lower eff., higher revving<span lang="hi">कम दक्षता, ज़्यादा RPM</span></td><td>Higher eff., stronger low-RPM torque<span lang="hi">ज़्यादा दक्षता, कम RPM पर ज़्यादा टॉर्क</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ===== 5. 2-STROKE vs 4-STROKE ===== -->
+<section id="two-four">
+<h2>2-stroke vs 4-stroke <span lang="hi">2-स्ट्रोक बनाम 4-स्ट्रोक</span></h2>
+<div class="sc">
+<table>
+<thead><tr><th scope="col">Point<span lang="hi">बात</span></th><th scope="col">2-stroke<span lang="hi">2-स्ट्रोक</span></th><th scope="col">4-stroke<span lang="hi">4-स्ट्रोक</span></th></tr></thead>
+<tbody>
+<tr><td>Cycle<span lang="hi">चक्र</span></td><td>360° (1 crank turn)<span lang="hi">360° (क्रैंक का 1 चक्कर)</span></td><td>720° (2 crank turns)<span lang="hi">720° (क्रैंक के 2 चक्कर)</span></td></tr>
+<tr><td>Valves<span lang="hi">वाल्व</span></td><td>Usually ports<span lang="hi">आमतौर पर पोर्ट</span></td><td>Inlet &amp; exhaust valves<span lang="hi">इनलेट और एग्ज़ॉस्ट वाल्व</span></td></tr>
+<tr><td>Lubrication<span lang="hi">लुब्रिकेशन</span></td><td>Oil mixed / petroil<span lang="hi">पेट्रोल में तेल मिलाकर</span></td><td>Sump pump lubrication<span lang="hi">संप और पंप से</span></td></tr>
+<tr><td>Emissions<span lang="hi">प्रदूषण</span></td><td>Higher<span lang="hi">ज़्यादा</span></td><td>Cleaner, better economy<span lang="hi">कम प्रदूषण, बेहतर माइलेज</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ===== 6. TERMS, VALVE TIMING, FIRING ORDER ===== -->
+<section id="timing">
+<h2>Terms, valve timing and firing order <span lang="hi">शब्द, वाल्व टाइमिंग, फ़ायरिंग ऑर्डर</span></h2>
+<div class="sc">
+<table>
+<thead><tr><th scope="col">Term<span lang="hi">शब्द</span></th><th scope="col">Meaning<span lang="hi">मतलब</span></th></tr></thead>
+<tbody>
+<tr><td>Swept volume<span lang="hi">स्वेप्ट वॉल्यूम</span></td><td>π/4 × bore² × stroke<span lang="hi">π/4 × बोर² × स्ट्रोक</span></td></tr>
+<tr><td>Compression ratio<span lang="hi">कम्प्रेशन अनुपात</span></td><td>(Swept + clearance) ÷ clearance<span lang="hi">(स्वेप्ट + क्लीयरेंस) ÷ क्लीयरेंस</span></td></tr>
+<tr><td>Valve overlap<span lang="hi">वाल्व ओवरलैप</span></td><td>Both valves open briefly near TDC<span lang="hi">TDC के पास दोनों वाल्व थोड़ी देर खुले</span></td></tr>
+<tr><td>Firing order<span lang="hi">फ़ायरिंग ऑर्डर</span></td><td>Inline 4: 1-3-4-2 · Inline 6: 1-5-3-6-2-4<span lang="hi">इनलाइन 4: 1-3-4-2 · इनलाइन 6: 1-5-3-6-2-4</span></td></tr>
+</tbody>
+</table>
+</div>
+<figure class="ex-fig"><svg aria-label="Valve timing diagram" role="img" viewBox="0 0 600 250"><path d="M283 27 A100 100 0 1 1 229 196" fill="none" stroke="#1565c0" stroke-width="20"></path><path d="M351 176 A72 72 0 1 1 313 54" fill="none" stroke="#c62828" stroke-width="20"></path><text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="300" y="18">TDC</text><text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="300" y="245">BDC</text><text fill="#1565c0" font-size="15" font-weight="700" text-anchor="middle" x="490" y="90">Inlet open (blue)</text><text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="490" y="120">about 235°</text><text fill="#c62828" font-size="15" font-weight="700" text-anchor="middle" x="110" y="90">Exhaust open (red)</text><text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="110" y="120">about 235°</text></svg><figcaption>Typical valve timing (example angles)<span lang="hi">आम वाल्व टाइमिंग (उदाहरण कोण)</span></figcaption></figure><figure class="ex-fig"><svg aria-label="Animated firing order 1-3-4-2" role="img" viewBox="0 0 600 190"><rect fill="#ff7043" height="110" rx="10" stroke="#37474f" stroke-width="3" width="90" x="75" y="30"><animate attributename="fill" calcmode="discrete" dur="4s" repeatcount="indefinite" values="#ff7043;#cfd8dc;#cfd8dc;#cfd8dc"></animate></rect><text fill="#14243a" font-size="30" font-weight="700" text-anchor="middle" x="120" y="92">1</text><rect fill="#cfd8dc" height="110" rx="10" stroke="#37474f" stroke-width="3" width="90" x="195" y="30"><animate attributename="fill" calcmode="discrete" dur="4s" repeatcount="indefinite" values="#cfd8dc;#cfd8dc;#cfd8dc;#ff7043"></animate></rect><text fill="#14243a" font-size="30" font-weight="700" text-anchor="middle" x="240" y="92">2</text><rect fill="#cfd8dc" height="110" rx="10" stroke="#37474f" stroke-width="3" width="90" x="315" y="30"><animate attributename="fill" calcmode="discrete" dur="4s" repeatcount="indefinite" values="#cfd8dc;#ff7043;#cfd8dc;#cfd8dc"></animate></rect><text fill="#14243a" font-size="30" font-weight="700" text-anchor="middle" x="360" y="92">3</text><rect fill="#cfd8dc" height="110" rx="10" stroke="#37474f" stroke-width="3" width="90" x="435" y="30"><animate attributename="fill" calcmode="discrete" dur="4s" repeatcount="indefinite" values="#cfd8dc;#cfd8dc;#ff7043;#cfd8dc"></animate></rect><text fill="#14243a" font-size="30" font-weight="700" text-anchor="middle" x="480" y="92">4</text><text fill="#14243a" font-size="17" font-weight="700" text-anchor="middle" x="300" y="175">Power stroke order: 1 → 3 → 4 → 2</text></svg><figcaption>Watch which cylinder fires<span lang="hi">देखें किस सिलेंडर में पावर आती है</span></figcaption></figure></section>
+<!-- ===== 7. CYCLES ===== -->
+<!-- ===== 8. PERFORMANCE ===== -->
+<!-- ===== 9. OVERHAULING ===== -->
+<section id="charts"><h2>Engine in graphs<span lang="hi">ग्राफ़ में इंजन</span></h2><div class="ex-chart"><h3>Typical compression ratio<span lang="hi">आम कम्प्रेशन अनुपात</span></h3><div class="ex-row"><b>Petrol<span lang="hi">पेट्रोल</span></b><div class="ex-track"><i style="width:56%;background:#ef6c00"></i></div><em>8–12</em></div><div class="ex-row"><b>CNG<span lang="hi">CNG</span></b><div class="ex-track"><i style="width:67%;background:#2e7d32"></i></div><em>10–14</em></div><div class="ex-row"><b>Diesel<span lang="hi">डीज़ल</span></b><div class="ex-track"><i style="width:100%;background:#1565c0"></i></div><em>14–22</em></div><p>Bars show a middle value of each range.<span lang="hi">पट्टी हर सीमा का बीच का मान दिखाती है।</span></p></div><div class="ex-chart"><h3>Where petrol energy goes (approx.)<span lang="hi">पेट्रोल की ऊर्जा कहाँ जाती है (लगभग)</span></h3><div class="ex-row"><b>Exhaust<span lang="hi">एग्ज़ॉस्ट</span></b><div class="ex-track"><i style="width:100%;background:#c62828"></i></div><em>33%</em></div><div class="ex-row"><b>Cooling<span lang="hi">कूलिंग</span></b><div class="ex-track"><i style="width:91%;background:#1565c0"></i></div><em>30%</em></div><div class="ex-row"><b>Useful work<span lang="hi">उपयोगी काम</span></b><div class="ex-track"><i style="width:85%;background:#2e7d32"></i></div><em>28%</em></div><div class="ex-row"><b>Friction and others<span lang="hi">घर्षण व अन्य</span></b><div class="ex-track"><i style="width:27%;background:#6a1b9a"></i></div><em>9%</em></div><p>Rough figures; they vary with engine and load.<span lang="hi">मोटे आँकड़े; इंजन और लोड से बदलते हैं।</span></p></div><div class="ex-chart"><h3>Power strokes per cylinder in 10 crank turns<span lang="hi">क्रैंक के 10 चक्कर में प्रति सिलेंडर पावर स्ट्रोक</span></h3><div class="ex-row"><b>2-stroke<span lang="hi">2-स्ट्रोक</span></b><div class="ex-track"><i style="width:100%;background:#ef6c00"></i></div><em>10</em></div><div class="ex-row"><b>4-stroke<span lang="hi">4-स्ट्रोक</span></b><div class="ex-track"><i style="width:50%;background:#1565c0"></i></div><em>5</em></div><p>A 2-stroke fires every turn, a 4-stroke every second turn.<span lang="hi">2-स्ट्रोक हर चक्कर में, 4-स्ट्रोक हर दूसरे चक्कर में पावर देता है।</span></p></div></section><section id="combustion"><h2>Combustion and abnormal combustion<span lang="hi">दहन और असामान्य दहन</span></h2><p>For combustion, fuel, air and ignition are needed. In a petrol engine a flame starts at the spark plug and spreads across the chamber. About 14.7 parts of air to 1 part of petrol by mass burns the fuel completely. More fuel than this is called a rich mixture; less fuel is a lean mixture.<span lang="hi">दहन के लिए ईंधन, हवा और इग्निशन चाहिए। पेट्रोल इंजन में लौ स्पार्क प्लग से शुरू होकर पूरे कक्ष में फैलती है। वज़न से लगभग 14.7 भाग हवा और 1 भाग पेट्रोल में ईंधन पूरा जलता है। इससे ज़्यादा ईंधन को रिच और कम ईंधन को लीन मिश्रण कहते हैं।</span></p><div class="sc"><table><tr><th>Problem<span lang="hi">समस्या</span></th><th>What happens<span lang="hi">क्या होता है</span></th><th>Common causes<span lang="hi">आम कारण</span></th></tr><tr><td>Knocking (detonation)<span lang="hi">नॉकिंग</span></td><td>End gas explodes by itself; metallic sound<span lang="hi">बचा मिश्रण अपने-आप फटता है; धातु जैसी आवाज़</span></td><td>Low octane fuel, overheating, too early spark<span lang="hi">कम ऑक्टेन, ओवरहीटिंग, जल्दी स्पार्क</span></td></tr><tr><td>Pre-ignition<span lang="hi">प्री-इग्निशन</span></td><td>Charge lights before the spark<span lang="hi">स्पार्क से पहले ही मिश्रण जलना</span></td><td>Hot spot, carbon deposit<span lang="hi">गर्म बिंदु, कार्बन जमना</span></td></tr><tr><td>Misfire<span lang="hi">मिसफ़ायर</span></td><td>A cylinder fails to burn properly<span lang="hi">किसी सिलेंडर में ठीक से न जलना</span></td><td>Bad plug, coil or fuel supply<span lang="hi">खराब प्लग, कॉइल या ईंधन सप्लाई</span></td></tr></table></div><p><b>Octane number</b> shows a petrol’s resistance to knocking. <b>Cetane number</b> shows how readily diesel ignites.<span lang="hi"><b>ऑक्टेन नंबर</b> पेट्रोल की नॉकिंग रोकने की क्षमता और <b>सीटेन नंबर</b> डीज़ल के आसानी से जलने का गुण बताता है।</span></p></section><section id="faults"><h2>Engine faults and remedies<span lang="hi">इंजन की खराबी और उपाय</span></h2><div class="sc"><table><tr><th>Symptom<span lang="hi">लक्षण</span></th><th>Possible cause<span lang="hi">संभावित कारण</span></th><th>Remedy<span lang="hi">उपाय</span></th></tr><tr><td>Does not start<span lang="hi">स्टार्ट न होना</span></td><td>Weak battery, no fuel, no spark<span lang="hi">कमज़ोर बैटरी, ईंधन या स्पार्क न होना</span></td><td>Check supply step by step<span lang="hi">क्रम से सप्लाई जाँचें</span></td></tr><tr><td>Overheating<span lang="hi">ज़्यादा गर्म होना</span></td><td>Low coolant, fan or thermostat fault<span lang="hi">कम कूलेंट, फ़ैन या थर्मोस्टैट खराब</span></td><td>Cool, then inspect for leaks<span lang="hi">ठंडा होने पर लीक जाँचें</span></td></tr><tr><td>Blue smoke<span lang="hi">नीला धुआँ</span></td><td>Oil burning<span lang="hi">तेल जलना</span></td><td>Check rings, valve seals<span lang="hi">रिंग, वाल्व सील जाँचें</span></td></tr><tr><td>Black smoke<span lang="hi">काला धुआँ</span></td><td>Too much fuel or little air<span lang="hi">ज़्यादा ईंधन या कम हवा</span></td><td>Air filter, injectors<span lang="hi">एयर फ़िल्टर, इंजेक्टर</span></td></tr><tr><td>White smoke (lasting)<span lang="hi">लगातार सफ़ेद धुआँ</span></td><td>Coolant entering cylinder<span lang="hi">सिलेंडर में कूलेंट जाना</span></td><td>Test head gasket<span lang="hi">हेड गैस्केट जाँचें</span></td></tr><tr><td>Low oil pressure lamp<span lang="hi">ऑयल लैंप जलना</span></td><td>Low oil, worn pump or bearings<span lang="hi">कम तेल, घिसा पंप या बेयरिंग</span></td><td>Stop engine at once and check<span lang="hi">इंजन तुरंत बंद करके जाँचें</span></td></tr></table></div><p>The fuel, cooling, lubrication and electrical systems are covered in detail on their own pages.<span lang="hi">ईंधन, कूलिंग, लुब्रिकेशन और इलेक्ट्रिकल सिस्टम अलग पेजों पर विस्तार से आएँगे।</span></p></section><section id="overhaul">
+<h2>Overhauling and measurements <span lang="hi">ओवरहॉलिंग और माप</span></h2>
+<div class="sc">
+<table>
+<thead><tr><th scope="col">Check<span lang="hi">जाँच</span></th><th scope="col">Tool<span lang="hi">औज़ार</span></th><th scope="col">Typical limit<span lang="hi">आम सीमा</span></th></tr></thead>
+<tbody>
+<tr><td>Bore wear / taper<span lang="hi">बोर घिसाव / टेपर</span></td><td>Bore dial gauge<span lang="hi">बोर डायल गेज</span></td><td>~0.05–0.10 mm (per manual)<span lang="hi">लगभग 0.05–0.10 mm (मैनुअल के अनुसार)</span></td></tr>
+<tr><td>Ring end gap<span lang="hi">रिंग एंड गैप</span></td><td>Feeler gauge<span lang="hi">फ़ीलर गेज</span></td><td>~0.20–0.40 mm (top ring)<span lang="hi">लगभग 0.20–0.40 mm (ऊपरी रिंग)</span></td></tr>
+<tr><td>Valve clearance<span lang="hi">वाल्व क्लीयरेंस</span></td><td>Feeler gauge<span lang="hi">फ़ीलर गेज</span></td><td>Inlet ~0.15 mm, exhaust ~0.25 mm<span lang="hi">इनलेट लगभग 0.15 mm, एग्ज़ॉस्ट 0.25 mm</span></td></tr>
+<tr><td>Head flatness<span lang="hi">हेड की समतलता</span></td><td>Straight edge &amp; feeler<span lang="hi">स्ट्रेट एज और फ़ीलर</span></td><td>&lt; 0.05 mm typical<span lang="hi">आमतौर पर 0.05 mm से कम</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="tip"><b>Tip:</b> Measure cold, follow bolt torque sequences, and replace gaskets/seals after opening.</div>
+</section>
+<!-- ===== 10. PRACTICE QUESTIONS ===== -->
+<section id="practice">
+<h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
+<div class="qa-tools">
+<button class="qa-btn" id="toggleAllQa" type="button">Show all answers / सभी उत्तर दिखाएँ</button>
+</div>
+<details><summary>4-stroke crankshaft turns per cycle?<span lang="hi">4-स्ट्रोक के एक चक्र में क्रैंकशाफ़्ट कितने चक्कर?</span></summary><p>Two turns (720°); camshaft turns once.<span lang="hi">दो चक्कर (720°); कैमशाफ़्ट एक बार।</span></p></details>
+<details><summary>Both valves closed in which strokes?<span lang="hi">किन स्ट्रोक में दोनों वाल्व बंद रहते हैं?</span></summary><p>Compression and power strokes.<span lang="hi">कम्प्रेशन और पावर स्ट्रोक।</span></p></details>
+</section>
+<!-- ===== 11. GLOSSARY ===== -->
+<section id="glossary">
+<h2>Glossary <span lang="hi">शब्दावली</span></h2>
+<div class="sc">
+<table>
+<thead><tr><th scope="col">Term<span lang="hi">शब्द</span></th><th scope="col">Meaning<span lang="hi">मतलब</span></th></tr></thead>
+<tbody>
+<tr><td>SI / CI</td><td>Spark Ignition / Compression Ignition<span lang="hi">स्पार्क इग्निशन / कम्प्रेशन इग्निशन</span></td></tr>
+<tr><td>CRDi / GDI</td><td>Common Rail / Gasoline Direct Injection<span lang="hi">कॉमन रेल / गैसोलीन डायरेक्ट इंजेक्शन</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ===== 12. SAFETY ===== -->
+<section id="safety">
+<h2>Safety <span lang="hi">सावधानी</span></h2>
+<div class="warn"><b>Never open a hot radiator cap.</b> Pressurized coolant causes severe burns.</div>
+<div class="warn"><b>Ventilation required:</b> Exhaust contains toxic carbon monoxide (CO).</div>
+</section>
+<div class="pg-links">
+<a class="back" href="index.html">← Auto &amp; EV <span lang="hi">ऑटो और EV</span></a>
+</div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/main.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById("toggleAllQa");
+  var sec = document.getElementById("practice");
+  if (!btn || !sec) return;
+  btn.addEventListener("click", function(){
+    var items = sec.querySelectorAll("details");
+    var openAll = Array.prototype.some.call(items, function(d){ return !d.open; });
+    items.forEach(function(d){ d.open = openAll; });
+    btn.textContent = openAll ? "Hide all answers / सभी उत्तर छिपाएँ" : "Show all answers / सभी उत्तर दिखाएँ";
+  });
+})();
+</script>
+</body>
+</html>
