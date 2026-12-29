@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>EV Chassis, Transmission, Suspension, Steering and Brakes / EV चेसिस, ट्रांसमिशन और ब्रेक | ITI Study Centre</title>
-<meta name="description" content="Chassis, body, transmission, differential, suspension, steering, tyres, wheel alignment, brakes, ABS and regenerative braking for electric vehicle students, in English and Hindi.">
-<link rel="stylesheet" href="/css/style.css">
+<meta content="Chassis, body, transmission, differential, suspension, steering, tyres, wheel alignment, brakes, ABS and regenerative braking for electric vehicle students, in English and Hindi." name="description"/>
+<link href="/css/style.css" rel="stylesheet"/>
 <style>
 /* ================= EV Chassis & Brakes page (scoped to .dr) ================= */
 .dr{
@@ -240,464 +241,439 @@ html{scroll-behavior:smooth}
 }
 </style>
 </head>
-
 <body>
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
-<script defer src="/js/header-loader.js"></script>
 
 <main class="dr">
-
-  <!-- ===== SHARED SVG DEFS ===== -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#b71c1c"/></linearGradient>
-      <linearGradient id="gBlu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90caf9"/><stop offset="1" stop-color="#0d47a1"/></linearGradient>
-      <linearGradient id="gGrn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d6a7"/><stop offset="1" stop-color="#1b5e20"/></linearGradient>
-      <linearGradient id="gMet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceff1"/><stop offset="1" stop-color="#78909c"/></linearGradient>
-      <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb74d"/><stop offset="1" stop-color="#e65100"/></linearGradient>
-      <radialGradient id="gRim" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#607d8b"/></radialGradient>
-      <radialGradient id="gTyre" cx="40%" cy="30%" r="70%"><stop offset="0" stop-color="#546e7a"/><stop offset="1" stop-color="#1c262b"/></radialGradient>
-      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"/></marker>
-      <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e65100"/></marker>
-    </defs>
-  </svg>
-
-  <!-- ================= HERO ================= -->
-  
-
-  <!-- ================= TOC ================= -->
-  <div class="dr-toc-wrap">
-    <nav class="dr-toc" aria-label="Page sections">
-      <a href="#chassis">Chassis</a>
-      <a href="#transmission">Transmission</a>
-      <a href="#suspension">Suspension</a>
-      <a href="#steering">Steering &amp; tyres</a>
-      <a href="#brakes">Brakes &amp; regen</a>
-      <a href="#safety">Safety</a>
-      <a href="#practice">Practice</a>
-      <a href="#glossary">Glossary</a>
-    </nav>
-  </div>
-
-  <!-- ===== 1. CHASSIS AND BODY ===== -->
-  <section id="chassis">
-    <h2>Chassis and body <span lang="hi">चेसिस और बॉडी</span></h2>
-    <figure>
-      <svg viewBox="0 0 760 250" role="img" aria-labelledby="ch-title ch-desc">
-        <title id="ch-title">EV skateboard chassis, top view</title>
-        <desc id="ch-desc">Top view of an EV skateboard chassis showing battery pack between axles, front/rear axles, rear motor and four tyres.</desc>
-        <ellipse cx="380" cy="224" rx="330" ry="9" fill="#000" opacity=".12"/>
-        <rect x="108" y="64" width="544" height="122" rx="30" fill="url(#gMet)" stroke="#64748b" stroke-width="2"/>
-        <rect x="118" y="72" width="524" height="10" rx="5" fill="#fff" opacity=".4"/>
-        <line x1="152" y1="76" x2="152" y2="174" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
-        <line x1="608" y1="76" x2="608" y2="174" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
-        <line x1="82" y1="54" x2="82" y2="196" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
-        <line x1="678" y1="54" x2="678" y2="196" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
-
-        <rect x="206" y="80" width="298" height="90" rx="12" fill="url(#gGrn)" stroke="#1b5e20" stroke-width="1.6"/>
-        <g stroke="#fff" stroke-width="1.2" opacity=".4">
-          <line x1="266" y1="80" x2="266" y2="170"/>
-          <line x1="326" y1="80" x2="326" y2="170"/>
-          <line x1="386" y1="80" x2="386" y2="170"/>
-          <line x1="446" y1="80" x2="446" y2="170"/>
-        </g>
-        <text x="355" y="121" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">BATTERY PACK</text>
-        <text x="355" y="143" text-anchor="middle" font-size="11.5" fill="#e8f5e9">HV · low centre of gravity</text>
-
-        <circle cx="578" cy="125" r="32" fill="url(#gBlu)" stroke="#0d47a1" stroke-width="2"/>
-        <text x="578" y="131" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">M</text>
-        <line x1="610" y1="125" x2="678" y2="125" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
-
-        <g fill="url(#gTyre)" stroke="#334155" stroke-width="2">
-          <rect x="64" y="56" width="36" height="56" rx="12"/>
-          <rect x="64" y="138" width="36" height="56" rx="12"/>
-          <rect x="660" y="56" width="36" height="56" rx="12"/>
-          <rect x="660" y="138" width="36" height="56" rx="12"/>
-        </g>
-        <path d="M150 32 H222" stroke="#455a64" stroke-width="3" marker-end="url(#arr)"/>
-        <text x="186" y="23" text-anchor="middle" font-size="12" fill="#455a64">direction of travel</text>
-        <text x="82" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">FRONT</text>
-        <text x="678" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#14243a">REAR</text>
-      </svg>
-      <figcaption>EV skateboard chassis, top view / EV स्केटबोर्ड चेसिस, ऊपर से.</figcaption>
-    </figure>
-    <p>The chassis carries the battery, motor, suspension and body. A <b>ladder frame</b> has a separate body and suits heavy vehicles. In a <b>monocoque</b>, body and frame form one structure, as in most cars. In an EV, the battery sits low between the axles, which lowers the centre of gravity and improves stability.
+<!-- ===== SHARED SVG DEFS ===== -->
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
+<defs>
+<lineargradient id="gRed" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff8a80"></stop><stop offset="1" stop-color="#b71c1c"></stop></lineargradient>
+<lineargradient id="gBlu" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#90caf9"></stop><stop offset="1" stop-color="#0d47a1"></stop></lineargradient>
+<lineargradient id="gGrn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d6a7"></stop><stop offset="1" stop-color="#1b5e20"></stop></lineargradient>
+<lineargradient id="gMet" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eceff1"></stop><stop offset="1" stop-color="#78909c"></stop></lineargradient>
+<lineargradient id="gOrange" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb74d"></stop><stop offset="1" stop-color="#e65100"></stop></lineargradient>
+<radialgradient cx="35%" cy="30%" id="gRim" r="75%"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#607d8b"></stop></radialgradient>
+<radialgradient cx="40%" cy="30%" id="gTyre" r="70%"><stop offset="0" stop-color="#546e7a"></stop><stop offset="1" stop-color="#1c262b"></stop></radialgradient>
+<marker id="arr" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"></path></marker>
+<marker id="arrO" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#e65100"></path></marker>
+</defs>
+</svg>
+<!-- ================= HERO ================= -->
+<!-- ================= TOC ================= -->
+<div class="dr-toc-wrap">
+<nav aria-label="Page sections" class="dr-toc">
+<a href="#chassis">Chassis</a>
+<a href="#transmission">Transmission</a>
+<a href="#suspension">Suspension</a>
+<a href="#steering">Steering &amp; tyres</a>
+<a href="#brakes">Brakes &amp; regen</a>
+<a href="#safety">Safety</a>
+<a href="#practice">Practice</a>
+<a href="#glossary">Glossary</a>
+</nav>
+</div>
+<!-- ===== 1. CHASSIS AND BODY ===== -->
+<section id="chassis">
+<h2>Chassis and body <span lang="hi">चेसिस और बॉडी</span></h2>
+<figure>
+<svg aria-labelledby="ch-title ch-desc" role="img" viewbox="0 0 760 250">
+<title id="ch-title">EV skateboard chassis, top view</title>
+<desc id="ch-desc">Top view of an EV skateboard chassis showing battery pack between axles, front/rear axles, rear motor and four tyres.</desc>
+<ellipse cx="380" cy="224" fill="#000" opacity=".12" rx="330" ry="9"></ellipse>
+<rect fill="url(#gMet)" height="122" rx="30" stroke="#64748b" stroke-width="2" width="544" x="108" y="64"></rect>
+<rect fill="#fff" height="10" opacity=".4" rx="5" width="524" x="118" y="72"></rect>
+<line stroke="#94a3b8" stroke-linecap="round" stroke-width="5" x1="152" x2="152" y1="76" y2="174"></line>
+<line stroke="#94a3b8" stroke-linecap="round" stroke-width="5" x1="608" x2="608" y1="76" y2="174"></line>
+<line stroke="#64748b" stroke-linecap="round" stroke-width="7" x1="82" x2="82" y1="54" y2="196"></line>
+<line stroke="#64748b" stroke-linecap="round" stroke-width="7" x1="678" x2="678" y1="54" y2="196"></line>
+<rect fill="url(#gGrn)" height="90" rx="12" stroke="#1b5e20" stroke-width="1.6" width="298" x="206" y="80"></rect>
+<g opacity=".4" stroke="#fff" stroke-width="1.2">
+<line x1="266" x2="266" y1="80" y2="170"></line>
+<line x1="326" x2="326" y1="80" y2="170"></line>
+<line x1="386" x2="386" y1="80" y2="170"></line>
+<line x1="446" x2="446" y1="80" y2="170"></line>
+</g>
+<text fill="#fff" font-size="16" font-weight="700" text-anchor="middle" x="355" y="121">BATTERY PACK</text>
+<text fill="#e8f5e9" font-size="11.5" text-anchor="middle" x="355" y="143">HV · low centre of gravity</text>
+<circle cx="578" cy="125" fill="url(#gBlu)" r="32" stroke="#0d47a1" stroke-width="2"></circle>
+<text fill="#fff" font-size="16" font-weight="700" text-anchor="middle" x="578" y="131">M</text>
+<line stroke="#64748b" stroke-linecap="round" stroke-width="7" x1="610" x2="678" y1="125" y2="125"></line>
+<g fill="url(#gTyre)" stroke="#334155" stroke-width="2">
+<rect height="56" rx="12" width="36" x="64" y="56"></rect>
+<rect height="56" rx="12" width="36" x="64" y="138"></rect>
+<rect height="56" rx="12" width="36" x="660" y="56"></rect>
+<rect height="56" rx="12" width="36" x="660" y="138"></rect>
+</g>
+<path d="M150 32 H222" marker-end="url(#arr)" stroke="#455a64" stroke-width="3"></path>
+<text fill="#455a64" font-size="12" text-anchor="middle" x="186" y="23">direction of travel</text>
+<text fill="#14243a" font-size="12" font-weight="700" text-anchor="middle" x="82" y="218">FRONT</text>
+<text fill="#14243a" font-size="12" font-weight="700" text-anchor="middle" x="678" y="218">REAR</text>
+</svg>
+<figcaption>EV skateboard chassis, top view / EV स्केटबोर्ड चेसिस, ऊपर से.</figcaption>
+</figure>
+<p>The chassis carries the battery, motor, suspension and body. A <b>ladder frame</b> has a separate body and suits heavy vehicles. In a <b>monocoque</b>, body and frame form one structure, as in most cars. In an EV, the battery sits low between the axles, which lowers the centre of gravity and improves stability.
       <span lang="hi">चेसिस पर बैटरी, मोटर, सस्पेंशन और बॉडी टिकती है। <b>ladder frame</b> में बॉडी अलग होती है, जो भारी वाहनों के लिए अच्छा है। <b>monocoque</b> में बॉडी और फ़्रेम एक होते हैं, जैसे ज़्यादातर कारों में। EV में बैटरी धुरियों के बीच नीचे रहती है, जिससे गुरुत्व-केंद्र नीचे आता है और स्थिरता बढ़ती है।</span>
-    </p>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Type / प्रकार</th>
-            <th scope="col">Structure / बनावट</th>
-            <th scope="col">Use / उपयोग</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Ladder frame</td><td>Two rails with cross-members, body separate <span lang="hi">दो रेल और क्रॉस-सदस्य, बॉडी अलग</span></td><td>Trucks, buses, older SUVs <span lang="hi">ट्रक, बस, पुरानी SUV</span></td></tr>
-          <tr><td>Monocoque</td><td>Body and frame are one shell <span lang="hi">बॉडी और फ़्रेम एक खोल</span></td><td>Most cars <span lang="hi">ज़्यादातर कारें</span></td></tr>
-          <tr><td>Space frame</td><td>Welded tubes in 3D <span lang="hi">3D में वेल्डेड ट्यूब</span></td><td>Small EVs, e-rickshaws <span lang="hi">छोटे EV, ई-रिक्शा</span></td></tr>
-          <tr><td>Skateboard</td><td>Flat floor + battery + motors, body on top <span lang="hi">सपाट फ़र्श + बैटरी + मोटर</span></td><td>Modern EVs <span lang="hi">आधुनिक EV</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Main jobs of the chassis: support the weight, keep the wheels in correct position, absorb road shocks and protect the occupants in a crash.
+</p>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Type / प्रकार</th>
+<th scope="col">Structure / बनावट</th>
+<th scope="col">Use / उपयोग</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Ladder frame</td><td>Two rails with cross-members, body separate <span lang="hi">दो रेल और क्रॉस-सदस्य, बॉडी अलग</span></td><td>Trucks, buses, older SUVs <span lang="hi">ट्रक, बस, पुरानी SUV</span></td></tr>
+<tr><td>Monocoque</td><td>Body and frame are one shell <span lang="hi">बॉडी और फ़्रेम एक खोल</span></td><td>Most cars <span lang="hi">ज़्यादातर कारें</span></td></tr>
+<tr><td>Space frame</td><td>Welded tubes in 3D <span lang="hi">3D में वेल्डेड ट्यूब</span></td><td>Small EVs, e-rickshaws <span lang="hi">छोटे EV, ई-रिक्शा</span></td></tr>
+<tr><td>Skateboard</td><td>Flat floor + battery + motors, body on top <span lang="hi">सपाट फ़र्श + बैटरी + मोटर</span></td><td>Modern EVs <span lang="hi">आधुनिक EV</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>Main jobs of the chassis: support the weight, keep the wheels in correct position, absorb road shocks and protect the occupants in a crash.
       <span lang="hi">चेसिस के मुख्य काम: भार उठाना, पहियों को सही जगह रखना, सड़क के झटके सहना और दुर्घटना में यात्रियों की सुरक्षा।</span>
-    </p>
-  </section>
-
-  <!-- ===== 2. TRANSMISSION ===== -->
-  <section id="transmission">
-    <h2>Transmission and differential <span lang="hi">ट्रांसमिशन और डिफ़रेंशियल</span></h2>
-    <figure>
-      <svg viewBox="0 0 760 225" role="img" aria-labelledby="tr-title tr-desc">
-        <title id="tr-title">Motor, reduction gear, differential and wheels</title>
-        <desc id="tr-desc">Drivetrain flow from electric motor to small pinion gear, large reduction gear, differential box, and left/right drive wheels.</desc>
-        <ellipse cx="380" cy="204" rx="330" ry="8" fill="#000" opacity=".11"/>
-        <circle cx="92" cy="112" r="38" fill="url(#gBlu)" stroke="#0d47a1" stroke-width="2"/>
-        <text x="92" y="120" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">M</text>
-        <text x="92" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Motor</text>
-        <text x="92" y="188" text-anchor="middle" font-size="11" fill="#52647d">high RPM, low torque</text>
-
-        <line x1="130" y1="112" x2="196" y2="112" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="226" cy="112" r="26" fill="url(#gMet)" stroke="#475569" stroke-width="2"/>
-        <circle cx="226" cy="112" r="9" fill="#334155"/>
-
-        <circle cx="312" cy="112" r="46" fill="url(#gMet)" stroke="#475569" stroke-width="2"/>
-        <circle cx="312" cy="112" r="13" fill="#334155"/>
-        <text x="269" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Reduction gear</text>
-        <text x="269" y="196" text-anchor="middle" font-size="11" fill="#52647d">speed down, torque up</text>
-
-        <line x1="358" y1="112" x2="430" y2="112" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
-        <rect x="430" y="76" width="108" height="72" rx="12" fill="url(#gOrange)" stroke="#c2410c" stroke-width="2"/>
-        <text x="484" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">DIFF</text>
-        <text x="484" y="133" text-anchor="middle" font-size="10.5" fill="#fff7ed">differential</text>
-
-        <path d="M538 94 L616 62 M538 130 L616 162" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="648" cy="54" r="32" fill="url(#gTyre)" stroke="#334155" stroke-width="2"/>
-        <circle cx="648" cy="54" r="12" fill="#94a3b8"/>
-        <circle cx="648" cy="170" r="32" fill="url(#gTyre)" stroke="#334155" stroke-width="2"/>
-        <circle cx="648" cy="170" r="12" fill="#94a3b8"/>
-        <text x="648" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#14243a">Wheels</text>
-      </svg>
-      <figcaption>Motor → reduction gear → differential → wheels / मोटर → रिडक्शन गियर → डिफ़रेंशियल → पहिये.</figcaption>
-    </figure>
-    <p>Most electric cars use a single-speed reduction gear because a motor works over a wide speed range. Reverse is usually obtained by turning the motor backwards. A differential lets the two driven wheels turn at different speeds in a corner.
+</p>
+</section>
+<!-- ===== 2. TRANSMISSION ===== -->
+<section id="transmission">
+<h2>Transmission and differential <span lang="hi">ट्रांसमिशन और डिफ़रेंशियल</span></h2>
+<figure>
+<svg aria-labelledby="tr-title tr-desc" role="img" viewbox="0 0 760 225">
+<title id="tr-title">Motor, reduction gear, differential and wheels</title>
+<desc id="tr-desc">Drivetrain flow from electric motor to small pinion gear, large reduction gear, differential box, and left/right drive wheels.</desc>
+<ellipse cx="380" cy="204" fill="#000" opacity=".11" rx="330" ry="8"></ellipse>
+<circle cx="92" cy="112" fill="url(#gBlu)" r="38" stroke="#0d47a1" stroke-width="2"></circle>
+<text fill="#fff" font-size="20" font-weight="700" text-anchor="middle" x="92" y="120">M</text>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="92" y="170">Motor</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="92" y="188">high RPM, low torque</text>
+<line stroke="#64748b" stroke-linecap="round" stroke-width="8" x1="130" x2="196" y1="112" y2="112"></line>
+<circle cx="226" cy="112" fill="url(#gMet)" r="26" stroke="#475569" stroke-width="2"></circle>
+<circle cx="226" cy="112" fill="#334155" r="9"></circle>
+<circle cx="312" cy="112" fill="url(#gMet)" r="46" stroke="#475569" stroke-width="2"></circle>
+<circle cx="312" cy="112" fill="#334155" r="13"></circle>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="269" y="178">Reduction gear</text>
+<text fill="#52647d" font-size="11" text-anchor="middle" x="269" y="196">speed down, torque up</text>
+<line stroke="#64748b" stroke-linecap="round" stroke-width="8" x1="358" x2="430" y1="112" y2="112"></line>
+<rect fill="url(#gOrange)" height="72" rx="12" stroke="#c2410c" stroke-width="2" width="108" x="430" y="76"></rect>
+<text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="484" y="114">DIFF</text>
+<text fill="#fff7ed" font-size="10.5" text-anchor="middle" x="484" y="133">differential</text>
+<path d="M538 94 L616 62 M538 130 L616 162" stroke="#64748b" stroke-linecap="round" stroke-width="7"></path>
+<circle cx="648" cy="54" fill="url(#gTyre)" r="32" stroke="#334155" stroke-width="2"></circle>
+<circle cx="648" cy="54" fill="#94a3b8" r="12"></circle>
+<circle cx="648" cy="170" fill="url(#gTyre)" r="32" stroke="#334155" stroke-width="2"></circle>
+<circle cx="648" cy="170" fill="#94a3b8" r="12"></circle>
+<text fill="#14243a" font-size="13" font-weight="700" text-anchor="middle" x="648" y="116">Wheels</text>
+</svg>
+<figcaption>Motor → reduction gear → differential → wheels / मोटर → रिडक्शन गियर → डिफ़रेंशियल → पहिये.</figcaption>
+</figure>
+<p>Most electric cars use a single-speed reduction gear because a motor works over a wide speed range. Reverse is usually obtained by turning the motor backwards. A differential lets the two driven wheels turn at different speeds in a corner.
       <span lang="hi">ज़्यादातर इलेक्ट्रिक कारों में एक-स्पीड reduction gear होता है, क्योंकि मोटर चौड़ी गति-सीमा में काम करती है। रिवर्स आमतौर पर मोटर उल्टी घुमाकर मिलता है। डिफ़रेंशियल मोड़ पर दोनों चलने वाले पहियों को अलग गति से घूमने देता है।</span>
-    </p>
-    <div class="formula">Output RPM = Motor RPM ÷ Gear ratio</div>
-    <p>Example: motor at 6000 RPM with 8:1 reduction turns the wheel at 750 RPM. Torque at the wheel is about 8 times the motor torque, minus a small loss.
+</p>
+<div class="formula">Output RPM = Motor RPM ÷ Gear ratio</div>
+<p>Example: motor at 6000 RPM with 8:1 reduction turns the wheel at 750 RPM. Torque at the wheel is about 8 times the motor torque, minus a small loss.
       <span lang="hi">उदाहरण: 6000 RPM मोटर और 8:1 reduction पर पहिया 750 RPM घूमता है। पहिये पर टॉर्क मोटर टॉर्क का लगभग 8 गुना होता है, थोड़े नुकसान के साथ।</span>
-    </p>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Type / प्रकार</th>
-            <th scope="col">How it works / कार्य</th>
-            <th scope="col">Note / टिप्पणी</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Single reduction</td><td>Fixed ratio; reduces speed, raises torque <span lang="hi">तय अनुपात; गति घटाकर टॉर्क बढ़ाता है</span></td><td>Common in EVs <span lang="hi">EV में आम</span></td></tr>
-          <tr><td>Automatic (AT)</td><td>Changes gears itself <span lang="hi">खुद गियर बदलता है</span></td><td>Planetary gears <span lang="hi">प्लैनेटरी गियर</span></td></tr>
-          <tr><td>CVT</td><td>Continuously variable ratio with belt and pulleys <span lang="hi">बेल्ट-पुली से बदलता अनुपात</span></td><td>Small cars <span lang="hi">छोटी कारें</span></td></tr>
-          <tr><td>Hub motor</td><td>Motor inside the wheel <span lang="hi">मोटर पहिए के अंदर</span></td><td>No gearbox <span lang="hi">गियरबॉक्स नहीं</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>A differential has a ring gear, sun gears and planet gears. In a straight line all wheels turn at the same speed; in a turn the inner wheel slows and the outer wheel speeds up.
+</p>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Type / प्रकार</th>
+<th scope="col">How it works / कार्य</th>
+<th scope="col">Note / टिप्पणी</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Single reduction</td><td>Fixed ratio; reduces speed, raises torque <span lang="hi">तय अनुपात; गति घटाकर टॉर्क बढ़ाता है</span></td><td>Common in EVs <span lang="hi">EV में आम</span></td></tr>
+<tr><td>Automatic (AT)</td><td>Changes gears itself <span lang="hi">खुद गियर बदलता है</span></td><td>Planetary gears <span lang="hi">प्लैनेटरी गियर</span></td></tr>
+<tr><td>CVT</td><td>Continuously variable ratio with belt and pulleys <span lang="hi">बेल्ट-पुली से बदलता अनुपात</span></td><td>Small cars <span lang="hi">छोटी कारें</span></td></tr>
+<tr><td>Hub motor</td><td>Motor inside the wheel <span lang="hi">मोटर पहिए के अंदर</span></td><td>No gearbox <span lang="hi">गियरबॉक्स नहीं</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>A differential has a ring gear, sun gears and planet gears. In a straight line all wheels turn at the same speed; in a turn the inner wheel slows and the outer wheel speeds up.
       <span lang="hi">डिफ़रेंशियल में ring gear, sun gear और planet gear होते हैं। सीधी रेखा में सभी पहिये एक ही गति से घूमते हैं; मोड़ में अंदर वाला पहिया धीमा और बाहर वाला तेज़ होता है।</span>
-    </p>
-  </section>
-
-  <!-- ===== 3. SUSPENSION ===== -->
-  <section id="suspension">
-    <h2>Suspension <span lang="hi">सस्पेंशन</span></h2>
-    <figure>
-      <svg viewBox="0 0 760 250" role="img" aria-labelledby="su-title su-desc">
-        <title id="su-title">Coil spring and damper (coilover)</title>
-        <desc id="su-desc">Cutaway-style coilover assembly showing top mount, piston rod, damper cylinder, red coil spring, and bottom eyelet.</desc>
-        <ellipse cx="380" cy="236" rx="96" ry="7" fill="#000" opacity=".13"/>
-        <rect x="332" y="12" width="96" height="20" rx="8" fill="#334155"/>
-        <rect x="373" y="32" width="14" height="36" fill="#cbd5e1"/>
-        <rect x="364" y="66" width="32" height="114" rx="14" fill="url(#gMet)" stroke="#475569" stroke-width="1.5"/>
-        <rect x="328" y="40" width="104" height="12" rx="5" fill="#475569"/>
-        <rect x="328" y="160" width="104" height="12" rx="5" fill="#475569"/>
-        <path d="M426 54 C426 63, 334 63, 334 72 C334 81, 426 81, 426 90 C426 99, 334 99, 334 108 C334 117, 426 117, 426 126 C426 135, 334 135, 334 144 C334 153, 426 153, 426 162"
-              stroke="url(#gRed)" stroke-width="9" fill="none" stroke-linecap="round"/>
-        <circle cx="380" cy="202" r="16" fill="#475569" stroke="#1e293b" stroke-width="2"/>
-        <circle cx="380" cy="202" r="7" fill="#fff"/>
-        <text x="200" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="#14243a">Spring · स्प्रिंग</text>
-        <line x1="252" y1="110" x2="324" y2="112" stroke="#455a64" stroke-width="1.8" marker-end="url(#arr)"/>
-        <text x="565" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#14243a">Damper · डैम्पर</text>
-        <line x1="504" y1="148" x2="404" y2="148" stroke="#455a64" stroke-width="1.8" marker-end="url(#arr)"/>
-      </svg>
-      <figcaption>Coil spring and damper (coilover unit) / कॉइल स्प्रिंग और डैम्पर.</figcaption>
-    </figure>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Part / पार्ट</th>
-            <th scope="col">Work / काम</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Spring <span lang="hi">स्प्रिंग</span></td><td>Absorbs road shock and supports the weight <span lang="hi">सड़क का झटका सोखता है और भार उठाता है</span></td></tr>
-          <tr><td>Damper</td><td>Stops repeated bouncing; oil or gas in a cylinder <span lang="hi">बार-बार उछलना रोकता है</span></td></tr>
-          <tr><td>Coil spring</td><td>Most common spring in cars <span lang="hi">कारों में सबसे आम स्प्रिंग</span></td></tr>
-          <tr><td>Leaf spring</td><td>Layered steel strips, used in trucks <span lang="hi">परतों वाली स्टील पट्टियाँ, ट्रकों में</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Layout / लेआउट</th>
-            <th scope="col">Where / कहाँ</th>
-            <th scope="col">Note / टिप्पणी</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>MacPherson strut</td><td>Front <span lang="hi">आगे</span></td><td>Compact, light <span lang="hi">कम जगह, हल्का</span></td></tr>
-          <tr><td>Double wishbone</td><td>Front / rear <span lang="hi">आगे / पीछे</span></td><td>Better control <span lang="hi">बेहतर नियंत्रण</span></td></tr>
-          <tr><td>Telescopic fork</td><td>Two-wheeler front <span lang="hi">दोपहिया आगे</span></td><td>Simple <span lang="hi">सरल</span></td></tr>
-          <tr><td>Swingarm</td><td>Two-wheeler rear <span lang="hi">दोपहिया पीछे</span></td><td>Often with twin shocks <span lang="hi">अक्सर दो शॉक के साथ</span></td></tr>
-          <tr><td>Air suspension</td><td>Luxury cars, buses <span lang="hi">लक्ज़री कार, बस</span></td><td>Air spring instead of coil <span lang="hi">कॉइल की जगह एयर स्प्रिंग</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Spring rate decides stiffness: a soft spring gives comfort, a stiff spring gives control. The damper controls the spring's bounce and rebound; a worn damper makes the car keep bouncing after a bump.
+</p>
+</section>
+<!-- ===== 3. SUSPENSION ===== -->
+<section id="suspension">
+<h2>Suspension <span lang="hi">सस्पेंशन</span></h2>
+<figure>
+<svg aria-labelledby="su-title su-desc" role="img" viewbox="0 0 760 250">
+<title id="su-title">Coil spring and damper (coilover)</title>
+<desc id="su-desc">Cutaway-style coilover assembly showing top mount, piston rod, damper cylinder, red coil spring, and bottom eyelet.</desc>
+<ellipse cx="380" cy="236" fill="#000" opacity=".13" rx="96" ry="7"></ellipse>
+<rect fill="#334155" height="20" rx="8" width="96" x="332" y="12"></rect>
+<rect fill="#cbd5e1" height="36" width="14" x="373" y="32"></rect>
+<rect fill="url(#gMet)" height="114" rx="14" stroke="#475569" stroke-width="1.5" width="32" x="364" y="66"></rect>
+<rect fill="#475569" height="12" rx="5" width="104" x="328" y="40"></rect>
+<rect fill="#475569" height="12" rx="5" width="104" x="328" y="160"></rect>
+<path d="M426 54 C426 63, 334 63, 334 72 C334 81, 426 81, 426 90 C426 99, 334 99, 334 108 C334 117, 426 117, 426 126 C426 135, 334 135, 334 144 C334 153, 426 153, 426 162" fill="none" stroke="url(#gRed)" stroke-linecap="round" stroke-width="9"></path>
+<circle cx="380" cy="202" fill="#475569" r="16" stroke="#1e293b" stroke-width="2"></circle>
+<circle cx="380" cy="202" fill="#fff" r="7"></circle>
+<text fill="#14243a" font-size="16" font-weight="700" text-anchor="middle" x="200" y="108">Spring · स्प्रिंग</text>
+<line marker-end="url(#arr)" stroke="#455a64" stroke-width="1.8" x1="252" x2="324" y1="110" y2="112"></line>
+<text fill="#14243a" font-size="16" font-weight="700" text-anchor="middle" x="565" y="152">Damper · डैम्पर</text>
+<line marker-end="url(#arr)" stroke="#455a64" stroke-width="1.8" x1="504" x2="404" y1="148" y2="148"></line>
+</svg>
+<figcaption>Coil spring and damper (coilover unit) / कॉइल स्प्रिंग और डैम्पर.</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Part / पार्ट</th>
+<th scope="col">Work / काम</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Spring <span lang="hi">स्प्रिंग</span></td><td>Absorbs road shock and supports the weight <span lang="hi">सड़क का झटका सोखता है और भार उठाता है</span></td></tr>
+<tr><td>Damper</td><td>Stops repeated bouncing; oil or gas in a cylinder <span lang="hi">बार-बार उछलना रोकता है</span></td></tr>
+<tr><td>Coil spring</td><td>Most common spring in cars <span lang="hi">कारों में सबसे आम स्प्रिंग</span></td></tr>
+<tr><td>Leaf spring</td><td>Layered steel strips, used in trucks <span lang="hi">परतों वाली स्टील पट्टियाँ, ट्रकों में</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Layout / लेआउट</th>
+<th scope="col">Where / कहाँ</th>
+<th scope="col">Note / टिप्पणी</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>MacPherson strut</td><td>Front <span lang="hi">आगे</span></td><td>Compact, light <span lang="hi">कम जगह, हल्का</span></td></tr>
+<tr><td>Double wishbone</td><td>Front / rear <span lang="hi">आगे / पीछे</span></td><td>Better control <span lang="hi">बेहतर नियंत्रण</span></td></tr>
+<tr><td>Telescopic fork</td><td>Two-wheeler front <span lang="hi">दोपहिया आगे</span></td><td>Simple <span lang="hi">सरल</span></td></tr>
+<tr><td>Swingarm</td><td>Two-wheeler rear <span lang="hi">दोपहिया पीछे</span></td><td>Often with twin shocks <span lang="hi">अक्सर दो शॉक के साथ</span></td></tr>
+<tr><td>Air suspension</td><td>Luxury cars, buses <span lang="hi">लक्ज़री कार, बस</span></td><td>Air spring instead of coil <span lang="hi">कॉइल की जगह एयर स्प्रिंग</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>Spring rate decides stiffness: a soft spring gives comfort, a stiff spring gives control. The damper controls the spring's bounce and rebound; a worn damper makes the car keep bouncing after a bump.
       <span lang="hi">स्प्रिंग रेट तय करता है कठोरता: नरम स्प्रिंग आराम देता है, कठोर स्प्रिंग नियंत्रण। डैम्पर स्प्रिंग के उछलने और लौटने को नियंत्रित करता है; घिसा डैम्पर झटके के बाद गाड़ी को बार-बार उछलने देता है।</span>
-    </p>
-  </section>
-
-  <!-- ===== 4. STEERING, TYRES, ALIGNMENT ===== -->
-  <section id="steering">
-    <h2>Steering, tyres and alignment <span lang="hi">स्टीयरिंग, टायर और अलाइनमेंट</span></h2>
-    <p>Rack-and-pinion turns the steering wheel's rotation into sideways movement. <b>EPS</b> uses an electric motor to assist, so no engine-driven pump is needed. An electric power steering system also saves energy, which helps the EV's range.
+</p>
+</section>
+<!-- ===== 4. STEERING, TYRES, ALIGNMENT ===== -->
+<section id="steering">
+<h2>Steering, tyres and alignment <span lang="hi">स्टीयरिंग, टायर और अलाइनमेंट</span></h2>
+<p>Rack-and-pinion turns the steering wheel's rotation into sideways movement. <b>EPS</b> uses an electric motor to assist, so no engine-driven pump is needed. An electric power steering system also saves energy, which helps the EV's range.
       <span lang="hi">rack-and-pinion स्टीयरिंग के घुमाव को बगल की हरकत में बदलता है। <b>EPS</b> बिजली की मोटर से मदद करता है, इसलिए इंजन वाले पंप की ज़रूरत नहीं। इलेक्ट्रिक पावर स्टीयरिंग ऊर्जा भी बचाता है, जिससे EV की रेंज बढ़ती है।</span>
-    </p>
-    <figure>
-      <svg viewBox="0 0 760 238" role="img" aria-labelledby="al-title al-desc">
-        <title id="al-title">Wheel alignment angles: camber, caster and toe</title>
-        <desc id="al-desc">Three panels illustrating camber (front view tilt), caster (side view steering axis tilt), and toe (top view convergence/divergence).</desc>
-        <rect x="14" y="16" width="234" height="206" rx="12" fill="#f8fbff" stroke="#c7d8ec"/>
-        <rect x="263" y="16" width="234" height="206" rx="12" fill="#f8fbff" stroke="#c7d8ec"/>
-        <rect x="512" y="16" width="234" height="206" rx="12" fill="#f8fbff" stroke="#c7d8ec"/>
-
-        <text x="131" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Camber · कैम्बर</text>
-        <line x1="34" y1="184" x2="228" y2="184" stroke="#94a3b8" stroke-width="3"/>
-        <line x1="131" y1="62" x2="131" y2="184" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <rect x="104" y="74" width="54" height="110" rx="14" fill="url(#gTyre)" stroke="#334155" stroke-width="2" transform="rotate(-8 131 129)"/>
-        <text x="131" y="208" text-anchor="middle" font-size="11.5" fill="#52647d">top tilt in / out</text>
-
-        <text x="380" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Caster · कैस्टर</text>
-        <line x1="283" y1="184" x2="477" y2="184" stroke="#94a3b8" stroke-width="3"/>
-        <line x1="380" y1="62" x2="380" y2="184" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <circle cx="380" cy="128" r="50" fill="url(#gTyre)" stroke="#334155" stroke-width="2"/>
-        <circle cx="380" cy="128" r="20" fill="#94a3b8"/>
-        <line x1="402" y1="58" x2="364" y2="184" stroke="#e65100" stroke-width="3" stroke-dasharray="7 4"/>
-        <text x="380" y="208" text-anchor="middle" font-size="11.5" fill="#52647d">axis tilt front / back</text>
-
-        <text x="629" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#14243a">Toe · टो</text>
-        <line x1="629" y1="62" x2="629" y2="184" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <rect x="540" y="74" width="28" height="102" rx="12" fill="url(#gTyre)" stroke="#334155" stroke-width="2" transform="rotate(7 554 125)"/>
-        <rect x="690" y="74" width="28" height="102" rx="12" fill="url(#gTyre)" stroke="#334155" stroke-width="2" transform="rotate(-7 704 125)"/>
-        <path d="M554 90 L574 90" stroke="#e65100" stroke-width="2.2" marker-end="url(#arrO)"/>
-        <path d="M704 90 L684 90" stroke="#e65100" stroke-width="2.2" marker-end="url(#arrO)"/>
-        <text x="629" y="208" text-anchor="middle" font-size="11.5" fill="#52647d">front in / out (top)</text>
-      </svg>
-      <figcaption>Wheel alignment angles / व्हील अलाइनमेंट कोण.</figcaption>
-    </figure>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Term / शब्द</th>
-            <th scope="col">Meaning / मतलब</th>
-            <th scope="col">Effect if wrong / गड़बड़ी पर असर</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Camber <span lang="hi">कैम्बर</span></td><td>Inward or outward tilt of wheel <span lang="hi">पहिए का झुकाव</span></td><td>Uneven tyre wear <span lang="hi">टायर असमान घिसता है</span></td></tr>
-          <tr><td>Caster <span lang="hi">कैस्टर</span></td><td>Forward or backward tilt of steering axis <span lang="hi">अक्ष का झुकाव</span></td><td>Poor self-centring <span lang="hi">स्टीयरिंग सीधी नहीं होती</span></td></tr>
-          <tr><td>Toe <span lang="hi">टो</span></td><td>Wheels point inward or outward <span lang="hi">आगे के सिरे अंदर/बाहर</span></td><td>Fast wear on one edge <span lang="hi">एक किनारा जल्दी घिसता है</span></td></tr>
-          <tr><td>Kingpin inclination</td><td>Tilt of the kingpin in front view <span lang="hi">किंगपिन झुकाव</span></td><td>Heavy steering <span lang="hi">स्टीयरिंग भारी</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Tyre code</th>
-            <th scope="col">Meaning / मतलब</th>
-            <th scope="col">Example 195/55 R16 87 H</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>195</td><td>Width in mm <span lang="hi">चौड़ाई mm में</span></td><td>195 mm wide</td></tr>
-          <tr><td>55</td><td>Sidewall height as % of width <span lang="hi">साइडवॉल %</span></td><td>55% of 195 ≈ 107 mm</td></tr>
-          <tr><td>R</td><td>Radial construction <span lang="hi">रेडियल बनावट</span></td><td>Radial</td></tr>
-          <tr><td>16</td><td>Rim diameter in inches <span lang="hi">रिम व्यास</span></td><td>16 inch rim</td></tr>
-          <tr><td>87</td><td>Load index <span lang="hi">लोड इंडेक्स</span></td><td>545 kg per tyre</td></tr>
-          <tr><td>H</td><td>Speed rating <span lang="hi">स्पीड रेटिंग</span></td><td>210 km/h</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>An EV is heavier than a similar petrol car because of the battery, so tyres must have a higher load index. Low rolling-resistance tyres are used to increase range.
+</p>
+<figure>
+<svg aria-labelledby="al-title al-desc" role="img" viewbox="0 0 760 238">
+<title id="al-title">Wheel alignment angles: camber, caster and toe</title>
+<desc id="al-desc">Three panels illustrating camber (front view tilt), caster (side view steering axis tilt), and toe (top view convergence/divergence).</desc>
+<rect fill="#f8fbff" height="206" rx="12" stroke="#c7d8ec" width="234" x="14" y="16"></rect>
+<rect fill="#f8fbff" height="206" rx="12" stroke="#c7d8ec" width="234" x="263" y="16"></rect>
+<rect fill="#f8fbff" height="206" rx="12" stroke="#c7d8ec" width="234" x="512" y="16"></rect>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="131" y="42">Camber · कैम्बर</text>
+<line stroke="#94a3b8" stroke-width="3" x1="34" x2="228" y1="184" y2="184"></line>
+<line stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1.5" x1="131" x2="131" y1="62" y2="184"></line>
+<rect fill="url(#gTyre)" height="110" rx="14" stroke="#334155" stroke-width="2" transform="rotate(-8 131 129)" width="54" x="104" y="74"></rect>
+<text fill="#52647d" font-size="11.5" text-anchor="middle" x="131" y="208">top tilt in / out</text>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="380" y="42">Caster · कैस्टर</text>
+<line stroke="#94a3b8" stroke-width="3" x1="283" x2="477" y1="184" y2="184"></line>
+<line stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1.5" x1="380" x2="380" y1="62" y2="184"></line>
+<circle cx="380" cy="128" fill="url(#gTyre)" r="50" stroke="#334155" stroke-width="2"></circle>
+<circle cx="380" cy="128" fill="#94a3b8" r="20"></circle>
+<line stroke="#e65100" stroke-dasharray="7 4" stroke-width="3" x1="402" x2="364" y1="58" y2="184"></line>
+<text fill="#52647d" font-size="11.5" text-anchor="middle" x="380" y="208">axis tilt front / back</text>
+<text fill="#14243a" font-size="14" font-weight="700" text-anchor="middle" x="629" y="42">Toe · टो</text>
+<line stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1.5" x1="629" x2="629" y1="62" y2="184"></line>
+<rect fill="url(#gTyre)" height="102" rx="12" stroke="#334155" stroke-width="2" transform="rotate(7 554 125)" width="28" x="540" y="74"></rect>
+<rect fill="url(#gTyre)" height="102" rx="12" stroke="#334155" stroke-width="2" transform="rotate(-7 704 125)" width="28" x="690" y="74"></rect>
+<path d="M554 90 L574 90" marker-end="url(#arrO)" stroke="#e65100" stroke-width="2.2"></path>
+<path d="M704 90 L684 90" marker-end="url(#arrO)" stroke="#e65100" stroke-width="2.2"></path>
+<text fill="#52647d" font-size="11.5" text-anchor="middle" x="629" y="208">front in / out (top)</text>
+</svg>
+<figcaption>Wheel alignment angles / व्हील अलाइनमेंट कोण.</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Term / शब्द</th>
+<th scope="col">Meaning / मतलब</th>
+<th scope="col">Effect if wrong / गड़बड़ी पर असर</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Camber <span lang="hi">कैम्बर</span></td><td>Inward or outward tilt of wheel <span lang="hi">पहिए का झुकाव</span></td><td>Uneven tyre wear <span lang="hi">टायर असमान घिसता है</span></td></tr>
+<tr><td>Caster <span lang="hi">कैस्टर</span></td><td>Forward or backward tilt of steering axis <span lang="hi">अक्ष का झुकाव</span></td><td>Poor self-centring <span lang="hi">स्टीयरिंग सीधी नहीं होती</span></td></tr>
+<tr><td>Toe <span lang="hi">टो</span></td><td>Wheels point inward or outward <span lang="hi">आगे के सिरे अंदर/बाहर</span></td><td>Fast wear on one edge <span lang="hi">एक किनारा जल्दी घिसता है</span></td></tr>
+<tr><td>Kingpin inclination</td><td>Tilt of the kingpin in front view <span lang="hi">किंगपिन झुकाव</span></td><td>Heavy steering <span lang="hi">स्टीयरिंग भारी</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Tyre code</th>
+<th scope="col">Meaning / मतलब</th>
+<th scope="col">Example 195/55 R16 87 H</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>195</td><td>Width in mm <span lang="hi">चौड़ाई mm में</span></td><td>195 mm wide</td></tr>
+<tr><td>55</td><td>Sidewall height as % of width <span lang="hi">साइडवॉल %</span></td><td>55% of 195 ≈ 107 mm</td></tr>
+<tr><td>R</td><td>Radial construction <span lang="hi">रेडियल बनावट</span></td><td>Radial</td></tr>
+<tr><td>16</td><td>Rim diameter in inches <span lang="hi">रिम व्यास</span></td><td>16 inch rim</td></tr>
+<tr><td>87</td><td>Load index <span lang="hi">लोड इंडेक्स</span></td><td>545 kg per tyre</td></tr>
+<tr><td>H</td><td>Speed rating <span lang="hi">स्पीड रेटिंग</span></td><td>210 km/h</td></tr>
+</tbody>
+</table>
+</div>
+<p>An EV is heavier than a similar petrol car because of the battery, so tyres must have a higher load index. Low rolling-resistance tyres are used to increase range.
       <span lang="hi">बैटरी के कारण EV समान पेट्रोल कार से भारी होती है, इसलिए टायर का लोड इंडेक्स ज़्यादा होना चाहिए। रेंज बढ़ाने के लिए कम रोलिंग-रेज़िस्टेंस टायर लगते हैं।</span>
-    </p>
-  </section>
-
-  <!-- ===== 5. BRAKES ===== -->
-  <section id="brakes">
-    <h2>Brakes, ABS and regeneration <span lang="hi">ब्रेक, ABS और रीजेनरेशन</span></h2>
-    <figure>
-      <svg viewBox="0 0 760 258" role="img" aria-labelledby="br-title br-desc">
-        <title id="br-title">Disc brake with caliper and hub</title>
-        <desc id="br-desc">Ventilated brake disc, central wheel hub with studs, and red caliper housing on the right side.</desc>
-        <ellipse cx="315" cy="240" rx="115" ry="7" fill="#000" opacity=".13"/>
-        <circle cx="315" cy="124" r="94" fill="url(#gRim)" stroke="#475569" stroke-width="3"/>
-        <g fill="#64748b">
-          <circle cx="386" cy="124" r="5.5"/><circle cx="372" cy="166" r="5.5"/><circle cx="337" cy="192" r="5.5"/>
-          <circle cx="293" cy="192" r="5.5"/><circle cx="258" cy="166" r="5.5"/><circle cx="244" cy="124" r="5.5"/>
-          <circle cx="258" cy="82" r="5.5"/><circle cx="293" cy="56" r="5.5"/><circle cx="337" cy="56" r="5.5"/><circle cx="372" cy="82" r="5.5"/>
-        </g>
-        <circle cx="315" cy="124" r="34" fill="#475569" stroke="#1e293b" stroke-width="2"/>
-        <circle cx="315" cy="124" r="11" fill="#1e293b"/>
-        <path d="M368 49 A92 92 0 0 1 368 199 L386 225 A124 124 0 0 0 386 23 Z" fill="url(#gRed)" stroke="#991b1b" stroke-width="2"/>
-        <circle cx="422" cy="124" r="14" fill="#334155"/>
-        <text x="148" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#14243a">Disc · डिस्क</text>
-        <line x1="194" y1="116" x2="224" y2="122" stroke="#455a64" stroke-width="1.8" marker-end="url(#arr)"/>
-        <text x="585" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#14243a">Caliper · कैलिपर</text>
-        <line x1="526" y1="72" x2="416" y2="68" stroke="#455a64" stroke-width="1.8" marker-end="url(#arr)"/>
-        <text x="315" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="#14243a">Hub · हब</text>
-      </svg>
-      <figcaption>Disc brake with caliper and hub / डिस्क ब्रेक, कैलिपर और हब.</figcaption>
-    </figure>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">System / सिस्टम</th>
-            <th scope="col">Work / काम</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Hydraulic brake</td><td>Fluid carries pedal force to the wheels <span lang="hi">तरल से ब्रेक बल</span></td></tr>
-          <tr><td>Disc brake</td><td>Pads grip a rotating disc <span lang="hi">पैड घूमती डिस्क को पकड़ते हैं</span></td></tr>
-          <tr><td>Drum brake</td><td>Shoes press inside a drum <span lang="hi">शू ड्रम के अंदर दबते हैं</span></td></tr>
-          <tr><td>ABS</td><td>Prevents wheel lock to keep steering control <span lang="hi">पहिया जाम होने से रोकता है</span></td></tr>
-          <tr><td>EBD</td><td>Shares brake force between wheels <span lang="hi">पहियों में ब्रेक बल बाँटता है</span></td></tr>
-          <tr><td>Regenerative</td><td>Motor acts as generator and charges battery <span lang="hi">बैटरी चार्ज करता है</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Regeneration can be low when the battery is nearly full or very cold, so friction brakes are always needed. On a slippery road, ABS and low regeneration help keep the wheels rolling and the car steerable.
+</p>
+</section>
+<!-- ===== 5. BRAKES ===== -->
+<section id="brakes">
+<h2>Brakes, ABS and regeneration <span lang="hi">ब्रेक, ABS और रीजेनरेशन</span></h2>
+<figure>
+<svg aria-labelledby="br-title br-desc" role="img" viewbox="0 0 760 258">
+<title id="br-title">Disc brake with caliper and hub</title>
+<desc id="br-desc">Ventilated brake disc, central wheel hub with studs, and red caliper housing on the right side.</desc>
+<ellipse cx="315" cy="240" fill="#000" opacity=".13" rx="115" ry="7"></ellipse>
+<circle cx="315" cy="124" fill="url(#gRim)" r="94" stroke="#475569" stroke-width="3"></circle>
+<g fill="#64748b">
+<circle cx="386" cy="124" r="5.5"></circle><circle cx="372" cy="166" r="5.5"></circle><circle cx="337" cy="192" r="5.5"></circle>
+<circle cx="293" cy="192" r="5.5"></circle><circle cx="258" cy="166" r="5.5"></circle><circle cx="244" cy="124" r="5.5"></circle>
+<circle cx="258" cy="82" r="5.5"></circle><circle cx="293" cy="56" r="5.5"></circle><circle cx="337" cy="56" r="5.5"></circle><circle cx="372" cy="82" r="5.5"></circle>
+</g>
+<circle cx="315" cy="124" fill="#475569" r="34" stroke="#1e293b" stroke-width="2"></circle>
+<circle cx="315" cy="124" fill="#1e293b" r="11"></circle>
+<path d="M368 49 A92 92 0 0 1 368 199 L386 225 A124 124 0 0 0 386 23 Z" fill="url(#gRed)" stroke="#991b1b" stroke-width="2"></path>
+<circle cx="422" cy="124" fill="#334155" r="14"></circle>
+<text fill="#14243a" font-size="16" font-weight="700" text-anchor="middle" x="148" y="114">Disc · डिस्क</text>
+<line marker-end="url(#arr)" stroke="#455a64" stroke-width="1.8" x1="194" x2="224" y1="116" y2="122"></line>
+<text fill="#14243a" font-size="16" font-weight="700" text-anchor="middle" x="585" y="68">Caliper · कैलिपर</text>
+<line marker-end="url(#arr)" stroke="#455a64" stroke-width="1.8" x1="526" x2="416" y1="72" y2="68"></line>
+<text fill="#14243a" font-size="15" font-weight="700" text-anchor="middle" x="315" y="226">Hub · हब</text>
+</svg>
+<figcaption>Disc brake with caliper and hub / डिस्क ब्रेक, कैलिपर और हब.</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">System / सिस्टम</th>
+<th scope="col">Work / काम</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Hydraulic brake</td><td>Fluid carries pedal force to the wheels <span lang="hi">तरल से ब्रेक बल</span></td></tr>
+<tr><td>Disc brake</td><td>Pads grip a rotating disc <span lang="hi">पैड घूमती डिस्क को पकड़ते हैं</span></td></tr>
+<tr><td>Drum brake</td><td>Shoes press inside a drum <span lang="hi">शू ड्रम के अंदर दबते हैं</span></td></tr>
+<tr><td>ABS</td><td>Prevents wheel lock to keep steering control <span lang="hi">पहिया जाम होने से रोकता है</span></td></tr>
+<tr><td>EBD</td><td>Shares brake force between wheels <span lang="hi">पहियों में ब्रेक बल बाँटता है</span></td></tr>
+<tr><td>Regenerative</td><td>Motor acts as generator and charges battery <span lang="hi">बैटरी चार्ज करता है</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>Regeneration can be low when the battery is nearly full or very cold, so friction brakes are always needed. On a slippery road, ABS and low regeneration help keep the wheels rolling and the car steerable.
       <span lang="hi">बैटरी लगभग भरी या बहुत ठंडी हो, तो regeneration कम हो सकता है, इसलिए घर्षण ब्रेक हमेशा ज़रूरी हैं। फिसलन भरी सड़क पर ABS और कम regeneration पहियों को घूमते और गाड़ी को स्टीयर करने योग्य रखते हैं।</span>
-    </p>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Regeneration level</th>
-            <th scope="col">Effect / असर</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Low / off</td><td>Car coasts freely, less charging <span lang="hi">कम चार्जिंग</span></td></tr>
-          <tr><td>Medium</td><td>Normal driving, some charging <span lang="hi">सामान्य ड्राइविंग</span></td></tr>
-          <tr><td>High / one-pedal</td><td>Strong slowing, more charging, brake lights may come on <span lang="hi">तेज़ धीमा होना</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note ok">
-      <b>Tip:</b> Regenerative braking does not replace the friction brake. Bleed the brake fluid at the maker's interval, and check brake pads for uneven wear after a low-regen setting is used for a long time.
+</p>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Regeneration level</th>
+<th scope="col">Effect / असर</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Low / off</td><td>Car coasts freely, less charging <span lang="hi">कम चार्जिंग</span></td></tr>
+<tr><td>Medium</td><td>Normal driving, some charging <span lang="hi">सामान्य ड्राइविंग</span></td></tr>
+<tr><td>High / one-pedal</td><td>Strong slowing, more charging, brake lights may come on <span lang="hi">तेज़ धीमा होना</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="note ok">
+<b>Tip:</b> Regenerative braking does not replace the friction brake. Bleed the brake fluid at the maker's interval, and check brake pads for uneven wear after a low-regen setting is used for a long time.
       <span lang="hi"><b>टिप:</b> रीजेनरेटिव ब्रेकिंग घर्षण ब्रेक की जगह नहीं लेती। निर्माता के अंतराल पर ब्रेक फ्लुइड बदलें और कम regen पर लंबे समय तक चलने के बाद पैड जाँचें।</span>
-    </div>
-  </section>
-
-  <!-- ===== 6. SAFETY ===== -->
-  <section id="safety">
-    <h2>Safety <span lang="hi">सावधानी</span></h2>
-    <div class="note danger">
-      <b>Spring compressor &amp; brake dust:</b> Never compress/open a coil strut without a proper compressor, and never blow brake dust with compressed air.
+</div>
+</section>
+<!-- ===== 6. SAFETY ===== -->
+<section id="safety">
+<h2>Safety <span lang="hi">सावधानी</span></h2>
+<div class="note danger">
+<b>Spring compressor &amp; brake dust:</b> Never compress/open a coil strut without a proper compressor, and never blow brake dust with compressed air.
       <span lang="hi"><b>सावधानी:</b> सही compressor के बिना स्प्रिंग न खोलें और ब्रेक की धूल हवा से न उड़ाएँ।</span>
-    </div>
-    <ul class="checks">
-      <li>Support on jack stands before working underneath; re-check wheel nut torque after first 50 km</li>
-      <li>Check brake hoses, fluid level and get wheel alignment checked after suspension/steering work</li>
-      <li>Follow HV safety rules when working near HV cables or battery trays</li>
-    </ul>
-    <ul class="donts">
-      <li>Never work under a hydraulic jack alone</li>
-      <li>Never use compressed air to clean brake assemblies (use damp cloth or extractor)</li>
-    </ul>
-  </section>
-
-  <!-- ===== 7. PRACTICE QUESTIONS ===== -->
-  <section id="practice">
-    <h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
-    <div class="qa-tools">
-      <button type="button" class="qa-btn" id="toggleAllQa">Show all answers / सभी उत्तर दिखाएँ</button>
-    </div>
-    <details><summary>What is the main job of the chassis? <span lang="hi">चेसिस का मुख्य काम क्या है?</span></summary><p>Support the weight, keep the wheels in position, absorb shocks and protect occupants. <span lang="hi">भार उठाना, पहियों को सही जगह रखना, झटके सहना और यात्रियों की सुरक्षा।</span></p></details>
-    <details><summary>Difference between ladder frame and monocoque? <span lang="hi">ladder frame और monocoque में अंतर?</span></summary><p>Ladder frame has a separate body; in monocoque the body and frame are one structure. <span lang="hi">ladder frame में बॉडी अलग होती है; monocoque में बॉडी और फ़्रेम एक होते हैं।</span></p></details>
-    <details><summary>Motor at 6000 RPM, reduction 8:1 — wheel RPM? <span lang="hi">6000 RPM मोटर, 8:1 reduction — पहिया RPM?</span></summary><p>6000 ÷ 8 = 750 RPM.</p></details>
-    <details><summary>What does a differential do? <span lang="hi">डिफ़रेंशियल क्या करता है?</span></summary><p>It lets the two driven wheels turn at different speeds in a corner. <span lang="hi">मोड़ में दोनों चलने वाले पहियों को अलग गति से घूमने देता है।</span></p></details>
-    <details><summary>Work of the spring and the damper? <span lang="hi">स्प्रिंग और डैम्पर का काम?</span></summary><p>Spring absorbs road shock; damper stops repeated bouncing. <span lang="hi">स्प्रिंग झटका सोखता है; डैम्पर बार-बार उछलना रोकता है।</span></p></details>
-    <details><summary>What does EPS use instead of an engine pump? <span lang="hi">EPS इंजन पंप की जगह क्या इस्तेमाल करता है?</span></summary><p>An electric motor. <span lang="hi">बिजली की मोटर।</span></p></details>
-    <details><summary>Meaning of 195/55 R16? <span lang="hi">195/55 R16 का मतलब?</span></summary><p>Width 195 mm, sidewall 55% of width, radial, 16 inch rim. <span lang="hi">चौड़ाई 195 mm, साइडवॉल 55%, रेडियल, 16 इंच रिम।</span></p></details>
-    <details><summary>What is camber? <span lang="hi">कैम्बर क्या है?</span></summary><p>Inward or outward tilt of the wheel in front view. <span lang="hi">सामने से पहिए का अंदर या बाहर झुकाव।</span></p></details>
-    <details><summary>What is toe? <span lang="hi">टो क्या है?</span></summary><p>Wheels pointing inward or outward in top view. <span lang="hi">ऊपर से पहियों के आगे के सिरे अंदर या बाहर।</span></p></details>
-    <details><summary>Work of ABS? <span lang="hi">ABS का काम?</span></summary><p>Prevents wheel lock so the car can still steer while braking hard. <span lang="hi">पहिया जाम होने से रोकता है।</span></p></details>
-    <details><summary>Why are friction brakes still needed in an EV? <span lang="hi">EV में घर्षण ब्रेक फिर भी क्यों ज़रूरी हैं?</span></summary><p>Regeneration is weak when the battery is full or very cold, and it cannot stop the car alone. <span lang="hi">बैटरी भरी या ठंडी होने पर regen कमज़ोर होता है।</span></p></details>
-    <details><summary>Why does an EV need a higher tyre load index? <span lang="hi">EV को ज़्यादा टायर लोड इंडेक्स क्यों चाहिए?</span></summary><p>Because the battery makes the car heavier. <span lang="hi">बैटरी से गाड़ी भारी होती है।</span></p></details>
-    <details><summary>What is one-pedal driving? <span lang="hi">वन-पेडल ड्राइविंग क्या है?</span></summary><p>Strong regeneration slows the car when the accelerator is released, so the brake pedal is rarely used. <span lang="hi">एक्सीलेटर छोड़ने पर तेज़ regen गाड़ी को धीमा करता है।</span></p></details>
-  </section>
-
-  <!-- ===== 8. GLOSSARY ===== -->
-  <section id="glossary">
-    <h2>Glossary <span lang="hi">शब्दावली</span></h2>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Term / शब्द</th>
-            <th scope="col">Meaning / अर्थ</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Chassis <span lang="hi">चेसिस</span></td><td>Main frame that carries all parts <span lang="hi">मुख्य ढाँचा</span></td></tr>
-          <tr><td>Monocoque</td><td>Body and frame as one shell <span lang="hi">बॉडी और फ़्रेम एक खोल</span></td></tr>
-          <tr><td>Skateboard</td><td>Flat EV platform with battery in floor <span lang="hi">सपाट EV प्लेटफ़ॉर्म</span></td></tr>
-          <tr><td>Reduction gear</td><td>Lowers speed and raises torque <span lang="hi">गति घटाकर टॉर्क बढ़ाता है</span></td></tr>
-          <tr><td>Differential <span lang="hi">डिफ़रेंशियल</span></td><td>Different wheel speeds in a turn <span lang="hi">मोड़ में अलग गति</span></td></tr>
-          <tr><td>Hub motor <span lang="hi">हब मोटर</span></td><td>Motor fitted inside the wheel <span lang="hi">पहिए के अंदर मोटर</span></td></tr>
-          <tr><td>Damper <span lang="hi">डैम्पर</span></td><td>Controls spring bounce <span lang="hi">उछाल नियंत्रित करता है</span></td></tr>
-          <tr><td>Camber / Caster / Toe</td><td>Wheel alignment angles <span lang="hi">अलाइनमेंट कोण</span></td></tr>
-          <tr><td>EPS</td><td>Electric Power Steering <span lang="hi">इलेक्ट्रिक पावर स्टीयरिंग</span></td></tr>
-          <tr><td>ABS</td><td>Anti-lock Braking System <span lang="hi">एंटी-लॉक ब्रेकिंग सिस्टम</span></td></tr>
-          <tr><td>EBD</td><td>Electronic Brake-force Distribution <span lang="hi">ब्रेक बल वितरण</span></td></tr>
-          <tr><td>Regeneration</td><td>Motor as generator, charges battery <span lang="hi">बैटरी चार्ज करता है</span></td></tr>
-          <tr><td>Load index</td><td>Maximum load a tyre can carry <span lang="hi">अधिकतम भार क्षमता</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= LINKS ================= -->
-  <div class="dr-links">
-    <a class="back" href="basic-electricity-ev.html">← Previous <span lang="hi">पिछला पेज</span></a>
-    <a class="back" href="index.html">← Auto &amp; EV <span lang="hi">ऑटो और EV</span></a>
-  </div>
-
+</div>
+<ul class="checks">
+<li>Support on jack stands before working underneath; re-check wheel nut torque after first 50 km</li>
+<li>Check brake hoses, fluid level and get wheel alignment checked after suspension/steering work</li>
+<li>Follow HV safety rules when working near HV cables or battery trays</li>
+</ul>
+<ul class="donts">
+<li>Never work under a hydraulic jack alone</li>
+<li>Never use compressed air to clean brake assemblies (use damp cloth or extractor)</li>
+</ul>
+</section>
+<!-- ===== 7. PRACTICE QUESTIONS ===== -->
+<section id="practice">
+<h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
+<div class="qa-tools">
+<button class="qa-btn" id="toggleAllQa" type="button">Show all answers / सभी उत्तर दिखाएँ</button>
+</div>
+<details><summary>What is the main job of the chassis? <span lang="hi">चेसिस का मुख्य काम क्या है?</span></summary><p>Support the weight, keep the wheels in position, absorb shocks and protect occupants. <span lang="hi">भार उठाना, पहियों को सही जगह रखना, झटके सहना और यात्रियों की सुरक्षा।</span></p></details>
+<details><summary>Difference between ladder frame and monocoque? <span lang="hi">ladder frame और monocoque में अंतर?</span></summary><p>Ladder frame has a separate body; in monocoque the body and frame are one structure. <span lang="hi">ladder frame में बॉडी अलग होती है; monocoque में बॉडी और फ़्रेम एक होते हैं।</span></p></details>
+<details><summary>Motor at 6000 RPM, reduction 8:1 — wheel RPM? <span lang="hi">6000 RPM मोटर, 8:1 reduction — पहिया RPM?</span></summary><p>6000 ÷ 8 = 750 RPM.</p></details>
+<details><summary>What does a differential do? <span lang="hi">डिफ़रेंशियल क्या करता है?</span></summary><p>It lets the two driven wheels turn at different speeds in a corner. <span lang="hi">मोड़ में दोनों चलने वाले पहियों को अलग गति से घूमने देता है।</span></p></details>
+<details><summary>Work of the spring and the damper? <span lang="hi">स्प्रिंग और डैम्पर का काम?</span></summary><p>Spring absorbs road shock; damper stops repeated bouncing. <span lang="hi">स्प्रिंग झटका सोखता है; डैम्पर बार-बार उछलना रोकता है।</span></p></details>
+<details><summary>What does EPS use instead of an engine pump? <span lang="hi">EPS इंजन पंप की जगह क्या इस्तेमाल करता है?</span></summary><p>An electric motor. <span lang="hi">बिजली की मोटर।</span></p></details>
+<details><summary>Meaning of 195/55 R16? <span lang="hi">195/55 R16 का मतलब?</span></summary><p>Width 195 mm, sidewall 55% of width, radial, 16 inch rim. <span lang="hi">चौड़ाई 195 mm, साइडवॉल 55%, रेडियल, 16 इंच रिम।</span></p></details>
+<details><summary>What is camber? <span lang="hi">कैम्बर क्या है?</span></summary><p>Inward or outward tilt of the wheel in front view. <span lang="hi">सामने से पहिए का अंदर या बाहर झुकाव।</span></p></details>
+<details><summary>What is toe? <span lang="hi">टो क्या है?</span></summary><p>Wheels pointing inward or outward in top view. <span lang="hi">ऊपर से पहियों के आगे के सिरे अंदर या बाहर।</span></p></details>
+<details><summary>Work of ABS? <span lang="hi">ABS का काम?</span></summary><p>Prevents wheel lock so the car can still steer while braking hard. <span lang="hi">पहिया जाम होने से रोकता है।</span></p></details>
+<details><summary>Why are friction brakes still needed in an EV? <span lang="hi">EV में घर्षण ब्रेक फिर भी क्यों ज़रूरी हैं?</span></summary><p>Regeneration is weak when the battery is full or very cold, and it cannot stop the car alone. <span lang="hi">बैटरी भरी या ठंडी होने पर regen कमज़ोर होता है।</span></p></details>
+<details><summary>Why does an EV need a higher tyre load index? <span lang="hi">EV को ज़्यादा टायर लोड इंडेक्स क्यों चाहिए?</span></summary><p>Because the battery makes the car heavier. <span lang="hi">बैटरी से गाड़ी भारी होती है।</span></p></details>
+<details><summary>What is one-pedal driving? <span lang="hi">वन-पेडल ड्राइविंग क्या है?</span></summary><p>Strong regeneration slows the car when the accelerator is released, so the brake pedal is rarely used. <span lang="hi">एक्सीलेटर छोड़ने पर तेज़ regen गाड़ी को धीमा करता है।</span></p></details>
+</section>
+<!-- ===== 8. GLOSSARY ===== -->
+<section id="glossary">
+<h2>Glossary <span lang="hi">शब्दावली</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Term / शब्द</th>
+<th scope="col">Meaning / अर्थ</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Chassis <span lang="hi">चेसिस</span></td><td>Main frame that carries all parts <span lang="hi">मुख्य ढाँचा</span></td></tr>
+<tr><td>Monocoque</td><td>Body and frame as one shell <span lang="hi">बॉडी और फ़्रेम एक खोल</span></td></tr>
+<tr><td>Skateboard</td><td>Flat EV platform with battery in floor <span lang="hi">सपाट EV प्लेटफ़ॉर्म</span></td></tr>
+<tr><td>Reduction gear</td><td>Lowers speed and raises torque <span lang="hi">गति घटाकर टॉर्क बढ़ाता है</span></td></tr>
+<tr><td>Differential <span lang="hi">डिफ़रेंशियल</span></td><td>Different wheel speeds in a turn <span lang="hi">मोड़ में अलग गति</span></td></tr>
+<tr><td>Hub motor <span lang="hi">हब मोटर</span></td><td>Motor fitted inside the wheel <span lang="hi">पहिए के अंदर मोटर</span></td></tr>
+<tr><td>Damper <span lang="hi">डैम्पर</span></td><td>Controls spring bounce <span lang="hi">उछाल नियंत्रित करता है</span></td></tr>
+<tr><td>Camber / Caster / Toe</td><td>Wheel alignment angles <span lang="hi">अलाइनमेंट कोण</span></td></tr>
+<tr><td>EPS</td><td>Electric Power Steering <span lang="hi">इलेक्ट्रिक पावर स्टीयरिंग</span></td></tr>
+<tr><td>ABS</td><td>Anti-lock Braking System <span lang="hi">एंटी-लॉक ब्रेकिंग सिस्टम</span></td></tr>
+<tr><td>EBD</td><td>Electronic Brake-force Distribution <span lang="hi">ब्रेक बल वितरण</span></td></tr>
+<tr><td>Regeneration</td><td>Motor as generator, charges battery <span lang="hi">बैटरी चार्ज करता है</span></td></tr>
+<tr><td>Load index</td><td>Maximum load a tyre can carry <span lang="hi">अधिकतम भार क्षमता</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= LINKS ================= -->
+<div class="dr-links">
+<a class="back" href="basic-electricity-ev.html">← Previous <span lang="hi">पिछला पेज</span></a>
+<a class="back" href="index.html">← Auto &amp; EV <span lang="hi">ऑटो और EV</span></a>
+</div>
 </main>
-
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>
 <script>

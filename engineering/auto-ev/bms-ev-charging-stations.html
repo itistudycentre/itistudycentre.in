@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>BMS, EV Charging and Charging Stations / BMS, EV चार्जिंग और चार्जिंग स्टेशन | ITI Study Centre</title>
-<meta name="description" content="Battery management system, SoC and SoH, AC and DC charging, connectors, charging time, charging stations and fault finding for EV students, in English and Hindi.">
-<link rel="stylesheet" href="/css/style.css">
+<meta content="Battery management system, SoC and SoH, AC and DC charging, connectors, charging time, charging stations and fault finding for EV students, in English and Hindi." name="description"/>
+<link href="/css/style.css" rel="stylesheet"/>
 <style>
 .dr{
   --ink:#14243a;
@@ -59,72 +60,74 @@ html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
-<script defer src="/js/header-loader.js"></script>
+
 <main class="dr">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#b71c1c"/></linearGradient>
-      <linearGradient id="gBlu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90caf9"/><stop offset="1" stop-color="#0d47a1"/></linearGradient>
-      <linearGradient id="gGrn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d6a7"/><stop offset="1" stop-color="#1b5e20"/></linearGradient>
-      <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb74d"/><stop offset="1" stop-color="#e65100"/></linearGradient>
-      <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#455a64"/><stop offset="1" stop-color="#1c262b"/></linearGradient>
-      <radialGradient id="gRim" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#607d8b"/></radialGradient>
-      <radialGradient id="gScreen" cx="40%" cy="30%" r="70%"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#01579b"/></radialGradient>
-      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"/></marker>
-      <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c62828"/></marker>
-      <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1565c0"/></marker>
-      <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e65100"/></marker>
-    </defs>
-  </svg>
-  
-  <div class="dr-toc-wrap">
-    <nav class="dr-toc" aria-label="Page sections">
-      <a href="#bms">BMS</a><a href="#acdc">AC / DC</a><a href="#connectors">Connectors</a>
-      <a href="#curve">CC-CV</a><a href="#station">Station</a><a href="#faults">Faults</a>
-      <a href="#safety">Safety</a><a href="#practice">Practice</a><a href="#glossary">Glossary</a>
-    </nav>
-  </div>
-  <section id="bms">
-    <h2>Battery Management System<span lang="hi">बैटरी मैनेजमेंट सिस्टम</span></h2>
-    <figure>
-      <svg viewBox="0 0 760 280" role="img" aria-label="BMS block diagram">
-        <rect x="20" y="60" width="180" height="150" rx="12" fill="#e8f5e9" stroke="#2e7d32"/>
-        <text x="110" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e20">Battery Pack</text>
-        <rect x="280" y="50" width="190" height="170" rx="12" fill="#1e293b"/>
-        <text x="375" y="135" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">BMS</text>
-        <rect x="550" y="45" width="185" height="55" rx="10" fill="url(#gRed)"/>
-        <text x="642" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Main Contactor</text>
-        <rect x="550" y="115" width="185" height="55" rx="10" fill="url(#gBlu)"/>
-        <text x="642" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Charger (OBC)</text>
-        <rect x="550" y="185" width="185" height="55" rx="10" fill="url(#gOrange)"/>
-        <text x="642" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Display · CAN</text>
-      </svg>
-      <figcaption>BMS connections / BMS कनेक्शन</figcaption>
-    </figure>
-    <div class="sc"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody>
-      <tr><td>Monitoring</td><td>Cell V, I, T</td></tr>
-      <tr><td>Protection</td><td>Disconnects on fault</td></tr>
-      <tr><td>Balancing</td><td>Passive / active cell balancing</td></tr>
-      <tr><td>SoC / SoH</td><td>Charge % / health vs new</td></tr>
-    </tbody></table></div>
-  </section>
-  <section id="acdc"><h2>AC and DC charging<span lang="hi">AC और DC चार्जिंग</span></h2><p>AC uses OBC (3–22 kW); DC fast bypasses OBC (50–350 kW).</p></section>
-  <section id="connectors"><h2>Connector pinouts<span lang="hi">कनेक्टर पिनआउट</span></h2><p>Type 2 (7-pin AC) and CCS2 (Type 2 + DC+/DC−).</p></section>
-  <section id="curve"><h2>CC-CV curve<span lang="hi">CC-CV चार्जिंग कर्व</span></h2><div class="formula">Charging time ≈ Energy ÷ (Power × Efficiency)</div></section>
-  <section id="station"><h2>Charging station<span lang="hi">चार्जिंग स्टेशन</span></h2><p>EVSE supply, protection, metering, earthing and communication.</p></section>
-  <section id="faults"><h2>Fault finding<span lang="hi">खराबी की पहचान</span></h2><p>Check supply, earthing, pins, temperature, CAN bus and fault codes.</p></section>
-  <section id="safety"><h2>Safety<span lang="hi">सावधानी</span></h2><div class="note danger">Use earthed supply; wear Class 0 gloves; never open HV packs.</div></section>
-  <section id="practice"><h2>Practice questions<span lang="hi">अभ्यास के सवाल</span></h2>
-    <div class="qa-tools"><button type="button" class="qa-btn" id="toggleAllQa">Toggle answers</button></div>
-    <details><summary>SoC vs SoH?</summary><p>SoC is charge %; SoH is health vs new.</p></details>
-    <details><summary>Type 2 pins?</summary><p>7 pins: L1, L2, L3, N, PE, CP, PP.</p></details>
-  </section>
-  <section id="glossary"><h2>Glossary<span lang="hi">शब्दावली</span></h2><p>BMS, SoC, SoH, CC/CV, OBC, EVSE, CCS2.</p></section>
-  <div class="dr-links">
-    <a class="back" href="ev-motor-controller.html">← Previous</a>
-    <a class="back" href="index.html">← Auto &amp; EV</a>
-  </div>
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
+<defs>
+<lineargradient id="gRed" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff8a80"></stop><stop offset="1" stop-color="#b71c1c"></stop></lineargradient>
+<lineargradient id="gBlu" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#90caf9"></stop><stop offset="1" stop-color="#0d47a1"></stop></lineargradient>
+<lineargradient id="gGrn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d6a7"></stop><stop offset="1" stop-color="#1b5e20"></stop></lineargradient>
+<lineargradient id="gOrange" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb74d"></stop><stop offset="1" stop-color="#e65100"></stop></lineargradient>
+<lineargradient id="gDark" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#455a64"></stop><stop offset="1" stop-color="#1c262b"></stop></lineargradient>
+<radialgradient cx="35%" cy="30%" id="gRim" r="75%"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#607d8b"></stop></radialgradient>
+<radialgradient cx="40%" cy="30%" id="gScreen" r="70%"><stop offset="0" stop-color="#4fc3f7"></stop><stop offset="1" stop-color="#01579b"></stop></radialgradient>
+<marker id="arr" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"></path></marker>
+<marker id="arrR" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#c62828"></path></marker>
+<marker id="arrB" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#1565c0"></path></marker>
+<marker id="arrO" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#e65100"></path></marker>
+</defs>
+</svg>
+<div class="dr-toc-wrap">
+<nav aria-label="Page sections" class="dr-toc">
+<a href="#bms">BMS</a><a href="#acdc">AC / DC</a><a href="#connectors">Connectors</a>
+<a href="#curve">CC-CV</a><a href="#station">Station</a><a href="#faults">Faults</a>
+<a href="#safety">Safety</a><a href="#practice">Practice</a><a href="#glossary">Glossary</a>
+</nav>
+</div>
+<section id="bms">
+<h2>Battery Management System<span lang="hi">बैटरी मैनेजमेंट सिस्टम</span></h2>
+<figure>
+<svg aria-label="BMS block diagram" role="img" viewbox="0 0 760 280">
+<rect fill="#e8f5e9" height="150" rx="12" stroke="#2e7d32" width="180" x="20" y="60"></rect>
+<text fill="#1b5e20" font-size="14" font-weight="700" text-anchor="middle" x="110" y="90">Battery Pack</text>
+<rect fill="#1e293b" height="170" rx="12" width="190" x="280" y="50"></rect>
+<text fill="#fff" font-size="18" font-weight="700" text-anchor="middle" x="375" y="135">BMS</text>
+<rect fill="url(#gRed)" height="55" rx="10" width="185" x="550" y="45"></rect>
+<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="642" y="78">Main Contactor</text>
+<rect fill="url(#gBlu)" height="55" rx="10" width="185" x="550" y="115"></rect>
+<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="642" y="148">Charger (OBC)</text>
+<rect fill="url(#gOrange)" height="55" rx="10" width="185" x="550" y="185"></rect>
+<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="642" y="218">Display · CAN</text>
+</svg>
+<figcaption>BMS connections / BMS कनेक्शन</figcaption>
+</figure>
+<div class="sc"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Monitoring</td><td>Cell V, I, T</td></tr>
+<tr><td>Protection</td><td>Disconnects on fault</td></tr>
+<tr><td>Balancing</td><td>Passive / active cell balancing</td></tr>
+<tr><td>SoC / SoH</td><td>Charge % / health vs new</td></tr>
+</tbody></table></div>
+</section>
+<section id="acdc"><h2>AC and DC charging<span lang="hi">AC और DC चार्जिंग</span></h2><p>AC uses OBC (3–22 kW); DC fast bypasses OBC (50–350 kW).</p></section>
+<section id="connectors"><h2>Connector pinouts<span lang="hi">कनेक्टर पिनआउट</span></h2><p>Type 2 (7-pin AC) and CCS2 (Type 2 + DC+/DC−).</p></section>
+<section id="curve"><h2>CC-CV curve<span lang="hi">CC-CV चार्जिंग कर्व</span></h2><div class="formula">Charging time ≈ Energy ÷ (Power × Efficiency)</div></section>
+<section id="station"><h2>Charging station<span lang="hi">चार्जिंग स्टेशन</span></h2><p>EVSE supply, protection, metering, earthing and communication.</p></section>
+<section id="faults"><h2>Fault finding<span lang="hi">खराबी की पहचान</span></h2><p>Check supply, earthing, pins, temperature, CAN bus and fault codes.</p></section>
+<section id="safety"><h2>Safety<span lang="hi">सावधानी</span></h2><div class="note danger">Use earthed supply; wear Class 0 gloves; never open HV packs.</div></section>
+<section id="practice"><h2>Practice questions<span lang="hi">अभ्यास के सवाल</span></h2>
+<div class="qa-tools"><button class="qa-btn" id="toggleAllQa" type="button">Toggle answers</button></div>
+<details><summary>SoC vs SoH?</summary><p>SoC is charge %; SoH is health vs new.</p></details>
+<details><summary>Type 2 pins?</summary><p>7 pins: L1, L2, L3, N, PE, CP, PP.</p></details>
+</section>
+<section id="glossary"><h2>Glossary<span lang="hi">शब्दावली</span></h2><p>BMS, SoC, SoH, CC/CV, OBC, EVSE, CCS2.</p></section>
+<div class="dr-links">
+<a class="back" href="ev-motor-controller.html">← Previous</a>
+<a class="back" href="index.html">← Auto &amp; EV</a>
+</div>
 </main>
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>

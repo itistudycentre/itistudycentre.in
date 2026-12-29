@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>EV ECU, CAN, Diagnosis, Rules and New Technology / EV ECU, CAN, डायग्नोसिस और नियम | ITI Study Centre</title>
-<meta name="description" content="EV control units, CAN and LIN bus, drive-by-wire, fault diagnosis, India EV standards, battery recycling, ADAS and new technology for EV students, in English and Hindi.">
-<link rel="stylesheet" href="/css/style.css">
+<meta content="EV control units, CAN and LIN bus, drive-by-wire, fault diagnosis, India EV standards, battery recycling, ADAS and new technology for EV students, in English and Hindi." name="description"/>
+<link href="/css/style.css" rel="stylesheet"/>
 <style>
 /* ================= EV ECU, CAN, Diagnosis, Rules & New Tech (scoped to .dr) ================= */
 .dr{
@@ -221,289 +222,270 @@ html{scroll-behavior:smooth}
 }
 </style>
 </head>
-
 <body>
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
-<script defer src="/js/header-loader.js"></script>
 
 <main class="dr">
-
-  <!-- ===== SHARED SVG DEFS ===== -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#b71c1c"/></linearGradient>
-      <linearGradient id="gBlu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90caf9"/><stop offset="1" stop-color="#0d47a1"/></linearGradient>
-      <linearGradient id="gGrn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d6a7"/><stop offset="1" stop-color="#1b5e20"/></linearGradient>
-      <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb74d"/><stop offset="1" stop-color="#e65100"/></linearGradient>
-      <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ce93d8"/><stop offset="1" stop-color="#6a1b9a"/></linearGradient>
-      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"/></marker>
-      <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c62828"/></marker>
-      <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1565c0"/></marker>
-      <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e65100"/></marker>
-      <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d32"/></marker>
-      <marker id="arrY" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f9a825"/></marker>
-    </defs>
-  </svg>
-
-  <!-- ================= HERO ================= -->
-  
-
-  <!-- ================= TOC ================= -->
-  <div class="dr-toc-wrap">
-    <nav class="dr-toc" aria-label="Page sections">
-      <a href="#ecu">ECUs</a>
-      <a href="#can">CAN / LIN</a>
-      <a href="#dbw">Drive-by-wire</a>
-      <a href="#diagnosis">Diagnosis</a>
-      <a href="#india">India rules</a>
-      <a href="#recycling">Recycling</a>
-      <a href="#tech">New tech</a>
-      <a href="#safety">Safety</a>
-      <a href="#practice">Practice</a>
-      <a href="#glossary">Glossary</a>
-    </nav>
-  </div>
-
-  <!-- ===== 1. ECUs ===== -->
-  <section id="ecu">
-    <h2>Electronic Control Units <span lang="hi">इलेक्ट्रॉनिक कंट्रोल यूनिट</span></h2>
-    <p>An ECU reads sensors, decides actions and drives actuators over CAN.
+<!-- ===== SHARED SVG DEFS ===== -->
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
+<defs>
+<lineargradient id="gRed" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff8a80"></stop><stop offset="1" stop-color="#b71c1c"></stop></lineargradient>
+<lineargradient id="gBlu" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#90caf9"></stop><stop offset="1" stop-color="#0d47a1"></stop></lineargradient>
+<lineargradient id="gGrn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d6a7"></stop><stop offset="1" stop-color="#1b5e20"></stop></lineargradient>
+<lineargradient id="gOrange" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb74d"></stop><stop offset="1" stop-color="#e65100"></stop></lineargradient>
+<lineargradient id="gPurple" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ce93d8"></stop><stop offset="1" stop-color="#6a1b9a"></stop></lineargradient>
+<marker id="arr" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#455a64"></path></marker>
+<marker id="arrR" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#c62828"></path></marker>
+<marker id="arrB" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#1565c0"></path></marker>
+<marker id="arrO" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#e65100"></path></marker>
+<marker id="arrG" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d32"></path></marker>
+<marker id="arrY" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 z" fill="#f9a825"></path></marker>
+</defs>
+</svg>
+<!-- ================= HERO ================= -->
+<!-- ================= TOC ================= -->
+<div class="dr-toc-wrap">
+<nav aria-label="Page sections" class="dr-toc">
+<a href="#ecu">ECUs</a>
+<a href="#can">CAN / LIN</a>
+<a href="#dbw">Drive-by-wire</a>
+<a href="#diagnosis">Diagnosis</a>
+<a href="#india">India rules</a>
+<a href="#recycling">Recycling</a>
+<a href="#tech">New tech</a>
+<a href="#safety">Safety</a>
+<a href="#practice">Practice</a>
+<a href="#glossary">Glossary</a>
+</nav>
+</div>
+<!-- ===== 1. ECUs ===== -->
+<section id="ecu">
+<h2>Electronic Control Units <span lang="hi">इलेक्ट्रॉनिक कंट्रोल यूनिट</span></h2>
+<p>An ECU reads sensors, decides actions and drives actuators over CAN.
       <span lang="hi">ECU सेंसर पढ़कर फ़ैसला लेता है और CAN पर डेटा साझा करता है।</span>
-    </p>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">ECU</th>
-            <th scope="col">Controls / काम</th>
-            <th scope="col">Typical inputs / इनपुट</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>VCU</td><td>Vehicle &amp; driver demand</td><td>Pedal, gear, brake, key</td></tr>
-          <tr><td>MCU</td><td>Motor &amp; inverter</td><td>Torque request, rotor pos., temp.</td></tr>
-          <tr><td>BMS</td><td>Battery pack</td><td>Cell V, current, temperature</td></tr>
-          <tr><td>BCM</td><td>Lights, windows, locks, wipers</td><td>Switches, rain sensor</td></tr>
-          <tr><td>ABS / ESP</td><td>Brake slip control</td><td>Wheel speed, yaw sensor</td></tr>
-          <tr><td>OBC controller</td><td>Charging</td><td>CP signal, BMS limits, temp.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ===== 2. CAN / LIN ===== -->
-  <section id="can">
-    <h2>CAN and LIN <span lang="hi">CAN और LIN</span></h2>
-    <figure>
-      <svg viewBox="0 0 760 310" role="img" aria-labelledby="can-title can-desc">
-        <title id="can-title">CAN bus network with termination resistors</title>
-        <desc id="can-desc">VCU, BMS, MCU, OBC, ABS, Dashboard and Gateway on CAN High and CAN Low with 120 ohm termination resistors at both ends.</desc>
-        <line x1="56" y1="146" x2="704" y2="146" stroke="#f9a825" stroke-width="5"/>
-        <line x1="56" y1="174" x2="704" y2="174" stroke="#2e7d32" stroke-width="5"/>
-        <rect x="28" y="144" width="32" height="34" rx="5" fill="#fff" stroke="#455a64" stroke-width="2"/><text x="44" y="165" text-anchor="middle" font-size="10" font-weight="700">120Ω</text>
-        <rect x="700" y="144" width="32" height="34" rx="5" fill="#fff" stroke="#455a64" stroke-width="2"/><text x="716" y="165" text-anchor="middle" font-size="10" font-weight="700">120Ω</text>
-
-        <rect x="92" y="34" width="104" height="48" rx="8" fill="url(#gBlu)"/><text x="144" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">VCU</text>
-        <rect x="252" y="34" width="104" height="48" rx="8" fill="url(#gGrn)"/><text x="304" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">BMS</text>
-        <rect x="412" y="34" width="104" height="48" rx="8" fill="url(#gRed)"/><text x="464" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">MCU</text>
-        <rect x="572" y="34" width="104" height="48" rx="8" fill="url(#gOrange)"/><text x="624" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">OBC</text>
-
-        <rect x="172" y="232" width="114" height="48" rx="8" fill="url(#gRed)"/><text x="229" y="261" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ABS</text>
-        <rect x="336" y="232" width="124" height="48" rx="8" fill="url(#gBlu)"/><text x="398" y="261" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Dashboard</text>
-        <rect x="510" y="232" width="124" height="48" rx="8" fill="url(#gPurple)"/><text x="572" y="261" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Gateway</text>
-
-        <line x1="144" y1="82" x2="144" y2="146" stroke="#455a64" stroke-width="2.5"/>
-        <line x1="304" y1="82" x2="304" y2="146" stroke="#455a64" stroke-width="2.5"/>
-        <line x1="464" y1="82" x2="464" y2="146" stroke="#455a64" stroke-width="2.5"/>
-        <line x1="624" y1="82" x2="624" y2="146" stroke="#455a64" stroke-width="2.5"/>
-        <line x1="229" y1="232" x2="229" y2="174" stroke="#455a64" stroke-width="2.5"/>
-        <line x1="398" y1="232" x2="398" y2="174" stroke="#455a64" stroke-width="2.5"/>
-        <line x1="572" y1="232" x2="572" y2="174" stroke="#455a64" stroke-width="2.5"/>
-      </svg>
-      <figcaption>CAN bus with 120 Ω terminators (≈ 60 Ω across CAN H &amp; CAN L with power off).</figcaption>
-    </figure>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Protocol</th>
-            <th scope="col">Wires</th>
-            <th scope="col">Speed</th>
-            <th scope="col">Typical use</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>CAN HS</td><td>2 (twisted)</td><td>250 kbps – 1 Mbps</td><td>Powertrain, BMS, ABS</td></tr>
-          <tr><td>CAN FD</td><td>2</td><td>Up to 5 Mbps</td><td>New EVs, faster data</td></tr>
-          <tr><td>LIN</td><td>1</td><td>Up to 20 kbps</td><td>Mirrors, seats, wipers</td></tr>
-          <tr><td>Ethernet</td><td>4</td><td>100 Mbps+</td><td>ADAS, cameras, OTA</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ===== 3. DRIVE-BY-WIRE ===== -->
-  <section id="dbw">
-    <h2>Drive-by-wire <span lang="hi">ड्राइव-बाय-वायर</span></h2>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">System</th>
-            <th scope="col">Sensor</th>
-            <th scope="col">Backup / Fail-safe</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Accelerator</td><td>Dual potentiometer / Hall</td><td>Second channel, plausibility check</td></tr>
-          <tr><td>Brake</td><td>Travel + pressure sensors</td><td>Hydraulic fallback</td></tr>
-          <tr><td>Steering</td><td>Torque + angle sensors</td><td>Mechanical shaft backup</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ===== 4. FAULT DIAGNOSIS ===== -->
-  <section id="diagnosis">
-    <h2>Fault diagnosis <span lang="hi">खराबी की जाँच</span></h2>
-    <ol>
-      <li>Ask when and how the fault occurs (cold, hot, wet, charging).</li>
-      <li>Read DTCs and freeze-frame data with a scan tool.</li>
-      <li>Inspect live data, fuses, connectors, earth and wiring.</li>
-      <li>Repair per service manual, clear codes and verify.</li>
-    </ol>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Code</th>
-            <th scope="col">System</th>
-            <th scope="col">Example</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>P</td><td>Powertrain</td><td>P0A1F — battery fault</td></tr>
-          <tr><td>B</td><td>Body</td><td>B0001 — driver airbag</td></tr>
-          <tr><td>C</td><td>Chassis</td><td>C0035 — wheel speed</td></tr>
-          <tr><td>U</td><td>Network</td><td>U0100 — lost ECU comms</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note">
-      <b>Tip:</b> Never replace an ECU solely from a DTC; verify with live data and wiring checks.
+</p>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">ECU</th>
+<th scope="col">Controls / काम</th>
+<th scope="col">Typical inputs / इनपुट</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>VCU</td><td>Vehicle &amp; driver demand</td><td>Pedal, gear, brake, key</td></tr>
+<tr><td>MCU</td><td>Motor &amp; inverter</td><td>Torque request, rotor pos., temp.</td></tr>
+<tr><td>BMS</td><td>Battery pack</td><td>Cell V, current, temperature</td></tr>
+<tr><td>BCM</td><td>Lights, windows, locks, wipers</td><td>Switches, rain sensor</td></tr>
+<tr><td>ABS / ESP</td><td>Brake slip control</td><td>Wheel speed, yaw sensor</td></tr>
+<tr><td>OBC controller</td><td>Charging</td><td>CP signal, BMS limits, temp.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ===== 2. CAN / LIN ===== -->
+<section id="can">
+<h2>CAN and LIN <span lang="hi">CAN और LIN</span></h2>
+<figure>
+<svg aria-labelledby="can-title can-desc" role="img" viewbox="0 0 760 310">
+<title id="can-title">CAN bus network with termination resistors</title>
+<desc id="can-desc">VCU, BMS, MCU, OBC, ABS, Dashboard and Gateway on CAN High and CAN Low with 120 ohm termination resistors at both ends.</desc>
+<line stroke="#f9a825" stroke-width="5" x1="56" x2="704" y1="146" y2="146"></line>
+<line stroke="#2e7d32" stroke-width="5" x1="56" x2="704" y1="174" y2="174"></line>
+<rect fill="#fff" height="34" rx="5" stroke="#455a64" stroke-width="2" width="32" x="28" y="144"></rect><text font-size="10" font-weight="700" text-anchor="middle" x="44" y="165">120Ω</text>
+<rect fill="#fff" height="34" rx="5" stroke="#455a64" stroke-width="2" width="32" x="700" y="144"></rect><text font-size="10" font-weight="700" text-anchor="middle" x="716" y="165">120Ω</text>
+<rect fill="url(#gBlu)" height="48" rx="8" width="104" x="92" y="34"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="144" y="63">VCU</text>
+<rect fill="url(#gGrn)" height="48" rx="8" width="104" x="252" y="34"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="304" y="63">BMS</text>
+<rect fill="url(#gRed)" height="48" rx="8" width="104" x="412" y="34"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="464" y="63">MCU</text>
+<rect fill="url(#gOrange)" height="48" rx="8" width="104" x="572" y="34"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="624" y="63">OBC</text>
+<rect fill="url(#gRed)" height="48" rx="8" width="114" x="172" y="232"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="229" y="261">ABS</text>
+<rect fill="url(#gBlu)" height="48" rx="8" width="124" x="336" y="232"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="398" y="261">Dashboard</text>
+<rect fill="url(#gPurple)" height="48" rx="8" width="124" x="510" y="232"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="572" y="261">Gateway</text>
+<line stroke="#455a64" stroke-width="2.5" x1="144" x2="144" y1="82" y2="146"></line>
+<line stroke="#455a64" stroke-width="2.5" x1="304" x2="304" y1="82" y2="146"></line>
+<line stroke="#455a64" stroke-width="2.5" x1="464" x2="464" y1="82" y2="146"></line>
+<line stroke="#455a64" stroke-width="2.5" x1="624" x2="624" y1="82" y2="146"></line>
+<line stroke="#455a64" stroke-width="2.5" x1="229" x2="229" y1="232" y2="174"></line>
+<line stroke="#455a64" stroke-width="2.5" x1="398" x2="398" y1="232" y2="174"></line>
+<line stroke="#455a64" stroke-width="2.5" x1="572" x2="572" y1="232" y2="174"></line>
+</svg>
+<figcaption>CAN bus with 120 Ω terminators (≈ 60 Ω across CAN H &amp; CAN L with power off).</figcaption>
+</figure>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Protocol</th>
+<th scope="col">Wires</th>
+<th scope="col">Speed</th>
+<th scope="col">Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>CAN HS</td><td>2 (twisted)</td><td>250 kbps – 1 Mbps</td><td>Powertrain, BMS, ABS</td></tr>
+<tr><td>CAN FD</td><td>2</td><td>Up to 5 Mbps</td><td>New EVs, faster data</td></tr>
+<tr><td>LIN</td><td>1</td><td>Up to 20 kbps</td><td>Mirrors, seats, wipers</td></tr>
+<tr><td>Ethernet</td><td>4</td><td>100 Mbps+</td><td>ADAS, cameras, OTA</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ===== 3. DRIVE-BY-WIRE ===== -->
+<section id="dbw">
+<h2>Drive-by-wire <span lang="hi">ड्राइव-बाय-वायर</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">System</th>
+<th scope="col">Sensor</th>
+<th scope="col">Backup / Fail-safe</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Accelerator</td><td>Dual potentiometer / Hall</td><td>Second channel, plausibility check</td></tr>
+<tr><td>Brake</td><td>Travel + pressure sensors</td><td>Hydraulic fallback</td></tr>
+<tr><td>Steering</td><td>Torque + angle sensors</td><td>Mechanical shaft backup</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ===== 4. FAULT DIAGNOSIS ===== -->
+<section id="diagnosis">
+<h2>Fault diagnosis <span lang="hi">खराबी की जाँच</span></h2>
+<ol>
+<li>Ask when and how the fault occurs (cold, hot, wet, charging).</li>
+<li>Read DTCs and freeze-frame data with a scan tool.</li>
+<li>Inspect live data, fuses, connectors, earth and wiring.</li>
+<li>Repair per service manual, clear codes and verify.</li>
+</ol>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Code</th>
+<th scope="col">System</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>P</td><td>Powertrain</td><td>P0A1F — battery fault</td></tr>
+<tr><td>B</td><td>Body</td><td>B0001 — driver airbag</td></tr>
+<tr><td>C</td><td>Chassis</td><td>C0035 — wheel speed</td></tr>
+<tr><td>U</td><td>Network</td><td>U0100 — lost ECU comms</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<b>Tip:</b> Never replace an ECU solely from a DTC; verify with live data and wiring checks.
       <span lang="hi"><b>टिप:</b> केवल कोड देखकर ECU न बदलें; live data और तार जाँचें।</span>
-    </div>
-  </section>
-
-  <!-- ===== 5. INDIA STANDARDS ===== -->
-  <section id="india">
-    <h2>India: standards and rules <span lang="hi">भारत: मानक और नियम</span></h2>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Item</th>
-            <th scope="col">About</th>
-            <th scope="col">Applies to</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>AIS-156</td><td>Battery safety</td><td>L-category EVs (2W, 3W)</td></tr>
-          <tr><td>AIS-038 (Rev. 2)</td><td>Electric powertrain safety</td><td>M &amp; N category vehicles</td></tr>
-          <tr><td>Battery Waste Rules, 2022</td><td>Producer collection &amp; recycling EPR</td><td>EV &amp; battery producers</td></tr>
-          <tr><td>Battery Pack Aadhaar</td><td>Unique pack ID (draft Dec 2026; phased from Apr 2028)</td><td>Battery packs</td></tr>
-          <tr><td>Charging standards</td><td>AC Type 2, DC CCS2</td><td>Public chargers</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ===== 6. RECYCLING ===== -->
-  <section id="recycling">
-    <h2>Recycling and second life <span lang="hi">रीसाइक्लिंग और दूसरा उपयोग</span></h2>
-    <p>Packs at 70–80% SoH may go to tested second-life storage; end-of-life packs must go to authorised recyclers.
+</div>
+</section>
+<!-- ===== 5. INDIA STANDARDS ===== -->
+<section id="india">
+<h2>India: standards and rules <span lang="hi">भारत: मानक और नियम</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">About</th>
+<th scope="col">Applies to</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>AIS-156</td><td>Battery safety</td><td>L-category EVs (2W, 3W)</td></tr>
+<tr><td>AIS-038 (Rev. 2)</td><td>Electric powertrain safety</td><td>M &amp; N category vehicles</td></tr>
+<tr><td>Battery Waste Rules, 2022</td><td>Producer collection &amp; recycling EPR</td><td>EV &amp; battery producers</td></tr>
+<tr><td>Battery Pack Aadhaar</td><td>Unique pack ID (draft Dec 2026; phased from Apr 2028)</td><td>Battery packs</td></tr>
+<tr><td>Charging standards</td><td>AC Type 2, DC CCS2</td><td>Public chargers</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ===== 6. RECYCLING ===== -->
+<section id="recycling">
+<h2>Recycling and second life <span lang="hi">रीसाइक्लिंग और दूसरा उपयोग</span></h2>
+<p>Packs at 70–80% SoH may go to tested second-life storage; end-of-life packs must go to authorised recyclers.
       <span lang="hi">70–80% SoH वाले पैक जाँच के बाद storage में और अंत में अधिकृत recycler को दें।</span>
-    </p>
-  </section>
-
-  <!-- ===== 7. NEW TECHNOLOGY ===== -->
-  <section id="tech">
-    <h2>New technology <span lang="hi">नई तकनीक</span></h2>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Technology</th>
-            <th scope="col">Idea / काम</th>
-            <th scope="col">Example</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>ADAS</td><td>Driver assistance (L0–L5)</td><td>AEB, lane assist, ACC</td></tr>
-          <tr><td>V2L / V2G</td><td>Vehicle powers loads or grid</td><td>Tools, home backup</td></tr>
-          <tr><td>V2V / V2I</td><td>Vehicle-to-vehicle / infrastructure</td><td>Signal alerts</td></tr>
-          <tr><td>Sodium-ion / Solid-state</td><td>Next-gen battery chemistries</td><td>Lower cost, higher density</td></tr>
-          <tr><td>OTA updates</td><td>Remote firmware/software updates</td><td>Feature &amp; bug fixes</td></tr>
-          <tr><td>SiC &amp; 800 V</td><td>Lower loss, faster charging, thinner cables</td><td>Modern HV inverters</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ===== 8. SAFETY ===== -->
-  <section id="safety">
-    <h2>Safety <span lang="hi">सावधानी</span></h2>
-    <div class="warn"><b>Clearing DTCs does not fix faults;</b> always resolve the root cause first.</div>
-    <div class="warn"><b>ADAS calibration:</b> Sensors may require recalibration after repair or glass replacement.</div>
-    <ul class="checks">
-      <li>Wear Class 0 insulating gloves for HV work</li>
-      <li>Use ESD strap when handling ECUs</li>
-      <li>Follow damaged-pack handling rules</li>
-    </ul>
-  </section>
-
-  <!-- ===== 9. PRACTICE QUESTIONS ===== -->
-  <section id="practice">
-    <h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
-    <div class="qa-tools">
-      <button type="button" class="qa-btn" id="toggleAllQa">Show all answers / सभी उत्तर दिखाएँ</button>
-    </div>
-    <details><summary>CAN H to CAN L resistance (power off)? <span lang="hi">CAN रेज़िस्टेंस?</span></summary><p>About 60 Ω (two 120 Ω resistors in parallel).</p></details>
-    <details><summary>Meaning of U code? <span lang="hi">U कोड क्या है?</span></summary><p>Network / CAN bus communication fault.</p></details>
-    <details><summary>AIS-156 vs AIS-038? <span lang="hi">AIS-156 और AIS-038?</span></summary><p>AIS-156 covers L-category battery safety; AIS-038 covers M/N powertrain safety.</p></details>
-    <details><summary>What is V2G? <span lang="hi">V2G क्या है?</span></summary><p>Vehicle-to-Grid power export.</p></details>
-  </section>
-
-  <!-- ===== 10. GLOSSARY ===== -->
-  <section id="glossary">
-    <h2>Glossary <span lang="hi">शब्दावली</span></h2>
-    <div class="sc">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Term</th>
-            <th scope="col">Meaning</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>ECU / VCU / MCU</td><td>Electronic / Vehicle / Motor Control Unit</td></tr>
-          <tr><td>CAN / LIN</td><td>2-wire high-speed bus / 1-wire low-speed bus</td></tr>
-          <tr><td>DTC</td><td>Diagnostic Trouble Code</td></tr>
-          <tr><td>ADAS</td><td>Advanced Driver Assistance Systems</td></tr>
-          <tr><td>SiC</td><td>Silicon Carbide semiconductor</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= LINKS ================= -->
-  <div class="dr-links">
-    <a class="back" href="ev-hvac-wiring-safety.html">← Previous <span lang="hi">पिछला पेज</span></a>
-    <a class="back" href="index.html">← Auto &amp; EV <span lang="hi">ऑटो और EV</span></a>
-  </div>
-
+</p>
+</section>
+<!-- ===== 7. NEW TECHNOLOGY ===== -->
+<section id="tech">
+<h2>New technology <span lang="hi">नई तकनीक</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Technology</th>
+<th scope="col">Idea / काम</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>ADAS</td><td>Driver assistance (L0–L5)</td><td>AEB, lane assist, ACC</td></tr>
+<tr><td>V2L / V2G</td><td>Vehicle powers loads or grid</td><td>Tools, home backup</td></tr>
+<tr><td>V2V / V2I</td><td>Vehicle-to-vehicle / infrastructure</td><td>Signal alerts</td></tr>
+<tr><td>Sodium-ion / Solid-state</td><td>Next-gen battery chemistries</td><td>Lower cost, higher density</td></tr>
+<tr><td>OTA updates</td><td>Remote firmware/software updates</td><td>Feature &amp; bug fixes</td></tr>
+<tr><td>SiC &amp; 800 V</td><td>Lower loss, faster charging, thinner cables</td><td>Modern HV inverters</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ===== 8. SAFETY ===== -->
+<section id="safety">
+<h2>Safety <span lang="hi">सावधानी</span></h2>
+<div class="warn"><b>Clearing DTCs does not fix faults;</b> always resolve the root cause first.</div>
+<div class="warn"><b>ADAS calibration:</b> Sensors may require recalibration after repair or glass replacement.</div>
+<ul class="checks">
+<li>Wear Class 0 insulating gloves for HV work</li>
+<li>Use ESD strap when handling ECUs</li>
+<li>Follow damaged-pack handling rules</li>
+</ul>
+</section>
+<!-- ===== 9. PRACTICE QUESTIONS ===== -->
+<section id="practice">
+<h2>Practice questions <span lang="hi">अभ्यास के सवाल</span></h2>
+<div class="qa-tools">
+<button class="qa-btn" id="toggleAllQa" type="button">Show all answers / सभी उत्तर दिखाएँ</button>
+</div>
+<details><summary>CAN H to CAN L resistance (power off)? <span lang="hi">CAN रेज़िस्टेंस?</span></summary><p>About 60 Ω (two 120 Ω resistors in parallel).</p></details>
+<details><summary>Meaning of U code? <span lang="hi">U कोड क्या है?</span></summary><p>Network / CAN bus communication fault.</p></details>
+<details><summary>AIS-156 vs AIS-038? <span lang="hi">AIS-156 और AIS-038?</span></summary><p>AIS-156 covers L-category battery safety; AIS-038 covers M/N powertrain safety.</p></details>
+<details><summary>What is V2G? <span lang="hi">V2G क्या है?</span></summary><p>Vehicle-to-Grid power export.</p></details>
+</section>
+<!-- ===== 10. GLOSSARY ===== -->
+<section id="glossary">
+<h2>Glossary <span lang="hi">शब्दावली</span></h2>
+<div class="sc">
+<table>
+<thead>
+<tr>
+<th scope="col">Term</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>ECU / VCU / MCU</td><td>Electronic / Vehicle / Motor Control Unit</td></tr>
+<tr><td>CAN / LIN</td><td>2-wire high-speed bus / 1-wire low-speed bus</td></tr>
+<tr><td>DTC</td><td>Diagnostic Trouble Code</td></tr>
+<tr><td>ADAS</td><td>Advanced Driver Assistance Systems</td></tr>
+<tr><td>SiC</td><td>Silicon Carbide semiconductor</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= LINKS ================= -->
+<div class="dr-links">
+<a class="back" href="ev-hvac-wiring-safety.html">← Previous <span lang="hi">पिछला पेज</span></a>
+<a class="back" href="index.html">← Auto &amp; EV <span lang="hi">ऑटो और EV</span></a>
+</div>
 </main>
-
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>
 <script>
