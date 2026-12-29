@@ -15,8 +15,8 @@
 
     var adScript = document.createElement("script");
     adScript.id = "global-ads-script";
-    // Cache clear karne ke liye version update
-    adScript.src = "/js/ads.js?v=20261218final";
+    // Purana Adsterra cache hatane ke liye version update
+    adScript.src = "/js/ads.js?v=20261229monetag";
     adScript.async = true;
 
     adScript.onload = function () {
@@ -26,7 +26,7 @@
       console.error("ITI Ads script failed to load.");
     };
 
-    document.body.appendChild(adScript);
+    (document.body || document.documentElement).appendChild(adScript);
   }
 
   /* ---------- Load Header ---------- */
@@ -89,5 +89,4 @@
   } else {
     startSystem();
   }
-
 })();
