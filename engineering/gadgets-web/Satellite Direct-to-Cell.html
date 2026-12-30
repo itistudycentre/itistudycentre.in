@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Can Your Phone Connect to a Satellite? Direct-to-Cell Explained | क्या आपका फ़ोन satellite से जुड़ सकता है? | ITI Study Centre</title>
-<meta content="Complete bilingual guide to Direct-to-Cell (D2D / NTN) satellite connectivity: 3GPP NTN, LEO vs GEO, link budget, frequency bands, handover, India &amp; US status, interactive simulator, FAQs and quiz." name="description"/>
+<meta content="Complete bilingual guide to Direct-to-Cell (D2D / NTN) satellite connectivity: 3GPP NTN, LEO vs GEO, link budget, frequency bands, handover, India & US status, interactive simulator, FAQs and quiz." name="description"/>
 <link href="/images/favicon.png" rel="icon"/>
 <link href="/css/style.css" rel="stylesheet"/>
 <style>
@@ -63,6 +62,10 @@
   .sim-controls label{display:block;font-size:.84rem;font-weight:700;color:var(--blue);margin-bottom:4px}
   select{width:100%;font-size:.95rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
   .sim-out{margin-top:12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;font-weight:600}
+  .sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .sim-tile{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .sim-tile .lbl{font-size:.78rem;color:var(--muted);font-weight:600}
+  .sim-tile .val{font-size:1.1rem;color:var(--blue);font-weight:800;margin-top:2px}
   details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
   summary{font-weight:700;cursor:pointer;color:var(--blue)}
   .quiz-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
@@ -81,8 +84,6 @@
 <body>
 <div id="header-container"></div>
 <script defer="" src="/js/header-loader.js"></script>
-
-
 
 <div id="progress-bar"></div>
 <div id="header-placeholder"></div>
@@ -116,6 +117,7 @@
 <li><a href="#faq">FAQs &amp; Quick Quiz / सवाल और क्विज़</a></li>
 </ol>
 </nav>
+
 <!-- Quick answer -->
 <section id="quick">
 <h2>Quick answer <span lang="hi">सीधा जवाब</span></h2>
@@ -126,16 +128,17 @@
 <span lang="hi">आज D2D मुख्यतः आपातकालीन SOS, SMS और कम गति के डेटा तक सीमित है; वॉइस और तेज़ डेटा अभी परीक्षण या सीमित स्तर पर हैं।</span>
 </div>
 </section>
+
 <!-- How it works -->
 <section id="how">
 <h2>How it works <span lang="hi">यह कैसे काम करता है</span></h2>
 <figure>
-<svg aria-label="Phone to satellite to ground station" role="img" viewbox="0 0 640 330">
+<svg aria-label="Phone to satellite to ground station" role="img" viewBox="0 0 640 330">
 <defs>
-<lineargradient id="sky" x1="0" x2="0" y1="0" y2="1">
+<linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
 <stop offset="0%" stop-color="#071329"></stop>
 <stop offset="100%" stop-color="#173869"></stop>
-</lineargradient>
+</linearGradient>
 </defs>
 <rect fill="url(#sky)" height="330" rx="14" width="640"></rect>
 <g fill="#fff" opacity="0.8">
@@ -153,7 +156,7 @@
 <path d="M510 266 L532 214 L554 266 Z" fill="#cfd8dc"></path>
 <line stroke="#eceff1" stroke-width="5" x1="532" x2="532" y1="214" y2="282"></line>
 <path d="M128 212 L296 88 M344 88 L526 226" fill="none" stroke="#ffab40" stroke-dasharray="12 8" stroke-width="5">
-<animate attributename="stroke-dashoffset" dur="1.1s" from="40" repeatcount="indefinite" to="0"></animate>
+<animate attributeName="stroke-dashoffset" dur="1.1s" from="40" repeatCount="indefinite" to="0"></animate>
 </path>
 <text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="111" y="308">1. Phone</text>
 <text fill="#ffeb3b" font-size="15" font-weight="700" text-anchor="middle" x="320" y="138">2. Relay / Handover</text>
@@ -168,6 +171,7 @@
 <li><b>Core &amp; Handover:</b> <span class="en-only">Gateway routes to IMS/core; handover switches beams every few minutes in LEO.</span><span lang="hi">गेटवे कोर नेटवर्क से जोड़ता है; LEO में हर कुछ मिनट में बीम/सैटेलाइट बदलता है।</span></li>
 </ol>
 </section>
+
 <!-- Distance -->
 <section id="distance">
 <h2>How far is the signal going? <span lang="hi">सिग्नल कितनी दूर जाता है?</span></h2>
@@ -183,152 +187,498 @@
 </table>
 </div>
 </section>
+
 <!-- Comparison -->
 <section id="compare">
 <h2>Tower vs Direct-to-Cell vs Satellite phone <span lang="hi">तुलना</span></h2>
 <div class="sc">
 <table>
-<tr><th>Feature</th><th>Mobile Tower</th><th>Direct-to-Cell (D2D)</th><th>Satellite Phone</th></tr>
-<tr><td>Handset</td><td>Normal phone</td><td>Supported modem/OS</td><td>Dedicated handset</td></tr>
-<tr><td>Indoor use</td><td>Yes</td><td>Usually no</td><td>Usually no</td></tr>
-<tr><td>Throughput</td><td>High (Mbps–Gbps)</td><td>Low (kbps / text)</td><td>Low–moderate</td></tr>
-<tr><td>Role</td><td>Primary network</td><td>Dead-zone supplement</td><td>Expedition/maritime</td></tr>
+<tr><th>Feature / विशेषता</th><th>Mobile Tower / मोबाइल टावर</th><th>Direct-to-Cell (D2D)</th><th>Satellite Phone / सैटेलाइट फ़ोन</th></tr>
+<tr><td>Device / डिवाइस</td><td>Any phone</td><td>Standard smartphone with NTN modem</td><td>Specialized sat-phone (Iridium, Inmarsat)</td></tr>
+<tr><td>Coverage / कवरेज</td><td>~2–10 km cell radius</td><td>Continental / global</td><td>Global (pole to pole)</td></tr>
+<tr><td>Latency / देरी</td><td>&lt;10 ms</td><td>30–100 ms (LEO)</td><td>100–500 ms</td></tr>
+<tr><td>Data rate / डेटा दर</td><td>10 Mbps–1 Gbps</td><td>kbps now; Mbps in trials</td><td>kbps</td></tr>
+<tr><td>Voice / वॉइस</td><td>Yes (VoLTE)</td><td>Emerging (VoLTE over NTN)</td><td>Yes (proprietary)</td></tr>
+<tr><td>Cost / लागत</td><td>Standard plan</td><td>Carrier add-on bundle</td><td>Expensive separate plan</td></tr>
+<tr><td>Antenna / एंटीना</td><td>Internal</td><td>Internal, needs sky view</td><td>External whip / directional</td></tr>
 </table>
 </div>
 </section>
+
 <!-- Tech -->
 <section id="tech">
-<h2>Frequency bands, 3GPP NTN &amp; physics <span lang="hi">फ़्रीक्वेंसी, 3GPP NTN और भौतिकी</span></h2>
-<ul>
-<li><b>3GPP NTN:</b> <span class="en-only">Standardizes timing advance, HARQ timers and ephemeris broadcast for space links.</span><span lang="hi">अंतरिक्ष लिंक के लिए टाइमिंग एडवांस और ऑर्बिट डेटा का मानकीकरण।</span></li>
-<li><b>Link budget &amp; Doppler:</b> <span class="en-only">High path loss and ~7.5 km/s orbital speed cause large Doppler shifts corrected by AFC.</span><span lang="hi">अधिक पाथ लॉस और तेज़ कक्षीय गति से होने वाली फ़्रीक्वेंसी शिफ़्ट को AFC ठीक करता है।</span></li>
-<li><b>Battery impact:</b> <span class="en-only">Sustained uplink searches drain phone battery faster than normal tower camping.</span><span lang="hi">लगातार सैटेलाइट खोजने से फ़ोन की बैटरी सामान्य से तेज़ घट सकती है।</span></li>
-</ul>
+<h2>Bands, 3GPP NTN &amp; Physics <span lang="hi">बैंड, 3GPP NTN और भौतिकी</span></h2>
+
+<h3>Frequency bands <span lang="hi">फ़्रीक्वेंसी बैंड</span></h3>
+<p><span class="en-only">D2D reuses either terrestrial mobile bands (e.g. 700–800 MHz, 1.8–2.1 GHz) or the Mobile Satellite Service (MSS) L/S bands (~1.5–2.2 GHz). Higher bands give more bandwidth but suffer more path loss.</span>
+<span lang="hi">D2D या तो terrestrial mobile बैंड (700–800 MHz, 1.8–2.1 GHz) या Mobile Satellite Service (MSS) के L/S बैंड (~1.5–2.2 GHz) इस्तेमाल करता है। ऊँचे बैंड ज़्यादा bandwidth देते हैं पर path loss भी ज़्यादा।</span></p>
+<figure>
+<svg aria-label="Frequency bands spectrum" role="img" viewBox="0 0 720 220">
+  <rect width="720" height="220" rx="12" fill="#f5f9ff" stroke="#c9d6ea"></rect>
+  <!-- Axis -->
+  <line x1="40" y1="170" x2="690" y2="170" stroke="#37475c" stroke-width="2"></line>
+  <text x="365" y="205" font-size="13" text-anchor="middle" fill="#37475c">Frequency (log scale, GHz)</text>
+  <!-- Mobile band -->
+  <rect x="70" y="60" width="160" height="42" rx="8" fill="#2e7d32"></rect>
+  <text x="150" y="86" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Mobile 0.7–2.1 GHz</text>
+  <!-- MSS / L+S band -->
+  <rect x="200" y="22" width="120" height="42" rx="8" fill="#ef6c00"></rect>
+  <text x="260" y="48" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">MSS L/S 1.5–2.2 GHz</text>
+  <!-- C band -->
+  <rect x="330" y="60" width="90" height="42" rx="8" fill="#1565c0"></rect>
+  <text x="375" y="86" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C 4–8 GHz</text>
+  <!-- Ku band -->
+  <rect x="440" y="22" width="110" height="42" rx="8" fill="#6a1b9a"></rect>
+  <text x="495" y="48" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">Ku 12–18 GHz</text>
+  <!-- Ka band -->
+  <rect x="570" y="60" width="90" height="42" rx="8" fill="#c62828"></rect>
+  <text x="615" y="86" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">Ka 20–30 GHz</text>
+  <!-- Tick marks -->
+  <g font-size="11" fill="#37475c" text-anchor="middle">
+    <text x="40" y="190">0.5</text><text x="150" y="190">1</text><text x="250" y="190">2</text>
+    <text x="330" y="190">4</text><text x="410" y="190">8</text><text x="495" y="190">16</text>
+    <text x="600" y="190">28</text><text x="690" y="190">40</text>
+  </g>
+</svg>
+<figcaption>Fig 2: D2D uses mobile bands + MSS L/S bands — higher bands = more BW but more path loss</figcaption>
+</figure>
+
+<h3>3GPP NTN releases <span lang="hi">3GPP NTN रिलीज़</span></h3>
+<div class="sc">
+<table>
+<tr><th>Release</th><th>Year</th><th>What it added</th></tr>
+<tr><td>Rel-15/16</td><td>2018–2020</td><td>Study items on NTN feasibility</td></tr>
+<tr><td><b>Rel-17</b></td><td>2022</td><td><b>First NR-NTN spec</b> (LEO/GEO) + NB-IoT NTN</td></tr>
+<tr><td>Rel-18</td><td>2024</td><td>5G Advanced NTN, mobility, coverage enhancements</td></tr>
+<tr><td>Rel-19</td><td>2025+</td><td>Regenerative payload, multi-orbit, RedCap NTN</td></tr>
+</table>
+</div>
+
+<h3>The three hard problems <span lang="hi">तीन बड़ी चुनौतियाँ</span></h3>
+<div class="warn">
+<p><b>1. Path loss / पाथ लॉस:</b>
+<span class="en-only">Free-space loss grows with d². From 550 km overhead the signal is ~200 dB weaker than from a 1 km tower. Solution: huge phased-array antennas + lower data rate + higher link margin.</span>
+<span lang="hi">दूरी के साथ loss d² से बढ़ता है। 550 km से सिग्नल ~200 dB कमज़ोर पड़ता है। हल: बड़े फ़ेज़्ड-अरे एंटीना + कम डेटा दर + ज़्यादा लिंक मार्जिन।</span></p>
+<p><b>2. Doppler shift / डॉप्लर शिफ़्ट:</b>
+<span class="en-only">LEO moves at ~7.5 km/s → Doppler shift ~40–50 kHz at 1.6–2 GHz. Modem must pre-compensate continuously.</span>
+<span lang="hi">LEO ~7.5 km/s पर चलता है → 1.6–2 GHz पर ~40–50 kHz डॉप्लर शिफ़्ट। मॉडेम को लगातार pre-compensate करना पड़ता है।</span></p>
+<p><b>3. Timing advance / टाइमिंग एडवांस:</b>
+<span class="en-only">Round-trip delay is 5–20 ms for LEO — much larger than the ~0.13 ms cell timing window. 3GPP defines a large timing advance (up to ~540 ms) for NTN.</span>
+<span lang="hi">LEO में round-trip देरी 5–20 ms है — सेल के ~0.13 ms विंडो से बहुत बड़ी। 3GPP ने NTN के लिए बड़ा टाइमिंग एडवांस (~540 ms तक) तय किया है।</span></p>
+</div>
+
+<h3>Link budget — back of envelope <span lang="hi">लिंक बजट — मोटा हिसाब</span></h3>
+<div class="sc">
+<table>
+<tr><th>Item</th><th>Value (LEO 550 km, S-band)</th></tr>
+<tr><td>Free-space path loss</td><td>≈ 191 dB</td></tr>
+<tr><td>Phone Tx power</td><td>23 dBm (~200 mW)</td></tr>
+<tr><td>Satellite antenna gain</td><td>≈ 30–40 dBi</td></tr>
+<tr><td>Noise figure</td><td>≈ 2 dB</td></tr>
+<tr><td>Carrier / noise (C/N)</td><td>≈ 5–10 dB → enough for SMS/voice</td></tr>
+<tr><td>Usable data rate</td><td>~1–10 kbps (SMS), trials to ~Mbps</td></tr>
+</table>
+</div>
+<div class="tip">
+<b>Why SMS first? / SMS पहले क्यों?</b>
+<span class="en-only">SMS needs only ~1 kbps and tolerates long delays — exactly what a weak satellite link can deliver. Voice and video need much better C/N.</span>
+<span lang="hi">SMS को सिर्फ ~1 kbps चाहिए और देरी बर्दाश्त कर लेता है — कमज़ोर satellite लिंक के लिए यही सही है। वॉइस/वीडियो को बहुत बेहतर C/N चाहिए।</span>
+</div>
 </section>
+
 <!-- Status -->
 <section id="status">
-<h2>Where does it stand? <span lang="hi">अभी क्या स्थिति है?</span></h2>
-<ol class="tl">
-<li><b>USA (T-Mobile / Starlink):</b> <span class="en-only">Direct-to-Cell messaging offered for dead zones on supported plans.</span><span lang="hi">सपोर्टेड प्लान में बिना टावर वाले क्षेत्रों के लिए मैसेजिंग सेवा।</span></li>
-<li><b>21 Dec 2026:</b> <span class="en-only">AT&amp;T, T-Mobile and Verizon joint venture selected AST SpaceMobile as initial D2D partner.</span><span lang="hi">AT&amp;T, T-Mobile और Verizon के साझा उपक्रम ने AST SpaceMobile को चुना[cite: 4]।</span></li>
-<li><b>2027 (planned):</b> <span class="en-only">Commercial rollout subject to launches and regulatory approvals.</span><span lang="hi">लॉन्च और नियामक मंज़ूरी के अधीन व्यावसायिक विस्तार[cite: 4]।</span></li>
-<li><b>India (5 Nov 2026):</b> <span class="en-only">TRAI issued D2D recommendations; final government policy, spectrum &amp; security rules govern launch.</span><span lang="hi">TRAI की सिफ़ारिशों के बाद स्पेक्ट्रम, सुरक्षा और सरकारी नीति पर निर्भर[cite: 4]।</span></li>
-</ol>
+<h2>Global &amp; India status <span lang="hi">वैश्विक और भारत की स्थिति</span></h2>
+
+<h3>Global players <span lang="hi">वैश्विक खिलाड़ी</span></h3>
+<ul class="tl">
+<li><b>Starlink Direct to Cell (T-Mobile, US)</b> — <span class="en-only">~1,000+ D2D satellites launched; SMS live 2024, voice/data trials.</span><span lang="hi">~1,000+ D2D सैटेलाइट; 2024 में SMS live, वॉइस/डेटा परीक्षण।</span></li>
+<li><b>AST SpaceMobile (AT&amp;T, Verizon, Vodafone)</b> — <span class="en-only">BlueBird satellites; 5G call demos from space.</span><span lang="hi">BlueBird सैटेलाइट; अंतरिक्ष से 5G कॉल डेमो।</span></li>
+<li><b>Apple + Globalstar</b> — <span class="en-only">Emergency SOS via satellite on iPhone 14 and later.</span><span lang="hi">iPhone 14 और आगे Emergency SOS via satellite।</span></li>
+<li><b>Lynk Global</b> — <span class="en-only">"cell tower in space" approach with carriers.</span><span lang="hi">"अंतरिक्ष में टावर" मॉडल, ऑपरेटरों के साथ।</span></li>
+</ul>
+
+<h3>India <span lang="hi">भारत</span></h3>
+<ul class="tl">
+<li><b>Jio + SES</b> — <span class="en-only">Jio SpaceFiber broadband; D2D explored.</span><span lang="hi">Jio SpaceFiber ब्रॉडबैंड; D2D पर काम।</span></li>
+<li><b>Airtel + OneWeb</b> — <span class="en-only">Satellite broadband from 2024–25.</span><span lang="hi">2024–25 से सैटेलाइट ब्रॉडबैंड।</span></li>
+<li><b>DoT / TRAI</b> — <span class="en-only">Consultation on satellite spectrum allocation (administrative vs auction).</span><span lang="hi">सैटेलाइट स्पेक्ट्रम आवंटन पर परामर्श (प्रशासनिक vs नीलामी)।</span></li>
+<li><b>IN-SPACe</b> — <span class="en-only">Single-window approvals for private space activity.</span><span lang="hi">निजी अंतरिक्ष गतिविधि के लिए सिंगल-विंडो।</span></li>
+<li><b>D2D in India today</b> — <span class="en-only">No mainstream consumer D2D service yet; trials and policy work ongoing.</span><span lang="hi">आज मुख्यधारा में उपभोक्ता D2D सेवा नहीं; परीक्षण और नीति-कार्य जारी।</span></li>
+</ul>
+<div class="note">
+<b>Check current status / ताज़ा स्थिति:</b> <span class="en-only">This area changes fast. Always check your carrier's website for the latest D2D availability.</span>
+<span lang="hi">यह क्षेत्र तेज़ी से बदलता है। ताज़ा D2D उपलब्धता के लिए अपने ऑपरेटर की वेबसाइट देखें।</span>
+</div>
 </section>
-<!-- Check & Simulator -->
+
+<!-- Phone check + simulator -->
 <section id="check">
-<h2>Phone check &amp; interactive link simulator <span lang="hi">फ़ोन जाँच और लिंक सिम्युलेटर</span></h2>
+<h2>Phone check &amp; Simulator <span lang="hi">फ़ोन जाँच और सिम्युलेटर</span></h2>
+
+<h3>Known D2D-capable phones <span lang="hi">ज्ञात D2D-सक्षम फ़ोन</span></h3>
+<div class="sc">
+<table>
+<tr><th>Brand</th><th>Model</th><th>Service</th><th>Region</th></tr>
+<tr><td>Apple</td><td>iPhone 14 and later</td><td>Emergency SOS via satellite (Globalstar)</td><td>US, Canada, parts of EU, Japan</td></tr>
+<tr><td>Google</td><td>Pixel 9 / 9 Pro / 9 Pro XL</td><td>Satellite SOS (Skylo)</td><td>US</td></tr>
+<tr><td>Samsung</td><td>Galaxy S25</td><td>T-Mobile Starlink Direct (beta)</td><td>US</td></tr>
+<tr><td>Motorola</td><td>Select models</td><td>Snapdragon Satellite</td><td>Limited</td></tr>
+</table>
+</div>
+<div class="tip">
+<b>Tip / टिप:</b> <span class="en-only">A "5G-capable" phone is not automatically D2D-capable. D2D needs a special NTN modem firmware and carrier support.</span>
+<span lang="hi">"5G-capable" फ़ोन अपने आप D2D-सक्षम नहीं होता। D2D के लिए खास NTN मॉडेम फ़र्मवेयर और ऑपरेटर सपोर्ट चाहिए।</span>
+</div>
+
+<h3>Interactive link budget simulator <span lang="hi">इंटरैक्टिव लिंक बजट सिम्युलेटर</span></h3>
 <div class="sim-box">
+<p><span class="en-only">Choose orbit, band, and elevation angle — see how latency, Doppler, and footprint change.</span>
+<span lang="hi">कक्षा, बैंड और एलिवेशन चुनें — देखें कि लेटेंसी, डॉप्लर और फ़ुटप्रिंट कैसे बदलते हैं।</span></p>
 <div class="sim-controls">
-<div>
-<label for="c">Country / देश</label>
-<select id="c">
-<option value="">Choose / चुनें</option>
-<option value="us">USA</option>
-<option value="in">India / भारत</option>
-<option value="o">Other / अन्य</option>
-</select>
+  <div>
+    <label for="simOrbit">Orbit / कक्षा</label>
+    <select id="simOrbit">
+      <option value="leo550">LEO 550 km (Starlink-like)</option>
+      <option value="leo1200">LEO 1200 km (OneWeb-like)</option>
+      <option value="meo">MEO 20,200 km (GPS-like)</option>
+      <option value="geo">GEO 35,786 km (geostationary)</option>
+    </select>
+  </div>
+  <div>
+    <label for="simBand">Band / बैंड</label>
+    <select id="simBand">
+      <option value="l">L-band (1.6 GHz, MSS)</option>
+      <option value="s">S-band (2.0 GHz, MSS/D2D)</option>
+      <option value="n256">n256 (2.1 GHz, mobile)</option>
+    </select>
+  </div>
+  <div>
+    <label for="simElev">Elevation / एलिवेशन</label>
+    <select id="simElev">
+      <option value="90">90° (zenith — best case)</option>
+      <option value="60">60° (good)</option>
+      <option value="30">30° (typical minimum)</option>
+      <option value="20">20° (edge)</option>
+    </select>
+  </div>
 </div>
-<div>
-<label for="env">Sky View / आसमान की स्थिति</label>
-<select id="env">
-<option value="clear">Open Sky / खुला आसमान</option>
-<option value="trees">Light Trees / हल्के पेड़</option>
-<option value="indoor">Indoors / घर के अंदर</option>
-</select>
+<div class="sim-out">
+  <div class="sim-grid">
+    <div class="sim-tile"><div class="lbl">Slant range / दूरी</div><div class="val" id="simDist">—</div></div>
+    <div class="sim-tile"><div class="lbl">One-way latency</div><div class="val" id="simOneWay">—</div></div>
+    <div class="sim-tile"><div class="lbl">Round-trip latency</div><div class="val" id="simRoundTrip">—</div></div>
+    <div class="sim-tile"><div class="lbl">Max Doppler</div><div class="val" id="simDoppler">—</div></div>
+    <div class="sim-tile"><div class="lbl">Beam footprint</div><div class="val" id="simFootprint">—</div></div>
+    <div class="sim-tile"><div class="lbl">Approx data rate</div><div class="val" id="simRate">—</div></div>
+  </div>
 </div>
-<div>
-<label for="svc">Service Type / सेवा</label>
-<select id="svc">
-<option value="sos">Emergency SOS / SMS</option>
-<option value="voice">Voice Call</option>
-<option value="data">Heavy Data / Video</option>
-</select>
-</div>
-</div>
-<div aria-live="polite" class="sim-out" id="r">Select country and environment to simulate.</div>
+<div class="note" style="margin-top:12px">
+<b>Assumptions / मान्यताएँ:</b> <span class="en-only">Spherical Earth R=6371 km; speed of light c=3×10⁵ km/s; orbital velocity for LEO≈7.6 km/s, MEO≈3.9 km/s, GEO≈3.1 km/s; beamwidth 30°. Data-rate is a rough order-of-magnitude range, not a guarantee.</span>
+<span lang="hi">गोलाकार पृथ्वी R=6371 km; प्रकाश की गति c=3×10⁵ km/s; LEO≈7.6 km/s, MEO≈3.9 km/s, GEO≈3.1 km/s; बीमविड्थ 30°। डेटा-दर मोटा अनुमान है, गारंटी नहीं।</span></div>
 </div>
 </section>
+
 <!-- Safety -->
 <section id="safety">
-<h2>Safety and privacy <span lang="hi">सुरक्षा और गोपनीयता</span></h2>
+<h2>Safety, Privacy &amp; Limits <span lang="hi">सुरक्षा, प्राइवेसी और सीमाएँ</span></h2>
+
 <div class="warn">
-<b>Field caution / सावधानी:</b> <span class="en-only">Do not treat D2D as a guaranteed lifeline in deep canyons, dense forests or indoors without verified carrier SOS support.</span>
-<span lang="hi">पुष्ट ऑपरेटर SOS सपोर्ट के बिना गहरी घाटियों, घने जंगलों या घर के अंदर D2D को पक्का सहारा न मानें।</span>
+<p><b>Emergency SOS</b> — <span class="en-only">D2D is a genuine lifeline in remote areas. But check that your phone + carrier support it in your region before you travel.</span>
+<span lang="hi">D2D दूर-दराज़ इलाकों में सचमुच जीवनरेखा है। सफ़र से पहले जाँचें कि आपका फ़ोन + ऑपरेटर आपके क्षेत्र में इसे सपोर्ट करते हैं।</span></p>
+<p><b>Privacy</b> — <span class="en-only">Satellite operators may see your approximate location and traffic metadata. Some services don't offer end-to-end encryption.</span>
+<span lang="hi">सैटेलाइट ऑपरेटर आपकी अनुमानित लोकेशन और ट्रैफ़िक मेटाडेटा देख सकते हैं। कुछ सेवाओं में end-to-end encryption नहीं है।</span></p>
+<p><b>Sky view required</b> — <span class="en-only">D2D needs a clear view of the sky. Indoors, tunnels, dense forests, and heavy cloud can block the link.</span>
+<span lang="hi">D2D के लिए आसमान साफ़ दिखना चाहिए। घर के अंदर, सुरंग, घने जंगल और मोटे बादल लिंक रोक सकते हैं।</span></p>
+<p><b>Battery</b> — <span class="en-only">Satellite transmission uses more power than a normal cell call. Expect faster battery drain while connected.</span>
+<span lang="hi">सैटेलाइट ट्रांसमिशन सामान्य सेल कॉल से ज़्यादा बैटरी लेता है। कनेक्ट रहते हुए बैटरी जल्दी ख़त्म हो सकती है।</span></p>
+<p><b>Not a replacement for towers</b> — <span class="en-only">D2D is designed to fill coverage gaps, not to replace terrestrial networks. Capacity is limited.</span>
+<span lang="hi">D2D टावरों की जगह नहीं लेता — यह कवरेज गैप भरने के लिए है। क्षमता सीमित है।</span></p>
 </div>
 </section>
-<!-- FAQ & Quiz -->
+
+<!-- FAQ + Quiz -->
 <section id="faq">
-<h2>FAQs &amp; quick check <span lang="hi">आम सवाल और क्विज़</span></h2>
-<details>
-<summary>Do I need a dish? <span lang="hi">क्या dish चाहिए?</span></summary>
-<p><span class="en-only">No. The phone communicates directly with the satellite.</span><span lang="hi">नहीं, फ़ोन सीधे satellite से जुड़ता है।</span></p>
+<h2>FAQs &amp; Quick Quiz <span lang="hi">सवाल और क्विज़</span></h2>
+
+<h3>Frequently asked questions <span lang="hi">अक्सर पूछे जाने वाले सवाल</span></h3>
+
+<details open>
+<summary><b>Q1.</b> <span class="en-only">What does D2D actually stand for?</span><span lang="hi">D2D का पूरा नाम क्या है?</span></summary>
+<p><span class="en-only">Direct-to-Cell (also written D2D or DTC). It means a standard phone talks directly to a satellite without a dedicated satellite phone.</span>
+<span lang="hi">Direct-to-Cell (D2D या DTC)। यानी आम फ़ोन सीधे सैटेलाइट से बात करता है, अलग सैटेलाइट फ़ोन की ज़रूरत नहीं।</span></p>
 </details>
+
 <details>
-<summary>Will it replace cell towers? <span lang="hi">क्या यह टावर की जगह लेगा?</span></summary>
-<p><span class="en-only">No. Towers still win on speed, indoor coverage and cost per GB.</span><span lang="hi">नहीं, गति और इनडोर कवरेज में टावर ही आगे रहेंगे।</span></p>
+<summary><b>Q2.</b> <span class="en-only">Why is SMS the first D2D service?</span><span lang="hi">SMS पहले क्यों आता है?</span></summary>
+<p><span class="en-only">SMS needs only ~1 kbps and tolerates large delays. That fits a weak, high-latency satellite link.</span>
+<span lang="hi">SMS को सिर्फ ~1 kbps चाहिए और देरी बर्दाश्त कर लेता है — कमज़ोर, उच्च-लेटेंसी लिंक के लिए सही।</span></p>
 </details>
-<div class="quiz-card">
-<div class="quiz-q">Q. Which orbit gives lower propagation delay for D2D? / D2D में कम देरी किस कक्षा से मिलती है?</div>
-<div class="quiz-opts">
-<button class="quiz-btn" onclick="ans(this,true,'q1','Correct: LEO (~300–700 km) has much lower delay than GEO.')">LEO</button>
-<button class="quiz-btn" onclick="ans(this,false,'q1','GEO is at 35,786 km, so delay is much higher.')">GEO</button>
+
+<details>
+<summary><b>Q3.</b> <span class="en-only">Do I need a new phone to use D2D?</span><span lang="hi">D2D के लिए नया फ़ोन चाहिए?</span></summary>
+<p><span class="en-only">Usually yes — the phone needs a specific NTN-capable modem and firmware. Some existing iPhone 14+ and Pixel 9 models qualify.</span>
+<span lang="hi">आम तौर पर हाँ — फ़ोन में खास NTN मॉडेम और फ़र्मवेयर चाहिए। कुछ iPhone 14+ और Pixel 9 मॉडल योग्य हैं।</span></p>
+</details>
+
+<details>
+<summary><b>Q4.</b> <span class="en-only">Why does LEO need frequent handover?</span><span lang="hi">LEO में बार-बार हैंडओवर क्यों?</span></summary>
+<p><span class="en-only">LEO satellites move at ~7.5 km/s. A given satellite is visible for only ~5–10 minutes, so the network switches beams and satellites constantly.</span>
+<span lang="hi">LEO सैटेलाइट ~7.5 km/s पर चलते हैं। एक सैटेलाइट सिर्फ ~5–10 मिनट दिखता है, इसलिए नेटवर्क बीम और सैटेलाइट बदलता रहता है।</span></p>
+</details>
+
+<details>
+<summary><b>Q5.</b> <span class="en-only">Is D2D available in India?</span><span lang="hi">क्या भारत में D2D उपलब्ध है?</span></summary>
+<p><span class="en-only">No mainstream consumer D2D service yet. Jio/SES, Airtel/OneWeb, and DoT/TRAI work is ongoing. Check carrier announcements for the latest.</span>
+<span lang="hi">अभी मुख्यधारा में उपभोक्ता D2D सेवा नहीं। Jio/SES, Airtel/OneWeb और DoT/TRAI पर काम जारी है। ताज़ा जानकारी ऑपरेटर से देखें।</span></p>
+</details>
+
+<details>
+<summary><b>Q6.</b> <span class="en-only">Will D2D replace mobile towers?</span><span lang="hi">क्या D2D टावरों की जगह लेगा?</span></summary>
+<p><span class="en-only">No. D2D fills coverage gaps. Terrestrial towers will remain the primary way to deliver high-speed, low-latency data.</span>
+<span lang="hi">नहीं। D2D कवरेज गैप भरता है। तेज़, कम-लेटेंसी डेटा के लिए टावर ही मुख्य रास्ता रहेंगे।</span></p>
+</details>
+
+<h3>Quick quiz <span lang="hi">क्विज़</span></h3>
+<div class="quiz-card" data-answer="a">
+  <div class="quiz-q"><b>Q1.</b> <span class="en-only">What does D2D stand for?</span><span lang="hi">D2D का पूरा नाम?</span></div>
+  <div class="quiz-opts">
+    <button class="quiz-btn" data-opt="a"><span class="en-only">Direct-to-Cell</span><span lang="hi">Direct-to-Cell</span></button>
+    <button class="quiz-btn" data-opt="b"><span class="en-only">Direct-to-Data</span><span lang="hi">Direct-to-Data</span></button>
+    <button class="quiz-btn" data-opt="c"><span class="en-only">Direct-to-Dish</span><span lang="hi">Direct-to-Dish</span></button>
+  </div>
+  <div class="quiz-fb"></div>
 </div>
-<div class="quiz-fb" id="q1"></div>
+
+<div class="quiz-card" data-answer="a">
+  <div class="quiz-q"><b>Q2.</b> <span class="en-only">Which orbit gives the lowest latency?</span><span lang="hi">सबसे कम लेटेंसी किस कक्षा में?</span></div>
+  <div class="quiz-opts">
+    <button class="quiz-btn" data-opt="a"><span class="en-only">LEO</span><span lang="hi">LEO</span></button>
+    <button class="quiz-btn" data-opt="b"><span class="en-only">MEO</span><span lang="hi">MEO</span></button>
+    <button class="quiz-btn" data-opt="c"><span class="en-only">GEO</span><span lang="hi">GEO</span></button>
+  </div>
+  <div class="quiz-fb"></div>
+</div>
+
+<div class="quiz-card" data-answer="b">
+  <div class="quiz-q"><b>Q3.</b> <span class="en-only">Which 3GPP release defined the first NR-NTN spec?</span><span lang="hi">पहला NR-NTN स्पेक किस रिलीज़ में?</span></div>
+  <div class="quiz-opts">
+    <button class="quiz-btn" data-opt="a"><span class="en-only">Rel-15</span><span lang="hi">Rel-15</span></button>
+    <button class="quiz-btn" data-opt="b"><span class="en-only">Rel-17</span><span lang="hi">Rel-17</span></button>
+    <button class="quiz-btn" data-opt="c"><span class="en-only">Rel-19</span><span lang="hi">Rel-19</span></button>
+  </div>
+  <div class="quiz-fb"></div>
+</div>
+
+<div class="quiz-card" data-answer="c">
+  <div class="quiz-q"><b>Q4.</b> <span class="en-only">Main reason D2D needs frequent handover?</span><span lang="hi">D2D में बार-बार हैंडओवर का मुख्य कारण?</span></div>
+  <div class="quiz-opts">
+    <button class="quiz-btn" data-opt="a"><span class="en-only">Satellites are stationary</span><span lang="hi">सैटेलाइट स्थिर हैं</span></button>
+    <button class="quiz-btn" data-opt="b"><span class="en-only">Phones are expensive</span><span lang="hi">फ़ोन महँगे हैं</span></button>
+    <button class="quiz-btn" data-opt="c"><span class="en-only">LEO satellites move fast</span><span lang="hi">LEO सैटेलाइट तेज़ चलते हैं</span></button>
+  </div>
+  <div class="quiz-fb"></div>
+</div>
+
+<div class="quiz-card" data-answer="b">
+  <div class="quiz-q"><b>Q5.</b> <span class="en-only">Biggest current limitation of D2D?</span><span lang="hi">D2D की सबसे बड़ी मौजूदा सीमा?</span></div>
+  <div class="quiz-opts">
+    <button class="quiz-btn" data-opt="a"><span class="en-only">No encryption at all</span><span lang="hi">कोई एन्क्रिप्शन नहीं</span></button>
+    <button class="quiz-btn" data-opt="b"><span class="en-only">Low data rate + limited spectrum</span><span lang="hi">कम डेटा दर + सीमित स्पेक्ट्रम</span></button>
+    <button class="quiz-btn" data-opt="c"><span class="en-only">No satellites exist</span><span lang="hi">कोई सैटेलाइट नहीं</span></button>
+  </div>
+  <div class="quiz-fb"></div>
+</div>
+
+<div class="note" style="margin-top:14px">
+<b>Score / स्कोर:</b> <span class="en-only">Tap an option on each question. Correct ones turn green, wrong ones red.</span>
+<span lang="hi">हर सवाल पर एक विकल्प चुनें। सही हरा, गलत लाल।</span>
 </div>
 </section>
-<p><small>Sources / स्रोत (checked 24 Dec 2026):
-    <a href="https://www.globenewswire.com/news-release/2026/12/21/3425192/0/en/at-t-t-mobile-and-verizon-joint-venture-selects-ast-spacemobile-as-first-strategic-direct-to-device-satellite-partner-to-help-end-dead-zones.html">AT&amp;T / T-Mobile / Verizon release</a>,
-    <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2333145">PIB: TRAI recommendations</a>
-</small></p>
-<p><a href="index.html">← Gadgets &amp; Web</a></p>
 </main>
-<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">↑</button>
-<div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
-<script>
-  function setLang(mode, btn){
-    document.body.className = mode === 'both' ? '' : 'mode-' + mode;
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+
+<button id="topBtn" aria-label="Scroll to top">↑</button>
+
+<footer style="text-align:center;padding:18px;color:var(--muted);font-size:.9rem">
+© <span id="year"></span> ITI Study Centre — <span class="en-only">Learn, and grow.</span><span lang="hi">सीखो, आगे बढ़ो।</span>
+</footer>
+
+<!-- JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Can Your Phone Connect to a Satellite? Direct-to-Cell Explained",
+  "description": "Complete bilingual guide to Direct-to-Cell (D2D / NTN) satellite connectivity: 3GPP NTN, LEO vs GEO, link budget, frequency bands, handover, India & US status, interactive simulator, FAQs and quiz.",
+  "inLanguage": ["en", "hi"],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.itistudycentre.in/engineering/future-tech/satellite-direct-to-cell/"
+  },
+  "author": { "@type": "Organization", "name": "ITI Study Centre" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ITI Study Centre",
+    "logo": { "@type": "ImageObject", "url": "https://www.itistudycentre.in/images/logo.png" }
   }
-  window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
-    document.getElementById('progress-bar').style.width = pct + '%';
-    document.getElementById('topBtn').style.display = h.scrollTop > 300 ? 'block' : 'none';
-  });
-  function updateSim(){
-    const c = document.getElementById('c').value;
-    const env = document.getElementById('env').value;
-    const svc = document.getElementById('svc').value;
-    const out = document.getElementById('r');
-    if(!c){ out.textContent = 'Select country and environment to simulate.'; return; }
-    const base = {
-      us: 'US: Carrier/plan support varies. ',
-      in: 'India: Commercial D2D rollout awaits final policy/licensing. ',
-      o: 'Other: Depends on national spectrum & operator agreements. '
-    }[c];
-    const link = {
-      clear: 'Sky clear (best link). ',
-      trees: 'Partial obstruction (retries likely). ',
-      indoor: 'Indoors (usually fails). '
-    }[env];
-    const cap = {
-      sos: 'SOS/SMS is the primary fit.',
-      voice: 'Voice is limited/experimental.',
-      data: 'Heavy data is generally not suited to D2D.'
-    }[svc];
-    out.textContent = base + link + cap;
-  }
-  ['c','env','svc'].forEach(id => document.getElementById(id).addEventListener('change', updateSim));
-  function ans(btn, ok, id, msg){
-    btn.parentElement.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('ok','no'));
-    btn.classList.add(ok ? 'ok' : 'no');
-    const fb = document.getElementById(id);
-    fb.textContent = msg;
-    fb.style.color = ok ? '#2e7d32' : '#c62828';
-  }
+}
 </script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What does D2D stand for?",
+      "acceptedAnswer":{"@type":"Answer","text":"Direct-to-Cell (D2D / DTC). A standard phone talks directly to a satellite without a dedicated satellite phone."}},
+    {"@type":"Question","name":"Why is SMS the first D2D service?",
+      "acceptedAnswer":{"@type":"Answer","text":"SMS needs only ~1 kbps and tolerates large delays, which fits a weak, high-latency satellite link."}},
+    {"@type":"Question","name":"Do I need a new phone to use D2D?",
+      "acceptedAnswer":{"@type":"Answer","text":"Usually yes. The phone needs a specific NTN-capable modem and firmware. Some iPhone 14+ and Pixel 9 models qualify."}},
+    {"@type":"Question","name":"Why does LEO need frequent handover?",
+      "acceptedAnswer":{"@type":"Answer","text":"LEO satellites move at ~7.5 km/s. A given satellite is visible for only ~5-10 minutes, so the network switches beams and satellites constantly."}},
+    {"@type":"Question","name":"Is D2D available in India?",
+      "acceptedAnswer":{"@type":"Answer","text":"No mainstream consumer D2D service yet. Jio/SES, Airtel/OneWeb, and DoT/TRAI work is ongoing."}}
+  ]
+}
+</script>
+
+<script>
+/* ---------- Language toggle ---------- */
+function setLang(mode, btn){
+  document.body.classList.remove('mode-en','mode-hi');
+  if(mode === 'en') document.body.classList.add('mode-en');
+  else if(mode === 'hi') document.body.classList.add('mode-hi');
+  // 'both' => no class
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  try { localStorage.setItem('d2d-lang', mode); } catch(e){}
+}
+
+/* ---------- Progress bar + top button ---------- */
+(function(){
+  const pb = document.getElementById('progress-bar');
+  const topBtn = document.getElementById('topBtn');
+  function update(){
+    const s = window.scrollY || document.documentElement.scrollTop;
+    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if(pb) pb.style.width = (h > 0 ? (s/h)*100 : 0) + '%';
+    if(topBtn) topBtn.style.display = s > 400 ? 'block' : 'none';
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  update();
+  if(topBtn) topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+})();
+
+/* ---------- Quiz ---------- */
+(function(){
+  document.querySelectorAll('.quiz-card').forEach(card => {
+    const answer = card.dataset.answer;
+    const fb = card.querySelector('.quiz-fb');
+    card.querySelectorAll('.quiz-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        // clear prior
+        card.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('ok','no'));
+        const picked = btn.dataset.opt;
+        if(picked === answer){
+          btn.classList.add('ok');
+          fb.textContent = '✅ Correct! / सही!';
+          fb.style.color = 'var(--green)';
+        } else {
+          btn.classList.add('no');
+          // highlight correct
+          const correct = card.querySelector('.quiz-btn[data-opt="' + answer + '"]');
+          if(correct) correct.classList.add('ok');
+          fb.textContent = '❌ Not quite. / गलत।';
+          fb.style.color = 'var(--red)';
+        }
+      });
+    });
+  });
+})();
+
+/* ---------- Link budget simulator ---------- */
+function simulate(){
+  const orbit = document.getElementById('simOrbit');
+  const band  = document.getElementById('simBand');
+  const elev  = document.getElementById('simElev');
+  if(!orbit || !band || !elev) return;
+
+  const orbits = {
+    leo550:  { alt: 550,   v: 7.59 },
+    leo1200: { alt: 1200,  v: 7.25 },
+    meo:     { alt: 20200, v: 3.87 },
+    geo:     { alt: 35786, v: 3.07 }
+  };
+  const bands = {
+    l:    { f: 1.6 },
+    s:    { f: 2.0 },
+    n256: { f: 2.1 }
+  };
+
+  const o = orbits[orbit.value];
+  const b = bands[band.value];
+  const e = parseFloat(elev.value) * Math.PI / 180;
+
+  const Re = 6371;              // km
+  const r  = Re + o.alt;        // km
+  const c  = 3e5;               // km/s
+
+  // Slant range from ground to satellite at elevation e
+  const d = Math.sqrt(Math.pow(r, 2) - Math.pow(Re * Math.cos(e), 2)) - Re * Math.sin(e);
+
+  const oneWayMs = (d / c) * 1000;
+  const roundTripMs = oneWayMs * 2;
+
+  // Max Doppler = (v/c) * f  (v km/s, f GHz, c km/s) -> kHz
+  const dopplerKHz = (o.v * b.f * 1000) / c;
+
+  // Beam footprint (30 deg beamwidth assumption)
+  const footprint = 2 * o.alt * Math.tan(15 * Math.PI / 180);
+
+  let rate;
+  if(orbit.value === 'geo')      rate = '~5–50 kbps';
+  else if(orbit.value === 'meo') rate = '~10–100 kbps';
+  else                           rate = '~10 kbps – 1 Mbps (trials)';
+
+  document.getElementById('simDist').textContent      = d.toFixed(0) + ' km';
+  document.getElementById('simOneWay').textContent    = oneWayMs.toFixed(1) + ' ms';
+  document.getElementById('simRoundTrip').textContent = roundTripMs.toFixed(1) + ' ms';
+  document.getElementById('simDoppler').textContent   = dopplerKHz.toFixed(1) + ' kHz';
+  document.getElementById('simFootprint').textContent = footprint.toFixed(0) + ' km';
+  document.getElementById('simRate').textContent      = rate;
+}
+
+/* ---------- Init ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  // Restore language
+  try{
+    const saved = localStorage.getItem('d2d-lang');
+    if(saved === 'en'){
+      document.body.classList.add('mode-en');
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent.trim() === 'English');
+      });
+    } else if(saved === 'hi'){
+      document.body.classList.add('mode-hi');
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent.trim() === 'हिंदी');
+      });
+    }
+  }catch(e){}
+
+  // Year
+  const y = document.getElementById('year');
+  if(y) y.textContent = new Date().getFullYear();
+
+  // Simulator live
+  ['simOrbit','simBand','simElev'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.addEventListener('change', simulate);
+  });
+  simulate();
+});
+</script>
+
 </body>
 </html>
