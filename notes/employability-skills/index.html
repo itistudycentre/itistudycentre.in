@@ -540,7 +540,8 @@
                 { num: 2, name: 'Future Work Skills', nameHi: 'भविष्य के कार्य कौशल' },
                 { num: 3, name: 'Internet Skills', nameHi: 'इंटरनेट कौशल' },
                 { num: 4, name: 'Professional Skills', nameHi: 'व्यावसायिक कौशल' },
-                { num: 5, name: 'Entrepreneurial Skills', nameHi: 'उद्यमिता कौशल' }
+                { num: 5, name: 'Entrepreneurial Skills', nameHi: 'उद्यमिता कौशल' },
+                { num: 6, label: 'Activities', name: 'Mini Business Plan, Family, Alumni & HR Engagement', nameHi: 'मिनी बिज़नेस प्लान, फैमिली, एलुमनाई और HR एंगेजमेंट' }
             ],
             ai: [
                 { num: 1, name: 'Introduction to Artificial Intelligence (AI)', nameHi: 'आर्टिफिशियल इंटेलिजेंस (AI) का परिचय' }
@@ -562,12 +563,12 @@
                     numStr = '0' + numStr;
                 }
                 const link = `${prefix}${numStr}.html`;
-                const searchText = `${mod.num} ${mod.name} ${mod.nameHi}`.toLowerCase();
+                const searchText = `${mod.num} ${mod.label || ''} ${mod.name} ${mod.nameHi}`.toLowerCase();
                 const aiClass = isAi ? 'ai-card' : '';
                 html += `
                     <div class="module-card ${aiClass}" data-search="${searchText}">
                         <div>
-                            <span class="mod-num">Module ${mod.num}</span>
+                            <span class="mod-num">${mod.label ? mod.label : 'Module ' + mod.num}</span>
                             <div class="mod-name">${mod.name} <span class="hi">${mod.nameHi}</span></div>
                         </div>
                         <a href="${link}" class="btn">📖 Open Module →</a>
