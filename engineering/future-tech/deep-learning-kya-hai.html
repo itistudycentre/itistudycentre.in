@@ -1,309 +1,1184 @@
 <!DOCTYPE html>
-
 <html lang="hi">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Deep Learning Kya Hai? | What is Deep Learning? – Complete Guide</title>
-<meta content="Deep Learning kya hai? DL ka full guide Hindi &amp; English me – AI vs ML vs DL, hierarchical feature learning, CNN, RNN, Transformer, scaling curve, hardware, frameworks, examples, FAQ." name="description"/>
-<meta content="deep learning kya hai, what is deep learning, DL in hindi, CNN, RNN, LSTM, Transformer, TensorFlow, PyTorch, neural network, GPU vs CPU" name="keywords"/>
-<link href="https://www.itistudycentre.in/engineering/future-tech/deep-learning-kya-hai/" rel="canonical"/>
-<meta content="article" property="og:type"/>
-<meta content="डीप लर्निंग क्या है? चार्ट के साथ पूरी गाइड" property="og:title"/>
-<meta content="https://www.itistudycentre.in/engineering/future-tech/deep-learning-kya-hai/" property="og:url"/>
-<link href="/css/style.css" rel="stylesheet"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Deep Learning Kya Hai? | Complete Mega Guide (20 Sections + Graphs)</title>
+<meta name="description" content="Deep Learning kya hai? Complete mega guide – neural network anatomy, activation functions, loss & optimizer, CNN/RNN/Transformer, LLM, scaling law, overfitting, GPU vs CPU vs TPU, frameworks, MLOps, career, FAQ."/>
+<meta name="keywords" content="deep learning kya hai, what is deep learning, neural network, CNN, RNN, LSTM, Transformer, LLM, GPT, GPU, TPU, PyTorch, TensorFlow, JAX, ONNX, activation function, backpropagation, overfitting"/>
+<link rel="canonical" href="https://www.itistudycentre.in/engineering/future-tech/deep-learning-kya-hai/"/>
 <style>
-  :root{
-    --primary:#1a73e8;
-    --primary-dark:#0d47a1;
-    --primary-light:#e8f0fe;
-    --accent:#ff6b35;
-    --text:#202124;
-    --text-light:#4a4d52;
-    --bg:#ffffff;
-    --bg-alt:#f4f6f9;
-    --border:#dfe3e8;
-    --success:#1e8e3e;
-    --warning:#f29900;
-    --radius:12px;
-    --shadow:0 2px 10px rgba(0,0,0,.06);
-    --shadow-lg:0 10px 28px rgba(0,0,0,.12);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:'Segoe UI','Noto Sans Devanagari','Mangal',system-ui,-apple-system,Arial,sans-serif;line-height:1.78;color:var(--text);background:var(--bg);font-size:16.5px}
+:root{
+  --primary:#1a73e8; --primary-dark:#0d47a1; --primary-light:#e8f0fe;
+  --accent:#ff6b35; --text:#202124; --text-light:#4a4d52;
+  --bg:#ffffff; --bg-alt:#f4f6f9; --border:#dfe3e8;
+  --success:#1e8e3e; --warning:#f29900; --danger:#b3261e;
+  --radius:12px; --shadow:0 2px 10px rgba(0,0,0,.06);
+  --shadow-lg:0 10px 28px rgba(0,0,0,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI','Noto Sans Devanagari','Mangal',system-ui,-apple-system,Arial,sans-serif;
+  line-height:1.78;color:var(--text);background:var(--bg);font-size:16.5px}
+body.show-hi .lang-en{display:none!important}
+body.show-en .lang-hi{display:none!important}
 
-  .progress-bar{position:fixed;top:0;left:0;height:4px;background:var(--accent);width:0%;z-index:1001;transition:width .1s ease-out}
+.progress-bar{position:fixed;top:0;left:0;height:4px;background:var(--accent);width:0%;z-index:1001;transition:width .1s ease-out}
+.site-header{background:var(--primary);color:#fff;padding:12px 24px;position:sticky;top:0;z-index:1000;
+  box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.site-header .logo{font-size:1.25rem;font-weight:700;color:#fff;text-decoration:none}
+.lang-toggle{display:flex;gap:4px;background:rgba(255,255,255,.18);border-radius:25px;padding:4px}
+.lang-toggle button{background:transparent;border:none;color:#fff;padding:6px 18px;border-radius:20px;
+  cursor:pointer;font-size:.9rem;font-weight:600;transition:.25s}
+.lang-toggle button.active{background:#fff;color:var(--primary-dark)}
 
-  .site-header{background:var(--primary);color:#fff;padding:12px 24px;position:sticky;top:0;z-index:1000;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-  .site-header .logo{font-size:1.25rem;font-weight:700;color:#fff;text-decoration:none}
-  .lang-toggle{display:flex;gap:4px;background:rgba(255,255,255,.18);border-radius:25px;padding:4px}
-  .lang-toggle button{background:transparent;border:none;color:#fff;padding:6px 18px;border-radius:20px;cursor:pointer;font-size:.9rem;font-weight:600;transition:.25s}
-  .lang-toggle button.active{background:#fff;color:var(--primary-dark)}
+.hero{background:linear-gradient(135deg,#0d47a1 0%,#1a73e8 60%,#4285f4 100%);color:#fff;padding:58px 20px 52px;text-align:center}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.2);padding:5px 14px;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:2.3rem;margin-bottom:14px;line-height:1.3}
+.hero p{font-size:1.1rem;opacity:.95;max-width:780px;margin:0 auto}
 
-  .hero{background:linear-gradient(135deg,#0d47a1 0%,#1a73e8 60%,#4285f4 100%);color:#fff;padding:58px 20px 52px;text-align:center}
-  .hero .badge{display:inline-block;background:rgba(255,255,255,.2);padding:5px 14px;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:14px}
-  .hero h1{font-size:2.3rem;margin-bottom:14px;line-height:1.3}
-  .hero p{font-size:1.1rem;opacity:.95;max-width:740px;margin:0 auto}
+.container{max-width:1040px;margin:0 auto;padding:30px 20px 45px}
 
-  .container{max-width:1020px;margin:0 auto;padding:30px 20px 45px}
+.toc{background:var(--bg-alt);border:1px solid var(--border);border-left:5px solid var(--primary);
+  border-radius:var(--radius);padding:22px 26px;margin:25px 0 35px;box-shadow:var(--shadow)}
+.toc h2{font-size:1.2rem;margin-bottom:14px;color:var(--primary-dark);border:none;padding:0}
+.toc ol{padding-left:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 20px}
+.toc a{color:var(--primary-dark);text-decoration:none;font-weight:500}
+.toc a:hover{color:var(--accent);text-decoration:underline}
 
-  .toc{background:var(--bg-alt);border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:var(--radius);padding:22px 26px;margin:25px 0 35px;box-shadow:var(--shadow)}
-  .toc h2{font-size:1.2rem;margin-bottom:14px;color:var(--primary-dark);border:none;padding:0}
-  .toc ol{padding-left:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 20px}
-  .toc a{color:var(--primary-dark);text-decoration:none;font-weight:500}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
+section{margin:46px 0;scroll-margin-top:85px}
+section h2{font-size:1.65rem;color:var(--primary-dark);border-bottom:3px solid var(--accent);
+  padding-bottom:8px;margin-bottom:20px;display:inline-block;line-height:1.35}
+section h3{font-size:1.22rem;color:var(--primary);margin:24px 0 10px}
+section p{margin-bottom:15px}
 
-  section{margin:46px 0;scroll-margin-top:85px}
-  section h2{font-size:1.65rem;color:var(--primary-dark);border-bottom:3px solid var(--accent);padding-bottom:8px;margin-bottom:20px;display:inline-block;line-height:1.35}
-  section h3{font-size:1.22rem;color:var(--primary);margin:24px 0 10px}
-  section p{margin-bottom:15px}
+.chart-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:22px 0;box-shadow:var(--shadow);text-align:center}
+.chart-card svg{width:100%;max-width:860px;height:auto;display:block;margin:0 auto}
+.chart-card figcaption{font-size:.88rem;color:var(--text-light);margin-top:10px;font-style:italic}
 
-  .chart-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:22px 0;box-shadow:var(--shadow);text-align:center}
-  .chart-card svg{width:100%;max-width:860px;height:auto;display:block;margin:0 auto}
-  .chart-card figcaption{font-size:.88rem;color:var(--text-light);margin-top:10px;font-style:italic}
-  .chart-title{font-size:1.05rem;font-weight:700;color:var(--primary-dark);margin-bottom:10px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:20px 0}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.mini-card{background:var(--bg-alt);border:1px solid var(--border);border-top:4px solid var(--primary);
+  border-radius:var(--radius);padding:16px}
+.mini-card h4{color:var(--primary-dark);margin-bottom:8px;font-size:1.05rem}
+.mini-card p{margin:0;font-size:.94rem;color:var(--text-light)}
 
-  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:20px 0}
-  .mini-card{background:var(--bg-alt);border:1px solid var(--border);border-top:4px solid var(--primary);border-radius:var(--radius);padding:16px}
-  .mini-card h4{color:var(--primary-dark);margin-bottom:8px;font-size:1.05rem}
-  .mini-card p{margin:0;font-size:.94rem;color:var(--text-light)}
+.highlight-box{background:#fff8e1;border-left:5px solid var(--accent);padding:15px 20px;border-radius:var(--radius);margin:20px 0;font-weight:500;color:#3e2723}
+.info-box{background:#e3f2fd;border-left:5px solid var(--primary);padding:15px 20px;border-radius:var(--radius);margin:20px 0;color:#0d47a1}
 
-  .highlight-box{background:#fff8e1;border-left:5px solid var(--accent);padding:15px 20px;border-radius:var(--radius);margin:20px 0;font-weight:500;color:#3e2723}
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem}
+thead{background:var(--primary);color:#fff}
+th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafbfc}
+tbody tr:hover{background:var(--primary-light)}
 
-  .table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border)}
-  table{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem}
-  thead{background:var(--primary);color:#fff}
-  th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
-  tbody tr:last-child td{border-bottom:none}
-  tbody tr:nth-child(even){background:#fafbfc}
-  tbody tr:hover{background:var(--primary-light)}
+ul.styled{list-style:none;padding-left:0;margin:14px 0}
+ul.styled li{padding:9px 0 9px 32px;position:relative;border-bottom:1px solid #f0f0f0}
+ul.styled li:last-child{border-bottom:none}
+ul.styled li::before{content:"✅";position:absolute;left:0;top:9px}
+ul.warning li::before{content:"⚠️"}
 
-  ul.styled{list-style:none;padding-left:0;margin:14px 0}
-  ul.styled li{padding:9px 0 9px 32px;position:relative;border-bottom:1px solid #f0f0f0}
-  ul.styled li:last-child{border-bottom:none}
-  ul.styled li::before{content:"✅";position:absolute;left:0;top:9px}
-  ul.warning li::before{content:"⚠️"}
+details.faq-item{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);margin:11px 0;overflow:hidden}
+details.faq-item[open]{background:#fff;border-color:var(--primary);box-shadow:var(--shadow)}
+details.faq-item summary{padding:15px 20px;font-weight:600;color:var(--primary-dark);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.faq-item summary::-webkit-details-marker{display:none}
+details.faq-item summary::after{content:"+";font-size:1.3rem;color:var(--primary)}
+details.faq-item[open] summary::after{content:"−";color:var(--accent)}
+details.faq-item .faq-body{padding:0 20px 16px;color:var(--text-light)}
 
-  details.faq-item{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);margin:11px 0;overflow:hidden}
-  details.faq-item[open]{background:#fff;border-color:var(--primary);box-shadow:var(--shadow)}
-  details.faq-item summary{padding:15px 20px;font-weight:600;color:var(--primary-dark);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
-  details.faq-item summary::-webkit-details-marker{display:none}
-  details.faq-item summary::after{content:"+";font-size:1.3rem;color:var(--primary)}
-  details.faq-item[open] summary::after{content:"−";color:var(--accent)}
-  details.faq-item .faq-body{padding:0 20px 16px;color:var(--text-light)}
+.related-topics{background:var(--bg-alt);border-radius:var(--radius);padding:25px;margin:35px 0;border:1px solid var(--border)}
+.related-topics h2{border:none;margin-bottom:16px;font-size:1.35rem;padding:0}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.related-grid a{display:block;background:#fff;padding:14px 16px;border-radius:var(--radius);text-decoration:none;color:var(--primary-dark);font-weight:600;box-shadow:var(--shadow);border-left:4px solid var(--primary);transition:.2s}
+.related-grid a:hover{transform:translateY(-2px);border-left-color:var(--accent);color:var(--accent)}
 
-  .related-topics{background:var(--bg-alt);border-radius:var(--radius);padding:25px;margin:35px 0;border:1px solid var(--border)}
-  .related-topics h2{border:none;margin-bottom:16px;font-size:1.35rem;padding:0}
-  .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-  .related-grid a{display:block;background:#fff;padding:14px 16px;border-radius:var(--radius);text-decoration:none;color:var(--primary-dark);font-weight:600;box-shadow:var(--shadow);border-left:4px solid var(--primary);transition:.2s}
-  .related-grid a:hover{transform:translateY(-2px);border-left-color:var(--accent);color:var(--accent)}
+.conclusion{background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 100%);border-radius:var(--radius);padding:26px;border-left:5px solid var(--success);margin:35px 0 20px}
+.conclusion h2{border:none;color:var(--success);margin-bottom:12px;padding:0}
 
-  .conclusion{background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 100%);border-radius:var(--radius);padding:26px;border-left:5px solid var(--success);margin:35px 0 20px}
-  .conclusion h2{border:none;color:var(--success);margin-bottom:12px;padding:0}
+.site-footer{background:#202124;color:#e0e0e0;text-align:center;padding:28px 20px;margin-top:40px;font-size:.92rem}
+.site-footer a{color:var(--accent);text-decoration:none;font-weight:600}
+.scroll-top{position:fixed;bottom:24px;right:24px;background:var(--primary);color:#fff;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;font-size:1.25rem;box-shadow:var(--shadow-lg);display:none;z-index:999}
+.scroll-top.visible{display:block}
 
-  .site-footer{background:#202124;color:#e0e0e0;text-align:center;padding:28px 20px;margin-top:40px;font-size:.92rem}
-  .site-footer a{color:var(--accent);text-decoration:none;font-weight:600}
+/* --- Diagram components --- */
+.rings{display:flex;justify-content:center;margin:22px 0}
+.ring{color:#fff;border-radius:40px;padding:18px 14px;text-align:center;border:2px solid rgba(255,255,255,.7)}
+.ring b{display:block;font-size:1rem;margin-bottom:2px}
+.ring .ring{margin-top:10px}
+.ring.c1{background:#1557b0;min-width:min(100%,300px)}
+.ring.c2{background:#7b1fa2;min-width:min(100%,230px)}
+.ring.c3{background:#b34700;min-width:min(100%,160px)}
 
-  
-  
+.bx{color:#fff;border-radius:12px;padding:10px;margin:4px 0;text-align:center}
+.bx b,.bx em{display:block}
+.bx em{font-size:2rem;font-style:normal}
+.c0{background:#455a64}.c1{background:#1557b0}.c2{background:#7b1fa2}
+.c3{background:#b34700}.c4{background:#1b6e34}.c5{background:#b3261e}
 
-  @media(max-width:768px){
-    .hero h1{font-size:1.7rem}
-    .container{padding:20px 15px}
-    .toc ol{grid-template-columns:1fr}
-    .chart-card{padding:12px}
-  }
-  .scroll-top{position:fixed;bottom:24px;right:24px;background:var(--primary);color:#fff;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;font-size:1.25rem;box-shadow:var(--shadow-lg);display:none;z-index:999}
-  .scroll-top.visible{display:block}
-.chart{margin:22px 0;text-align:center}.chart figcaption{font-size:.9rem;margin-top:10px}.chart svg{width:100%;max-width:420px;height:auto}
-.bx{color:#fff;border-radius:12px;padding:10px;margin:4px 0;text-align:center}.bx b,.bx em{display:block}.bx em{font-size:2rem;font-style:normal}
-.c1{background:#1557b0}.c2{background:#7b1fa2}.c3{background:#b34700}.c4{background:#1b6e34}.c5{background:#b3261e}
-.pics,.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.tl{border-left:5px solid #ff6b35;padding-left:14px;text-align:left}.tl .bx{text-align:left}
-.br{text-align:left;margin:6px 0}.br>div{background:#8884;border-radius:8px}.br i{display:block;color:#fff;border-radius:8px;padding:4px 8px;font-style:normal}
-.soon{padding:14px;border:1px dashed #888;border-radius:12px;font-weight:600}
-.c0{background:#455a64}.ar{display:block;font-style:normal;color:#ff6b35}.ring{color:#fff;border-radius:40px;padding:16px 12px;border:2px solid #fff}.ring .ring{margin-top:10px}
+.flow{display:flex;flex-direction:column;align-items:center}
+.flow .ar{display:block;font-style:normal;color:var(--accent);font-size:1.4rem;line-height:1}
+.flow .bx{width:100%;max-width:480px}
+
+.pics,.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+
+.br{text-align:left;margin:8px 0}
+.br>span{display:block;font-size:.92rem;font-weight:600;margin-bottom:3px}
+.br>div{background:#e8eaed;border-radius:8px;overflow:hidden}
+.br i{display:block;color:#fff;border-radius:8px;padding:4px 8px;font-style:normal;font-size:.85rem;white-space:nowrap}
+
+.tl{border-left:5px solid var(--accent);padding-left:14px;text-align:left}
+.tl .bx{text-align:left}
+
+.chart{margin:22px 0;text-align:center}
+.chart figcaption{font-size:.9rem;margin-top:10px;color:var(--text-light);font-style:italic}
+.chart svg{width:100%;height:auto}
+.chart-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:.9rem}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+.mono{font-family:ui-monospace,Consolas,monospace;background:var(--bg-alt);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px 16px;font-size:.86rem;white-space:pre-wrap;text-align:left;color:var(--primary-dark);overflow-x:auto}
+
+/* Neural net diagram */
+.nn{display:flex;justify-content:space-around;align-items:center;padding:18px 6px;gap:8px}
+.nn .col{display:flex;flex-direction:column;gap:10px;align-items:center}
+.nn .node{width:26px;height:26px;border-radius:50%;background:var(--primary);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.nn .node.orange{background:var(--accent)}
+.nn .node.green{background:var(--success)}
+.nn .label{font-size:.78rem;color:var(--text-light);margin-top:4px;text-align:center}
+
+/* Confusion matrix grid */
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:380px;margin:16px auto;font-size:.9rem}
+.cm .head{font-weight:700;text-align:center;padding:6px;color:var(--primary-dark)}
+.cm .cell{padding:14px 10px;border-radius:8px;text-align:center;font-weight:700;color:#fff}
+.cm .tp{background:#1b6e34}.cm .tn{background:#1b6e34}
+.cm .fp{background:#b34700}.cm .fn{background:#b3261e}
+
+@media(max-width:768px){
+  .hero h1{font-size:1.7rem}
+  .container{padding:20px 15px}
+  .toc ol{grid-template-columns:1fr}
+  .chart-card{padding:12px}
+  .ring.c1{min-width:100%}
+  .nn{gap:4px}
+  .nn .node{width:20px;height:20px}
+}
 </style>
-<style>span.lang-en{display:block;margin-top:3px}.lang-toggle{display:none}</style><style>span.lang-hi{display:block}</style></head>
+</head>
 <body class="show-hi">
-<div id="header-container"></div>
-<script defer="" src="/js/header-loader.js"></script>
 
-
-
-<div id="header-placeholder"></div>
 <div class="progress-bar" id="progressBar"></div>
+
 <div class="site-header">
-<a class="logo" href="/">⚡ ITI Study Centre</a>
-<div aria-label="Language Switcher" class="lang-toggle" role="group">
-<button class="active" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
-<button id="btn-en" onclick="setLang('en')">English</button>
+  <a class="logo" href="/">⚡ ITI Study Centre</a>
+  <div class="lang-toggle" role="group" aria-label="Language Switcher">
+    <button class="active" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+    <button id="btn-en" onclick="setLang('en')">English</button>
+  </div>
 </div>
-</div>
+
 <div class="hero">
-<span class="badge lang-en">🚀 AI &amp; Deep Learning Series</span><span class="badge lang-hi">🚀 AI &amp; Deep Learning सीरीज</span>
-<h1 class="lang-en">What is Deep Learning? – Complete Guide (With Charts &amp; Diagrams)</h1><h1 class="lang-hi">डीप लर्निंग क्या है? – पूरी गाइड (चार्ट और डायग्राम सहित)</h1>
-<p class="lang-en">The complete story of AI's most powerful form—AI vs ML vs DL, hierarchical feature learning, scaling curves, GPU vs CPU, and frameworks.</p><p class="lang-hi">AI के सबसे शक्तिशाली रूप की पूरी कहानी—AI vs ML vs DL, लेयर-बाय-लेयर लर्निंग, स्केलिंग कर्व, GPU vs CPU और Frameworks तक।</p>
+  <span class="badge lang-en">🚀 AI &amp; Deep Learning Mega Guide</span>
+  <span class="badge lang-hi">🚀 AI &amp; Deep Learning मेगा गाइड</span>
+  <h1 class="lang-en">What is Deep Learning? – The Complete Mega Guide (20 Sections + Charts)</h1>
+  <h1 class="lang-hi">डीप लर्निंग क्या है? – पूरी मेगा गाइड (20 सेक्शन + चार्ट)</h1>
+  <p class="lang-en">From basics to LLMs, training loops to deployment — every concept explained with diagrams, graphs, tables and real-world examples.</p>
+  <p class="lang-hi">बेसिक्स से LLM तक, ट्रेनिंग लूप से डिप्लॉयमेंट तक — हर कॉन्सेप्ट डायग्राम, ग्राफ, टेबल और रियल-वर्ल्ड उदाहरणों के साथ।</p>
 </div>
+
 <div class="container">
+
+<!-- ================= TOC ================= -->
 <nav class="toc">
-<h2 class="lang-en">📖 Table of Contents</h2><h2 class="lang-hi">📖 विषय-सूची (Table of Contents)</h2>
-<ol>
-<li><a href="#sec-what"><span class="lang-en">1. What is Deep Learning?</span><span class="lang-hi">1. डीप लर्निंग क्या है?</span></a></li>
-<li><a href="#sec-vs"><span class="lang-en">2. AI vs ML vs DL (Diagram)</span><span class="lang-hi">2. AI vs ML vs DL (डायग्राम)</span></a></li>
-<li><a href="#sec-how"><span class="lang-en">3. How It Works (Layers)</span><span class="lang-hi">3. लेयर-बाय-लेयर लर्निंग</span></a></li>
-<li><a href="#sec-scaling"><span class="lang-en">4. Performance vs Data (Graph)</span><span class="lang-hi">4. डेटा के साथ प्रदर्शन (ग्राफ़)</span></a></li>
-<li><a href="#sec-types"><span class="lang-en">5. Major Types</span><span class="lang-hi">5. प्रमुख प्रकार</span></a></li>
-<li><a href="#sec-hardware"><span class="lang-en">6. CPU vs GPU vs TPU (Chart)</span><span class="lang-hi">6. CPU vs GPU vs TPU (चार्ट)</span></a></li>
-<li><a href="#sec-frameworks"><span class="lang-en">7. Frameworks Comparison</span><span class="lang-hi">7. Frameworks तुलना</span></a></li>
-<li><a href="#sec-examples"><span class="lang-en">8. Real-Life Examples</span><span class="lang-hi">8. रोज़मर्रा के उदाहरण</span></a></li>
-<li><a href="#sec-pros-cons"><span class="lang-en">9. Advantages &amp; Limitations</span><span class="lang-hi">9. फायदे और सीमाएँ</span></a></li>
-<li><a href="#sec-faq"><span class="lang-en">10. FAQ</span><span class="lang-hi">10. FAQ</span></a></li>
-</ol>
+  <h2 class="lang-en">📖 Table of Contents</h2>
+  <h2 class="lang-hi">📖 विषय-सूची (Table of Contents)</h2>
+  <ol>
+    <li><a href="#sec-what"><span class="lang-en">1. What is Deep Learning?</span><span class="lang-hi">1. डीप लर्निंग क्या है?</span></a></li>
+    <li><a href="#sec-vs"><span class="lang-en">2. AI vs ML vs DL</span><span class="lang-hi">2. AI vs ML vs DL</span></a></li>
+    <li><a href="#sec-nn"><span class="lang-en">3. Neural Network Anatomy</span><span class="lang-hi">3. न्यूरल नेटवर्क की बनावट</span></a></li>
+    <li><a href="#sec-how"><span class="lang-en">4. How It Works (Layers)</span><span class="lang-hi">4. लेयर-बाय-लेयर लर्निंग</span></a></li>
+    <li><a href="#sec-training"><span class="lang-en">5. Training Loop</span><span class="lang-hi">5. ट्रेनिंग लूप</span></a></li>
+    <li><a href="#sec-activation"><span class="lang-en">6. Activation Functions</span><span class="lang-hi">6. एक्टिवेशन फंक्शन्स</span></a></li>
+    <li><a href="#sec-loss"><span class="lang-en">7. Loss &amp; Optimizer</span><span class="lang-hi">7. Loss और Optimizer</span></a></li>
+    <li><a href="#sec-scaling"><span class="lang-en">8. Performance vs Data (Graph)</span><span class="lang-hi">8. डेटा के साथ प्रदर्शन (ग्राफ़)</span></a></li>
+    <li><a href="#sec-overfit"><span class="lang-en">9. Overfitting &amp; Regularization</span><span class="lang-hi">9. Overfitting और रेगुलराइज़ेशन</span></a></li>
+    <li><a href="#sec-types"><span class="lang-en">10. Major Types (CNN/RNN/Transformer)</span><span class="lang-hi">10. प्रमुख प्रकार (CNN/RNN/Transformer)</span></a></li>
+    <li><a href="#sec-transformer"><span class="lang-en">11. Transformer &amp; LLM Deep Dive</span><span class="lang-hi">11. Transformer और LLM की गहराई</span></a></li>
+    <li><a href="#sec-hardware"><span class="lang-en">12. Hardware: CPU vs GPU vs TPU</span><span class="lang-hi">12. हार्डवेयर: CPU vs GPU vs TPU</span></a></li>
+    <li><a href="#sec-frameworks"><span class="lang-en">13. Frameworks Comparison</span><span class="lang-hi">13. Frameworks तुलना</span></a></li>
+    <li><a href="#sec-train-finetune"><span class="lang-en">14. Training vs Fine-tuning vs Inference</span><span class="lang-hi">14. ट्रेनिंग vs फाइन-ट्यूनिंग vs इन्फरेंस</span></a></li>
+    <li><a href="#sec-metrics"><span class="lang-en">15. How to Measure (Metrics)</span><span class="lang-hi">15. मॉडल कैसे मापें (Metrics)</span></a></li>
+    <li><a href="#sec-mlops"><span class="lang-en">16. Deployment &amp; MLOps</span><span class="lang-hi">16. डिप्लॉयमेंट और MLOps</span></a></li>
+    <li><a href="#sec-examples"><span class="lang-en">17. Real-Life Examples</span><span class="lang-hi">17. रोज़मर्रा के उदाहरण</span></a></li>
+    <li><a href="#sec-pros-cons"><span class="lang-en">18. Advantages &amp; Limitations</span><span class="lang-hi">18. फायदे और सीमाएँ</span></a></li>
+    <li><a href="#sec-roadmap"><span class="lang-en">19. Learning Roadmap + Career</span><span class="lang-hi">19. रोडमैप और करियर</span></a></li>
+    <li><a href="#sec-faq"><span class="lang-en">20. FAQ</span><span class="lang-hi">20. FAQ</span></a></li>
+  </ol>
 </nav>
-<!-- 1. WHAT IS DL -->
+
+<!-- ================= 1. WHAT IS DL ================= -->
 <section id="sec-what">
-<h2><span class="lang-en">1. What is Deep Learning?</span><span class="lang-hi">1. डीप लर्निंग क्या है?</span></h2>
-<div class="lang-en">
-<p><strong>Deep Learning (DL)</strong> is a branch of Machine Learning that uses <strong>Deep Neural Networks</strong>—neural networks with many layers. It is called "deep" because data passes through multiple layers, each learning progressively more complex patterns.</p>
-<p>In simple words, ChatGPT, Gemini, face unlock, and self-driving cars are all powered by Deep Learning.</p>
-<div class="highlight-box">💡 <strong>In one line:</strong> Deep Learning = learning features automatically through multi-layer neural networks.</div>
-</div><div class="lang-hi">
-<p><strong>डीप लर्निंग (Deep Learning / DL)</strong> मशीन लर्निंग की एक शाखा है, जिसमें <strong>कई परतों वाले न्यूरल नेटवर्क (Deep Neural Networks)</strong> का उपयोग होता है। इसे "डीप" (गहरा) इसलिए कहते हैं क्योंकि डेटा कई परतों से गुज़रता है—जहाँ हर परत पिछली परत से ज़्यादा जटिल पैटर्न सीखती है।</p>
-<p>सरल शब्दों में, ChatGPT, Gemini, फेस अनलॉक, और सेल्फ-ड्राइविंग कारें—ये सभी डीप लर्निंग पर आधारित हैं।</p>
-<div class="highlight-box">💡 <strong>एक लाइन में:</strong> डीप लर्निंग = गहरे (multi-layer) न्यूरल नेटवर्क से अपने-आप फीचर सीखने की तकनीक।</div>
-</div>
+  <h2><span class="lang-en">1. What is Deep Learning?</span><span class="lang-hi">1. डीप लर्निंग क्या है?</span></h2>
+  <div class="lang-en">
+    <p><strong>Deep Learning (DL)</strong> is a branch of Machine Learning that uses <strong>Deep Neural Networks</strong>—neural networks with many layers stacked together. It is called "deep" because data passes through multiple layers, each learning progressively more complex patterns.</p>
+    <p>In simple words, ChatGPT, Gemini, face unlock, and self-driving cars are all powered by Deep Learning.</p>
+    <div class="highlight-box">💡 <strong>In one line:</strong> Deep Learning = learning features automatically through multi-layer neural networks.</div>
+  </div>
+  <div class="lang-hi">
+    <p><strong>डीप लर्निंग (Deep Learning / DL)</strong> मशीन लर्निंग की एक शाखा है, जिसमें <strong>कई परतों वाले न्यूरल नेटवर्क (Deep Neural Networks)</strong> का उपयोग होता है। इसे "डीप" (गहरा) इसलिए कहते हैं क्योंकि डेटा कई परतों से गुज़रता है—जहाँ हर परत पिछली परत से ज़्यादा जटिल पैटर्न सीखती है।</p>
+    <p>सरल शब्दों में, ChatGPT, Gemini, फेस अनलॉक, और सेल्फ-ड्राइविंग कारें—ये सभी डीप लर्निंग पर आधारित हैं।</p>
+    <div class="highlight-box">💡 <strong>एक लाइन में:</strong> डीप लर्निंग = गहरे (multi-layer) न्यूरल नेटवर्क से अपने-आप फीचर सीखने की तकनीक।</div>
+  </div>
 </section>
-<!-- 2. AI VS ML VS DL + CONCENTRIC SVG DIAGRAM -->
+
+<!-- ================= 2. AI vs ML vs DL ================= -->
 <section id="sec-vs">
-<h2><span class="lang-en">2. AI vs ML vs DL (Visual Comparison)</span><span class="lang-hi">2. AI vs ML vs DL (आसान तुलना)</span></h2>
-<figure class="chart"><div class="ring c1"><b>AI</b><div class="ring c2"><b>Machine Learning</b><div class="ring c3"><b>Deep Learning</b></div></div></div><figcaption><span class="lang-en">One inside another</span><span class="lang-hi">एक के अंदर एक</span></figcaption></figure>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th class=""><span class="lang-en">Aspect</span><span class="lang-hi">पहलू</span></th><th class=""><span class="lang-en">AI</span><span class="lang-hi">AI</span></th><th class=""><span class="lang-en">ML</span><span class="lang-hi">ML</span></th><th class=""><span class="lang-en">DL</span><span class="lang-hi">DL</span></th>
-</tr>
-</thead>
-<tbody>
-<tr><td class=""><span class="lang-en">Data Need</span><span class="lang-hi">डेटा ज़रूरत</span></td><td class=""><span class="lang-en">Low / Any</span><span class="lang-hi">कम/कोई भी</span></td><td class=""><span class="lang-en">Medium</span><span class="lang-hi">मध्यम</span></td><td class=""><span class="lang-en">Very Large</span><span class="lang-hi">बहुत बड़ा डेटा</span></td></tr>
-<tr><td class=""><span class="lang-en">Hardware</span><span class="lang-hi">हार्डवेयर</span></td><td class=""><span class="lang-en">Standard</span><span class="lang-hi">सामान्य</span></td><td class=""><span class="lang-en">CPU</span><span class="lang-hi">CPU</span></td><td class=""><span class="lang-en">GPU / TPU</span><span class="lang-hi">GPU / TPU</span></td></tr>
-<tr><td class=""><span class="lang-en">Feature Eng.</span><span class="lang-hi">फीचर इंजीनियरिंग</span></td><td class=""><span class="lang-en">Manual</span><span class="lang-hi">मैनुअल</span></td><td class=""><span class="lang-en">Manual</span><span class="lang-hi">मैनुअल</span></td><td class=""><span class="lang-en">Automatic</span><span class="lang-hi">अपने-आप सीखता है</span></td></tr>
-</tbody>
-</table>
-</div>
+  <h2><span class="lang-en">2. AI vs ML vs DL</span><span class="lang-hi">2. AI vs ML vs DL (आसान तुलना)</span></h2>
+  <figure class="chart">
+    <div class="rings">
+      <div class="ring c1"><b>AI</b>
+        <div class="ring c2"><b>Machine Learning</b>
+          <div class="ring c3"><b>Deep Learning</b></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>
+      <span class="lang-en">One inside another — DL is the innermost & most powerful subset</span>
+      <span class="lang-hi">एक के अंदर एक — DL सबसे अंदर और सबसे ताक़तवर हिस्सा है</span>
+    </figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="lang-en">Aspect</span><span class="lang-hi">पहलू</span></th>
+        <th>AI</th><th>ML</th><th>DL</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><span class="lang-en">Data Need</span><span class="lang-hi">डेटा ज़रूरत</span></td>
+          <td><span class="lang-en">Low / Any</span><span class="lang-hi">कम/कोई भी</span></td>
+          <td><span class="lang-en">Medium</span><span class="lang-hi">मध्यम</span></td>
+          <td><span class="lang-en">Very Large</span><span class="lang-hi">बहुत बड़ा</span></td></tr>
+        <tr><td><span class="lang-en">Hardware</span><span class="lang-hi">हार्डवेयर</span></td>
+          <td><span class="lang-en">Standard</span><span class="lang-hi">सामान्य</span></td>
+          <td>CPU</td>
+          <td>GPU / TPU</td></tr>
+        <tr><td><span class="lang-en">Feature Eng.</span><span class="lang-hi">फीचर इंजीनियरिंग</span></td>
+          <td><span class="lang-en">Manual</span><span class="lang-hi">मैनुअल</span></td>
+          <td><span class="lang-en">Manual</span><span class="lang-hi">मैनुअल</span></td>
+          <td><span class="lang-en">Automatic</span><span class="lang-hi">अपने-आप</span></td></tr>
+        <tr><td><span class="lang-en">Training Time</span><span class="lang-hi">ट्रेनिंग समय</span></td>
+          <td><span class="lang-en">Minutes</span><span class="lang-hi">मिनट</span></td>
+          <td><span class="lang-en">Minutes–Hours</span><span class="lang-hi">मिनट–घंटे</span></td>
+          <td><span class="lang-en">Hours–Weeks</span><span class="lang-hi">घंटे–हफ़्ते</span></td></tr>
+        <tr><td><span class="lang-en">Explainability</span><span class="lang-hi">व्याख्या</span></td>
+          <td><span class="lang-en">High</span><span class="lang-hi">ज़्यादा</span></td>
+          <td><span class="lang-en">Medium</span><span class="lang-hi">मध्यम</span></td>
+          <td><span class="lang-en">Low (Black Box)</span><span class="lang-hi">कम (Black Box)</span></td></tr>
+        <tr><td><span class="lang-en">Example</span><span class="lang-hi">उदाहरण</span></td>
+          <td><span class="lang-en">Chess engine, expert system</span><span class="lang-hi">शतरंज इंजन, एक्सपर्ट सिस्टम</span></td>
+          <td><span class="lang-en">Spam filter, decision tree</span><span class="lang-hi">स्पैम फ़िल्टर, डिसीज़न ट्री</span></td>
+          <td><span class="lang-en">ChatGPT, face unlock</span><span class="lang-hi">ChatGPT, फेस अनलॉक</span></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
-<!-- 3. HOW IT WORKS + HIERARCHICAL LAYERS SVG -->
+
+<!-- ================= 3. NEURAL NETWORK ANATOMY ================= -->
+<section id="sec-nn">
+  <h2><span class="lang-en">3. Neural Network Anatomy</span><span class="lang-hi">3. न्यूरल नेटवर्क की बनावट</span></h2>
+  <p class="lang-en">A neural network is made of <strong>layers of neurons</strong>. Data enters at the input layer, gets transformed through hidden layers, and exits at the output layer.</p>
+  <p class="lang-hi">एक न्यूरल नेटवर्क <strong>न्यूरॉन्स की परतों</strong> से बना होता है। डेटा input layer में घुसता है, hidden layers से गुज़रते हुए बदलता है, और output layer से निकलता है।</p>
+
+  <figure class="chart-card">
+    <div class="nn">
+      <div class="col">
+        <div class="node"></div><div class="node"></div><div class="node"></div>
+        <div class="label lang-en">Input</div>
+        <div class="label lang-hi">इनपुट</div>
+      </div>
+      <div class="col">
+        <div class="node orange"></div><div class="node orange"></div><div class="node orange"></div><div class="node orange"></div>
+        <div class="label lang-en">Hidden 1</div>
+        <div class="label lang-hi">हिडन 1</div>
+      </div>
+      <div class="col">
+        <div class="node orange"></div><div class="node orange"></div><div class="node orange"></div><div class="node orange"></div>
+        <div class="label lang-en">Hidden 2</div>
+        <div class="label lang-hi">हिडन 2</div>
+      </div>
+      <div class="col">
+        <div class="node green"></div><div class="node green"></div>
+        <div class="label lang-en">Output</div>
+        <div class="label lang-hi">आउटपुट</div>
+      </div>
+    </div>
+    <figcaption>
+      <span class="lang-en">Each node has a weight, bias and activation — the network learns by adjusting weights</span>
+      <span class="lang-hi">हर नोड में weight, bias और activation होता है — नेटवर्क weights बदलकर सीखता है</span>
+    </figcaption>
+  </figure>
+
+  <div class="grid-3">
+    <div class="mini-card"><h4><span class="lang-en">Neuron</span><span class="lang-hi">न्यूरॉन</span></h4>
+      <p class="lang-en">A tiny unit that multiplies inputs by weights, adds bias, and applies an activation function.</p>
+      <p class="lang-hi">एक छोटी इकाई जो input × weight करती है, bias जोड़ती है, और activation लगाती है।</p></div>
+    <div class="mini-card"><h4><span class="lang-en">Weight</span><span class="lang-hi">Weight</span></h4>
+      <p class="lang-en">How important an input is. Training means adjusting these numbers.</p>
+      <p class="lang-hi">कोई इनपुट कितना ज़रूरी है। ट्रेनिंग का मतलब इन्हीं नंबरों को बदलना है।</p></div>
+    <div class="mini-card"><h4><span class="lang-en">Bias</span><span class="lang-hi">Bias</span></h4>
+      <p class="lang-en">A shift added to the sum, so a neuron can still fire when inputs are zero.</p>
+      <p class="lang-hi">जोड़ में एक शिफ्ट, ताकि इनपुट शून्य हो तब भी न्यूरॉन बोल सके।</p></div>
+  </div>
+
+  <div class="mono">
+y = activation( w₁x₁ + w₂x₂ + … + wₙxₙ + b )
+  </div>
+</section>
+
+<!-- ================= 4. HOW IT WORKS ================= -->
 <section id="sec-how">
-<h2><span class="lang-en">3. How It Works (Hierarchical Feature Learning)</span><span class="lang-hi">3. कैसे काम करता है? (लेयर-बाय-लेयर लर्निंग)</span></h2>
-<figure class="chart"><div class="bx c0"><em>🖼️</em><b><span class="lang-en">Photo pixels</span><span class="lang-hi">फोटो के पिक्सेल</span></b></div><i class="ar">▼</i><div class="bx c1"><em>📐</em><b><span class="lang-en">Layer 1: edges and lines</span><span class="lang-hi">परत 1: किनारे और रेखाएँ</span></b></div><i class="ar">▼</i><div class="bx c2"><em>👂</em><b><span class="lang-en">Layer 2: shapes such as eyes and ears</span><span class="lang-hi">परत 2: आँख, कान जैसे आकार</span></b></div><i class="ar">▼</i><div class="bx c3"><em>🐱</em><b><span class="lang-en">Layer 3: the whole face</span><span class="lang-hi">परत 3: पूरा चेहरा</span></b></div><i class="ar">▼</i><div class="bx c4"><em>✅</em><b><span class="lang-en">Result: cat</span><span class="lang-hi">नतीजा: बिल्ली</span></b></div><figcaption><span class="lang-en">Each layer picks up something more complex (simplified)</span><span class="lang-hi">हर परत पिछली से जटिल चीज़ पहचानती है (सरल रूप)</span></figcaption></figure>
+  <h2><span class="lang-en">4. How It Works (Hierarchical Feature Learning)</span><span class="lang-hi">4. कैसे काम करता है? (लेयर-बाय-लेयर लर्निंग)</span></h2>
+  <figure class="chart">
+    <div class="flow">
+      <div class="bx c0"><em>🖼️</em><b><span class="lang-en">Photo pixels</span><span class="lang-hi">फोटो के पिक्सेल</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c1"><em>📐</em><b><span class="lang-en">Layer 1: edges &amp; lines</span><span class="lang-hi">परत 1: किनारे और रेखाएँ</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c2"><em>👂</em><b><span class="lang-en">Layer 2: shapes (eyes, ears)</span><span class="lang-hi">परत 2: आकार (आँख, कान)</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c3"><em>🐱</em><b><span class="lang-en">Layer 3: whole face</span><span class="lang-hi">परत 3: पूरा चेहरा</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c4"><em>✅</em><b><span class="lang-en">Result: cat</span><span class="lang-hi">नतीजा: बिल्ली</span></b></div>
+    </div>
+    <figcaption>
+      <span class="lang-en">Each layer picks up something more complex than the previous one</span>
+      <span class="lang-hi">हर परत पिछली से ज़्यादा जटिल चीज़ पहचानती है</span>
+    </figcaption>
+  </figure>
 </section>
-<!-- 4. DATA SCALING CURVE SVG -->
+
+<!-- ================= 5. TRAINING LOOP ================= -->
+<section id="sec-training">
+  <h2><span class="lang-en">5. Training Loop (How It Learns)</span><span class="lang-hi">5. ट्रेनिंग लूप (कैसे सीखता है)</span></h2>
+  <div class="mono">
+Forward Pass  →  Loss (गलती)  →  Backpropagation  →  Weight Update
+      ↑                                                     │
+      └──────────────── दोहराओ (हज़ारों बार) ────────────────┘
+  </div>
+
+  <div class="grid-2">
+    <div class="mini-card">
+      <h4><span class="lang-en">1. Forward Pass</span><span class="lang-hi">1. Forward Pass</span></h4>
+      <p class="lang-en">Input flows through the network and produces a prediction.</p>
+      <p class="lang-hi">डेटा नेटवर्क से गुज़रता है और एक prediction बनता है।</p>
+    </div>
+    <div class="mini-card">
+      <h4><span class="lang-en">2. Loss</span><span class="lang-hi">2. Loss (गलती)</span></h4>
+      <p class="lang-en">The difference between prediction and correct answer.</p>
+      <p class="lang-hi">Prediction और सही जवाब के बीच का फ़र्क।</p>
+    </div>
+    <div class="mini-card">
+      <h4><span class="lang-en">3. Backpropagation</span><span class="lang-hi">3. Backpropagation</span></h4>
+      <p class="lang-en">Error is sent backwards to every weight via the chain rule.</p>
+      <p class="lang-hi">गलती का असर chain rule से हर weight पर पीछे की ओर भेजा जाता है।</p>
+    </div>
+    <div class="mini-card">
+      <h4><span class="lang-en">4. Optimizer</span><span class="lang-hi">4. Optimizer (Adam/SGD)</span></h4>
+      <p class="lang-en">Weights are nudged slightly so the error drops next time.</p>
+      <p class="lang-hi">Weights थोड़े-थोड़े सुधारे जाते हैं ताकि अगली बार गलती कम हो।</p>
+    </div>
+  </div>
+
+  <figure class="chart">
+    <svg viewBox="0 0 340 180" role="img" aria-label="Loss curve during training">
+      <g stroke="#e3e6ea" stroke-width="1">
+        <line x1="40" y1="20" x2="320" y2="20"/>
+        <line x1="40" y1="60" x2="320" y2="60"/>
+        <line x1="40" y1="100" x2="320" y2="100"/>
+        <line x1="40" y1="140" x2="320" y2="140"/>
+      </g>
+      <line x1="40" y1="20" x2="40" y2="160" stroke="#4a4d52" stroke-width="2"/>
+      <line x1="40" y1="160" x2="325" y2="160" stroke="#4a4d52" stroke-width="2"/>
+      <text x="182" y="176" font-size="10" fill="#4a4d52" text-anchor="middle">Epochs →</text>
+      <text x="14" y="90" font-size="10" fill="#4a4d52" transform="rotate(-90 14 90)" text-anchor="middle">Loss →</text>
+      <!-- Training loss: decreasing -->
+      <path d="M50 30 C100 90, 160 130, 230 145 C270 150, 300 150, 315 151"
+            fill="none" stroke="#1a73e8" stroke-width="4" stroke-linecap="round"/>
+      <!-- Validation loss: decreases then rises (overfit) -->
+      <path d="M50 35 C100 95, 160 130, 230 140 C270 130, 300 105, 315 85"
+            fill="none" stroke="#ff6b35" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4"/>
+      <circle cx="230" cy="135" r="4" fill="#fff" stroke="#b3261e" stroke-width="2"/>
+      <text x="238" y="130" font-size="9" fill="#b3261e">best</text>
+    </svg>
+    <div class="chart-legend">
+      <span><i class="dot" style="background:#1a73e8"></i><span class="lang-en">Training loss</span><span class="lang-hi">ट्रेनिंग लॉस</span></span>
+      <span><i class="dot" style="background:#ff6b35"></i><span class="lang-en">Validation loss</span><span class="lang-hi">वैलिडेशन लॉस</span></span>
+    </div>
+    <figcaption>
+      <span class="lang-en">Loss should drop during training; if validation starts rising, the model is overfitting</span>
+      <span class="lang-hi">ट्रेनिंग में लॉस गिरना चाहिए; वैलिडेशन बढ़ने लगे तो मॉडल overfit कर रहा है</span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ================= 6. ACTIVATION FUNCTIONS ================= -->
+<section id="sec-activation">
+  <h2><span class="lang-en">6. Activation Functions</span><span class="lang-hi">6. एक्टिवेशन फंक्शन्स</span></h2>
+  <p class="lang-en">Activation functions add non-linearity. Without them, even 100 layers would just be one big linear model.</p>
+  <p class="lang-hi">एक्टिवेशन फंक्शन्स non-linearity जोड़ते हैं। इनके बिना 100 परतें भी सिर्फ़ एक बड़ा linear मॉडल ही रहेंगी।</p>
+
+  <div class="grid-3">
+    <div class="mini-card"><h4>ReLU</h4>
+      <p class="lang-en">max(0, x) — fast, most common in hidden layers.</p>
+      <p class="lang-hi">max(0, x) — तेज़, hidden layers में सबसे आम।</p></div>
+    <div class="mini-card"><h4>Sigmoid</h4>
+      <p class="lang-en">Squashes to (0, 1) — used for binary output.</p>
+      <p class="lang-hi">(0, 1) में दबाता है — binary output के लिए।</p></div>
+    <div class="mini-card"><h4>Softmax</h4>
+      <p class="lang-en">Converts scores to probabilities — used in multi-class output.</p>
+      <p class="lang-hi">स्कोर को probability में बदलता है — multi-class output के लिए।</p></div>
+    <div class="mini-card"><h4>Tanh</h4>
+      <p class="lang-en">Squashes to (-1, 1) — zero-centered version of sigmoid.</p>
+      <p class="lang-hi">(-1, 1) में दबाता है — sigmoid का zero-centered रूप।</p></div>
+    <div class="mini-card"><h4>GELU</h4>
+      <p class="lang-en">Smooth ReLU — used in modern Transformers (GPT, BERT).</p>
+      <p class="lang-hi">चिकना ReLU — आज के Transformer (GPT, BERT) में।</p></div>
+    <div class="mini-card"><h4>Leaky ReLU</h4>
+      <p class="lang-en">Lets a tiny negative slope — avoids "dead neurons".</p>
+      <p class="lang-hi">थोड़ी negative ढलान देता है — "dead neurons" से बचाता है।</p></div>
+  </div>
+
+  <figure class="chart">
+    <svg viewBox="0 0 360 180" role="img" aria-label="Activation function shapes">
+      <line x1="20" y1="90" x2="340" y2="90" stroke="#bbb"/>
+      <line x1="180" y1="20" x2="180" y2="160" stroke="#bbb"/>
+      <!-- ReLU: flat then linear -->
+      <path d="M40 90 L180 90 L320 30" fill="none" stroke="#1a73e8" stroke-width="3"/>
+      <!-- Sigmoid: S-curve -->
+      <path d="M40 150 C90 150, 130 90, 180 90 C230 90, 270 30, 320 30"
+            fill="none" stroke="#ff6b35" stroke-width="3" stroke-dasharray="6 4"/>
+      <!-- Tanh: S-curve centered -->
+      <path d="M40 160 C90 160, 130 90, 180 90 C230 90, 270 20, 320 20"
+            fill="none" stroke="#1b6e34" stroke-width="3" stroke-dotter="4 4"/>
+      <text x="305" y="28" font-size="11" fill="#1a73e8">ReLU</text>
+      <text x="305" y="40" font-size="11" fill="#ff6b35">Sigmoid</text>
+      <text x="305" y="52" font-size="11" fill="#1b6e34">Tanh</text>
+    </svg>
+    <figcaption>
+      <span class="lang-en">Shape of the three most common activations</span>
+      <span class="lang-hi">तीन सबसे आम एक्टिवेशन की शक्लें</span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ================= 7. LOSS & OPTIMIZER ================= -->
+<section id="sec-loss">
+  <h2><span class="lang-en">7. Loss &amp; Optimizer</span><span class="lang-hi">7. Loss और Optimizer</span></h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="lang-en">Loss (What to minimise)</span><span class="lang-hi">Loss (जिसे कम करना है)</span></th>
+        <th><span class="lang-en">Use For</span><span class="lang-hi">किसके लिए</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td>MSE (Mean Squared Error)</td><td><span class="lang-en">Regression (predicting numbers)</span><span class="lang-hi">रिग्रेशन (नंबर भविष्यवाणी)</span></td></tr>
+        <tr><td>Cross-Entropy</td><td><span class="lang-en">Classification (predicting classes)</span><span class="lang-hi">वर्गीकरण (क्लास भविष्यवाणी)</span></td></tr>
+        <tr><td>Binary Cross-Entropy</td><td><span class="lang-en">Two-class problems</span><span class="lang-hi">दो-क्लास समस्या</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="lang-en">Optimizer</span><span class="lang-hi">Optimizer</span></th>
+        <th><span class="lang-en">How it moves weights</span><span class="lang-hi">weights कैसे बदलता है</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td>SGD</td><td><span class="lang-en">Simple — step in the steepest direction</span><span class="lang-hi">सरल — सबसे तेज़ ढलान की दिशा में कदम</span></td></tr>
+        <tr><td>Adam</td><td><span class="lang-en">Adaptive — most popular default</span><span class="lang-hi">एडाप्टिव — सबसे लोकप्रिय डिफ़ॉल्ट</span></td></tr>
+        <tr><td>RMSprop</td><td><span class="lang-en">Good for RNNs and recurrent tasks</span><span class="lang-hi">RNN और recurrent काम के लिए अच्छा</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box">
+    <span class="lang-en">🧠 <strong>Learning rate:</strong> The size of each step. Too high → model jumps around and never settles. Too low → training is painfully slow.</span>
+    <span class="lang-hi">🧠 <strong>Learning rate:</strong> हर कदम का आकार। बहुत ज़्यादा → मॉडल इधर-उधर कूदता रहता है। बहुत कम → ट्रेनिंग बहुत धीमी।</span>
+  </div>
+</section>
+
+<!-- ================= 8. SCALING ================= -->
 <section id="sec-scaling">
-<h2><span class="lang-en">4. Performance vs Data Size</span><span class="lang-hi">4. डेटा के साथ प्रदर्शन (DL बनाम Traditional ML)</span></h2>
-<figure class="chart"><svg aria-label="performance against data" role="img" viewbox="0 0 300 180"><path d="M25 10V160H290" fill="none" stroke="currentColor"></path><path d="M25 150C70 80 130 75 285 72" fill="none" stroke="#1a73e8" stroke-width="5"></path><path d="M25 155C110 130 170 60 285 18" fill="none" stroke="#ff6b35" stroke-width="5"></path></svg><div>🔵 <span class="lang-en">Traditional ML</span><span class="lang-hi">पारंपरिक ML</span>   🟠 Deep Learning<br/><span class="lang-en">Up: performance | Across: data →</span><span class="lang-hi">खड़ा: प्रदर्शन ↑ | आड़ा: डेटा →</span></div><figcaption><span class="lang-en">With more data, DL often pulls ahead (concept sketch)</span><span class="lang-hi">ज़्यादा डेटा पर DL अक्सर आगे निकलता है (अवधारणा का चित्र)</span></figcaption></figure>
+  <h2><span class="lang-en">8. Performance vs Data Size</span><span class="lang-hi">8. डेटा के साथ प्रदर्शन (DL बनाम Traditional ML)</span></h2>
+  <figure class="chart">
+    <svg viewBox="0 0 340 200" role="img" aria-label="Performance against data size">
+      <g stroke="#e3e6ea" stroke-width="1">
+        <line x1="40" y1="20" x2="320" y2="20"/>
+        <line x1="40" y1="60" x2="320" y2="60"/>
+        <line x1="40" y1="100" x2="320" y2="100"/>
+        <line x1="40" y1="140" x2="320" y2="140"/>
+      </g>
+      <line x1="40" y1="20" x2="40" y2="170" stroke="#4a4d52" stroke-width="2"/>
+      <line x1="40" y1="170" x2="325" y2="170" stroke="#4a4d52" stroke-width="2"/>
+      <g font-size="9" fill="#4a4d52" text-anchor="end">
+        <text x="35" y="24">100</text><text x="35" y="64">75</text>
+        <text x="35" y="104">50</text><text x="35" y="144">25</text>
+      </g>
+      <text x="182" y="192" font-size="10" fill="#4a4d52" text-anchor="middle">Data Size →</text>
+      <text x="12" y="95" font-size="10" fill="#4a4d52" transform="rotate(-90 12 95)" text-anchor="middle">Performance →</text>
+      <path d="M45 160 C80 120, 110 105, 150 98 C190 92, 240 90, 315 89"
+            fill="none" stroke="#1a73e8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M45 163 C110 150, 180 105, 240 60 C270 38, 295 26, 318 22"
+            fill="none" stroke="#ff6b35" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="205" cy="85" r="5" fill="#fff" stroke="#b3261e" stroke-width="2"/>
+      <text x="212" y="78" font-size="9" fill="#b3261e">Crossover</text>
+    </svg>
+    <div class="chart-legend">
+      <span><i class="dot" style="background:#1a73e8"></i><span class="lang-en">Traditional ML</span><span class="lang-hi">पारंपरिक ML</span></span>
+      <span><i class="dot" style="background:#ff6b35"></i><span class="lang-en">Deep Learning</span><span class="lang-hi">डीप लर्निंग</span></span>
+    </div>
+    <figcaption>
+      <span class="lang-en">Traditional ML plateaus; Deep Learning keeps improving with more data</span>
+      <span class="lang-hi">पारंपरिक ML एक सीमा पर रुक जाता है; डीप लर्निंग डेटा बढ़ने पर लगातार बेहतर होता है</span>
+    </figcaption>
+  </figure>
+  <div class="highlight-box">
+    <span class="lang-en">📌 <strong>Scaling law:</strong> In DL, bigger models trained on more data often keep getting better — a key reason for the LLM boom.</span>
+    <span class="lang-hi">📌 <strong>Scaling law:</strong> DL में बड़े मॉडल और ज़्यादा डेटा पर मॉडल और बेहतर होते जाते हैं — LLM क्रांति की बड़ी वजह यही है।</span>
+  </div>
 </section>
-<!-- 5. TYPES -->
+
+<!-- ================= 9. OVERFITTING ================= -->
+<section id="sec-overfit">
+  <h2><span class="lang-en">9. Overfitting &amp; Regularization</span><span class="lang-hi">9. Overfitting और रेगुलराइज़ेशन</span></h2>
+  <div class="grid-2">
+    <div class="mini-card"><h4>Underfitting</h4>
+      <p class="lang-en">Model too simple — misses patterns in both training and test data.</p>
+      <p class="lang-hi">मॉडल बहुत सरल — ट्रेनिंग और टेस्ट दोनों में पैटर्न चूकता है।</p></div>
+    <div class="mini-card"><h4>Overfitting</h4>
+      <p class="lang-en">Model memorises training data — great on training, bad on new data.</p>
+      <p class="lang-hi">मॉडल ट्रेनिंग डेटा रट लेता है — ट्रेनिंग पर शानदार, नए डेटा पर खराब।</p></div>
+  </div>
+
+  <figure class="chart">
+    <svg viewBox="0 0 340 180" role="img" aria-label="Underfit, good fit, overfit">
+      <!-- 3 mini plots -->
+      <g transform="translate(0,0)">
+        <line x1="20" y1="120" x2="100" y2="120" stroke="#bbb"/>
+        <line x1="20" y1="20" x2="20" y2="120" stroke="#bbb"/>
+        <circle cx="35" cy="90" r="3" fill="#1a73e8"/>
+        <circle cx="50" cy="70" r="3" fill="#1a73e8"/>
+        <circle cx="65" cy="55" r="3" fill="#1a73e8"/>
+        <circle cx="85" cy="40" r="3" fill="#1a73e8"/>
+        <line x1="20" y1="100" x2="100" y2="70" stroke="#1a73e8" stroke-width="2"/>
+        <text x="60" y="140" font-size="10" text-anchor="middle" fill="#4a4d52">Underfit</text>
+      </g>
+      <g transform="translate(110,0)">
+        <line x1="20" y1="120" x2="100" y2="120" stroke="#bbb"/>
+        <line x1="20" y1="20" x2="20" y2="120" stroke="#bbb"/>
+        <circle cx="35" cy="90" r="3" fill="#1a73e8"/>
+        <circle cx="50" cy="70" r="3" fill="#1a73e8"/>
+        <circle cx="65" cy="55" r="3" fill="#1a73e8"/>
+        <circle cx="85" cy="40" r="3" fill="#1a73e8"/>
+        <path d="M30 95 C50 75, 70 55, 90 42" fill="none" stroke="#1b6e34" stroke-width="2"/>
+        <text x="60" y="140" font-size="10" text-anchor="middle" fill="#1b6e34">Good fit</text>
+      </g>
+      <g transform="translate(220,0)">
+        <line x1="20" y1="120" x2="100" y2="120" stroke="#bbb"/>
+        <line x1="20" y1="20" x2="20" y2="120" stroke="#bbb"/>
+        <circle cx="35" cy="90" r="3" fill="#1a73e8"/>
+        <circle cx="50" cy="70" r="3" fill="#1a73e8"/>
+        <circle cx="65" cy="55" r="3" fill="#1a73e8"/>
+        <circle cx="85" cy="40" r="3" fill="#1a73e8"/>
+        <path d="M30 95 C40 60, 55 100, 65 50 C75 100, 90 60, 95 40"
+              fill="none" stroke="#b3261e" stroke-width="2"/>
+        <text x="60" y="140" font-size="10" text-anchor="middle" fill="#b3261e">Overfit</text>
+      </g>
+    </svg>
+    <figcaption>
+      <span class="lang-en">Underfit = too simple, Good fit = right balance, Overfit = memorises noise</span>
+      <span class="lang-hi">Underfit = बहुत सरल, Good fit = सही संतुलन, Overfit = शोर रट लेता है</span>
+    </figcaption>
+  </figure>
+
+  <h3><span class="lang-en">Fixes</span><span class="lang-hi">इलाज</span></h3>
+  <ul class="styled lang-en">
+    <li><strong>Dropout</strong> — randomly switch off neurons during training.</li>
+    <li><strong>L1 / L2 regularization</strong> — penalise large weights.</li>
+    <li><strong>Data augmentation</strong> — more varied training data.</li>
+    <li><strong>Early stopping</strong> — stop when validation loss starts rising.</li>
+    <li><strong>Batch normalization</strong> — stabilises and speeds up training.</li>
+  </ul>
+  <ul class="styled lang-hi">
+    <li><strong>Dropout</strong> — ट्रेनिंग के दौरान कुछ न्यूरॉन बंद कर देना।</li>
+    <li><strong>L1 / L2 regularization</strong> — बड़े weights पर जुर्माना।</li>
+    <li><strong>Data augmentation</strong> — ज़्यादा विविध ट्रेनिंग डेटा।</li>
+    <li><strong>Early stopping</strong> — वैलिडेशन लॉस बढ़ने पर रोक देना।</li>
+    <li><strong>Batch normalization</strong> — ट्रेनिंग को स्थिर और तेज़ बनाता है।</li>
+  </ul>
+</section>
+
+<!-- ================= 10. TYPES ================= -->
 <section id="sec-types">
-<h2><span class="lang-en">5. Major Types</span><span class="lang-hi">5. प्रमुख प्रकार</span></h2>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th class=""><span class="lang-en">Type</span><span class="lang-hi">प्रकार</span></th><th class=""><span class="lang-en">Core Strength</span><span class="lang-hi">मुख्य कार्य</span></th><th class=""><span class="lang-en">Popular Use</span><span class="lang-hi">प्रसिद्ध उपयोग</span></th>
-</tr>
-</thead>
-<tbody>
-<tr><td><strong>CNN</strong></td><td class=""><span class="lang-en">Image patterns</span><span class="lang-hi">छवि पैटर्न पहचान</span></td><td class=""><span class="lang-en">Medical scans, face unlock</span><span class="lang-hi">मेडिकल स्कैन, फेस अनलॉक</span></td></tr>
-<tr><td><strong>RNN / LSTM</strong></td><td class=""><span class="lang-en">Sequence memory</span><span class="lang-hi">क्रम (Sequence) याद</span></td><td class=""><span class="lang-en">Speech, time series</span><span class="lang-hi">स्पीच, टाइम सीरीज़</span></td></tr>
-<tr><td><strong>Transformer</strong></td><td class=""><span class="lang-en">Self-Attention</span><span class="lang-hi">Self-Attention</span></td><td class=""><span class="lang-en">ChatGPT, Gemini, translation</span><span class="lang-hi">ChatGPT, Gemini, अनुवाद</span></td></tr>
-<tr><td><strong>GAN / Diffusion</strong></td><td class=""><span class="lang-en">Generating new data</span><span class="lang-hi">नया डेटा बनाना</span></td><td class=""><span class="lang-en">Image &amp; video generation</span><span class="lang-hi">इमेज और वीडियो जनरेशन</span></td></tr>
-<tr><td><strong>Autoencoder</strong></td><td class=""><span class="lang-en">Compression / denoising</span><span class="lang-hi">कंप्रेशन / डी-नॉइज़िंग</span></td><td class=""><span class="lang-en">Image restoration</span><span class="lang-hi">इमेज साफ़ करना</span></td></tr>
-</tbody>
-</table>
-</div>
-<figure class="chart"><div class="pics"><div class="bx c1"><em>🖼️</em><b><span class="lang-en">CNN: images</span><span class="lang-hi">CNN: फोटो</span></b></div><div class="bx c2"><em>🎙️</em><b><span class="lang-en">RNN: speech</span><span class="lang-hi">RNN: आवाज़</span></b></div><div class="bx c3"><em>💬</em><b><span class="lang-en">Transformer: language</span><span class="lang-hi">Transformer: भाषा</span></b></div><div class="bx c4"><em>🎨</em><b><span class="lang-en">GAN / Diffusion: new images</span><span class="lang-hi">GAN / Diffusion: नई तस्वीरें</span></b></div><div class="bx c5"><em>🧹</em><b><span class="lang-en">Autoencoder: clean-up</span><span class="lang-hi">Autoencoder: सफ़ाई</span></b></div></div><figcaption><span class="lang-en">Which model for which job</span><span class="lang-hi">किस काम के लिए कौन-सा मॉडल</span></figcaption></figure></section>
-<!-- 6. HARDWARE BAR CHART (CPU vs GPU vs TPU) -->
+  <h2><span class="lang-en">10. Major Types</span><span class="lang-hi">10. प्रमुख प्रकार</span></h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="lang-en">Type</span><span class="lang-hi">प्रकार</span></th>
+        <th><span class="lang-en">Core Strength</span><span class="lang-hi">मुख्य कार्य</span></th>
+        <th><span class="lang-en">Popular Use</span><span class="lang-hi">प्रसिद्ध उपयोग</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>CNN</strong></td>
+          <td><span class="lang-en">Image patterns</span><span class="lang-hi">छवि पैटर्न</span></td>
+          <td><span class="lang-en">Medical scans, face unlock</span><span class="lang-hi">मेडिकल स्कैन, फेस अनलॉक</span></td></tr>
+        <tr><td><strong>RNN / LSTM / GRU</strong></td>
+          <td><span class="lang-en">Sequence memory</span><span class="lang-hi">क्रम याद रखना</span></td>
+          <td><span class="lang-en">Speech, time series</span><span class="lang-hi">स्पीच, टाइम सीरीज़</span></td></tr>
+        <tr><td><strong>Transformer</strong></td>
+          <td>Self-Attention</td>
+          <td><span class="lang-en">ChatGPT, Gemini, translation</span><span class="lang-hi">ChatGPT, Gemini, अनुवाद</span></td></tr>
+        <tr><td><strong>GAN</strong></td>
+          <td><span class="lang-en">Generator vs Discriminator</span><span class="lang-hi">जेनरेटर vs डिस्क्रिमिनेटर</span></td>
+          <td><span class="lang-en">Realistic image generation</span><span class="lang-hi">वास्तविक दिखने वाली इमेज</span></td></tr>
+        <tr><td><strong>Diffusion</strong></td>
+          <td><span class="lang-en">Remove noise step by step</span><span class="lang-hi">धीरे-धीरे शोर हटाना</span></td>
+          <td>Midjourney, Stable Diffusion</td></tr>
+        <tr><td><strong>Autoencoder</strong></td>
+          <td><span class="lang-en">Compression / denoising</span><span class="lang-hi">कंप्रेशन / डी-नॉइज़िंग</span></td>
+          <td><span class="lang-en">Image restoration</span><span class="lang-hi">इमेज साफ़ करना</span></td></tr>
+        <tr><td><strong>Reinforcement Learning</strong></td>
+          <td><span class="lang-en">Trial &amp; error with rewards</span><span class="lang-hi">रिवॉर्ड से ट्रायल-एंड-एरर</span></td>
+          <td><span class="lang-en">Game bots, robotics</span><span class="lang-hi">गेम बॉट, रोबोटिक्स</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="chart">
+    <div class="pics">
+      <div class="bx c1"><em>🖼️</em><b><span class="lang-en">CNN: images</span><span class="lang-hi">CNN: फोटो</span></b></div>
+      <div class="bx c2"><em>🎙️</em><b><span class="lang-en">RNN: speech</span><span class="lang-hi">RNN: आवाज़</span></b></div>
+      <div class="bx c3"><em>💬</em><b><span class="lang-en">Transformer: language</span><span class="lang-hi">Transformer: भाषा</span></b></div>
+      <div class="bx c4"><em>🎨</em><b><span class="lang-en">GAN / Diffusion: new images</span><span class="lang-hi">GAN / Diffusion: नई तस्वीरें</span></b></div>
+      <div class="bx c5"><em>🧹</em><b><span class="lang-en">Autoencoder: clean-up</span><span class="lang-hi">Autoencoder: सफ़ाई</span></b></div>
+      <div class="bx c0"><em>🎮</em><b><span class="lang-en">RL: games &amp; robots</span><span class="lang-hi">RL: गेम और रोबोट</span></b></div>
+    </div>
+    <figcaption>
+      <span class="lang-en">Which model for which job</span>
+      <span class="lang-hi">किस काम के लिए कौन-सा मॉडल</span>
+    </figcaption>
+  </figure>
+
+  <h3><span class="lang-en">CNN in one glance</span><span class="lang-hi">CNN एक नज़र में</span></h3>
+  <div class="mono">
+Photo → [Conv 1] → [Pool 1] → [Conv 2] → [Pool 2] → Flatten → Dense → Output class
+  </div>
+  <h3><span class="lang-en">RNN / LSTM in one glance</span><span class="lang-hi">RNN / LSTM एक नज़र में</span></h3>
+  <div class="mono">
+"मैं खाना" → "खा" → "रहा" → "हूँ"  (हर शब्द पिछली memory से जुड़ा)
+  </div>
+</section>
+
+<!-- ================= 11. TRANSFORMER + LLM ================= -->
+<section id="sec-transformer">
+  <h2><span class="lang-en">11. Transformer &amp; LLM Deep Dive</span><span class="lang-hi">11. Transformer और LLM की गहराई</span></h2>
+  <p class="lang-en">Transformers replaced RNNs because they can process an entire sentence in parallel using <strong>Self-Attention</strong>.</p>
+  <p class="lang-hi">Transformer ने RNN की जगह ली क्योंकि यह पूरे वाक्य को <strong>Self-Attention</strong> से एक साथ parallel में पढ़ सकता है।</p>
+
+  <figure class="chart">
+    <div class="flow">
+      <div class="bx c0"><b><span class="lang-en">Input text (tokens)</span><span class="lang-hi">इनपुट टेक्स्ट (टोकन)</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c1"><b><span class="lang-en">Token Embeddings + Positional Encoding</span><span class="lang-hi">टोकन एम्बेडिंग + पोज़िशन एन्कोडिंग</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c2"><b><span class="lang-en">Multi-Head Self-Attention</span><span class="lang-hi">मल्टी-हेड सेल्फ-अटेंशन</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c3"><b><span class="lang-en">Feed-Forward Network</span><span class="lang-hi">फीड-फॉरवर्ड नेटवर्क</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c4"><b><span class="lang-en">Repeat × N layers</span><span class="lang-hi">× N परतें दोहराओ</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c5"><b><span class="lang-en">Output: next token probabilities</span><span class="lang-hi">आउटपुट: अगले टोकन की probability</span></b></div>
+    </div>
+    <figcaption>
+      <span class="lang-en">Simplified Transformer block — the core of GPT, Gemini and BERT</span>
+      <span class="lang-hi">सरल Transformer ब्लॉक — GPT, Gemini और BERT का दिल</span>
+    </figcaption>
+  </figure>
+
+  <h3><span class="lang-en">What is an LLM?</span><span class="lang-hi">LLM क्या है?</span></h3>
+  <div class="grid-3">
+    <div class="mini-card"><h4><span class="lang-en">Parameters</span><span class="lang-hi">Parameters</span></h4>
+      <p class="lang-en">Billions of weights trained on huge text corpora.</p>
+      <p class="lang-hi">अरबों weights, विशाल टेक्स्ट डेटा पर ट्रेन।</p></div>
+    <div class="mini-card"><h4><span class="lang-en">Next-token prediction</span><span class="lang-hi">Next-token prediction</span></h4>
+      <p class="lang-en">The core task — guess the next word correctly billions of times.</p>
+      <p class="lang-hi">मुख्य काम — अरबों बार अगला शब्द सही अनुमान लगाना।</p></div>
+    <div class="mini-card"><h4><span class="lang-en">Context window</span><span class="lang-hi">Context window</span></h4>
+      <p class="lang-en">How many tokens the model can "see" at once (e.g. 8K, 128K).</p>
+      <p class="lang-hi">मॉडल एक बार में कितने टोकन "देख" सकता है (जैसे 8K, 128K)।</p></div>
+  </div>
+
+  <div class="highlight-box">
+    <span class="lang-en">🔑 <strong>Self-Attention in a line:</strong> every word asks "which other words matter to me?" and blends their information.</span>
+    <span class="lang-hi">🔑 <strong>Self-Attention एक लाइन में:</strong> हर शब्द पूछता है "मेरे लिए कौन-से दूसरे शब्द ज़रूरी हैं?" और उनकी जानकारी मिला लेता है।</span>
+  </div>
+</section>
+
+<!-- ================= 12. HARDWARE ================= -->
 <section id="sec-hardware">
-<h2><span class="lang-en">6. Hardware: CPU vs GPU vs TPU</span><span class="lang-hi">6. हार्डवेयर: CPU vs GPU vs TPU (चार्ट)</span></h2>
-<figure class="chart"><b><span class="lang-en">Training speed for large DL models</span><span class="lang-hi">बड़े DL मॉडल की ट्रेनिंग गति</span></b><div class="br"><span><span class="lang-en">CPU: a few fast cores</span><span class="lang-hi">CPU: कुछ तेज़ कोर</span></span><div><i class="c1" style="width:15%"> </i></div></div><div class="br"><span><span class="lang-en">GPU: thousands of parallel cores</span><span class="lang-hi">GPU: हज़ारों समानांतर कोर</span></span><div><i class="c4" style="width:80%"> </i></div></div><div class="br"><span><span class="lang-en">TPU: chip built for tensor maths</span><span class="lang-hi">TPU: टेंसर गणना के लिए बना चिप</span></span><div><i class="c2" style="width:90%"> </i></div></div><figcaption><span class="lang-en">Rough illustration only; real speed depends on chip and model</span><span class="lang-hi">केवल अंदाज़ा समझाने के लिए; असली गति चिप और मॉडल पर निर्भर है</span></figcaption></figure>
+  <h2><span class="lang-en">12. Hardware: CPU vs GPU vs TPU</span><span class="lang-hi">12. हार्डवेयर: CPU vs GPU vs TPU (चार्ट)</span></h2>
+  <figure class="chart">
+    <b><span class="lang-en">Training speed for large DL models (concept)</span><span class="lang-hi">बड़े DL मॉडल की ट्रेनिंग गति (अवधारणा)</span></b>
+    <div class="br"><span><span class="lang-en">CPU: a few fast cores</span><span class="lang-hi">CPU: कुछ तेज़ कोर</span></span>
+      <div><i class="c1" style="width:15%">15%</i></div></div>
+    <div class="br"><span><span class="lang-en">GPU: thousands of parallel cores</span><span class="lang-hi">GPU: हज़ारों समानांतर कोर</span></span>
+      <div><i class="c4" style="width:80%">80%</i></div></div>
+    <div class="br"><span><span class="lang-en">TPU: chip built for tensor maths</span><span class="lang-hi">TPU: टेंसर गणना के लिए बना चिप</span></span>
+      <div><i class="c2" style="width:92%">92%</i></div></div>
+    <figcaption>
+      <span class="lang-en">Real speed depends on chip, model and batch size</span>
+      <span class="lang-hi">असली गति चिप, मॉडल और batch size पर निर्भर है</span>
+    </figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="lang-en">Chip</span><span class="lang-hi">चिप</span></th>
+        <th><span class="lang-en">Best At</span><span class="lang-hi">किसमें सबसे अच्छा</span></th>
+        <th><span class="lang-en">Where Used</span><span class="lang-hi">कहाँ इस्तेमाल</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>CPU</strong></td>
+          <td><span class="lang-en">General tasks, few fast cores</span><span class="lang-hi">सामान्य काम, कुछ तेज़ कोर</span></td>
+          <td><span class="lang-en">Laptop, small models</span><span class="lang-hi">लैपटॉप, छोटे मॉडल</span></td></tr>
+        <tr><td><strong>GPU</strong></td>
+          <td><span class="lang-en">Massive parallel maths</span><span class="lang-hi">बड़े पैमाने पर समानांतर गणना</span></td>
+          <td><span class="lang-en">Training DL models, gaming</span><span class="lang-hi">DL ट्रेनिंग, गेमिंग</span></td></tr>
+        <tr><td><strong>TPU</strong></td>
+          <td><span class="lang-en">Matrix/tensor operations</span><span class="lang-hi">मैट्रिक्स/टेंसर ऑपरेशन</span></td>
+          <td><span class="lang-en">Google Cloud, large models</span><span class="lang-hi">Google Cloud, बड़े मॉडल</span></td></tr>
+        <tr><td><strong>NPU</strong></td>
+          <td><span class="lang-en">On-device AI (mobile)</span><span class="lang-hi">ऑन-डिवाइस AI (मोबाइल)</span></td>
+          <td><span class="lang-en">Smartphones, edge devices</span><span class="lang-hi">स्मार्टफ़ोन, एज डिवाइस</span></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
-<!-- 7. FRAMEWORKS -->
+
+<!-- ================= 13. FRAMEWORKS ================= -->
 <section id="sec-frameworks">
-<h2><span class="lang-en">7. Deep Learning Frameworks</span><span class="lang-hi">7. डीप लर्निंग Frameworks तुलना</span></h2>
-<div class="grid-2">
-<div class="mini-card"><h4>TensorFlow &amp; Keras (Google)</h4><p class="lang-en">Strong for production deployment and beginner-friendly Keras API.</p><p class="lang-hi">प्रोडक्शन डिप्लॉयमेंट और शुरुआती लोगों (Keras) के लिए शानदार।</p></div>
-<div class="mini-card"><h4>PyTorch (Meta)</h4><p class="lang-en">Top choice for research, LLMs, and intuitive debugging.</p><p class="lang-hi">रिसर्च, LLM और आसान डिबगिंग के लिए सबसे लोकप्रिय।</p></div>
-<div class="mini-card"><h4>JAX (Google)</h4><p class="lang-en">Built for high-speed numerical and TPU computing.</p><p class="lang-hi">हाई-स्पीड वैज्ञानिक और TPU कंप्यूटिंग के लिए।</p></div>
-<div class="mini-card"><h4>ONNX</h4><p class="lang-en">Open standard for running models across runtimes.</p><p class="lang-hi">अलग-अलग फ्रेमवर्क के बीच मॉडल एक्सचेंज करने का मानक।</p></div>
-</div>
-<p>📌 <span class="lang-en">Note: ONNX is not a training framework; it is a format for moving models between tools.</span><span class="lang-hi">ध्यान दें: ONNX ट्रेनिंग फ्रेमवर्क नहीं, बल्कि मॉडल को एक से दूसरी जगह ले जाने का फ़ॉर्मेट है।</span></p></section>
-<!-- 8. EXAMPLES -->
+  <h2><span class="lang-en">13. Deep Learning Frameworks</span><span class="lang-hi">13. डीप लर्निंग Frameworks तुलना</span></h2>
+  <div class="grid-2">
+    <div class="mini-card"><h4>TensorFlow &amp; Keras (Google)</h4>
+      <p class="lang-en">Strong for production deployment and beginner-friendly Keras API.</p>
+      <p class="lang-hi">प्रोडक्शन डिप्लॉयमेंट और शुरुआती लोगों (Keras) के लिए शानदार।</p></div>
+    <div class="mini-card"><h4>PyTorch (Meta)</h4>
+      <p class="lang-en">Top choice for research, LLMs, and intuitive debugging.</p>
+      <p class="lang-hi">रिसर्च, LLM और आसान डिबगिंग के लिए सबसे लोकप्रिय।</p></div>
+    <div class="mini-card"><h4>JAX (Google)</h4>
+      <p class="lang-en">Built for high-speed numerical and TPU computing.</p>
+      <p class="lang-hi">हाई-स्पीड वैज्ञानिक और TPU कंप्यूटिंग के लिए।</p></div>
+    <div class="mini-card"><h4>ONNX</h4>
+      <p class="lang-en">Open standard for running models across runtimes.</p>
+      <p class="lang-hi">अलग-अलग फ्रेमवर्क के बीच मॉडल एक्सचेंज करने का मानक।</p></div>
+  </div>
+  <p>📌 <span class="lang-en">Note: ONNX is not a training framework; it is a format for moving models between tools.</span><span class="lang-hi">ध्यान दें: ONNX ट्रेनिंग फ्रेमवर्क नहीं, बल्कि मॉडल को एक से दूसरी जगह ले जाने का फ़ॉर्मेट है।</span></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="lang-en">Framework</span><span class="lang-hi">फ्रेमवर्क</span></th>
+        <th><span class="lang-en">Best For</span><span class="lang-hi">किसके लिए</span></th>
+        <th><span class="lang-en">Beginner?</span><span class="lang-hi">शुरुआती?</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td>TensorFlow / Keras</td><td><span class="lang-en">Production apps</span><span class="lang-hi">प्रोडक्शन ऐप</span></td><td>✅</td></tr>
+        <tr><td>PyTorch</td><td><span class="lang-en">Research, LLMs</span><span class="lang-hi">रिसर्च, LLM</span></td><td>✅</td></tr>
+        <tr><td>JAX</td><td><span class="lang-en">High-speed math</span><span class="lang-hi">हाई-स्पीड गणना</span></td><td>⚠️ <span class="lang-en">Advanced</span><span class="lang-hi">एडवांस</span></td></tr>
+        <tr><td>ONNX</td><td><span class="lang-en">Exchange format</span><span class="lang-hi">एक्सचेंज फ़ॉर्मेट</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 14. TRAINING vs FINETUNE vs INFERENCE ================= -->
+<section id="sec-train-finetune">
+  <h2><span class="lang-en">14. Training vs Fine-tuning vs Inference</span><span class="lang-hi">14. ट्रेनिंग vs फाइन-ट्यूनिंग vs इन्फरेंस</span></h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="lang-en">Stage</span><span class="lang-hi">स्टेज</span></th>
+        <th><span class="lang-en">What Happens</span><span class="lang-hi">क्या होता है</span></th>
+        <th><span class="lang-en">Cost</span><span class="lang-hi">खर्च</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong><span class="lang-en">Pre-training</span><span class="lang-hi">Pre-training</span></strong></td>
+          <td><span class="lang-en">Train a big model from scratch on huge data</span><span class="lang-hi">बड़े मॉडल को शून्य से विशाल डेटा पर ट्रेन करना</span></td>
+          <td><span class="lang-en">Very high (₹ crores)</span><span class="lang-hi">बहुत ज़्यादा (करोड़ों)</span></td></tr>
+        <tr><td><strong><span class="lang-en">Fine-tuning</span><span class="lang-hi">Fine-tuning</span></strong></td>
+          <td><span class="lang-en">Adapt a pre-trained model to your task</span><span class="lang-hi">तैयार मॉडल को अपने काम के लिए ढालना</span></td>
+          <td><span class="lang-en">Medium</span><span class="lang-hi">मध्यम</span></td></tr>
+        <tr><td><strong><span class="lang-en">Inference</span><span class="lang-hi">Inference</span></strong></td>
+          <td><span class="lang-en">Use the trained model to make predictions</span><span class="lang-hi">तैयार मॉडल से भविष्यवाणी करना</span></td>
+          <td><span class="lang-en">Low (per request)</span><span class="lang-hi">कम (प्रति रिक्वेस्ट)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box">
+    <span class="lang-en">💡 You rarely train from scratch. Most real projects <strong>fine-tune</strong> an existing model (e.g. a Hugging Face model) on your own dataset.</span>
+    <span class="lang-hi">💡 असल में शून्य से ट्रेन करना दुर्लभ है। ज़्यादातर प्रोजेक्ट में मौजूदा मॉडल (जैसे Hugging Face) को अपने डेटा पर <strong>fine-tune</strong> किया जाता है।</span>
+  </div>
+</section>
+
+<!-- ================= 15. METRICS ================= -->
+<section id="sec-metrics">
+  <h2><span class="lang-en">15. How to Measure a Model (Metrics)</span><span class="lang-hi">15. मॉडल कैसे मापें (Metrics)</span></h2>
+  <p class="lang-en">Accuracy alone is misleading. We also look at Precision, Recall, F1 and the confusion matrix.</p>
+  <p class="lang-hi">सिर्फ़ Accuracy भ्रमित करती है। हम Precision, Recall, F1 और confusion matrix भी देखते हैं।</p>
+
+  <figure class="chart">
+    <div class="cm">
+      <div></div>
+      <div class="head"><span class="lang-en">Predicted Positive</span><span class="lang-hi">Predicted +</span></div>
+      <div class="head"><span class="lang-en">Predicted Negative</span><span class="lang-hi">Predicted −</span></div>
+      <div class="head"><span class="lang-en">Actual +</span><span class="lang-hi">Actual +</span></div>
+      <div class="cell tp">TP</div>
+      <div class="cell fn">FN</div>
+      <div class="head"><span class="lang-en">Actual −</span><span class="lang-hi">Actual −</span></div>
+      <div class="cell fp">FP</div>
+      <div class="cell tn">TN</div>
+    </div>
+    <figcaption>
+      <span class="lang-en">Confusion Matrix — how predictions compare to reality</span>
+      <span class="lang-hi">Confusion Matrix — भविष्यवाणी बनाम असलियत</span>
+    </figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th><span class="lang-en">Metric</span><span class="lang-hi">Metric</span></th>
+        <th><span class="lang-en">Formula</span><span class="lang-hi">फ़ॉर्मूला</span></th>
+        <th><span class="lang-en">Means</span><span class="lang-hi">मतलब</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Accuracy</td><td>(TP+TN) / Total</td><td><span class="lang-en">Overall correct predictions</span><span class="lang-hi">कुल सही भविष्यवाणियाँ</span></td></tr>
+        <tr><td>Precision</td><td>TP / (TP+FP)</td><td><span class="lang-en">How many positives were right</span><span class="lang-hi">जितने positive बताए, उनमें कितने सही</span></td></tr>
+        <tr><td>Recall</td><td>TP / (TP+FN)</td><td><span class="lang-en">How many real positives were caught</span><span class="lang-hi">असल positive में से कितने पकड़े</span></td></tr>
+        <tr><td>F1 Score</td><td>2·P·R / (P+R)</td><td><span class="lang-en">Balance of Precision &amp; Recall</span><span class="lang-hi">Precision और Recall का संतुलन</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 16. MLOps ================= -->
+<section id="sec-mlops">
+  <h2><span class="lang-en">16. Deployment &amp; MLOps</span><span class="lang-hi">16. डिप्लॉयमेंट और MLOps</span></h2>
+  <p class="lang-en">A model is useless until it runs reliably for real users. MLOps is the engineering of the whole lifecycle.</p>
+  <p class="lang-hi">जब तक मॉडल असली यूज़र के लिए भरोसेमंद तरीक़े से न चले, वह बेकार है। MLOps पूरे lifecycle की इंजीनियरिंग है।</p>
+
+  <figure class="chart">
+    <div class="flow">
+      <div class="bx c0"><b><span class="lang-en">Data collection</span><span class="lang-hi">डेटा इकट्ठा</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c1"><b><span class="lang-en">Preprocessing + labeling</span><span class="lang-hi">प्रीप्रोसेसिंग + लेबलिंग</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c2"><b><span class="lang-en">Training + evaluation</span><span class="lang-hi">ट्रेनिंग + मूल्यांकन</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c3"><b><span class="lang-en">Packaging (Docker / ONNX)</span><span class="lang-hi">पैकेजिंग (Docker / ONNX)</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c4"><b><span class="lang-en">Deploy to API or app</span><span class="lang-hi">API या ऐप में डिप्लॉय</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c5"><b><span class="lang-en">Monitor + retrain</span><span class="lang-hi">मॉनिटर + दोबारा ट्रेन</span></b></div>
+    </div>
+    <figcaption>
+      <span class="lang-en">A model is a loop, not a one-time deliverable</span>
+      <span class="lang-hi">मॉडल एक लूप है, एक बार का काम नहीं</span>
+    </figcaption>
+  </figure>
+
+  <div class="grid-3">
+    <div class="mini-card"><h4><span class="lang-en">Edge vs Cloud</span><span class="lang-hi">Edge vs Cloud</span></h4>
+      <p class="lang-en">Small models run on phone; big ones on cloud.</p>
+      <p class="lang-hi">छोटे मॉडल फ़ोन पर, बड़े क्लाउड पर।</p></div>
+    <div class="mini-card"><h4><span class="lang-en">Quantization</span><span class="lang-hi">Quantization</span></h4>
+      <p class="lang-en">Shrink the model (e.g. 32-bit → 8-bit) to run faster.</p>
+      <p class="lang-hi">मॉडल छोटा करना (जैसे 32-bit → 8-bit) ताकि तेज़ चले।</p></div>
+    <div class="mini-card"><h4><span class="lang-en">Drift monitoring</span><span class="lang-hi">Drift monitoring</span></h4>
+      <p class="lang-en">Detect when real-world data changes and model quality drops.</p>
+      <p class="lang-hi">जब असली डेटा बदले और मॉडल कमज़ोर पड़े, तो पकड़ना।</p></div>
+  </div>
+</section>
+
+<!-- ================= 17. EXAMPLES ================= -->
 <section id="sec-examples">
-<h2><span class="lang-en">8. Real-Life Examples</span><span class="lang-hi">8. रोज़मर्रा के उदाहरण</span></h2>
-<ul class="styled lang-en">
-<li><strong>ChatGPT / Gemini:</strong> Language understanding, writing, and coding.</li>
-<li><strong>Face Unlock &amp; Camera:</strong> Recognition and portrait mode.</li>
-<li><strong>Medical Diagnosis:</strong> Detecting anomalies in X-ray/MRI scans.</li>
-<li><strong>Self-Driving Cars:</strong> Understanding lanes and traffic.</li>
-</ul><ul class="styled lang-hi">
-<li><strong>ChatGPT / Gemini:</strong> भाषा समझना, लिखना और कोडिंग।</li>
-<li><strong>फेस अनलॉक और कैमरा:</strong> चेहरा पहचान और पोर्ट्रेट मोड।</li>
-<li><strong>मेडिकल डायग्नोसिस:</strong> X-ray/MRI में बीमारी पहचानना।</li>
-<li><strong>सेल्फ-ड्राइविंग कारें:</strong> ट्रैफ़िक और लेन की समझ।</li>
-</ul>
-<figure class="chart"><div class="pics"><div class="bx c1"><em>💬</em><b><span class="lang-en">Chatbots</span><span class="lang-hi">चैटबॉट</span></b></div><div class="bx c2"><em>📱</em><b><span class="lang-en">Face unlock</span><span class="lang-hi">फेस अनलॉक</span></b></div><div class="bx c4"><em>🩻</em><b><span class="lang-en">Medical scans</span><span class="lang-hi">मेडिकल जाँच</span></b></div><div class="bx c3"><em>🚗</em><b><span class="lang-en">Driving</span><span class="lang-hi">ड्राइविंग</span></b></div></div><figcaption><span class="lang-en">In daily life</span><span class="lang-hi">रोज़ की ज़िंदगी में</span></figcaption></figure></section>
-<!-- 9. PROS & CONS -->
+  <h2><span class="lang-en">17. Real-Life Examples</span><span class="lang-hi">17. रोज़मर्रा के उदाहरण</span></h2>
+  <ul class="styled lang-en">
+    <li><strong>ChatGPT / Gemini:</strong> Language understanding, writing, coding.</li>
+    <li><strong>Face Unlock &amp; Camera:</strong> Recognition and portrait mode.</li>
+    <li><strong>Medical Diagnosis:</strong> Detecting anomalies in X-ray/MRI.</li>
+    <li><strong>Self-Driving Cars:</strong> Lanes, traffic, pedestrians.</li>
+    <li><strong>Voice Assistants:</strong> Speech-to-text and text-to-speech.</li>
+    <li><strong>Recommendation:</strong> YouTube, Netflix, Spotify suggestions.</li>
+    <li><strong>Fraud Detection:</strong> Banks flagging unusual transactions.</li>
+    <li><strong>Translation:</strong> Google Translate between 100+ languages.</li>
+  </ul>
+  <ul class="styled lang-hi">
+    <li><strong>ChatGPT / Gemini:</strong> भाषा समझना, लिखना और कोडिंग।</li>
+    <li><strong>फेस अनलॉक और कैमरा:</strong> चेहरा पहचान और पोर्ट्रेट मोड।</li>
+    <li><strong>मेडिकल डायग्नोसिस:</strong> X-ray/MRI में बीमारी पहचानना।</li>
+    <li><strong>सेल्फ-ड्राइविंग कारें:</strong> लेन, ट्रैफ़िक, पैदल यात्री।</li>
+    <li><strong>वॉइस असिस्टेंट:</strong> आवाज़ से टेक्स्ट और टेक्स्ट से आवाज़।</li>
+    <li><strong>सिफ़ारिश:</strong> YouTube, Netflix, Spotify सुझाव।</li>
+    <li><strong>फ्रॉड डिटेक्शन:</strong> बैंक असामान्य लेन-देन पकड़ना।</li>
+    <li><strong>अनुवाद:</strong> 100+ भाषाओं में Google Translate।</li>
+  </ul>
+
+  <figure class="chart">
+    <div class="pics">
+      <div class="bx c1"><em>💬</em><b><span class="lang-en">Chatbots</span><span class="lang-hi">चैटबॉट</span></b></div>
+      <div class="bx c2"><em>📱</em><b><span class="lang-en">Face unlock</span><span class="lang-hi">फेस अनलॉक</span></b></div>
+      <div class="bx c4"><em>🩻</em><b><span class="lang-en">Medical scans</span><span class="lang-hi">मेडिकल जाँच</span></b></div>
+      <div class="bx c3"><em>🚗</em><b><span class="lang-en">Driving</span><span class="lang-hi">ड्राइविंग</span></b></div>
+      <div class="bx c5"><em>🎧</em><b><span class="lang-en">Voice assistants</span><span class="lang-hi">वॉइस असिस्टेंट</span></b></div>
+      <div class="bx c0"><em>🎬</em><b><span class="lang-en">Recommendations</span><span class="lang-hi">सिफ़ारिश</span></b></div>
+    </div>
+    <figcaption>
+      <span class="lang-en">In daily life</span>
+      <span class="lang-hi">रोज़ की ज़िंदगी में</span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ================= 18. PROS & CONS ================= -->
 <section id="sec-pros-cons">
-<h2><span class="lang-en">9. Advantages &amp; Limitations</span><span class="lang-hi">9. फायदे और सीमाएँ</span></h2>
-<div class="grid-2">
-<div>
-<h3 class="lang-en">Advantages</h3><h3 class="lang-hi">फायदे</h3>
-<ul class="styled lang-en"><li>Top accuracy on unstructured data.</li><li>Automatic feature learning.</li></ul><ul class="styled lang-hi"><li>जटिल डेटा पर सबसे सटीक नतीजे।</li><li>फीचर अपने-आप सीखता है।</li></ul>
-</div>
-<div>
-<h3 class="lang-en">Limitations</h3><h3 class="lang-hi">सीमाएँ</h3>
-<ul class="styled warning lang-en"><li>Heavy data, GPU, and energy needs.</li><li>Black-box explainability challenge.</li></ul><ul class="styled warning lang-hi"><li>ज़्यादा डेटा, GPU और बिजली खर्च।</li><li>Black Box व्याख्या की कमी।</li></ul>
-</div>
-</div>
+  <h2><span class="lang-en">18. Advantages &amp; Limitations</span><span class="lang-hi">18. फायदे और सीमाएँ</span></h2>
+  <div class="grid-2">
+    <div>
+      <h3 class="lang-en">Advantages</h3>
+      <h3 class="lang-hi">फायदे</h3>
+      <ul class="styled lang-en">
+        <li>Top accuracy on unstructured data.</li>
+        <li>Automatic feature learning — no manual rules.</li>
+        <li>Scales with data and compute.</li>
+        <li>Works across images, audio, text, video.</li>
+      </ul>
+      <ul class="styled lang-hi">
+        <li>जटिल डेटा (फोटो, आवाज़, टेक्स्ट) पर सबसे सटीक।</li>
+        <li>फीचर अपने-आप सीखता है — मैनुअल नियम नहीं।</li>
+        <li>डेटा और कंप्यूट बढ़ने पर बेहतर होता जाता है।</li>
+        <li>इमेज, ऑडियो, टेक्स्ट, वीडियो सब पर चलता है।</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="lang-en">Limitations</h3>
+      <h3 class="lang-hi">सीमाएँ</h3>
+      <ul class="styled warning lang-en">
+        <li>Heavy data, GPU and energy needs.</li>
+        <li>Black-box explainability.</li>
+        <li>Can overfit and hallucinate.</li>
+        <li>Bias in data becomes bias in model.</li>
+        <li>Expensive to train &amp; fine-tune.</li>
+      </ul>
+      <ul class="styled warning lang-hi">
+        <li>ज़्यादा डेटा, GPU और बिजली खर्च।</li>
+        <li>Black Box व्याख्या की कमी।</li>
+        <li>Overfit और hallucination हो सकता है।</li>
+        <li>डेटा का bias मॉडल में भी आ जाता है।</li>
+        <li>ट्रेन और फाइन-ट्यून महंगा।</li>
+      </ul>
+    </div>
+  </div>
 </section>
-<!-- 10. FAQ -->
+
+<!-- ================= 19. ROADMAP + CAREER ================= -->
+<section id="sec-roadmap">
+  <h2><span class="lang-en">19. Learning Roadmap + Career Path</span><span class="lang-hi">19. सीखने का रोडमैप और करियर</span></h2>
+  <figure class="chart">
+    <div class="tl">
+      <div class="bx c0"><b><span class="lang-en">Step 1 · Python basics</span><span class="lang-hi">स्टेप 1 · Python बेसिक्स</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c1"><b><span class="lang-en">Step 2 · NumPy, Pandas, Matplotlib</span><span class="lang-hi">स्टेप 2 · NumPy, Pandas, Matplotlib</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c2"><b><span class="lang-en">Step 3 · Math: Linear Algebra, Calculus, Probability</span><span class="lang-hi">स्टेप 3 · गणित: Linear Algebra, Calculus, Probability</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c3"><b><span class="lang-en">Step 4 · ML basics (regression, classification)</span><span class="lang-hi">स्टेप 4 · ML बेसिक्स (regression, classification)</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c4"><b><span class="lang-en">Step 5 · Neural networks: perceptron, backprop</span><span class="lang-hi">स्टेप 5 · न्यूरल नेटवर्क: perceptron, backprop</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c5"><b><span class="lang-en">Step 6 · CNN, RNN, Transformer</span><span class="lang-hi">स्टेप 6 · CNN, RNN, Transformer</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c4"><b><span class="lang-en">Step 7 · PyTorch / TensorFlow hands-on</span><span class="lang-hi">स्टेप 7 · PyTorch / TensorFlow प्रैक्टिस</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c3"><b><span class="lang-en">Step 8 · Real project + free GPU (Colab/Kaggle)</span><span class="lang-hi">स्टेप 8 · असली प्रोजेक्ट + मुफ़्त GPU (Colab/Kaggle)</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c2"><b><span class="lang-en">Step 9 · Fine-tune an LLM / build a mini-app</span><span class="lang-hi">स्टेप 9 · LLM फाइन-ट्यून / मिनी-ऐप बनाओ</span></b></div>
+      <i class="ar">▼</i>
+      <div class="bx c1"><b><span class="lang-en">Step 10 · Deploy to web / mobile</span><span class="lang-hi">स्टेप 10 · वेब / मोबाइल पर डिप्लॉय</span></b></div>
+    </div>
+    <figcaption>
+      <span class="lang-en">A practical path from beginner to working DL model</span>
+      <span class="lang-hi">शुरुआती से चलता-फिरता DL मॉडल तक का व्यावहारिक रास्ता</span>
+    </figcaption>
+  </figure>
+
+  <h3><span class="lang-en">Career Roles</span><span class="lang-hi">करियर के रोल</span></h3>
+  <div class="grid-3">
+    <div class="mini-card"><h4><span class="lang-en">ML Engineer</span><span class="lang-hi">ML Engineer</span></h4>
+      <p class="lang-en">Build and deploy models in production.</p>
+      <p class="lang-hi">प्रोडक्शन में मॉडल बनाना और चलाना।</p></div>
+    <div class="mini-card"><h4><span class="lang-en">Data Scientist</span><span class="lang-hi">Data Scientist</span></h4>
+      <p class="lang-en">Analyze data, build predictive models.</p>
+      <p class="lang-hi">डेटा समझना, भविष्यवाणी मॉडल बनाना।</p></div>
+    <div class="mini-card"><h4><span class="lang-en">AI Researcher</span><span class="lang-hi">AI Researcher</span></h4>
+      <p class="lang-en">Explore new architectures and training methods.</p>
+      <p class="lang-hi">नए आर्किटेक्चर और तरीक़े खोजना।</p></div>
+    <div class="mini-card"><h4><span class="lang-en">MLOps Engineer</span><span class="lang-hi">MLOps Engineer</span></h4>
+      <p class="lang-en">Keep models reliable in production.</p>
+      <p class="lang-hi">प्रोडक्शन में मॉडल भरोसेमंद रखना।</p></div>
+    <div class="mini-card"><h4><span class="lang-en">Computer Vision Eng.</span><span class="lang-hi">Computer Vision Eng.</span></h4>
+      <p class="lang-en">Image / video AI systems.</p>
+      <p class="lang-hi">इमेज / वीडियो AI सिस्टम।</p></div>
+    <div class="mini-card"><h4><span class="lang-en">NLP Engineer</span><span class="lang-hi">NLP Engineer</span></h4>
+      <p class="lang-en">Language, chatbots, LLM apps.</p>
+      <p class="lang-hi">भाषा, चैटबॉट, LLM ऐप।</p></div>
+  </div>
+</section>
+
+<!-- ================= 20. FAQ ================= -->
 <section id="sec-faq">
-<h2><span class="lang-en">10. FAQ</span><span class="lang-hi">10. FAQ</span></h2>
-<div class="lang-en">
-<details class="faq-item" open=""><summary>Q1. Main difference between Deep Learning and ML?</summary><div class="faq-body">ML often uses manual feature engineering; DL learns features automatically using deep networks.</div></details>
-<details class="faq-item"><summary>Q2. Do I need an expensive laptop to learn DL?</summary><div class="faq-body">No, you can start with free cloud GPUs on Google Colab or Kaggle.</div></details>
-</div><div class="lang-hi">
-<details class="faq-item" open=""><summary>Q1. डीप लर्निंग और मशीन लर्निंग में मुख्य अंतर क्या है?</summary><div class="faq-body">ML में अक्सर हाथ से फीचर बनाए जाते हैं; DL में मल्टी-लेयर न्यूरल नेटवर्क खुद फीचर सीखता है।</div></details>
-<details class="faq-item"><summary>Q2. क्या DL सीखने के लिए महंगा लैपटॉप चाहिए?</summary><div class="faq-body">नहीं, शुरुआत Google Colab और Kaggle के मुफ़्त GPU से की जा सकती है।</div></details>
-</div>
+  <h2><span class="lang-en">20. FAQ</span><span class="lang-hi">20. FAQ (अक्सर पूछे जाने वाले प्रश्न)</span></h2>
+  <div class="lang-en">
+    <details class="faq-item" open>
+      <summary>Q1. Main difference between Deep Learning and ML?</summary>
+      <div class="faq-body">ML often uses manual feature engineering; DL learns features automatically using deep networks.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q2. Do I need an expensive laptop to learn DL?</summary>
+      <div class="faq-body">No, you can start with free cloud GPUs on Google Colab or Kaggle.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q3. Is Deep Learning the same as AI?</summary>
+      <div class="faq-body">No. AI is the broad goal. ML is a way to achieve it. DL is a subset of ML using deep neural networks.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q4. Why do we need GPUs for DL?</summary>
+      <div class="faq-body">DL involves millions of matrix multiplications. GPUs have thousands of parallel cores, so they finish far faster than CPUs.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q5. How much math do I really need?</summary>
+      <div class="faq-body">Basics of linear algebra (matrices, vectors), calculus (derivatives, chain rule) and probability. You don't need to derive everything — intuition + code is enough to start.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q6. What is the difference between CNN and Transformer?</summary>
+      <div class="faq-body">CNN looks at local patterns in a grid (images). Transformer looks at relationships between all tokens (attention) — better for language, and now also used for images (ViT).</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q7. Can I build a project without a powerful GPU?</summary>
+      <div class="faq-body">Yes. Use a free Colab GPU, a small model, or fine-tune a lightweight model like DistilBERT on a normal laptop for demos.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q8. What is a "parameter" in an LLM?</summary>
+      <div class="faq-body">A parameter is a weight. "7B model" means 7 billion learnable weights.</div>
+    </details>
+  </div>
+  <div class="lang-hi">
+    <details class="faq-item" open>
+      <summary>Q1. डीप लर्निंग और मशीन लर्निंग में मुख्य अंतर क्या है?</summary>
+      <div class="faq-body">ML में अक्सर हाथ से फीचर बनाए जाते हैं; DL में मल्टी-लेयर न्यूरल नेटवर्क खुद फीचर सीखता है।</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q2. क्या DL सीखने के लिए महंगा लैपटॉप चाहिए?</summary>
+      <div class="faq-body">नहीं, शुरुआत Google Colab और Kaggle के मुफ़्त GPU से की जा सकती है।</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q3. क्या डीप लर्निंग और AI एक ही है?</summary>
+      <div class="faq-body">नहीं। AI एक बड़ा लक्ष्य है। ML उसे पाने का तरीका है। DL, ML का ही हिस्सा है जो गहरे न्यूरल नेटवर्क से काम करता है।</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q4. DL के लिए GPU क्यों चाहिए?</summary>
+      <div class="faq-body">DL में लाखों-करोड़ों मैट्रिक्स गुणा होते हैं। GPU में हज़ारों समानांतर कोर होते हैं, इसलिए CPU से कहीं ज़्यादा तेज़।</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q5. गणित कितना ज़रूरी है?</summary>
+      <div class="faq-body">Linear algebra (मैट्रिक्स, वेक्टर), calculus (derivative, chain rule) और probability की बेसिक समझ। सब कुछ derive करना ज़रूरी नहीं — intuition + कोड काफ़ी है शुरुआत के लिए।</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q6. CNN और Transformer में क्या अंतर है?</summary>
+      <div class="faq-body">CNN इमेज के local पैटर्न देखता है। Transformer सभी टोकन के बीच संबंध (attention) देखता है — भाषा के लिए बेहतर, और अब इमेज के लिए भी (ViT)।</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q7. बिना ताक़तवर GPU प्रोजेक्ट बन सकता है?</summary>
+      <div class="faq-body">हाँ। मुफ़्त Colab GPU, छोटा मॉडल, या DistilBERT जैसे हल्के मॉडल को साधारण लैपटॉप पर fine-tune करके डेमो बना सकते हैं।</div>
+    </details>
+    <details class="faq-item">
+      <summary>Q8. LLM में "parameter" क्या होता है?</summary>
+      <div class="faq-body">Parameter एक weight है। "7B model" का मतलब 7 अरब सीखने योग्य weights।</div>
+    </details>
+  </div>
 </section>
+
+<!-- ================= RELATED ================= -->
 <div class="related-topics">
-<h2><span class="lang-en">🔗 Related Topics</span><span class="lang-hi">🔗 आगे क्या पढ़ें?</span></h2>
-<div class="related-grid">
-<a href="/engineering/future-tech/ai-kya-hai/"><span class="lang-en">What is AI?</span><span class="lang-hi">AI क्या है?</span></a>
-<a href="/engineering/future-tech/machine-learning-kya-hai/"><span class="lang-en">What is Machine Learning?</span><span class="lang-hi">मशीन लर्निंग क्या है?</span></a>
-<a href="/engineering/future-tech/neural-network-kya-hai/"><span class="lang-en">What is a Neural Network?</span><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span></a>
+  <h2><span class="lang-en">🔗 Related Topics</span><span class="lang-hi">🔗 आगे क्या पढ़ें?</span></h2>
+  <div class="related-grid">
+    <a href="/engineering/future-tech/ai-kya-hai/">
+      <span class="lang-en">What is AI?</span><span class="lang-hi">AI क्या है?</span></a>
+    <a href="/engineering/future-tech/machine-learning-kya-hai/">
+      <span class="lang-en">What is Machine Learning?</span><span class="lang-hi">मशीन लर्निंग क्या है?</span></a>
+    <a href="/engineering/future-tech/neural-network-kya-hai/">
+      <span class="lang-en">What is a Neural Network?</span><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span></a>
+    <a href="/engineering/future-tech/llm-kya-hai/">
+      <span class="lang-en">What is an LLM?</span><span class="lang-hi">LLM क्या है?</span></a>
+  </div>
 </div>
-</div>
+
+<!-- ================= CONCLUSION ================= -->
 <div class="conclusion">
-<h2 class="lang-en">✅ Conclusion</h2><h2 class="lang-hi">✅ निष्कर्ष</h2>
-<p class="lang-en">Deep Learning powers today's AI revolution—turning massive data and compute into real-world breakthroughs.</p><p class="lang-hi">डीप लर्निंग आज की AI क्रांति का इंजन है—बड़े डेटा, GPU कंप्यूट और सही आर्किटेक्चर (CNN, Transformer) से यह असंभव लगने वाले काम संभव बनाता है।</p>
+  <h2 class="lang-en">✅ Conclusion</h2>
+  <h2 class="lang-hi">✅ निष्कर्ष</h2>
+  <p class="lang-en">Deep Learning powers today's AI revolution—turning massive data and compute into real-world breakthroughs. Start small, build one project, and let scaling do the rest.</p>
+  <p class="lang-hi">डीप लर्निंग आज की AI क्रांति का इंजन है—बड़े डेटा, GPU कंप्यूट और सही आर्किटेक्चर (CNN, Transformer) से यह असंभव लगने वाले काम संभव बनाता है। छोटी शुरुआत करें, एक प्रोजेक्ट बनाएं, बाकी स्केलिंग खुद करेगी।</p>
 </div>
-</div>
+
+</div><!-- /container -->
+
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> ITI Study Centre · <a href="/">Home</a></p>
+</footer>
+
 <script>
-function setLang(l){document.body.classList.remove('show-hi','show-en');document.body.classList.add('show-'+l);document.documentElement.lang=l;document.getElementById('btn-hi').classList.toggle('active',l==='hi');document.getElementById('btn-en').classList.toggle('active',l==='en');try{localStorage.setItem('preferredLang',l)}catch(e){}}
-window.addEventListener('DOMContentLoaded',function(){try{if(localStorage.getItem('preferredLang')==='en')setLang('en')}catch(e){}});
-window.addEventListener('scroll',function(){
-  const s=window.scrollY||document.documentElement.scrollTop;
-  const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
-  document.getElementById('progressBar').style.width=(h>0?(s/h)*100:0)+'%';
-  document.getElementById('scrollTop').classList.toggle('visible',s>400);
+function setLang(l){
+  document.body.classList.remove('show-hi','show-en');
+  document.body.classList.add('show-'+l);
+  document.documentElement.lang = l;
+  document.getElementById('btn-hi').classList.toggle('active', l==='hi');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  try { localStorage.setItem('preferredLang', l); } catch(e){}
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+  try { if (localStorage.getItem('preferredLang') === 'en') setLang('en'); } catch(e){}
+  if (new URLSearchParams(location.search).get('lang') === 'en') setLang('en');
+
+  const bar = document.getElementById('progressBar');
+  const top = document.getElementById('scrollTop');
+  function onScroll(){
+    const s = window.scrollY || document.documentElement.scrollTop;
+    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    bar.style.width = (h > 0 ? (s / h) * 100 : 0) + '%';
+    top.classList.toggle('visible', s > 400);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
 });
 </script>
-<script>if(new URLSearchParams(location.search).get('lang')==='en')setLang('en');</script>
-<div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
 </body>
 </html>
