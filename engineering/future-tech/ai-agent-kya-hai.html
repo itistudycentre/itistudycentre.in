@@ -1,23 +1,23 @@
 <!DOCTYPE html>
+
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>AI Agent Kya Hai? | What is an AI Agent? – Full Guide</title>
-<meta name="description" content="AI Agent kya hai? AI Agent ka full guide Hindi & English me – components, ReAct loop, how it works, types, examples, frameworks, memory, uses, FAQ, quiz.">
-<meta name="keywords" content="ai agent kya hai, what is ai agent, ai agent in hindi, agentic ai, autonomous ai, planning memory tools, ReAct loop, multi agent, langchain, crewai, autogen, llama index, mcp">
-<link rel="canonical" href="https://www.itistudycentre.in/engineering/future-tech/ai-agent-kya-hai/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="AI एजेंट क्या है? चार्ट के साथ पूरी गाइड">
-<meta property="og:description" content="AI Agent ka full guide – ReAct loop, components, types, frameworks, examples, quiz aur FAQ ke saath.">
-<meta property="og:url" content="https://www.itistudycentre.in/engineering/future-tech/ai-agent-kya-hai/">
-<meta property="og:image" content="https://www.itistudycentre.in/images/ai-agent-guide.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI एजेंट क्या है? पूरी गाइड">
-<meta name="twitter:description" content="AI Agent ka full guide – ReAct loop, components, types, frameworks, examples, quiz aur FAQ ke saath.">
-<meta name="twitter:image" content="https://www.itistudycentre.in/images/ai-agent-guide.png">
-<link rel="stylesheet" href="/css/style.css">
-
+<meta content="AI Agent kya hai? AI Agent ka full guide Hindi &amp; English me – components, ReAct loop, how it works, types, examples, frameworks, memory, uses, FAQ, quiz." name="description"/>
+<meta content="ai agent kya hai, what is ai agent, ai agent in hindi, agentic ai, autonomous ai, planning memory tools, ReAct loop, multi agent, langchain, crewai, autogen, llama index, mcp" name="keywords"/>
+<link href="https://www.itistudycentre.in/engineering/future-tech/ai-agent-kya-hai/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="AI एजेंट क्या है? चार्ट के साथ पूरी गाइड" property="og:title"/>
+<meta content="AI Agent ka full guide – ReAct loop, components, types, frameworks, examples, quiz aur FAQ ke saath." property="og:description"/>
+<meta content="https://www.itistudycentre.in/engineering/future-tech/ai-agent-kya-hai/" property="og:url"/>
+<meta content="https://www.itistudycentre.in/images/ai-agent-guide.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="AI एजेंट क्या है? पूरी गाइड" name="twitter:title"/>
+<meta content="AI Agent ka full guide – ReAct loop, components, types, frameworks, examples, quiz aur FAQ ke saath." name="twitter:description"/>
+<meta content="https://www.itistudycentre.in/images/ai-agent-guide.png" name="twitter:image"/>
+<link href="/css/style.css" rel="stylesheet"/>
 <style>
   :root{
     --primary:#1a73e8; --primary-dark:#0d47a1; --primary-light:#e8f0fe;
@@ -242,7 +242,7 @@
     .svg-label{font-size:12px}
   }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;700&family=Rozha+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;700&amp;family=Rozha+One&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{--primary:#3b2a8f;--primary-dark:#21165c;--accent:#f2a20c;--bg-alt:#f1effc;--border:#d9d4f3}
 body{font-family:'Mukta','Noto Sans Devanagari',sans-serif;font-size:18px;background:#fbfaff}
@@ -265,959 +265,857 @@ section h2{display:block;font-size:1.9rem;border:0;border-left:10px solid var(--
 .qz button{display:block;width:100%;text-align:left}.qz button.ok{background:#15803d;color:#fff}.qz button.no{background:#b91c1c;color:#fff}
 body.dark{background:#111720;--bg-alt:#1a2230;--primary-dark:#c9c1ff;--primary:#a99cff;--border:#37415a}body.dark section{background:#161d2a}@media(prefers-color-scheme:dark){body{background:#111720;--bg-alt:#1a2230;--primary-dark:#c9c1ff;--primary:#a99cff;--border:#37415a}section{background:#161d2a}}</style><style>body.dark{background:#111720;--bg-alt:#1a2230;--primary-dark:#c9c1ff;--primary:#a99cff;--border:#37415a}body.dark section{background:#161d2a}</style></head>
 <body class="show-hi">
+<div id="header-container"></div>
+<script defer="" src="/js/header-loader.js"></script>
+
 <div id="header-placeholder"></div>
-
 <div class="progress-bar" id="progressBar"></div>
-
-
-
 <div class="hero">
-  <span class="badge">📘 Full Guide • 2025</span>
-  <h1>
-    <span class="lang-hi">AI एजेंट क्या है? – पूरी गाइड</span>
-    <span class="lang-en">What is an AI Agent? – Full Guide</span>
-  </h1>
-  <p>
-    <span class="lang-hi">चैटबॉट से आगे का कदम—AI जो खुद योजना बनाकर, टूल्स इस्तेमाल करके काम पूरा करता है।</span>
-    <span class="lang-en">The next step beyond chatbots—AI that plans, uses tools, and completes work on its own.</span>
-  </p>
-  <div class="hero-meta">
-    <span>⏱️ <span id="readTime">—</span> min read</span>
-    <span>📊 <span class="lang-hi">17 सेक्शन</span><span class="lang-en">17 sections</span></span>
-    <span>🧠 <span class="lang-hi">क्विज़ शामिल</span><span class="lang-en">Quiz included</span></span>
-  </div>
+<span class="badge">📘 Full Guide • 2025</span>
+<h1>
+<span class="lang-hi">AI एजेंट क्या है? – पूरी गाइड</span>
+<span class="lang-en">What is an AI Agent? – Full Guide</span>
+</h1>
+<p>
+<span class="lang-hi">चैटबॉट से आगे का कदम—AI जो खुद योजना बनाकर, टूल्स इस्तेमाल करके काम पूरा करता है।</span>
+<span class="lang-en">The next step beyond chatbots—AI that plans, uses tools, and completes work on its own.</span>
+</p>
+<div class="hero-meta">
+<span>⏱️ <span id="readTime">—</span> min read</span>
+<span>📊 <span class="lang-hi">17 सेक्शन</span><span class="lang-en">17 sections</span></span>
+<span>🧠 <span class="lang-hi">क्विज़ शामिल</span><span class="lang-en">Quiz included</span></span>
 </div>
-
+</div>
 <div class="container">
-
 <nav class="toc">
-  <h2><span class="lang-hi">📖 विषय-सूची</span><span class="lang-en">📖 Table of Contents</span></h2>
-  <ol>
-    <li><a href="#sec-what"><span class="lang-hi">AI एजेंट क्या है?</span><span class="lang-en">What is an AI Agent?</span></a></li>
-    <li><a href="#sec-vs"><span class="lang-hi">चैटबॉट vs AI एजेंट</span><span class="lang-en">Chatbot vs AI Agent</span></a></li>
-    <li><a href="#sec-workflow"><span class="lang-hi">एजेंट vs वर्कफ़्लो</span><span class="lang-en">Agent vs Workflow</span></a></li>
-    <li><a href="#sec-components"><span class="lang-hi">मुख्य घटक</span><span class="lang-en">Main Components</span></a></li>
-    <li><a href="#sec-how"><span class="lang-hi">ReAct लूप – कैसे काम करता है?</span><span class="lang-en">ReAct Loop – How It Works</span></a></li>
-    <li><a href="#sec-memory"><span class="lang-hi">मेमोरी के प्रकार</span><span class="lang-en">Memory Types</span></a></li>
-    <li><a href="#sec-types"><span class="lang-hi">AI एजेंट के प्रकार</span><span class="lang-en">Types of AI Agents</span></a></li>
-    <li><a href="#sec-frameworks"><span class="lang-hi">फ्रेमवर्क्स</span><span class="lang-en">Frameworks</span></a></li>
-    <li><a href="#sec-examples"><span class="lang-hi">उदाहरण</span><span class="lang-en">Examples</span></a></li>
-    <li><a href="#sec-uses"><span class="lang-hi">उपयोग (Use Cases)</span><span class="lang-en">Use Cases</span></a></li>
-    <li><a href="#sec-pros-cons"><span class="lang-hi">फायदे और सीमाएँ</span><span class="lang-en">Advantages &amp; Limitations</span></a></li>
-    <li><a href="#sec-security"><span class="lang-hi">सुरक्षा और Guardrails</span><span class="lang-en">Security &amp; Guardrails</span></a></li>
-    <li><a href="#sec-career"><span class="lang-hi">करियर रोडमैप</span><span class="lang-en">Career Roadmap</span></a></li>
-    <li><a href="#sec-future"><span class="lang-hi">भविष्य</span><span class="lang-en">Future</span></a></li>
-    <li><a href="#sec-quiz"><span class="lang-hi">क्विज़</span><span class="lang-en">Quiz</span></a></li>
-    <li><a href="#sec-faq"><span class="lang-hi">FAQ</span><span class="lang-en">FAQ</span></a></li>
-  </ol>
+<h2><span class="lang-hi">📖 विषय-सूची</span><span class="lang-en">📖 Table of Contents</span></h2>
+<ol>
+<li><a href="#sec-what"><span class="lang-hi">AI एजेंट क्या है?</span><span class="lang-en">What is an AI Agent?</span></a></li>
+<li><a href="#sec-vs"><span class="lang-hi">चैटबॉट vs AI एजेंट</span><span class="lang-en">Chatbot vs AI Agent</span></a></li>
+<li><a href="#sec-workflow"><span class="lang-hi">एजेंट vs वर्कफ़्लो</span><span class="lang-en">Agent vs Workflow</span></a></li>
+<li><a href="#sec-components"><span class="lang-hi">मुख्य घटक</span><span class="lang-en">Main Components</span></a></li>
+<li><a href="#sec-how"><span class="lang-hi">ReAct लूप – कैसे काम करता है?</span><span class="lang-en">ReAct Loop – How It Works</span></a></li>
+<li><a href="#sec-memory"><span class="lang-hi">मेमोरी के प्रकार</span><span class="lang-en">Memory Types</span></a></li>
+<li><a href="#sec-types"><span class="lang-hi">AI एजेंट के प्रकार</span><span class="lang-en">Types of AI Agents</span></a></li>
+<li><a href="#sec-frameworks"><span class="lang-hi">फ्रेमवर्क्स</span><span class="lang-en">Frameworks</span></a></li>
+<li><a href="#sec-examples"><span class="lang-hi">उदाहरण</span><span class="lang-en">Examples</span></a></li>
+<li><a href="#sec-uses"><span class="lang-hi">उपयोग (Use Cases)</span><span class="lang-en">Use Cases</span></a></li>
+<li><a href="#sec-pros-cons"><span class="lang-hi">फायदे और सीमाएँ</span><span class="lang-en">Advantages &amp; Limitations</span></a></li>
+<li><a href="#sec-security"><span class="lang-hi">सुरक्षा और Guardrails</span><span class="lang-en">Security &amp; Guardrails</span></a></li>
+<li><a href="#sec-career"><span class="lang-hi">करियर रोडमैप</span><span class="lang-en">Career Roadmap</span></a></li>
+<li><a href="#sec-future"><span class="lang-hi">भविष्य</span><span class="lang-en">Future</span></a></li>
+<li><a href="#sec-quiz"><span class="lang-hi">क्विज़</span><span class="lang-en">Quiz</span></a></li>
+<li><a href="#sec-faq"><span class="lang-hi">FAQ</span><span class="lang-en">FAQ</span></a></li>
+</ol>
 </nav>
-
 <!-- ==================== 1. WHAT ==================== -->
 <section id="sec-what">
-  <h2><span class="lang-hi">1. AI एजेंट क्या है?</span><span class="lang-en">1. What is an AI Agent?</span></h2>
-
-  <p>
-    <span class="lang-hi"><strong>AI एजेंट</strong> एक ऐसा AI सिस्टम है जो <strong>खुद योजना बनाकर, टूल्स का इस्तेमाल करके, और कई चरणों वाला काम पूरा कर सकता है</strong>—बिना हर कदम पर इंसान के निर्देश के।</span>
-    <span class="lang-en">An <strong>AI Agent</strong> is an AI system that can <strong>plan on its own, use tools, and complete multi-step tasks</strong>—without human guidance at every step.</span>
-  </p>
-
-  <p>
-    <span class="lang-hi">सरल शब्दों में, यह एक ऐसा "डिजिटल कर्मचारी" है जो आपकी बात सुनकर, खुद सोचकर, और ज़रूरी टूल्स का इस्तेमाल करके काम पूरा कर देता है। इसका दिमाग़ एक <span class="gloss" title="Large Language Model – जैसे GPT, Gemini, Claude">LLM</span> होता है।</span>
-    <span class="lang-en">In simple words, it's a "digital employee" that listens to you, thinks on its own, and completes the work using the necessary tools. Its brain is an <span class="gloss" title="Large Language Model – e.g. GPT, Gemini, Claude">LLM</span>.</span>
-  </p>
-
-  <figure class="chart-card">
-    <div class="chart-title">
-      <span class="lang-hi">🧩 AI एजेंट का आर्किटेक्चर (किसी भी बॉक्स पर क्लिक करें)</span>
-      <span class="lang-en">🧩 AI Agent Architecture (click any box)</span>
-    </div>
-    <svg viewBox="0 0 760 380" role="img" aria-label="AI Agent architecture diagram">
-      <defs>
-        <marker id="arrowHead" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
-          <path d="M0,0 L7,3.2 L0,6.4 Z" fill="currentColor"/>
-        </marker>
-      </defs>
-
-      <!-- Guardrails outer box -->
-      <rect x="8" y="8" width="744" height="364" rx="18" fill="none"
-            stroke="#f29900" stroke-width="2" stroke-dasharray="8 6" opacity=".7"/>
-      <text x="380" y="30" class="svg-sub" fill="#f29900" style="fill:#f29900;opacity:1">
+<h2><span class="lang-hi">1. AI एजेंट क्या है?</span><span class="lang-en">1. What is an AI Agent?</span></h2>
+<p>
+<span class="lang-hi"><strong>AI एजेंट</strong> एक ऐसा AI सिस्टम है जो <strong>खुद योजना बनाकर, टूल्स का इस्तेमाल करके, और कई चरणों वाला काम पूरा कर सकता है</strong>—बिना हर कदम पर इंसान के निर्देश के।</span>
+<span class="lang-en">An <strong>AI Agent</strong> is an AI system that can <strong>plan on its own, use tools, and complete multi-step tasks</strong>—without human guidance at every step.</span>
+</p>
+<p>
+<span class="lang-hi">सरल शब्दों में, यह एक ऐसा "डिजिटल कर्मचारी" है जो आपकी बात सुनकर, खुद सोचकर, और ज़रूरी टूल्स का इस्तेमाल करके काम पूरा कर देता है। इसका दिमाग़ एक <span class="gloss" title="Large Language Model – जैसे GPT, Gemini, Claude">LLM</span> होता है।</span>
+<span class="lang-en">In simple words, it's a "digital employee" that listens to you, thinks on its own, and completes the work using the necessary tools. Its brain is an <span class="gloss" title="Large Language Model – e.g. GPT, Gemini, Claude">LLM</span>.</span>
+</p>
+<figure class="chart-card">
+<div class="chart-title">
+<span class="lang-hi">🧩 AI एजेंट का आर्किटेक्चर (किसी भी बॉक्स पर क्लिक करें)</span>
+<span class="lang-en">🧩 AI Agent Architecture (click any box)</span>
+</div>
+<svg aria-label="AI Agent architecture diagram" role="img" viewbox="0 0 760 380">
+<defs>
+<marker id="arrowHead" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2">
+<path d="M0,0 L7,3.2 L0,6.4 Z" fill="currentColor"></path>
+</marker>
+</defs>
+<!-- Guardrails outer box -->
+<rect fill="none" height="364" opacity=".7" rx="18" stroke="#f29900" stroke-dasharray="8 6" stroke-width="2" width="744" x="8" y="8"></rect>
+<text class="svg-sub" fill="#f29900" style="fill:#f29900;opacity:1" x="380" y="30">
         🛡️ GUARDRAILS — permissions, sandbox, human-in-the-loop
       </text>
-
-      <!-- Central LLM -->
-      <g class="node" data-node="llm">
-        <rect x="285" y="155" width="190" height="76" rx="14" fill="#1557b0"/>
-        <text x="380" y="188" class="svg-label">🧠 LLM</text>
-        <text x="380" y="210" class="svg-sub">
-          <tspan class="lang-hi">दिमाग़ / Reasoner</tspan>
-          <tspan class="lang-en">The Brain / Reasoner</tspan>
-        </text>
-      </g>
-
-      <!-- Planning -->
-      <g class="node" data-node="planning">
-        <rect x="40" y="56" width="170" height="62" rx="12" fill="#7b1fa2"/>
-        <text x="125" y="82" class="svg-label">🧭 Planning</text>
-        <text x="125" y="101" class="svg-sub">
-          <tspan class="lang-hi">योजना बनाना</tspan>
-          <tspan class="lang-en">Break task into steps</tspan>
-        </text>
-      </g>
-
-      <!-- Tools -->
-      <g class="node" data-node="tools">
-        <rect x="550" y="56" width="170" height="62" rx="12" fill="#b34700"/>
-        <text x="635" y="82" class="svg-label">🛠️ Tools</text>
-        <text x="635" y="101" class="svg-sub">
-          <tspan class="lang-hi">search, API, code</tspan>
-          <tspan class="lang-en">search, API, code</tspan>
-        </text>
-      </g>
-
-      <!-- Memory -->
-      <g class="node" data-node="memory">
-        <rect x="40" y="266" width="170" height="62" rx="12" fill="#1b6e34"/>
-        <text x="125" y="292" class="svg-label">💾 Memory</text>
-        <text x="125" y="311" class="svg-sub">
-          <tspan class="lang-hi">context + long-term</tspan>
-          <tspan class="lang-en">context + long-term</tspan>
-        </text>
-      </g>
-
-      <!-- Action -->
-      <g class="node" data-node="action">
-        <rect x="550" y="266" width="170" height="62" rx="12" fill="#b3261e"/>
-        <text x="635" y="292" class="svg-label">⚡ Action</text>
-        <text x="635" y="311" class="svg-sub">
-          <tspan class="lang-hi">ईमेल, फ़ाइल, API call</tspan>
-          <tspan class="lang-en">email, file, API call</tspan>
-        </text>
-      </g>
-
-      <!-- Arrows -->
-      <path class="arrow" d="M210 92 L292 168" marker-end="url(#arrowHead)" style="color:var(--text-light)"/>
-      <path class="arrow" d="M550 92 L468 168" marker-end="url(#arrowHead)" style="color:var(--text-light)"/>
-      <path class="arrow" d="M210 292 L292 218" marker-end="url(#arrowHead)" style="color:var(--text-light)"/>
-      <path class="arrow" d="M550 292 L468 218" marker-end="url(#arrowHead)" style="color:var(--text-light)"/>
-    </svg>
-    <figcaption>
-      <span class="lang-hi">AI एजेंट = LLM (दिमाग़) + Planning + Memory + Tools + Action + Guardrails</span>
-      <span class="lang-en">AI Agent = LLM (brain) + Planning + Memory + Tools + Action + Guardrails</span>
-    </figcaption>
-  </figure>
-
-  <div class="highlight-box">
-    <span class="lang-hi">💡 एक पंक्ति में: <strong>AI एजेंट = AI जो खुद काम करता है, सिर्फ जवाब नहीं देता।</strong></span>
-    <span class="lang-en">💡 In one line: <strong>AI Agent = AI that does the work, not just gives answers.</strong></span>
-  </div>
+<!-- Central LLM -->
+<g class="node" data-node="llm">
+<rect fill="#1557b0" height="76" rx="14" width="190" x="285" y="155"></rect>
+<text class="svg-label" x="380" y="188">🧠 LLM</text>
+<text class="svg-sub" x="380" y="210">
+<tspan class="lang-hi">दिमाग़ / Reasoner</tspan>
+<tspan class="lang-en">The Brain / Reasoner</tspan>
+</text>
+</g>
+<!-- Planning -->
+<g class="node" data-node="planning">
+<rect fill="#7b1fa2" height="62" rx="12" width="170" x="40" y="56"></rect>
+<text class="svg-label" x="125" y="82">🧭 Planning</text>
+<text class="svg-sub" x="125" y="101">
+<tspan class="lang-hi">योजना बनाना</tspan>
+<tspan class="lang-en">Break task into steps</tspan>
+</text>
+</g>
+<!-- Tools -->
+<g class="node" data-node="tools">
+<rect fill="#b34700" height="62" rx="12" width="170" x="550" y="56"></rect>
+<text class="svg-label" x="635" y="82">🛠️ Tools</text>
+<text class="svg-sub" x="635" y="101">
+<tspan class="lang-hi">search, API, code</tspan>
+<tspan class="lang-en">search, API, code</tspan>
+</text>
+</g>
+<!-- Memory -->
+<g class="node" data-node="memory">
+<rect fill="#1b6e34" height="62" rx="12" width="170" x="40" y="266"></rect>
+<text class="svg-label" x="125" y="292">💾 Memory</text>
+<text class="svg-sub" x="125" y="311">
+<tspan class="lang-hi">context + long-term</tspan>
+<tspan class="lang-en">context + long-term</tspan>
+</text>
+</g>
+<!-- Action -->
+<g class="node" data-node="action">
+<rect fill="#b3261e" height="62" rx="12" width="170" x="550" y="266"></rect>
+<text class="svg-label" x="635" y="292">⚡ Action</text>
+<text class="svg-sub" x="635" y="311">
+<tspan class="lang-hi">ईमेल, फ़ाइल, API call</tspan>
+<tspan class="lang-en">email, file, API call</tspan>
+</text>
+</g>
+<!-- Arrows -->
+<path class="arrow" d="M210 92 L292 168" marker-end="url(#arrowHead)" style="color:var(--text-light)"></path>
+<path class="arrow" d="M550 92 L468 168" marker-end="url(#arrowHead)" style="color:var(--text-light)"></path>
+<path class="arrow" d="M210 292 L292 218" marker-end="url(#arrowHead)" style="color:var(--text-light)"></path>
+<path class="arrow" d="M550 292 L468 218" marker-end="url(#arrowHead)" style="color:var(--text-light)"></path>
+</svg>
+<figcaption>
+<span class="lang-hi">AI एजेंट = LLM (दिमाग़) + Planning + Memory + Tools + Action + Guardrails</span>
+<span class="lang-en">AI Agent = LLM (brain) + Planning + Memory + Tools + Action + Guardrails</span>
+</figcaption>
+</figure>
+<div class="highlight-box">
+<span class="lang-hi">💡 एक पंक्ति में: <strong>AI एजेंट = AI जो खुद काम करता है, सिर्फ जवाब नहीं देता।</strong></span>
+<span class="lang-en">💡 In one line: <strong>AI Agent = AI that does the work, not just gives answers.</strong></span>
+</div>
 <div class="deep"><p><span class="lang-en">💡 Ask a chatbot for a train plan and you get advice. An agent with the right tools could search trains, compare timings and prepare a booking, then wait for your approval.</span><span class="lang-hi">💡 चैटबॉट से यात्रा की योजना पूछें तो सलाह मिलती है। सही टूल वाला एजेंट ट्रेन खोजकर, समय मिलाकर बुकिंग तैयार कर सकता है और फिर आपकी मंज़ूरी का इंतज़ार कर सकता है।</span></p></div></section>
-
 <!-- ==================== 2. CHATBOT VS AGENT ==================== -->
 <section id="sec-vs">
-  <h2><span class="lang-hi">2. चैटबॉट vs AI एजेंट</span><span class="lang-en">2. Chatbot vs AI Agent</span></h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th><span class="lang-hi">पहलू</span><span class="lang-en">Aspect</span></th>
-          <th><span class="lang-hi">चैटबॉट</span><span class="lang-en">Chatbot</span></th>
-          <th><span class="lang-hi">AI एजेंट</span><span class="lang-en">AI Agent</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="lang-hi">काम</span><span class="lang-en">Role</span></td>
-          <td><span class="lang-hi">जवाब देना</span><span class="lang-en">Answering</span></td>
-          <td><span class="lang-hi">काम पूरा करना</span><span class="lang-en">Completing tasks</span></td>
-        </tr>
-        <tr>
-          <td><span class="lang-hi">स्टेप</span><span class="lang-en">Steps</span></td>
-          <td><span class="lang-hi">एक</span><span class="lang-en">One</span></td>
-          <td><span class="lang-hi">कई (multi-step)</span><span class="lang-en">Multiple (multi-step)</span></td>
-        </tr>
-        <tr>
-          <td><span class="lang-hi">टूल्स</span><span class="lang-en">Tools</span></td>
-          <td><span class="lang-hi">नहीं</span><span class="lang-en">No</span></td>
-          <td><span class="lang-hi">हाँ (search, API, code)</span><span class="lang-en">Yes (search, API, code)</span></td>
-        </tr>
-        <tr>
-          <td><span class="lang-hi">योजना</span><span class="lang-en">Planning</span></td>
-          <td><span class="lang-hi">नहीं</span><span class="lang-en">No</span></td>
-          <td><span class="lang-hi">खुद बनाता है</span><span class="lang-en">Creates itself</span></td>
-        </tr>
-        <tr>
-          <td><span class="lang-hi">याददाश्त</span><span class="lang-en">Memory</span></td>
-          <td><span class="lang-hi">सिर्फ़ बातचीत</span><span class="lang-en">Conversation only</span></td>
-          <td><span class="lang-hi">शॉर्ट + लॉन्ग-टर्म</span><span class="lang-en">Short + long-term</span></td>
-        </tr>
-        <tr>
-          <td><span class="lang-hi">उदाहरण</span><span class="lang-en">Example</span></td>
-          <td><span class="lang-hi">"मौसम कैसा है?" → "धूप है"</span><span class="lang-en">"How's the weather?" → "Sunny"</span></td>
-          <td><span class="lang-hi">"कल की मीटिंग तय करो" → calendar check + invite भेजना</span><span class="lang-en">"Schedule tomorrow's meeting" → checks calendar + sends invite</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+<h2><span class="lang-hi">2. चैटबॉट vs AI एजेंट</span><span class="lang-en">2. Chatbot vs AI Agent</span></h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th><span class="lang-hi">पहलू</span><span class="lang-en">Aspect</span></th>
+<th><span class="lang-hi">चैटबॉट</span><span class="lang-en">Chatbot</span></th>
+<th><span class="lang-hi">AI एजेंट</span><span class="lang-en">AI Agent</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="lang-hi">काम</span><span class="lang-en">Role</span></td>
+<td><span class="lang-hi">जवाब देना</span><span class="lang-en">Answering</span></td>
+<td><span class="lang-hi">काम पूरा करना</span><span class="lang-en">Completing tasks</span></td>
+</tr>
+<tr>
+<td><span class="lang-hi">स्टेप</span><span class="lang-en">Steps</span></td>
+<td><span class="lang-hi">एक</span><span class="lang-en">One</span></td>
+<td><span class="lang-hi">कई (multi-step)</span><span class="lang-en">Multiple (multi-step)</span></td>
+</tr>
+<tr>
+<td><span class="lang-hi">टूल्स</span><span class="lang-en">Tools</span></td>
+<td><span class="lang-hi">नहीं</span><span class="lang-en">No</span></td>
+<td><span class="lang-hi">हाँ (search, API, code)</span><span class="lang-en">Yes (search, API, code)</span></td>
+</tr>
+<tr>
+<td><span class="lang-hi">योजना</span><span class="lang-en">Planning</span></td>
+<td><span class="lang-hi">नहीं</span><span class="lang-en">No</span></td>
+<td><span class="lang-hi">खुद बनाता है</span><span class="lang-en">Creates itself</span></td>
+</tr>
+<tr>
+<td><span class="lang-hi">याददाश्त</span><span class="lang-en">Memory</span></td>
+<td><span class="lang-hi">सिर्फ़ बातचीत</span><span class="lang-en">Conversation only</span></td>
+<td><span class="lang-hi">शॉर्ट + लॉन्ग-टर्म</span><span class="lang-en">Short + long-term</span></td>
+</tr>
+<tr>
+<td><span class="lang-hi">उदाहरण</span><span class="lang-en">Example</span></td>
+<td><span class="lang-hi">"मौसम कैसा है?" → "धूप है"</span><span class="lang-en">"How's the weather?" → "Sunny"</span></td>
+<td><span class="lang-hi">"कल की मीटिंग तय करो" → calendar check + invite भेजना</span><span class="lang-en">"Schedule tomorrow's meeting" → checks calendar + sends invite</span></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-
 <!-- ==================== 3. AGENT VS WORKFLOW ==================== -->
 <section id="sec-workflow">
-  <h2><span class="lang-hi">3. एजेंट vs वर्कफ़्लो — कब क्या चुनें?</span><span class="lang-en">3. Agent vs Workflow — When to Use What?</span></h2>
-
-  <p>
-    <span class="lang-hi">हर काम के लिए एजेंट ज़रूरी नहीं। अगर काम <strong>तय (fixed) और predictable</strong> है, तो सादा वर्कफ़्लो सस्ता और भरोसेमंद होता है। एजेंट तब चाहिए जब <strong>रास्ता तय न हो</strong>।</span>
-    <span class="lang-en">You don't need an agent for everything. If the task is <strong>fixed and predictable</strong>, a simple workflow is cheaper and more reliable. Use an agent when <strong>the path isn't fixed</strong>.</span>
-  </p>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th><span class="lang-hi">पहलू</span><span class="lang-en">Aspect</span></th>
-          <th><span class="lang-hi">वर्कफ़्लो (Workflow)</span><span class="lang-en">Workflow</span></th>
-          <th><span class="lang-hi">एजेंट (Agent)</span><span class="lang-en">Agent</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="lang-hi">रास्ता</span><span class="lang-en">Path</span></td>
-          <td><span class="lang-hi">पहले से तय</span><span class="lang-en">Pre-defined</span></td>
-          <td><span class="lang-hi">खुद तय करता है</span><span class="lang-en">Decides itself</span></td>
-        </tr>
-        <tr>
-          <td><span class="lang-hi">लागत</span><span class="lang-en">Cost</span></td>
-          <td><span class="lang-hi">कम, predictable</span><span class="lang-en">Low, predictable</span></td>
-          <td><span class="lang-hi">ज़्यादा, variable</span><span class="lang-en">Higher, variable</span></td>
-        </tr>
-        <tr>
-          <td><span class="lang-hi">भरोसा</span><span class="lang-en">Reliability</span></td>
-          <td><span class="lang-hi">ज़्यादा</span><span class="lang-en">High</span></td>
-          <td><span class="lang-hi">कम (गलती की गुंजाइश)</span><span class="lang-en">Lower (can go off-track)</span></td>
-        </tr>
-        <tr>
-          <td><span class="lang-hi">उदाहरण</span><span class="lang-en">Example</span></td>
-          <td><span class="lang-hi">"हर नए ईमेल को summarise करो"</span><span class="lang-en">"Summarise every new email"</span></td>
-          <td><span class="lang-hi">"इस प्रोजेक्ट के लिए research करके रिपोर्ट बनाओ"</span><span class="lang-en">"Research this project and build a report"</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="highlight-box">
-    <span class="lang-hi">🎯 <strong>नियम:</strong> पहले वर्कफ़्लो से शुरू करो। एजेंट तभी जब आप कह न सकें "इस काम के steps क्या होंगे?"।</span>
-    <span class="lang-en">🎯 <strong>Rule:</strong> Start with a workflow. Use an agent only when you can't say in advance "what are the steps?".</span>
-  </div>
+<h2><span class="lang-hi">3. एजेंट vs वर्कफ़्लो — कब क्या चुनें?</span><span class="lang-en">3. Agent vs Workflow — When to Use What?</span></h2>
+<p>
+<span class="lang-hi">हर काम के लिए एजेंट ज़रूरी नहीं। अगर काम <strong>तय (fixed) और predictable</strong> है, तो सादा वर्कफ़्लो सस्ता और भरोसेमंद होता है। एजेंट तब चाहिए जब <strong>रास्ता तय न हो</strong>।</span>
+<span class="lang-en">You don't need an agent for everything. If the task is <strong>fixed and predictable</strong>, a simple workflow is cheaper and more reliable. Use an agent when <strong>the path isn't fixed</strong>.</span>
+</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th><span class="lang-hi">पहलू</span><span class="lang-en">Aspect</span></th>
+<th><span class="lang-hi">वर्कफ़्लो (Workflow)</span><span class="lang-en">Workflow</span></th>
+<th><span class="lang-hi">एजेंट (Agent)</span><span class="lang-en">Agent</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="lang-hi">रास्ता</span><span class="lang-en">Path</span></td>
+<td><span class="lang-hi">पहले से तय</span><span class="lang-en">Pre-defined</span></td>
+<td><span class="lang-hi">खुद तय करता है</span><span class="lang-en">Decides itself</span></td>
+</tr>
+<tr>
+<td><span class="lang-hi">लागत</span><span class="lang-en">Cost</span></td>
+<td><span class="lang-hi">कम, predictable</span><span class="lang-en">Low, predictable</span></td>
+<td><span class="lang-hi">ज़्यादा, variable</span><span class="lang-en">Higher, variable</span></td>
+</tr>
+<tr>
+<td><span class="lang-hi">भरोसा</span><span class="lang-en">Reliability</span></td>
+<td><span class="lang-hi">ज़्यादा</span><span class="lang-en">High</span></td>
+<td><span class="lang-hi">कम (गलती की गुंजाइश)</span><span class="lang-en">Lower (can go off-track)</span></td>
+</tr>
+<tr>
+<td><span class="lang-hi">उदाहरण</span><span class="lang-en">Example</span></td>
+<td><span class="lang-hi">"हर नए ईमेल को summarise करो"</span><span class="lang-en">"Summarise every new email"</span></td>
+<td><span class="lang-hi">"इस प्रोजेक्ट के लिए research करके रिपोर्ट बनाओ"</span><span class="lang-en">"Research this project and build a report"</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-box">
+<span class="lang-hi">🎯 <strong>नियम:</strong> पहले वर्कफ़्लो से शुरू करो। एजेंट तभी जब आप कह न सकें "इस काम के steps क्या होंगे?"।</span>
+<span class="lang-en">🎯 <strong>Rule:</strong> Start with a workflow. Use an agent only when you can't say in advance "what are the steps?".</span>
+</div>
 <div class="deep"><p><span class="lang-en">💡 If the steps are the same every time, write a workflow: it is cheaper and easier to check. Use an agent when the next step depends on what was just found.</span><span class="lang-hi">💡 कदम हर बार एक जैसे हों तो workflow बनाइए: वह सस्ता है और जाँचना आसान है। अगला कदम अभी मिले नतीजे पर निर्भर हो, तब एजेंट लीजिए।</span></p></div></section>
-
 <!-- ==================== 4. COMPONENTS ==================== -->
 <section id="sec-components">
-  <h2><span class="lang-hi">4. मुख्य घटक</span><span class="lang-en">4. Main Components</span></h2>
-
-  <p>
-    <span class="lang-hi">AI एजेंट के 5 प्रमुख हिस्से होते हैं — किसी भी कार्ड पर क्लिक करके और जानें।</span>
-    <span class="lang-en">An AI Agent has 5 main parts — click any card to learn more.</span>
-  </p>
-
-  <div class="comp-grid">
-    <div class="comp-card" onclick="this.classList.toggle('open')">
-      <h4>🧭 <span class="lang-hi">Planning (योजना)</span><span class="lang-en">Planning</span></h4>
-      <p><span class="lang-hi">बड़े काम को छोटे कदमों में बाँटना।</span><span class="lang-en">Breaking a big task into small steps.</span></p>
-      <div class="more">
-        <span class="lang-hi">तकनीकें: task decomposition, reflection (खुद की गलती सुधारना), tree-of-thought। यह तय करता है "पहले क्या, फिर क्या"।</span>
-        <span class="lang-en">Techniques: task decomposition, reflection (self-critique), tree-of-thought. Decides "what first, what next".</span>
-      </div>
-    </div>
-
-    <div class="comp-card" onclick="this.classList.toggle('open')">
-      <h4>🧠 <span class="lang-hi">LLM (दिमाग़)</span><span class="lang-en">LLM (Brain)</span></h4>
-      <p><span class="lang-hi">सोचने और फ़ैसला लेने वाला हिस्सा।</span><span class="lang-en">The part that reasons and decides.</span></p>
-      <div class="more">
-        <span class="lang-hi">जैसे <code>GPT-4o</code>, <code>Gemini</code>, <code>Claude</code>, <code>Llama</code>। यह text समझता है, plan बनाता है, और बताता है कि कौन-सा tool call करना है।</span>
-        <span class="lang-en">e.g. <code>GPT-4o</code>, <code>Gemini</code>, <code>Claude</code>, <code>Llama</code>. Understands text, makes plans, and decides which tool to call.</span>
-      </div>
-    </div>
-
-    <div class="comp-card" onclick="this.classList.toggle('open')">
-      <h4>💾 <span class="lang-hi">Memory (याददाश्त)</span><span class="lang-en">Memory</span></h4>
-      <p><span class="lang-hi">पिछली बातें और काम याद रखना।</span><span class="lang-en">Remembering past chats and tasks.</span></p>
-      <div class="more">
-        <span class="lang-hi">दो तरह: <strong>short-term</strong> (context window) और <strong>long-term</strong> (vector DB / database)। इसके बिना एजेंट हर बार "भूल" जाता है।</span>
-        <span class="lang-en">Two kinds: <strong>short-term</strong> (context window) and <strong>long-term</strong> (vector DB / database). Without it, the agent "forgets" everything.</span>
-      </div>
-    </div>
-
-    <div class="comp-card" onclick="this.classList.toggle('open')">
-      <h4>🛠️ <span class="lang-hi">Tools (औज़ार)</span><span class="lang-en">Tools</span></h4>
-      <p><span class="lang-hi">बाहरी टूल्स का इस्तेमाल।</span><span class="lang-en">Using external tools.</span></p>
-      <div class="more">
-        <span class="lang-hi">search engine, calculator, API, code interpreter, database, file system। LLM इन्हें <code>function calling</code> के ज़रिए बुलाता है।</span>
-        <span class="lang-en">search engine, calculator, API, code interpreter, database, file system. The LLM calls them via <code>function calling</code>.</span>
-      </div>
-    </div>
-
-    <div class="comp-card" onclick="this.classList.toggle('open')">
-      <h4>⚡ <span class="lang-hi">Action (काम)</span><span class="lang-en">Action</span></h4>
-      <p><span class="lang-hi">वास्तविक काम करना।</span><span class="lang-en">Actually doing the work.</span></p>
-      <div class="more">
-        <span class="lang-hi">ईमेल भेजना, फ़ाइल बनाना, डेटा अपडेट करना, pull request खोलना। यही एजेंट को चैटबॉट से अलग बनाता है।</span>
-        <span class="lang-en">Sending emails, creating files, updating data, opening pull requests. This is what separates an agent from a chatbot.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="highlight-box">
-    <span class="lang-hi">🧠 <strong>आसान उदाहरण:</strong> आप कहते हैं "ट्रिप प्लान करो" — एजेंट खुद flights देखेगा, hotels ढूंढेगा, budget check करेगा, और booking कर देगा।</span>
-    <span class="lang-en">🧠 <strong>Simple example:</strong> You say "Plan a trip" — the agent looks up flights, finds hotels, checks budget, and makes the booking on its own.</span>
-  </div>
+<h2><span class="lang-hi">4. मुख्य घटक</span><span class="lang-en">4. Main Components</span></h2>
+<p>
+<span class="lang-hi">AI एजेंट के 5 प्रमुख हिस्से होते हैं — किसी भी कार्ड पर क्लिक करके और जानें।</span>
+<span class="lang-en">An AI Agent has 5 main parts — click any card to learn more.</span>
+</p>
+<div class="comp-grid">
+<div class="comp-card" onclick="this.classList.toggle('open')">
+<h4>🧭 <span class="lang-hi">Planning (योजना)</span><span class="lang-en">Planning</span></h4>
+<p><span class="lang-hi">बड़े काम को छोटे कदमों में बाँटना।</span><span class="lang-en">Breaking a big task into small steps.</span></p>
+<div class="more">
+<span class="lang-hi">तकनीकें: task decomposition, reflection (खुद की गलती सुधारना), tree-of-thought। यह तय करता है "पहले क्या, फिर क्या"।</span>
+<span class="lang-en">Techniques: task decomposition, reflection (self-critique), tree-of-thought. Decides "what first, what next".</span>
+</div>
+</div>
+<div class="comp-card" onclick="this.classList.toggle('open')">
+<h4>🧠 <span class="lang-hi">LLM (दिमाग़)</span><span class="lang-en">LLM (Brain)</span></h4>
+<p><span class="lang-hi">सोचने और फ़ैसला लेने वाला हिस्सा।</span><span class="lang-en">The part that reasons and decides.</span></p>
+<div class="more">
+<span class="lang-hi">जैसे <code>GPT-4o</code>, <code>Gemini</code>, <code>Claude</code>, <code>Llama</code>। यह text समझता है, plan बनाता है, और बताता है कि कौन-सा tool call करना है।</span>
+<span class="lang-en">e.g. <code>GPT-4o</code>, <code>Gemini</code>, <code>Claude</code>, <code>Llama</code>. Understands text, makes plans, and decides which tool to call.</span>
+</div>
+</div>
+<div class="comp-card" onclick="this.classList.toggle('open')">
+<h4>💾 <span class="lang-hi">Memory (याददाश्त)</span><span class="lang-en">Memory</span></h4>
+<p><span class="lang-hi">पिछली बातें और काम याद रखना।</span><span class="lang-en">Remembering past chats and tasks.</span></p>
+<div class="more">
+<span class="lang-hi">दो तरह: <strong>short-term</strong> (context window) और <strong>long-term</strong> (vector DB / database)। इसके बिना एजेंट हर बार "भूल" जाता है।</span>
+<span class="lang-en">Two kinds: <strong>short-term</strong> (context window) and <strong>long-term</strong> (vector DB / database). Without it, the agent "forgets" everything.</span>
+</div>
+</div>
+<div class="comp-card" onclick="this.classList.toggle('open')">
+<h4>🛠️ <span class="lang-hi">Tools (औज़ार)</span><span class="lang-en">Tools</span></h4>
+<p><span class="lang-hi">बाहरी टूल्स का इस्तेमाल।</span><span class="lang-en">Using external tools.</span></p>
+<div class="more">
+<span class="lang-hi">search engine, calculator, API, code interpreter, database, file system। LLM इन्हें <code>function calling</code> के ज़रिए बुलाता है।</span>
+<span class="lang-en">search engine, calculator, API, code interpreter, database, file system. The LLM calls them via <code>function calling</code>.</span>
+</div>
+</div>
+<div class="comp-card" onclick="this.classList.toggle('open')">
+<h4>⚡ <span class="lang-hi">Action (काम)</span><span class="lang-en">Action</span></h4>
+<p><span class="lang-hi">वास्तविक काम करना।</span><span class="lang-en">Actually doing the work.</span></p>
+<div class="more">
+<span class="lang-hi">ईमेल भेजना, फ़ाइल बनाना, डेटा अपडेट करना, pull request खोलना। यही एजेंट को चैटबॉट से अलग बनाता है।</span>
+<span class="lang-en">Sending emails, creating files, updating data, opening pull requests. This is what separates an agent from a chatbot.</span>
+</div>
+</div>
+</div>
+<div class="highlight-box">
+<span class="lang-hi">🧠 <strong>आसान उदाहरण:</strong> आप कहते हैं "ट्रिप प्लान करो" — एजेंट खुद flights देखेगा, hotels ढूंढेगा, budget check करेगा, और booking कर देगा।</span>
+<span class="lang-en">🧠 <strong>Simple example:</strong> You say "Plan a trip" — the agent looks up flights, finds hotels, checks budget, and makes the booking on its own.</span>
+</div>
 </section>
-
 <!-- ==================== 5. REACT LOOP ==================== -->
 <section id="sec-how">
-  <h2><span class="lang-hi">5. ReAct लूप — कैसे काम करता है?</span><span class="lang-en">5. The ReAct Loop — How It Works</span></h2>
-
-  <p>
-    <span class="lang-hi">ज़्यादातर आधुनिक एजेंट <span class="gloss" title="Reason + Act — सोचो, फिर करो, फिर देखो">ReAct</span> पैटर्न पर चलते हैं: <strong>Reason → Act → Observe → Repeat</strong>। यह लूप तब तक चलता है जब तक काम पूरा न हो।</span>
-    <span class="lang-en">Most modern agents run on the <span class="gloss" title="Reason + Act — think, then do, then look">ReAct</span> pattern: <strong>Reason → Act → Observe → Repeat</strong>. This loop runs until the task is done.</span>
-  </p>
-
-  <figure class="chart-card">
-    <div class="chart-title">
-      <span class="lang-hi">🔄 ReAct लूप — नीचे "Play" दबाकर स्टेप-बाय-स्टेप देखें</span>
-      <span class="lang-en">🔄 The ReAct Loop — press "Play" to watch step-by-step</span>
-    </div>
-    <svg id="reactSvg" viewBox="0 0 760 470" role="img" aria-label="ReAct loop flowchart">
-      <defs>
-        <marker id="arrowHead2" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
-          <path d="M0,0 L7,3.2 L0,6.4 Z" fill="currentColor"/>
-        </marker>
-      </defs>
-
-      <!-- Goal -->
-      <g class="node react-node" id="rn-goal">
-        <rect x="270" y="16" width="220" height="58" rx="12" fill="#455a64"/>
-        <text x="380" y="42" class="svg-label">🎯 <tspan class="lang-hi">लक्ष्य</tspan><tspan class="lang-en">Goal</tspan></text>
-        <text x="380" y="62" class="svg-sub">
-          <tspan class="lang-hi">"कल की मीटिंग तय करो"</tspan>
-          <tspan class="lang-en">"Schedule tomorrow's meeting"</tspan>
-        </text>
-      </g>
-
-      <!-- Think -->
-      <g class="node react-node" id="rn-think">
-        <rect x="270" y="118" width="220" height="58" rx="12" fill="#1557b0"/>
-        <text x="380" y="144" class="svg-label">🧠 <tspan class="lang-hi">सोचो (Reason)</tspan><tspan class="lang-en">Think (Reason)</tspan></text>
-        <text x="380" y="164" class="svg-sub">
-          <tspan class="lang-hi">"मुझे कैलेंडर देखना होगा"</tspan>
-          <tspan class="lang-en">"I need to check the calendar"</tspan>
-        </text>
-      </g>
-
-      <!-- Act -->
-      <g class="node react-node" id="rn-act">
-        <rect x="270" y="220" width="220" height="58" rx="12" fill="#7b1fa2"/>
-        <text x="380" y="246" class="svg-label">🛠️ <tspan class="lang-hi">करो (Act)</tspan><tspan class="lang-en">Act (Tool call)</tspan></text>
-        <text x="380" y="266" class="svg-sub">
-          <tspan class="lang-hi">calendar API call</tspan>
-          <tspan class="lang-en">call calendar API</tspan>
-        </text>
-      </g>
-
-      <!-- Observe -->
-      <g class="node react-node" id="rn-observe">
-        <rect x="270" y="322" width="220" height="58" rx="12" fill="#1b6e34"/>
-        <text x="380" y="348" class="svg-label">👁️ <tspan class="lang-hi">देखो (Observe)</tspan><tspan class="lang-en">Observe</tspan></text>
-        <text x="380" y="368" class="svg-sub">
-          <tspan class="lang-hi">"3 बजे खाली है"</tspan>
-          <tspan class="lang-en">"3 PM is free"</tspan>
-        </text>
-      </g>
-
-      <!-- Final answer -->
-      <g class="node react-node" id="rn-final">
-        <rect x="24" y="118" width="196" height="58" rx="12" fill="#b34700"/>
-        <text x="122" y="144" class="svg-label">✅ <tspan class="lang-hi">अंतिम जवाब</tspan><tspan class="lang-en">Final Answer</tspan></text>
-        <text x="122" y="164" class="svg-sub">
-          <tspan class="lang-hi">invite भेज दिया</tspan>
-          <tspan class="lang-en">invite sent</tspan>
-        </text>
-      </g>
-
-      <!-- Down arrows -->
-      <path class="arrow" d="M380 74 L380 118" marker-end="url(#arrowHead2)" style="color:var(--text-light)"/>
-      <path class="arrow" d="M380 176 L380 220" marker-end="url(#arrowHead2)" style="color:var(--text-light)"/>
-      <path class="arrow" d="M380 278 L380 322" marker-end="url(#arrowHead2)" style="color:var(--text-light)"/>
-
-      <!-- Loop arrow: Observe -> Think -->
-      <path class="arrow" d="M490 351 C 620 351, 620 147, 490 147"
-            marker-end="url(#arrowHead2)" stroke-dasharray="7 5" style="color:#ff6b35"/>
-      <text x="640" y="250" class="svg-sub" style="fill:#ff6b35;opacity:1">
-        <tspan class="lang-hi">लूप</tspan><tspan class="lang-en">LOOP</tspan>
-      </text>
-
-      <!-- Final answer arrow -->
-      <path class="arrow" d="M270 147 L220 147" marker-end="url(#arrowHead2)" style="color:var(--text-light)"/>
-    </svg>
-    <div class="react-controls">
-      <button class="btn" id="btnPlay" onclick="playReact()">
-        <span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span>
-      </button>
-      <button class="btn ghost" onclick="stopReact()">
-        <span class="lang-hi">⏹ Reset</span><span class="lang-en">⏹ Reset</span>
-      </button>
-    </div>
-    <div class="react-status" id="reactStatus"></div>
-    <figcaption>
-      <span class="lang-hi">हर cycle में एजेंट सोचता है, टूल चलाता है, नतीजा देखता है — और फिर से सोचता है।</span>
-      <span class="lang-en">Each cycle: the agent thinks, calls a tool, observes the result — and thinks again.</span>
-    </figcaption>
-  </figure>
-
-  <h3><span class="lang-hi">स्टेप-बाय-स्टेप</span><span class="lang-en">Step by step</span></h3>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th><span class="lang-hi">स्टेप</span><span class="lang-en">Step</span></th>
-          <th><span class="lang-hi">क्या होता है</span><span class="lang-en">What happens</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>1</td><td><span class="lang-hi">लक्ष्य समझना</span><span class="lang-en">Understand goal</span></td>
-          <td><span class="lang-hi">यूज़र का काम/लक्ष्य पढ़ता है</span><span class="lang-en">Reads the user's task/goal</span></td></tr>
-        <tr><td>2</td><td><span class="lang-hi">योजना बनाना</span><span class="lang-en">Make a plan</span></td>
-          <td><span class="lang-hi">छोटे-छोटे कदमों की सूची बनाता है</span><span class="lang-en">Creates a list of small steps</span></td></tr>
-        <tr><td>3</td><td><span class="lang-hi">टूल चुनना</span><span class="lang-en">Choose tool</span></td>
-          <td><span class="lang-hi">कौन-सा टूल ज़रूरी है, तय करता है</span><span class="lang-en">Decides which tool is needed</span></td></tr>
-        <tr><td>4</td><td><span class="lang-hi">एक्शन लेना</span><span class="lang-en">Take action</span></td>
-          <td><span class="lang-hi">टूल चलाकर असली काम करता है</span><span class="lang-en">Calls the tool and does the real work</span></td></tr>
-        <tr><td>5</td><td><span class="lang-hi">परिणाम जाँचना</span><span class="lang-en">Check result</span></td>
-          <td><span class="lang-hi">काम सही हुआ या नहीं — देखता है</span><span class="lang-en">Verifies whether it worked</span></td></tr>
-        <tr><td>6</td><td><span class="lang-hi">अगला कदम</span><span class="lang-en">Next step</span></td>
-          <td><span class="lang-hi">ज़रूरत पड़े तो दोहराता है, वरना जवाब देता है</span><span class="lang-en">Repeats if needed, else gives the answer</span></td></tr>
-      </tbody>
-    </table>
-  </div>
+<h2><span class="lang-hi">5. ReAct लूप — कैसे काम करता है?</span><span class="lang-en">5. The ReAct Loop — How It Works</span></h2>
+<p>
+<span class="lang-hi">ज़्यादातर आधुनिक एजेंट <span class="gloss" title="Reason + Act — सोचो, फिर करो, फिर देखो">ReAct</span> पैटर्न पर चलते हैं: <strong>Reason → Act → Observe → Repeat</strong>। यह लूप तब तक चलता है जब तक काम पूरा न हो।</span>
+<span class="lang-en">Most modern agents run on the <span class="gloss" title="Reason + Act — think, then do, then look">ReAct</span> pattern: <strong>Reason → Act → Observe → Repeat</strong>. This loop runs until the task is done.</span>
+</p>
+<figure class="chart-card">
+<div class="chart-title">
+<span class="lang-hi">🔄 ReAct लूप — नीचे "Play" दबाकर स्टेप-बाय-स्टेप देखें</span>
+<span class="lang-en">🔄 The ReAct Loop — press "Play" to watch step-by-step</span>
+</div>
+<svg aria-label="ReAct loop flowchart" id="reactSvg" role="img" viewbox="0 0 760 470">
+<defs>
+<marker id="arrowHead2" markerheight="9" markerwidth="9" orient="auto" refx="7" refy="3.2">
+<path d="M0,0 L7,3.2 L0,6.4 Z" fill="currentColor"></path>
+</marker>
+</defs>
+<!-- Goal -->
+<g class="node react-node" id="rn-goal">
+<rect fill="#455a64" height="58" rx="12" width="220" x="270" y="16"></rect>
+<text class="svg-label" x="380" y="42">🎯 <tspan class="lang-hi">लक्ष्य</tspan><tspan class="lang-en">Goal</tspan></text>
+<text class="svg-sub" x="380" y="62">
+<tspan class="lang-hi">"कल की मीटिंग तय करो"</tspan>
+<tspan class="lang-en">"Schedule tomorrow's meeting"</tspan>
+</text>
+</g>
+<!-- Think -->
+<g class="node react-node" id="rn-think">
+<rect fill="#1557b0" height="58" rx="12" width="220" x="270" y="118"></rect>
+<text class="svg-label" x="380" y="144">🧠 <tspan class="lang-hi">सोचो (Reason)</tspan><tspan class="lang-en">Think (Reason)</tspan></text>
+<text class="svg-sub" x="380" y="164">
+<tspan class="lang-hi">"मुझे कैलेंडर देखना होगा"</tspan>
+<tspan class="lang-en">"I need to check the calendar"</tspan>
+</text>
+</g>
+<!-- Act -->
+<g class="node react-node" id="rn-act">
+<rect fill="#7b1fa2" height="58" rx="12" width="220" x="270" y="220"></rect>
+<text class="svg-label" x="380" y="246">🛠️ <tspan class="lang-hi">करो (Act)</tspan><tspan class="lang-en">Act (Tool call)</tspan></text>
+<text class="svg-sub" x="380" y="266">
+<tspan class="lang-hi">calendar API call</tspan>
+<tspan class="lang-en">call calendar API</tspan>
+</text>
+</g>
+<!-- Observe -->
+<g class="node react-node" id="rn-observe">
+<rect fill="#1b6e34" height="58" rx="12" width="220" x="270" y="322"></rect>
+<text class="svg-label" x="380" y="348">👁️ <tspan class="lang-hi">देखो (Observe)</tspan><tspan class="lang-en">Observe</tspan></text>
+<text class="svg-sub" x="380" y="368">
+<tspan class="lang-hi">"3 बजे खाली है"</tspan>
+<tspan class="lang-en">"3 PM is free"</tspan>
+</text>
+</g>
+<!-- Final answer -->
+<g class="node react-node" id="rn-final">
+<rect fill="#b34700" height="58" rx="12" width="196" x="24" y="118"></rect>
+<text class="svg-label" x="122" y="144">✅ <tspan class="lang-hi">अंतिम जवाब</tspan><tspan class="lang-en">Final Answer</tspan></text>
+<text class="svg-sub" x="122" y="164">
+<tspan class="lang-hi">invite भेज दिया</tspan>
+<tspan class="lang-en">invite sent</tspan>
+</text>
+</g>
+<!-- Down arrows -->
+<path class="arrow" d="M380 74 L380 118" marker-end="url(#arrowHead2)" style="color:var(--text-light)"></path>
+<path class="arrow" d="M380 176 L380 220" marker-end="url(#arrowHead2)" style="color:var(--text-light)"></path>
+<path class="arrow" d="M380 278 L380 322" marker-end="url(#arrowHead2)" style="color:var(--text-light)"></path>
+<!-- Loop arrow: Observe -> Think -->
+<path class="arrow" d="M490 351 C 620 351, 620 147, 490 147" marker-end="url(#arrowHead2)" stroke-dasharray="7 5" style="color:#ff6b35"></path>
+<text class="svg-sub" style="fill:#ff6b35;opacity:1" x="640" y="250">
+<tspan class="lang-hi">लूप</tspan><tspan class="lang-en">LOOP</tspan>
+</text>
+<!-- Final answer arrow -->
+<path class="arrow" d="M270 147 L220 147" marker-end="url(#arrowHead2)" style="color:var(--text-light)"></path>
+</svg>
+<div class="react-controls">
+<button class="btn" id="btnPlay" onclick="playReact()">
+<span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span>
+</button>
+<button class="btn ghost" onclick="stopReact()">
+<span class="lang-hi">⏹ Reset</span><span class="lang-en">⏹ Reset</span>
+</button>
+</div>
+<div class="react-status" id="reactStatus"></div>
+<figcaption>
+<span class="lang-hi">हर cycle में एजेंट सोचता है, टूल चलाता है, नतीजा देखता है — और फिर से सोचता है।</span>
+<span class="lang-en">Each cycle: the agent thinks, calls a tool, observes the result — and thinks again.</span>
+</figcaption>
+</figure>
+<h3><span class="lang-hi">स्टेप-बाय-स्टेप</span><span class="lang-en">Step by step</span></h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th><span class="lang-hi">स्टेप</span><span class="lang-en">Step</span></th>
+<th><span class="lang-hi">क्या होता है</span><span class="lang-en">What happens</span></th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><span class="lang-hi">लक्ष्य समझना</span><span class="lang-en">Understand goal</span></td>
+<td><span class="lang-hi">यूज़र का काम/लक्ष्य पढ़ता है</span><span class="lang-en">Reads the user's task/goal</span></td></tr>
+<tr><td>2</td><td><span class="lang-hi">योजना बनाना</span><span class="lang-en">Make a plan</span></td>
+<td><span class="lang-hi">छोटे-छोटे कदमों की सूची बनाता है</span><span class="lang-en">Creates a list of small steps</span></td></tr>
+<tr><td>3</td><td><span class="lang-hi">टूल चुनना</span><span class="lang-en">Choose tool</span></td>
+<td><span class="lang-hi">कौन-सा टूल ज़रूरी है, तय करता है</span><span class="lang-en">Decides which tool is needed</span></td></tr>
+<tr><td>4</td><td><span class="lang-hi">एक्शन लेना</span><span class="lang-en">Take action</span></td>
+<td><span class="lang-hi">टूल चलाकर असली काम करता है</span><span class="lang-en">Calls the tool and does the real work</span></td></tr>
+<tr><td>5</td><td><span class="lang-hi">परिणाम जाँचना</span><span class="lang-en">Check result</span></td>
+<td><span class="lang-hi">काम सही हुआ या नहीं — देखता है</span><span class="lang-en">Verifies whether it worked</span></td></tr>
+<tr><td>6</td><td><span class="lang-hi">अगला कदम</span><span class="lang-en">Next step</span></td>
+<td><span class="lang-hi">ज़रूरत पड़े तो दोहराता है, वरना जवाब देता है</span><span class="lang-en">Repeats if needed, else gives the answer</span></td></tr>
+</tbody>
+</table>
+</div>
 <div class="deep"><p><span class="lang-en">💡 The loop must have a stopping rule, such as a step limit or a finished goal. Without it an agent can repeat itself and waste time and money.</span><span class="lang-hi">💡 लूप के लिए रुकने का नियम ज़रूरी है, जैसे कदमों की सीमा या पूरा हुआ लक्ष्य। इसके बिना एजेंट एक ही काम दोहराकर समय और पैसा बर्बाद कर सकता है।</span></p></div></section>
-
 <!-- ==================== 6. MEMORY ==================== -->
 <section id="sec-memory">
-  <h2><span class="lang-hi">6. मेमोरी के प्रकार</span><span class="lang-en">6. Types of Memory</span></h2>
-
-  <p>
-    <span class="lang-hi">मेमोरी के बिना एजेंट हर बार शून्य से शुरू करता है। इसलिए मेमोरी को समझना ज़रूरी है।</span>
-    <span class="lang-en">Without memory, an agent starts from zero every time. So understanding memory matters.</span>
-  </p>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th><span class="lang-hi">प्रकार</span><span class="lang-en">Type</span></th>
-          <th><span class="lang-hi">क्या रखता है</span><span class="lang-en">Stores</span></th>
-          <th><span class="lang-hi">कहाँ रहता है</span><span class="lang-en">Where it lives</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="lang-hi">Short-term (Working)</span><span class="lang-en">Short-term (Working)</span></td>
-          <td><span class="lang-hi">अभी की बातचीत</span><span class="lang-en">Current conversation</span></td>
-          <td><code>context window</code></td>
-        </tr>
-        <tr>
-          <td><span class="lang-hi">Long-term</span><span class="lang-en">Long-term</span></td>
-          <td><span class="lang-hi">पुरानी जानकारी, preferences</span><span class="lang-en">Past info, preferences</span></td>
-          <td><code>vector DB</code> / <code>SQL</code></td>
-        </tr>
-        <tr>
-          <td><span class="lang-hi">Episodic</span><span class="lang-en">Episodic</span></td>
-          <td><span class="lang-hi">"कब क्या हुआ" — घटनाएँ</span><span class="lang-en">"What happened when" — events</span></td>
-          <td><span class="lang-hi">log / database</span><span class="lang-en">log / database</span></td>
-        </tr>
-        <tr>
-          <td><span class="lang-hi">Semantic</span><span class="lang-en">Semantic</span></td>
-          <td><span class="lang-hi">तथ्य और ज्ञान</span><span class="lang-en">Facts and knowledge</span></td>
-          <td><code>RAG</code> / knowledge base</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="highlight-box">
-    <span class="lang-hi">📚 <span class="gloss" title="Retrieval-Augmented Generation — बाहरी डेटा ढूंढकर जवाब देना">RAG</span> = एजेंट को आपके documents/PDFs से जवाब देने की सुविधा। यह semantic memory का सबसे आम रूप है।</span>
-    <span class="lang-en">📚 <span class="gloss" title="Retrieval-Augmented Generation — fetch external data before answering">RAG</span> = letting the agent answer from your documents/PDFs. It's the most common form of semantic memory.</span>
-  </div>
+<h2><span class="lang-hi">6. मेमोरी के प्रकार</span><span class="lang-en">6. Types of Memory</span></h2>
+<p>
+<span class="lang-hi">मेमोरी के बिना एजेंट हर बार शून्य से शुरू करता है। इसलिए मेमोरी को समझना ज़रूरी है।</span>
+<span class="lang-en">Without memory, an agent starts from zero every time. So understanding memory matters.</span>
+</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th><span class="lang-hi">प्रकार</span><span class="lang-en">Type</span></th>
+<th><span class="lang-hi">क्या रखता है</span><span class="lang-en">Stores</span></th>
+<th><span class="lang-hi">कहाँ रहता है</span><span class="lang-en">Where it lives</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="lang-hi">Short-term (Working)</span><span class="lang-en">Short-term (Working)</span></td>
+<td><span class="lang-hi">अभी की बातचीत</span><span class="lang-en">Current conversation</span></td>
+<td><code>context window</code></td>
+</tr>
+<tr>
+<td><span class="lang-hi">Long-term</span><span class="lang-en">Long-term</span></td>
+<td><span class="lang-hi">पुरानी जानकारी, preferences</span><span class="lang-en">Past info, preferences</span></td>
+<td><code>vector DB</code> / <code>SQL</code></td>
+</tr>
+<tr>
+<td><span class="lang-hi">Episodic</span><span class="lang-en">Episodic</span></td>
+<td><span class="lang-hi">"कब क्या हुआ" — घटनाएँ</span><span class="lang-en">"What happened when" — events</span></td>
+<td><span class="lang-hi">log / database</span><span class="lang-en">log / database</span></td>
+</tr>
+<tr>
+<td><span class="lang-hi">Semantic</span><span class="lang-en">Semantic</span></td>
+<td><span class="lang-hi">तथ्य और ज्ञान</span><span class="lang-en">Facts and knowledge</span></td>
+<td><code>RAG</code> / knowledge base</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-box">
+<span class="lang-hi">📚 <span class="gloss" title="Retrieval-Augmented Generation — बाहरी डेटा ढूंढकर जवाब देना">RAG</span> = एजेंट को आपके documents/PDFs से जवाब देने की सुविधा। यह semantic memory का सबसे आम रूप है।</span>
+<span class="lang-en">📚 <span class="gloss" title="Retrieval-Augmented Generation — fetch external data before answering">RAG</span> = letting the agent answer from your documents/PDFs. It's the most common form of semantic memory.</span>
+</div>
 <div class="deep"><p><span class="lang-en">💡 Short-term memory is like the notes on your desk during one job. Long-term memory is like a register you open again next week. Store private details only when truly needed.</span><span class="lang-hi">💡 अल्पकालिक मेमोरी काम के दौरान मेज़ पर रखी पर्ची जैसी है। दीर्घकालिक मेमोरी वह रजिस्टर है जिसे अगले हफ़्ते फिर खोलते हैं। निजी जानकारी तभी रखें जब सचमुच ज़रूरत हो।</span></p></div></section>
-
 <!-- ==================== 7. TYPES ==================== -->
 <section id="sec-types">
-  <h2><span class="lang-hi">7. AI एजेंट के प्रकार</span><span class="lang-en">7. Types of AI Agents</span></h2>
-
-  <p>
-    <span class="lang-hi">कार्ड पर क्लिक करके पलटें (flip) और विवरण देखें।</span>
-    <span class="lang-en">Click a card to flip it and see details.</span>
-  </p>
-
-  <div class="flip-grid">
-    <div class="flip" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front">
-          <div class="emoji">⚡</div>
-          <h4>Reactive Agent</h4>
-          <small><span class="lang-hi">तुरंत प्रतिक्रिया</span><span class="lang-en">Instant reaction</span></small>
-        </div>
-        <div class="flip-back">
-          <span class="lang-hi">मौजूदा स्थिति पर तुरंत प्रतिक्रिया देता है। कोई योजना या याददाश्त नहीं। जैसे: थर्मोस्टेट, स्पैम फ़िल्टर।</span>
-          <span class="lang-en">Reacts instantly to the current situation. No planning or memory. E.g. thermostat, spam filter.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="flip" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front">
-          <div class="emoji">🎯</div>
-          <h4>Goal-based Agent</h4>
-          <small><span class="lang-hi">लक्ष्य की योजना</span><span class="lang-en">Plans for a goal</span></small>
-        </div>
-        <div class="flip-back">
-          <span class="lang-hi">तय लक्ष्य तक पहुँचने के लिए खुद योजना बनाता है। जैसे: GPS navigation, game AI।</span>
-          <span class="lang-en">Builds its own plan to reach a set goal. E.g. GPS navigation, game AI.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="flip" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front">
-          <div class="emoji">⚖️</div>
-          <h4>Utility-based Agent</h4>
-          <small><span class="lang-hi">सबसे अच्छा परिणाम</span><span class="lang-en">Best outcome</span></small>
-        </div>
-        <div class="flip-back">
-          <span class="lang-hi">कई विकल्पों में से सबसे फ़ायदेमंद चुनता है — cost, speed, quality का हिसाब लगाकर।</span>
-          <span class="lang-en">Picks the most beneficial option among many — weighing cost, speed, and quality.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="flip" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front">
-          <div class="emoji">📈</div>
-          <h4>Learning Agent</h4>
-          <small><span class="lang-hi">अनुभव से सीखना</span><span class="lang-en">Learns from experience</span></small>
-        </div>
-        <div class="flip-back">
-          <span class="lang-hi">अनुभव से सीखकर खुद को बेहतर बनाता है। जैसे: recommendation system।</span>
-          <span class="lang-en">Improves itself by learning from experience. E.g. recommendation systems.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="flip" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front">
-          <div class="emoji">🔁</div>
-          <h4>ReAct Agent</h4>
-          <small><span class="lang-hi">सोचो + करो</span><span class="lang-en">Think + Act</span></small>
-        </div>
-        <div class="flip-back">
-          <span class="lang-hi">Reason → Act → Observe का लूप चलाता है। यह आज का सबसे आम LLM आधारित एजेंट है।</span>
-          <span class="lang-en">Runs the Reason → Act → Observe loop. The most common LLM-based agent today.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="flip" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front">
-          <div class="emoji">🗺️</div>
-          <h4>Plan-and-Execute</h4>
-          <small><span class="lang-hi">पहले प्लान, फिर काम</span><span class="lang-en">Plan first, then work</span></small>
-        </div>
-        <div class="flip-back">
-          <span class="lang-hi">पहले पूरी योजना बनाता है, फिर एक-एक कदम चलाता है। बड़े कामों के लिए अच्छा।</span>
-          <span class="lang-en">Makes the full plan first, then executes step by step. Good for large tasks.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="flip" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front">
-          <div class="emoji">🪞</div>
-          <h4>Reflection Agent</h4>
-          <small><span class="lang-hi">खुद को सुधारना</span><span class="lang-en">Self-critique</span></small>
-        </div>
-        <div class="flip-back">
-          <span class="lang-hi">अपने ही जवाब की समीक्षा करके सुधारता है। कोड लिखने और राइटिंग में बहुत उपयोगी।</span>
-          <span class="lang-en">Reviews its own output and improves it. Very useful for coding and writing.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="flip" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front">
-          <div class="emoji">🤝</div>
-          <h4>Multi-Agent System</h4>
-          <small><span class="lang-hi">कई एजेंट = टीम</span><span class="lang-en">Many agents = a team</span></small>
-        </div>
-        <div class="flip-back">
-          <span class="lang-hi">कई एजेंट मिलकर काम करते हैं — एक researcher, एक writer, एक reviewer। जैसे CrewAI, AutoGen में।</span>
-          <span class="lang-en">Several agents work together — a researcher, a writer, a reviewer. E.g. in CrewAI, AutoGen.</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<h2><span class="lang-hi">7. AI एजेंट के प्रकार</span><span class="lang-en">7. Types of AI Agents</span></h2>
+<p>
+<span class="lang-hi">कार्ड पर क्लिक करके पलटें (flip) और विवरण देखें।</span>
+<span class="lang-en">Click a card to flip it and see details.</span>
+</p>
+<div class="flip-grid">
+<div class="flip" onclick="this.classList.toggle('flipped')">
+<div class="flip-inner">
+<div class="flip-front">
+<div class="emoji">⚡</div>
+<h4>Reactive Agent</h4>
+<small><span class="lang-hi">तुरंत प्रतिक्रिया</span><span class="lang-en">Instant reaction</span></small>
+</div>
+<div class="flip-back">
+<span class="lang-hi">मौजूदा स्थिति पर तुरंत प्रतिक्रिया देता है। कोई योजना या याददाश्त नहीं। जैसे: थर्मोस्टेट, स्पैम फ़िल्टर।</span>
+<span class="lang-en">Reacts instantly to the current situation. No planning or memory. E.g. thermostat, spam filter.</span>
+</div>
+</div>
+</div>
+<div class="flip" onclick="this.classList.toggle('flipped')">
+<div class="flip-inner">
+<div class="flip-front">
+<div class="emoji">🎯</div>
+<h4>Goal-based Agent</h4>
+<small><span class="lang-hi">लक्ष्य की योजना</span><span class="lang-en">Plans for a goal</span></small>
+</div>
+<div class="flip-back">
+<span class="lang-hi">तय लक्ष्य तक पहुँचने के लिए खुद योजना बनाता है। जैसे: GPS navigation, game AI।</span>
+<span class="lang-en">Builds its own plan to reach a set goal. E.g. GPS navigation, game AI.</span>
+</div>
+</div>
+</div>
+<div class="flip" onclick="this.classList.toggle('flipped')">
+<div class="flip-inner">
+<div class="flip-front">
+<div class="emoji">⚖️</div>
+<h4>Utility-based Agent</h4>
+<small><span class="lang-hi">सबसे अच्छा परिणाम</span><span class="lang-en">Best outcome</span></small>
+</div>
+<div class="flip-back">
+<span class="lang-hi">कई विकल्पों में से सबसे फ़ायदेमंद चुनता है — cost, speed, quality का हिसाब लगाकर।</span>
+<span class="lang-en">Picks the most beneficial option among many — weighing cost, speed, and quality.</span>
+</div>
+</div>
+</div>
+<div class="flip" onclick="this.classList.toggle('flipped')">
+<div class="flip-inner">
+<div class="flip-front">
+<div class="emoji">📈</div>
+<h4>Learning Agent</h4>
+<small><span class="lang-hi">अनुभव से सीखना</span><span class="lang-en">Learns from experience</span></small>
+</div>
+<div class="flip-back">
+<span class="lang-hi">अनुभव से सीखकर खुद को बेहतर बनाता है। जैसे: recommendation system।</span>
+<span class="lang-en">Improves itself by learning from experience. E.g. recommendation systems.</span>
+</div>
+</div>
+</div>
+<div class="flip" onclick="this.classList.toggle('flipped')">
+<div class="flip-inner">
+<div class="flip-front">
+<div class="emoji">🔁</div>
+<h4>ReAct Agent</h4>
+<small><span class="lang-hi">सोचो + करो</span><span class="lang-en">Think + Act</span></small>
+</div>
+<div class="flip-back">
+<span class="lang-hi">Reason → Act → Observe का लूप चलाता है। यह आज का सबसे आम LLM आधारित एजेंट है।</span>
+<span class="lang-en">Runs the Reason → Act → Observe loop. The most common LLM-based agent today.</span>
+</div>
+</div>
+</div>
+<div class="flip" onclick="this.classList.toggle('flipped')">
+<div class="flip-inner">
+<div class="flip-front">
+<div class="emoji">🗺️</div>
+<h4>Plan-and-Execute</h4>
+<small><span class="lang-hi">पहले प्लान, फिर काम</span><span class="lang-en">Plan first, then work</span></small>
+</div>
+<div class="flip-back">
+<span class="lang-hi">पहले पूरी योजना बनाता है, फिर एक-एक कदम चलाता है। बड़े कामों के लिए अच्छा।</span>
+<span class="lang-en">Makes the full plan first, then executes step by step. Good for large tasks.</span>
+</div>
+</div>
+</div>
+<div class="flip" onclick="this.classList.toggle('flipped')">
+<div class="flip-inner">
+<div class="flip-front">
+<div class="emoji">🪞</div>
+<h4>Reflection Agent</h4>
+<small><span class="lang-hi">खुद को सुधारना</span><span class="lang-en">Self-critique</span></small>
+</div>
+<div class="flip-back">
+<span class="lang-hi">अपने ही जवाब की समीक्षा करके सुधारता है। कोड लिखने और राइटिंग में बहुत उपयोगी।</span>
+<span class="lang-en">Reviews its own output and improves it. Very useful for coding and writing.</span>
+</div>
+</div>
+</div>
+<div class="flip" onclick="this.classList.toggle('flipped')">
+<div class="flip-inner">
+<div class="flip-front">
+<div class="emoji">🤝</div>
+<h4>Multi-Agent System</h4>
+<small><span class="lang-hi">कई एजेंट = टीम</span><span class="lang-en">Many agents = a team</span></small>
+</div>
+<div class="flip-back">
+<span class="lang-hi">कई एजेंट मिलकर काम करते हैं — एक researcher, एक writer, एक reviewer। जैसे CrewAI, AutoGen में।</span>
+<span class="lang-en">Several agents work together — a researcher, a writer, a reviewer. E.g. in CrewAI, AutoGen.</span>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- ==================== 8. FRAMEWORKS ==================== -->
 <section id="sec-frameworks">
-  <h2><span class="lang-hi">8. फ्रेमवर्क्स — एजेंट बनाने के टूल्स</span><span class="lang-en">8. Frameworks — Tools to Build Agents</span></h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th><span class="lang-hi">फ्रेमवर्क</span><span class="lang-en">Framework</span></th>
-          <th><span class="lang-hi">के लिए सबसे अच्छा</span><span class="lang-en">Best for</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><code>LangChain</code></td>
-          <td><span class="lang-hi">LLM + tools + memory जोड़ने का सबसे लोकप्रिय तरीका</span><span class="lang-en">The most popular way to wire LLM + tools + memory</span></td></tr>
-        <tr><td><code>LangGraph</code></td>
-          <td><span class="lang-hi">स्टेटफुल, ग्राफ़ आधारित मल्टी-एजेंट वर्कफ़्लो</span><span class="lang-en">Stateful, graph-based multi-agent workflows</span></td></tr>
-        <tr><td><code>CrewAI</code></td>
-          <td><span class="lang-hi">"टीम" बनाना — researcher, writer, reviewer एजेंट</span><span class="lang-en">Building a "team" — researcher, writer, reviewer agents</span></td></tr>
-        <tr><td><code>AutoGen</code> (Microsoft)</td>
-          <td><span class="lang-hi">कई एजेंट आपस में बातचीत करके काम करें</span><span class="lang-en">Multiple agents conversing to solve a task</span></td></tr>
-        <tr><td><code>LlamaIndex</code></td>
-          <td><span class="lang-hi">RAG और डेटा-हैवी एजेंट्स</span><span class="lang-en">RAG and data-heavy agents</span></td></tr>
-        <tr><td><code>MCP</code> (Model Context Protocol)</td>
-          <td><span class="lang-hi">टूल्स को एजेंट से जोड़ने का नया स्टैंडर्ड</span><span class="lang-en">A new standard for connecting tools to agents</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="highlight-box">
-    <span class="lang-hi">🚀 <strong>शुरुआत कैसे करें:</strong> पहले एक simple <code>LLM + 1 tool</code> बनाओ (जैसे weather API)। फिर memory जोड़ो। फिर ReAct loop। फिर multi-agent।</span>
-    <span class="lang-en">🚀 <strong>How to start:</strong> First build a simple <code>LLM + 1 tool</code> (e.g. a weather API). Then add memory. Then the ReAct loop. Then multi-agent.</span>
-  </div>
+<h2><span class="lang-hi">8. फ्रेमवर्क्स — एजेंट बनाने के टूल्स</span><span class="lang-en">8. Frameworks — Tools to Build Agents</span></h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th><span class="lang-hi">फ्रेमवर्क</span><span class="lang-en">Framework</span></th>
+<th><span class="lang-hi">के लिए सबसे अच्छा</span><span class="lang-en">Best for</span></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>LangChain</code></td>
+<td><span class="lang-hi">LLM + tools + memory जोड़ने का सबसे लोकप्रिय तरीका</span><span class="lang-en">The most popular way to wire LLM + tools + memory</span></td></tr>
+<tr><td><code>LangGraph</code></td>
+<td><span class="lang-hi">स्टेटफुल, ग्राफ़ आधारित मल्टी-एजेंट वर्कफ़्लो</span><span class="lang-en">Stateful, graph-based multi-agent workflows</span></td></tr>
+<tr><td><code>CrewAI</code></td>
+<td><span class="lang-hi">"टीम" बनाना — researcher, writer, reviewer एजेंट</span><span class="lang-en">Building a "team" — researcher, writer, reviewer agents</span></td></tr>
+<tr><td><code>AutoGen</code> (Microsoft)</td>
+<td><span class="lang-hi">कई एजेंट आपस में बातचीत करके काम करें</span><span class="lang-en">Multiple agents conversing to solve a task</span></td></tr>
+<tr><td><code>LlamaIndex</code></td>
+<td><span class="lang-hi">RAG और डेटा-हैवी एजेंट्स</span><span class="lang-en">RAG and data-heavy agents</span></td></tr>
+<tr><td><code>MCP</code> (Model Context Protocol)</td>
+<td><span class="lang-hi">टूल्स को एजेंट से जोड़ने का नया स्टैंडर्ड</span><span class="lang-en">A new standard for connecting tools to agents</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-box">
+<span class="lang-hi">🚀 <strong>शुरुआत कैसे करें:</strong> पहले एक simple <code>LLM + 1 tool</code> बनाओ (जैसे weather API)। फिर memory जोड़ो। फिर ReAct loop। फिर multi-agent।</span>
+<span class="lang-en">🚀 <strong>How to start:</strong> First build a simple <code>LLM + 1 tool</code> (e.g. a weather API). Then add memory. Then the ReAct loop. Then multi-agent.</span>
+</div>
 </section>
-
 <!-- ==================== 9. EXAMPLES ==================== -->
 <section id="sec-examples">
-  <h2><span class="lang-hi">9. उदाहरण</span><span class="lang-en">9. Examples</span></h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th><span class="lang-hi">एजेंट</span><span class="lang-en">Agent</span></th>
-          <th><span class="lang-hi">क्या करता है</span><span class="lang-en">What it does</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>AutoGPT</strong></td>
-          <td><span class="lang-hi">Open-source एजेंट जो दिए गए लक्ष्य के लिए कदम खुद तय करके काम करता है।</span><span class="lang-en">Open-source agent that plans its own steps toward a goal you give.</span></td></tr>
-        <tr><td><strong>Devin</strong> (Cognition)</td>
-          <td><span class="lang-hi">कोड लिखने वाला AI software engineer।</span><span class="lang-en">An AI software engineer that writes code.</span></td></tr>
-        <tr><td><strong>ChatGPT with tools</strong></td>
-          <td><span class="lang-hi">web search, code interpreter, image generation के साथ।</span><span class="lang-en">With web search, code interpreter, image generation.</span></td></tr>
-        <tr><td><strong>GitHub Copilot coding agent</strong></td>
-          <td><span class="lang-hi">पहले Copilot Workspace (technical preview) था, जो 30 मई 2025 को बंद हुआ; अब यह काम लेकर pull request बनाता है।</span><span class="lang-en">Copilot Workspace (technical preview) ended on 30 May 2025; this agent now takes a task and opens a pull request.</span></td></tr>
-        <tr><td><strong>Claude with Computer Use</strong></td>
-          <td><span class="lang-hi">कंप्यूटर पर खुद काम करने वाला एजेंट — माउस, कीबोर्ड चलाकर।</span><span class="lang-en">An agent that works on a computer by itself — mouse and keyboard.</span></td></tr>
-      </tbody>
-    </table>
-  </div>
+<h2><span class="lang-hi">9. उदाहरण</span><span class="lang-en">9. Examples</span></h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th><span class="lang-hi">एजेंट</span><span class="lang-en">Agent</span></th>
+<th><span class="lang-hi">क्या करता है</span><span class="lang-en">What it does</span></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>AutoGPT</strong></td>
+<td><span class="lang-hi">Open-source एजेंट जो दिए गए लक्ष्य के लिए कदम खुद तय करके काम करता है।</span><span class="lang-en">Open-source agent that plans its own steps toward a goal you give.</span></td></tr>
+<tr><td><strong>Devin</strong> (Cognition)</td>
+<td><span class="lang-hi">कोड लिखने वाला AI software engineer।</span><span class="lang-en">An AI software engineer that writes code.</span></td></tr>
+<tr><td><strong>ChatGPT with tools</strong></td>
+<td><span class="lang-hi">web search, code interpreter, image generation के साथ।</span><span class="lang-en">With web search, code interpreter, image generation.</span></td></tr>
+<tr><td><strong>GitHub Copilot coding agent</strong></td>
+<td><span class="lang-hi">पहले Copilot Workspace (technical preview) था, जो 30 मई 2025 को बंद हुआ; अब यह काम लेकर pull request बनाता है।</span><span class="lang-en">Copilot Workspace (technical preview) ended on 30 May 2025; this agent now takes a task and opens a pull request.</span></td></tr>
+<tr><td><strong>Claude with Computer Use</strong></td>
+<td><span class="lang-hi">कंप्यूटर पर खुद काम करने वाला एजेंट — माउस, कीबोर्ड चलाकर।</span><span class="lang-en">An agent that works on a computer by itself — mouse and keyboard.</span></td></tr>
+</tbody>
+</table>
+</div>
 </section>
-
 <!-- ==================== 10. USE CASES ==================== -->
 <section id="sec-uses">
-  <h2><span class="lang-hi">10. उपयोग (Use Cases)</span><span class="lang-en">10. Use Cases</span></h2>
-
-  <div class="comp-grid">
-    <div class="comp-card"><h4>🎧 <span class="lang-hi">कस्टमर सपोर्ट</span><span class="lang-en">Customer Support</span></h4>
-      <p><span class="lang-hi">शिकायत सुनकर समाधान निकालना, ticket अपडेट करना।</span><span class="lang-en">Listening to complaints, finding solutions, updating tickets.</span></p></div>
-
-    <div class="comp-card"><h4>🔎 <span class="lang-hi">रिसर्च</span><span class="lang-en">Research</span></h4>
-      <p><span class="lang-hi">डेटा ढूंढना, तुलना करना, रिपोर्ट बनाना।</span><span class="lang-en">Finding data, comparing, building reports.</span></p></div>
-
-    <div class="comp-card"><h4>💻 <span class="lang-hi">कोडिंग</span><span class="lang-en">Coding</span></h4>
-      <p><span class="lang-hi">प्रोजेक्ट बनाना, bug ठीक करना, PR खोलना।</span><span class="lang-en">Building projects, fixing bugs, opening PRs.</span></p></div>
-
-    <div class="comp-card"><h4>✈️ <span class="lang-hi">ट्रैवल प्लानिंग</span><span class="lang-en">Travel Planning</span></h4>
-      <p><span class="lang-hi">फ्लाइट, होटल, इटिनरेरी बनाना।</span><span class="lang-en">Flights, hotels, itineraries.</span></p></div>
-
-    <div class="comp-card"><h4>📧 <span class="lang-hi">ईमेल/कैलेंडर</span><span class="lang-en">Email/Calendar</span></h4>
-      <p><span class="lang-hi">मीटिंग तय करना, ईमेल भेजना, reminder।</span><span class="lang-en">Scheduling meetings, sending emails, reminders.</span></p></div>
-
-    <div class="comp-card"><h4>📈 <span class="lang-hi">डेटा एनालिसिस</span><span class="lang-en">Data Analysis</span></h4>
-      <p><span class="lang-hi">Excel/CSV से insights निकालना।</span><span class="lang-en">Extracting insights from Excel/CSV.</span></p></div>
-  </div>
+<h2><span class="lang-hi">10. उपयोग (Use Cases)</span><span class="lang-en">10. Use Cases</span></h2>
+<div class="comp-grid">
+<div class="comp-card"><h4>🎧 <span class="lang-hi">कस्टमर सपोर्ट</span><span class="lang-en">Customer Support</span></h4>
+<p><span class="lang-hi">शिकायत सुनकर समाधान निकालना, ticket अपडेट करना।</span><span class="lang-en">Listening to complaints, finding solutions, updating tickets.</span></p></div>
+<div class="comp-card"><h4>🔎 <span class="lang-hi">रिसर्च</span><span class="lang-en">Research</span></h4>
+<p><span class="lang-hi">डेटा ढूंढना, तुलना करना, रिपोर्ट बनाना।</span><span class="lang-en">Finding data, comparing, building reports.</span></p></div>
+<div class="comp-card"><h4>💻 <span class="lang-hi">कोडिंग</span><span class="lang-en">Coding</span></h4>
+<p><span class="lang-hi">प्रोजेक्ट बनाना, bug ठीक करना, PR खोलना।</span><span class="lang-en">Building projects, fixing bugs, opening PRs.</span></p></div>
+<div class="comp-card"><h4>✈️ <span class="lang-hi">ट्रैवल प्लानिंग</span><span class="lang-en">Travel Planning</span></h4>
+<p><span class="lang-hi">फ्लाइट, होटल, इटिनरेरी बनाना।</span><span class="lang-en">Flights, hotels, itineraries.</span></p></div>
+<div class="comp-card"><h4>📧 <span class="lang-hi">ईमेल/कैलेंडर</span><span class="lang-en">Email/Calendar</span></h4>
+<p><span class="lang-hi">मीटिंग तय करना, ईमेल भेजना, reminder।</span><span class="lang-en">Scheduling meetings, sending emails, reminders.</span></p></div>
+<div class="comp-card"><h4>📈 <span class="lang-hi">डेटा एनालिसिस</span><span class="lang-en">Data Analysis</span></h4>
+<p><span class="lang-hi">Excel/CSV से insights निकालना।</span><span class="lang-en">Extracting insights from Excel/CSV.</span></p></div>
+</div>
 </section>
-
 <!-- ==================== 11. PROS/CONS ==================== -->
 <section id="sec-pros-cons">
-  <h2><span class="lang-hi">11. फायदे और सीमाएँ</span><span class="lang-en">11. Advantages &amp; Limitations</span></h2>
-
-  <h3><span class="lang-hi">✅ फायदे</span><span class="lang-en">✅ Advantages</span></h3>
-  <div class="comp-grid">
-    <div class="comp-card"><h4>⚙️ <span class="lang-hi">ऑटोमेशन</span><span class="lang-en">Automation</span></h4>
-      <p><span class="lang-hi">दोहराव वाले काम खुद करता है।</span><span class="lang-en">Handles repetitive tasks on its own.</span></p></div>
-    <div class="comp-card"><h4>⏱️ <span class="lang-hi">समय की बचत</span><span class="lang-en">Time-saving</span></h4>
-      <p><span class="lang-hi">कई घंटों का काम मिनटों में।</span><span class="lang-en">Hours of work in minutes.</span></p></div>
-    <div class="comp-card"><h4>🌙 <span class="lang-hi">24/7 उपलब्ध</span><span class="lang-en">24/7 available</span></h4>
-      <p><span class="lang-hi">कभी थकता नहीं।</span><span class="lang-en">Never tires.</span></p></div>
-    <div class="comp-card"><h4>🔀 <span class="lang-hi">बहु-काम</span><span class="lang-en">Multi-task</span></h4>
-      <p><span class="lang-hi">एक साथ कई tasks।</span><span class="lang-en">Many tasks at once.</span></p></div>
-  </div>
-
-  <h3><span class="lang-hi">⚠️ सीमाएँ</span><span class="lang-en">⚠️ Limitations</span></h3>
-  <div class="comp-grid">
-    <div class="comp-card"><h4>❌ <span class="lang-hi">गलतियाँ</span><span class="lang-en">Errors</span></h4>
-      <p><span class="lang-hi">गलत plan या action ले सकता है।</span><span class="lang-en">Can make wrong plans or take wrong actions.</span></p></div>
-    <div class="comp-card"><h4>🔐 <span class="lang-hi">सुरक्षा</span><span class="lang-en">Security</span></h4>
-      <p><span class="lang-hi">ज़रूरत से ज़्यादा permissions का खतरा।</span><span class="lang-en">Risk of giving agents too many permissions.</span></p></div>
-    <div class="comp-card"><h4>💸 <span class="lang-hi">लागत</span><span class="lang-en">Cost</span></h4>
-      <p><span class="lang-hi">API calls और टूल्स पर खर्च।</span><span class="lang-en">API calls and tools cost money.</span></p></div>
-    <div class="comp-card"><h4>🎛️ <span class="lang-hi">नियंत्रण</span><span class="lang-en">Control</span></h4>
-      <p><span class="lang-hi">पूरी तरह autonomous होने पर निरीक्षण मुश्किल।</span><span class="lang-en">Fully autonomous agents are hard to monitor.</span></p></div>
-  </div>
+<h2><span class="lang-hi">11. फायदे और सीमाएँ</span><span class="lang-en">11. Advantages &amp; Limitations</span></h2>
+<h3><span class="lang-hi">✅ फायदे</span><span class="lang-en">✅ Advantages</span></h3>
+<div class="comp-grid">
+<div class="comp-card"><h4>⚙️ <span class="lang-hi">ऑटोमेशन</span><span class="lang-en">Automation</span></h4>
+<p><span class="lang-hi">दोहराव वाले काम खुद करता है।</span><span class="lang-en">Handles repetitive tasks on its own.</span></p></div>
+<div class="comp-card"><h4>⏱️ <span class="lang-hi">समय की बचत</span><span class="lang-en">Time-saving</span></h4>
+<p><span class="lang-hi">कई घंटों का काम मिनटों में।</span><span class="lang-en">Hours of work in minutes.</span></p></div>
+<div class="comp-card"><h4>🌙 <span class="lang-hi">24/7 उपलब्ध</span><span class="lang-en">24/7 available</span></h4>
+<p><span class="lang-hi">कभी थकता नहीं।</span><span class="lang-en">Never tires.</span></p></div>
+<div class="comp-card"><h4>🔀 <span class="lang-hi">बहु-काम</span><span class="lang-en">Multi-task</span></h4>
+<p><span class="lang-hi">एक साथ कई tasks।</span><span class="lang-en">Many tasks at once.</span></p></div>
+</div>
+<h3><span class="lang-hi">⚠️ सीमाएँ</span><span class="lang-en">⚠️ Limitations</span></h3>
+<div class="comp-grid">
+<div class="comp-card"><h4>❌ <span class="lang-hi">गलतियाँ</span><span class="lang-en">Errors</span></h4>
+<p><span class="lang-hi">गलत plan या action ले सकता है।</span><span class="lang-en">Can make wrong plans or take wrong actions.</span></p></div>
+<div class="comp-card"><h4>🔐 <span class="lang-hi">सुरक्षा</span><span class="lang-en">Security</span></h4>
+<p><span class="lang-hi">ज़रूरत से ज़्यादा permissions का खतरा।</span><span class="lang-en">Risk of giving agents too many permissions.</span></p></div>
+<div class="comp-card"><h4>💸 <span class="lang-hi">लागत</span><span class="lang-en">Cost</span></h4>
+<p><span class="lang-hi">API calls और टूल्स पर खर्च।</span><span class="lang-en">API calls and tools cost money.</span></p></div>
+<div class="comp-card"><h4>🎛️ <span class="lang-hi">नियंत्रण</span><span class="lang-en">Control</span></h4>
+<p><span class="lang-hi">पूरी तरह autonomous होने पर निरीक्षण मुश्किल।</span><span class="lang-en">Fully autonomous agents are hard to monitor.</span></p></div>
+</div>
 </section>
-
 <!-- ==================== 12. SECURITY ==================== -->
 <section id="sec-security">
-  <h2><span class="lang-hi">12. सुरक्षा और Guardrails</span><span class="lang-en">12. Security &amp; Guardrails</span></h2>
-
-  <p>
-    <span class="lang-hi">एजेंट को असली दुनिया में काम करने की अनुमति देने से पहले ये 5 बातें ज़रूरी हैं:</span>
-    <span class="lang-en">Before letting an agent act in the real world, these 5 things matter:</span>
-  </p>
-
-  <div class="warn-box">
-    <ul>
-      <li><span class="lang-hi"><strong>Prompt Injection:</strong> कोई वेबसाइट/ईमेल में छिपा निर्देश एजेंट को भटका सकता है।</span><span class="lang-en"><strong>Prompt Injection:</strong> Hidden instructions in a website/email can hijack the agent.</span></li>
-      <li><span class="lang-hi"><strong>Least Privilege:</strong> एजेंट को सिर्फ़ ज़रूरी permissions दो — सब कुछ नहीं।</span><span class="lang-en"><strong>Least Privilege:</strong> Give the agent only the permissions it needs — not everything.</span></li>
-      <li><span class="lang-hi"><strong>Human-in-the-loop:</strong> भेजने/खरीदने/डिलीट करने से पहले इंसान से पुष्टि।</span><span class="lang-en"><strong>Human-in-the-loop:</strong> Confirm with a human before sending/buying/deleting.</span></li>
-      <li><span class="lang-hi"><strong>Sandboxing:</strong> एजेंट को अलग, सीमित environment में चलाओ।</span><span class="lang-en"><strong>Sandboxing:</strong> Run the agent in an isolated, limited environment.</span></li>
-      <li><span class="lang-hi"><strong>Logging &amp; Tracing:</strong> हर tool call और फ़ैसला record करो — debugging और audit के लिए।</span><span class="lang-en"><strong>Logging &amp; Tracing:</strong> Record every tool call and decision — for debugging and audit.</span></li>
-    </ul>
-  </div>
+<h2><span class="lang-hi">12. सुरक्षा और Guardrails</span><span class="lang-en">12. Security &amp; Guardrails</span></h2>
+<p>
+<span class="lang-hi">एजेंट को असली दुनिया में काम करने की अनुमति देने से पहले ये 5 बातें ज़रूरी हैं:</span>
+<span class="lang-en">Before letting an agent act in the real world, these 5 things matter:</span>
+</p>
+<div class="warn-box">
+<ul>
+<li><span class="lang-hi"><strong>Prompt Injection:</strong> कोई वेबसाइट/ईमेल में छिपा निर्देश एजेंट को भटका सकता है।</span><span class="lang-en"><strong>Prompt Injection:</strong> Hidden instructions in a website/email can hijack the agent.</span></li>
+<li><span class="lang-hi"><strong>Least Privilege:</strong> एजेंट को सिर्फ़ ज़रूरी permissions दो — सब कुछ नहीं।</span><span class="lang-en"><strong>Least Privilege:</strong> Give the agent only the permissions it needs — not everything.</span></li>
+<li><span class="lang-hi"><strong>Human-in-the-loop:</strong> भेजने/खरीदने/डिलीट करने से पहले इंसान से पुष्टि।</span><span class="lang-en"><strong>Human-in-the-loop:</strong> Confirm with a human before sending/buying/deleting.</span></li>
+<li><span class="lang-hi"><strong>Sandboxing:</strong> एजेंट को अलग, सीमित environment में चलाओ।</span><span class="lang-en"><strong>Sandboxing:</strong> Run the agent in an isolated, limited environment.</span></li>
+<li><span class="lang-hi"><strong>Logging &amp; Tracing:</strong> हर tool call और फ़ैसला record करो — debugging और audit के लिए।</span><span class="lang-en"><strong>Logging &amp; Tracing:</strong> Record every tool call and decision — for debugging and audit.</span></li>
+</ul>
+</div>
 <div class="deep"><p><span class="lang-en">💡 A web page or email can contain hidden instructions meant to mislead an agent. This is called prompt injection. Give the agent only the access it needs and require approval before payments or deletion.</span><span class="lang-hi">💡 किसी वेब पेज या ईमेल में एजेंट को बहकाने वाले छिपे निर्देश हो सकते हैं। इसे prompt injection कहते हैं। एजेंट को सिर्फ़ ज़रूरी अनुमति दें और भुगतान या डिलीट से पहले मंज़ूरी अनिवार्य रखें।</span></p></div></section>
-
 <!-- ==================== 13. CAREER ==================== -->
 <section id="sec-career">
-  <h2><span class="lang-hi">13. करियर रोडमैप — AI एजेंट डेवलपर कैसे बनें?</span><span class="lang-en">13. Career Roadmap — How to Become an AI Agent Developer</span></h2>
-
-  <div class="roadmap">
-    <div class="step">
-      <div class="num">1</div>
-      <div>
-        <h4><span class="lang-hi">Python + API basics</span><span class="lang-en">Python + API basics</span></h4>
-        <p><span class="lang-hi">Python, HTTP, JSON, REST API और environment variables।</span><span class="lang-en">Python, HTTP, JSON, REST APIs, and environment variables.</span></p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="num">2</div>
-      <div>
-        <h4><span class="lang-hi">LLM basics</span><span class="lang-en">LLM basics</span></h4>
-        <p><span class="lang-hi">prompting, tokens, temperature, context window, function calling।</span><span class="lang-en">prompting, tokens, temperature, context window, function calling.</span></p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="num">3</div>
-      <div>
-        <h4><span class="lang-hi">एक टूल वाला एजेंट बनाओ</span><span class="lang-en">Build a 1-tool agent</span></h4>
-        <p><span class="lang-hi">जैसे weather API बुलाकर जवाब देने वाला एजेंट।</span><span class="lang-en">e.g. an agent that calls a weather API and answers.</span></p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="num">4</div>
-      <div>
-        <h4><span class="lang-hi">Memory + RAG जोड़ो</span><span class="lang-en">Add memory + RAG</span></h4>
-        <p><span class="lang-hi">Vector DB (जैसे Chroma/Pinecone) और PDF से जवाब देने का सिस्टम।</span><span class="lang-en">Vector DB (e.g. Chroma/Pinecone) and answering from PDFs.</span></p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="num">5</div>
-      <div>
-        <h4><span class="lang-hi">ReAct + Multi-agent + deployment</span><span class="lang-en">ReAct + Multi-agent + deployment</span></h4>
-        <p><span class="lang-hi">LangGraph/CrewAI सीखो, tracing (LangSmith) जोड़ो, और app deploy करो।</span><span class="lang-en">Learn LangGraph/CrewAI, add tracing (LangSmith), and deploy an app.</span></p>
-      </div>
-    </div>
-  </div>
-
-  <div class="highlight-box">
-    <span class="lang-hi">📌 <strong>ज़रूरी skills:</strong> Python, API integration, prompt engineering, basic cloud, और सबसे ज़रूरी — problem ko "steps" में तोड़ना सीखना।</span>
-    <span class="lang-en">📌 <strong>Key skills:</strong> Python, API integration, prompt engineering, basic cloud, and most importantly — learning to break problems into "steps".</span>
-  </div>
+<h2><span class="lang-hi">13. करियर रोडमैप — AI एजेंट डेवलपर कैसे बनें?</span><span class="lang-en">13. Career Roadmap — How to Become an AI Agent Developer</span></h2>
+<div class="roadmap">
+<div class="step">
+<div class="num">1</div>
+<div>
+<h4><span class="lang-hi">Python + API basics</span><span class="lang-en">Python + API basics</span></h4>
+<p><span class="lang-hi">Python, HTTP, JSON, REST API और environment variables।</span><span class="lang-en">Python, HTTP, JSON, REST APIs, and environment variables.</span></p>
+</div>
+</div>
+<div class="step">
+<div class="num">2</div>
+<div>
+<h4><span class="lang-hi">LLM basics</span><span class="lang-en">LLM basics</span></h4>
+<p><span class="lang-hi">prompting, tokens, temperature, context window, function calling।</span><span class="lang-en">prompting, tokens, temperature, context window, function calling.</span></p>
+</div>
+</div>
+<div class="step">
+<div class="num">3</div>
+<div>
+<h4><span class="lang-hi">एक टूल वाला एजेंट बनाओ</span><span class="lang-en">Build a 1-tool agent</span></h4>
+<p><span class="lang-hi">जैसे weather API बुलाकर जवाब देने वाला एजेंट।</span><span class="lang-en">e.g. an agent that calls a weather API and answers.</span></p>
+</div>
+</div>
+<div class="step">
+<div class="num">4</div>
+<div>
+<h4><span class="lang-hi">Memory + RAG जोड़ो</span><span class="lang-en">Add memory + RAG</span></h4>
+<p><span class="lang-hi">Vector DB (जैसे Chroma/Pinecone) और PDF से जवाब देने का सिस्टम।</span><span class="lang-en">Vector DB (e.g. Chroma/Pinecone) and answering from PDFs.</span></p>
+</div>
+</div>
+<div class="step">
+<div class="num">5</div>
+<div>
+<h4><span class="lang-hi">ReAct + Multi-agent + deployment</span><span class="lang-en">ReAct + Multi-agent + deployment</span></h4>
+<p><span class="lang-hi">LangGraph/CrewAI सीखो, tracing (LangSmith) जोड़ो, और app deploy करो।</span><span class="lang-en">Learn LangGraph/CrewAI, add tracing (LangSmith), and deploy an app.</span></p>
+</div>
+</div>
+</div>
+<div class="highlight-box">
+<span class="lang-hi">📌 <strong>ज़रूरी skills:</strong> Python, API integration, prompt engineering, basic cloud, और सबसे ज़रूरी — problem ko "steps" में तोड़ना सीखना।</span>
+<span class="lang-en">📌 <strong>Key skills:</strong> Python, API integration, prompt engineering, basic cloud, and most importantly — learning to break problems into "steps".</span>
+</div>
 </section>
-
 <!-- ==================== 14. FUTURE ==================== -->
 <section id="sec-future">
-  <h2><span class="lang-hi">14. भविष्य</span><span class="lang-en">14. Future</span></h2>
-
-  <div class="comp-grid">
-    <div class="comp-card"><h4>🤝 <span class="lang-hi">Multi-agent Systems</span><span class="lang-en">Multi-agent Systems</span></h4>
-      <p><span class="lang-hi">कई एजेंट मिलकर काम करेंगे — जैसे एक टीम।</span><span class="lang-en">Multiple agents working together — like a team.</span></p></div>
-    <div class="comp-card"><h4>🚀 <span class="lang-hi">Agentic AI</span><span class="lang-en">Agentic AI</span></h4>
-      <p><span class="lang-hi">AI खुद लक्ष्य बनाकर दुनिया में काम करेगा।</span><span class="lang-en">AI setting its own goals and working in the world.</span></p></div>
-    <div class="comp-card"><h4>🧑‍💼 <span class="lang-hi">Personal AI Assistants</span><span class="lang-en">Personal AI Assistants</span></h4>
-      <p><span class="lang-hi">हर व्यक्ति का अपना AI एजेंट।</span><span class="lang-en">A personal AI agent for every person.</span></p></div>
-    <div class="comp-card"><h4>🏭 <span class="lang-hi">Business Automation</span><span class="lang-en">Business Automation</span></h4>
-      <p><span class="lang-hi">कंपनियाँ AI एजेंट्स से पूरी processes चलाएँगी।</span><span class="lang-en">Companies will run entire processes through AI agents.</span></p></div>
-  </div>
+<h2><span class="lang-hi">14. भविष्य</span><span class="lang-en">14. Future</span></h2>
+<div class="comp-grid">
+<div class="comp-card"><h4>🤝 <span class="lang-hi">Multi-agent Systems</span><span class="lang-en">Multi-agent Systems</span></h4>
+<p><span class="lang-hi">कई एजेंट मिलकर काम करेंगे — जैसे एक टीम।</span><span class="lang-en">Multiple agents working together — like a team.</span></p></div>
+<div class="comp-card"><h4>🚀 <span class="lang-hi">Agentic AI</span><span class="lang-en">Agentic AI</span></h4>
+<p><span class="lang-hi">AI खुद लक्ष्य बनाकर दुनिया में काम करेगा।</span><span class="lang-en">AI setting its own goals and working in the world.</span></p></div>
+<div class="comp-card"><h4>🧑‍💼 <span class="lang-hi">Personal AI Assistants</span><span class="lang-en">Personal AI Assistants</span></h4>
+<p><span class="lang-hi">हर व्यक्ति का अपना AI एजेंट।</span><span class="lang-en">A personal AI agent for every person.</span></p></div>
+<div class="comp-card"><h4>🏭 <span class="lang-hi">Business Automation</span><span class="lang-en">Business Automation</span></h4>
+<p><span class="lang-hi">कंपनियाँ AI एजेंट्स से पूरी processes चलाएँगी।</span><span class="lang-en">Companies will run entire processes through AI agents.</span></p></div>
+</div>
 </section>
-
 <!-- ==================== 15. QUIZ ==================== -->
-<section id="sec-play"><h2><span class="lang-en">🤖 Run an agent</span><span class="lang-hi">🤖 एजेंट चलाकर देखें</span></h2><p><span class="lang-en">Watch an agent work on the goal “Should I carry an umbrella tomorrow?”. Press the button for each step. This is a scripted example with no live weather.</span><span class="lang-hi">देखिए कि एजेंट “क्या कल छाता ले जाऊँ?” लक्ष्य पर कैसे काम करता है। हर कदम के लिए बटन दबाइए। यह पहले से लिखा उदाहरण है, असली मौसम नहीं।</span></p><div class="pg"><button id="nx">▶ <span class="lang-en">Next step</span><span class="lang-hi">अगला कदम</span></button><div id="lg" aria-live="polite"></div></div></section>
+<section id="sec-play"><h2><span class="lang-en">🤖 Run an agent</span><span class="lang-hi">🤖 एजेंट चलाकर देखें</span></h2><p><span class="lang-en">Watch an agent work on the goal “Should I carry an umbrella tomorrow?”. Press the button for each step. This is a scripted example with no live weather.</span><span class="lang-hi">देखिए कि एजेंट “क्या कल छाता ले जाऊँ?” लक्ष्य पर कैसे काम करता है। हर कदम के लिए बटन दबाइए। यह पहले से लिखा उदाहरण है, असली मौसम नहीं।</span></p><div class="pg"><button id="nx">▶ <span class="lang-en">Next step</span><span class="lang-hi">अगला कदम</span></button><div aria-live="polite" id="lg"></div></div></section>
 <section id="sec-quiz">
-  <h2><span class="lang-hi">15. क्विज़ — जाँचें कि आपने क्या सीखा</span><span class="lang-en">15. Quiz — Test What You Learned</span></h2>
-
-  <div class="quiz" id="quiz">
-    <div class="q" data-answer="b">
-      <p class="q-text"><span class="lang-hi">1. AI एजेंट और चैटबॉट में मुख्य अंतर क्या है?</span><span class="lang-en">1. What is the main difference between an AI Agent and a chatbot?</span></p>
-      <div class="opts">
-        <button class="opt" data-opt="a"><span class="lang-hi">एजेंट ज़्यादा तेज़ जवाब देता है</span><span class="lang-en">The agent replies faster</span></button>
-        <button class="opt" data-opt="b"><span class="lang-hi">एजेंट योजना बनाकर काम पूरा करता है</span><span class="lang-en">The agent plans and completes tasks</span></button>
-        <button class="opt" data-opt="c"><span class="lang-hi">एजेंट को इंटरनेट नहीं चाहिए</span><span class="lang-en">The agent doesn't need the internet</span></button>
-      </div>
-    </div>
-
-    <div class="q" data-answer="c">
-      <p class="q-text"><span class="lang-hi">2. ReAct लूप में "Act" का क्या मतलब है?</span><span class="lang-en">2. In the ReAct loop, what does "Act" mean?</span></p>
-      <div class="opts">
-        <button class="opt" data-opt="a"><span class="lang-hi">यूज़र को जवाब भेजना</span><span class="lang-en">Sending the reply to the user</span></button>
-        <button class="opt" data-opt="b"><span class="lang-hi">एजेंट बंद करना</span><span class="lang-en">Stopping the agent</span></button>
-        <button class="opt" data-opt="c"><span class="lang-hi">टूल चलाकर असली काम करना</span><span class="lang-en">Calling a tool and doing the real work</span></button>
-      </div>
-    </div>
-
-    <div class="q" data-answer="a">
-      <p class="q-text"><span class="lang-hi">3. रिसर्च-भारी काम के लिए सबसे अच्छा फ्रेमवर्क?</span><span class="lang-en">3. Best framework for RAG / data-heavy agents?</span></p>
-      <div class="opts">
-        <button class="opt" data-opt="a"><code>LlamaIndex</code></button>
-        <button class="opt" data-opt="b"><code>AutoGPT</code></button>
-        <button class="opt" data-opt="c"><code>MCP</code></button>
-      </div>
-    </div>
-
-    <div class="q" data-answer="b">
-      <p class="q-text"><span class="lang-hi">4. निम्न में से कौन सा सबसे बड़ा सुरक्षा जोखिम है?</span><span class="lang-en">4. Which of these is the biggest security risk?</span></p>
-      <div class="opts">
-        <button class="opt" data-opt="a"><span class="lang-hi">एजेंट का धीमा होना</span><span class="lang-en">The agent being slow</span></button>
-        <button class="opt" data-opt="b"><span class="lang-hi">Prompt Injection</span><span class="lang-en">Prompt Injection</span></button>
-        <button class="opt" data-opt="c"><span class="lang-hi">ज़्यादा भाषाएँ जानना</span><span class="lang-en">Knowing many languages</span></button>
-      </div>
-    </div>
-
-    <div class="q" data-answer="c">
-      <p class="q-text"><span class="lang-hi">5. "Plan-and-Execute" एजेंट क्या करता है?</span><span class="lang-en">5. What does a "Plan-and-Execute" agent do?</span></p>
-      <div class="opts">
-        <button class="opt" data-opt="a"><span class="lang-hi">हर बार नया plan बनाता है</span><span class="lang-en">Makes a new plan every time</span></button>
-        <button class="opt" data-opt="b"><span class="lang-hi">बिना योजना चलता है</span><span class="lang-en">Runs without any plan</span></button>
-        <button class="opt" data-opt="c"><span class="lang-hi">पहले पूरी योजना बनाता है, फिर एक-एक कदम चलाता है</span><span class="lang-en">Makes the full plan first, then runs step by step</span></button>
-      </div>
-    </div>
-
-    <button class="btn" onclick="checkQuiz()">
-      <span class="lang-hi">✅ जवाब जाँचें</span><span class="lang-en">✅ Check Answers</span>
-    </button>
-    <button class="btn ghost" onclick="resetQuiz()">
-      <span class="lang-hi">🔄 दोबारा</span><span class="lang-en">🔄 Reset</span>
-    </button>
-
-    <div class="quiz-result" id="quizResult"></div>
-  </div>
+<h2><span class="lang-hi">15. क्विज़ — जाँचें कि आपने क्या सीखा</span><span class="lang-en">15. Quiz — Test What You Learned</span></h2>
+<div class="quiz" id="quiz">
+<div class="q" data-answer="b">
+<p class="q-text"><span class="lang-hi">1. AI एजेंट और चैटबॉट में मुख्य अंतर क्या है?</span><span class="lang-en">1. What is the main difference between an AI Agent and a chatbot?</span></p>
+<div class="opts">
+<button class="opt" data-opt="a"><span class="lang-hi">एजेंट ज़्यादा तेज़ जवाब देता है</span><span class="lang-en">The agent replies faster</span></button>
+<button class="opt" data-opt="b"><span class="lang-hi">एजेंट योजना बनाकर काम पूरा करता है</span><span class="lang-en">The agent plans and completes tasks</span></button>
+<button class="opt" data-opt="c"><span class="lang-hi">एजेंट को इंटरनेट नहीं चाहिए</span><span class="lang-en">The agent doesn't need the internet</span></button>
+</div>
+</div>
+<div class="q" data-answer="c">
+<p class="q-text"><span class="lang-hi">2. ReAct लूप में "Act" का क्या मतलब है?</span><span class="lang-en">2. In the ReAct loop, what does "Act" mean?</span></p>
+<div class="opts">
+<button class="opt" data-opt="a"><span class="lang-hi">यूज़र को जवाब भेजना</span><span class="lang-en">Sending the reply to the user</span></button>
+<button class="opt" data-opt="b"><span class="lang-hi">एजेंट बंद करना</span><span class="lang-en">Stopping the agent</span></button>
+<button class="opt" data-opt="c"><span class="lang-hi">टूल चलाकर असली काम करना</span><span class="lang-en">Calling a tool and doing the real work</span></button>
+</div>
+</div>
+<div class="q" data-answer="a">
+<p class="q-text"><span class="lang-hi">3. रिसर्च-भारी काम के लिए सबसे अच्छा फ्रेमवर्क?</span><span class="lang-en">3. Best framework for RAG / data-heavy agents?</span></p>
+<div class="opts">
+<button class="opt" data-opt="a"><code>LlamaIndex</code></button>
+<button class="opt" data-opt="b"><code>AutoGPT</code></button>
+<button class="opt" data-opt="c"><code>MCP</code></button>
+</div>
+</div>
+<div class="q" data-answer="b">
+<p class="q-text"><span class="lang-hi">4. निम्न में से कौन सा सबसे बड़ा सुरक्षा जोखिम है?</span><span class="lang-en">4. Which of these is the biggest security risk?</span></p>
+<div class="opts">
+<button class="opt" data-opt="a"><span class="lang-hi">एजेंट का धीमा होना</span><span class="lang-en">The agent being slow</span></button>
+<button class="opt" data-opt="b"><span class="lang-hi">Prompt Injection</span><span class="lang-en">Prompt Injection</span></button>
+<button class="opt" data-opt="c"><span class="lang-hi">ज़्यादा भाषाएँ जानना</span><span class="lang-en">Knowing many languages</span></button>
+</div>
+</div>
+<div class="q" data-answer="c">
+<p class="q-text"><span class="lang-hi">5. "Plan-and-Execute" एजेंट क्या करता है?</span><span class="lang-en">5. What does a "Plan-and-Execute" agent do?</span></p>
+<div class="opts">
+<button class="opt" data-opt="a"><span class="lang-hi">हर बार नया plan बनाता है</span><span class="lang-en">Makes a new plan every time</span></button>
+<button class="opt" data-opt="b"><span class="lang-hi">बिना योजना चलता है</span><span class="lang-en">Runs without any plan</span></button>
+<button class="opt" data-opt="c"><span class="lang-hi">पहले पूरी योजना बनाता है, फिर एक-एक कदम चलाता है</span><span class="lang-en">Makes the full plan first, then runs step by step</span></button>
+</div>
+</div>
+<button class="btn" onclick="checkQuiz()">
+<span class="lang-hi">✅ जवाब जाँचें</span><span class="lang-en">✅ Check Answers</span>
+</button>
+<button class="btn ghost" onclick="resetQuiz()">
+<span class="lang-hi">🔄 दोबारा</span><span class="lang-en">🔄 Reset</span>
+</button>
+<div class="quiz-result" id="quizResult"></div>
+</div>
 </section>
-
 <!-- ==================== 16. FAQ ==================== -->
 <section id="sec-faq">
-  <h2><span class="lang-hi">16. FAQ — अक्सर पूछे जाने वाले सवाल</span><span class="lang-en">16. FAQ — Frequently Asked Questions</span></h2>
-
-  <details class="faq-item" open>
-    <summary>Q1. <span class="lang-hi">AI एजेंट और चैटबॉट में क्या अंतर है?</span><span class="lang-en">What's the difference between an AI Agent and a chatbot?</span></summary>
-    <div class="faq-body">
-      <span class="lang-hi">चैटबॉट जवाब देता है; AI एजेंट खुद योजना बनाकर काम पूरा करता है — टूल्स का इस्तेमाल करके कई कदम चलाता है।</span>
-      <span class="lang-en">A chatbot answers; an AI Agent plans and completes tasks on its own — using tools across multiple steps.</span>
-    </div>
-  </details>
-
-  <details class="faq-item">
-    <summary>Q2. <span class="lang-hi">AI एजेंट कैसे सीखता है?</span><span class="lang-en">How does an AI Agent learn?</span></summary>
-    <div class="faq-body">
-      <span class="lang-hi">यह आम तौर पर पहले से ट्रेन किए गए <strong>LLM</strong> पर आधारित होता है; एजेंट उस knowledge का इस्तेमाल करके plan बनाता है और tools चलाता है। कुछ एजेंट reflection से खुद को सुधारते हैं।</span>
-      <span class="lang-en">It's usually based on a pre-trained <strong>LLM</strong>; the agent uses that knowledge to plan and run tools. Some agents improve through reflection.</span>
-    </div>
-  </details>
-
-  <details class="faq-item">
-    <summary>Q3. <span class="lang-hi">क्या AI एजेंट खतरनाक हो सकता है?</span><span class="lang-en">Can an AI Agent be dangerous?</span></summary>
-    <div class="faq-body">
-      <span class="lang-hi">हाँ, अगर permissions ज़्यादा दिए जाएँ। इसलिए human-in-the-loop, सीमित permissions, sandboxing और logging ज़रूरी हैं।</span>
-      <span class="lang-en">Yes, if given too many permissions. That's why human-in-the-loop, limited permissions, sandboxing and logging are essential.</span>
-    </div>
-  </details>
-
-  <details class="faq-item">
-    <summary>Q4. <span class="lang-hi">AI एजेंट कैसे बनाएँ?</span><span class="lang-en">How to build an AI Agent?</span></summary>
-    <div class="faq-body">
-      <span class="lang-hi">LLM (जैसे ChatGPT API) + tools (search, calculator) + memory + planning framework (जैसे LangChain, LangGraph, LlamaIndex) से। शुरुआत एक टूल वाले एजेंट से करें।</span>
-      <span class="lang-en">With an LLM (like the ChatGPT API) + tools (search, calculator) + memory + a planning framework (like LangChain, LangGraph, LlamaIndex). Start with a 1-tool agent.</span>
-    </div>
-  </details>
-
-  <details class="faq-item">
-    <summary>Q5. <span class="lang-hi">क्या एजेंट बनाने के लिए coding ज़रूरी है?</span><span class="lang-en">Do I need coding to build an agent?</span></summary>
-    <div class="faq-body">
-      <span class="lang-hi">ज़्यादातर असली एजेंट के लिए हाँ (Python)। लेकिन no-code tools (जैसे n8n, Zapier AI) से भी शुरुआत हो सकती है।</span>
-      <span class="lang-en">For most real agents, yes (Python). But you can start with no-code tools like n8n or Zapier AI.</span>
-    </div>
-  </details>
-
-  <details class="faq-item">
-    <summary>Q6. <span class="lang-hi">एजेंट बनाना महँगा है?</span><span class="lang-en">Is building an agent expensive?</span></summary>
-    <div class="faq-body">
-      <span class="lang-hi">छोटे एजेंट सस्ते हैं (open-source LLM + free tools)। लागत बढ़ती है जब API calls, बड़े models और multi-agent loops इस्तेमाल हों।</span>
-      <span class="lang-en">Small agents are cheap (open-source LLM + free tools). Costs rise with API calls, bigger models, and multi-agent loops.</span>
-    </div>
-  </details>
+<h2><span class="lang-hi">16. FAQ — अक्सर पूछे जाने वाले सवाल</span><span class="lang-en">16. FAQ — Frequently Asked Questions</span></h2>
+<details class="faq-item" open="">
+<summary>Q1. <span class="lang-hi">AI एजेंट और चैटबॉट में क्या अंतर है?</span><span class="lang-en">What's the difference between an AI Agent and a chatbot?</span></summary>
+<div class="faq-body">
+<span class="lang-hi">चैटबॉट जवाब देता है; AI एजेंट खुद योजना बनाकर काम पूरा करता है — टूल्स का इस्तेमाल करके कई कदम चलाता है।</span>
+<span class="lang-en">A chatbot answers; an AI Agent plans and completes tasks on its own — using tools across multiple steps.</span>
+</div>
+</details>
+<details class="faq-item">
+<summary>Q2. <span class="lang-hi">AI एजेंट कैसे सीखता है?</span><span class="lang-en">How does an AI Agent learn?</span></summary>
+<div class="faq-body">
+<span class="lang-hi">यह आम तौर पर पहले से ट्रेन किए गए <strong>LLM</strong> पर आधारित होता है; एजेंट उस knowledge का इस्तेमाल करके plan बनाता है और tools चलाता है। कुछ एजेंट reflection से खुद को सुधारते हैं।</span>
+<span class="lang-en">It's usually based on a pre-trained <strong>LLM</strong>; the agent uses that knowledge to plan and run tools. Some agents improve through reflection.</span>
+</div>
+</details>
+<details class="faq-item">
+<summary>Q3. <span class="lang-hi">क्या AI एजेंट खतरनाक हो सकता है?</span><span class="lang-en">Can an AI Agent be dangerous?</span></summary>
+<div class="faq-body">
+<span class="lang-hi">हाँ, अगर permissions ज़्यादा दिए जाएँ। इसलिए human-in-the-loop, सीमित permissions, sandboxing और logging ज़रूरी हैं।</span>
+<span class="lang-en">Yes, if given too many permissions. That's why human-in-the-loop, limited permissions, sandboxing and logging are essential.</span>
+</div>
+</details>
+<details class="faq-item">
+<summary>Q4. <span class="lang-hi">AI एजेंट कैसे बनाएँ?</span><span class="lang-en">How to build an AI Agent?</span></summary>
+<div class="faq-body">
+<span class="lang-hi">LLM (जैसे ChatGPT API) + tools (search, calculator) + memory + planning framework (जैसे LangChain, LangGraph, LlamaIndex) से। शुरुआत एक टूल वाले एजेंट से करें।</span>
+<span class="lang-en">With an LLM (like the ChatGPT API) + tools (search, calculator) + memory + a planning framework (like LangChain, LangGraph, LlamaIndex). Start with a 1-tool agent.</span>
+</div>
+</details>
+<details class="faq-item">
+<summary>Q5. <span class="lang-hi">क्या एजेंट बनाने के लिए coding ज़रूरी है?</span><span class="lang-en">Do I need coding to build an agent?</span></summary>
+<div class="faq-body">
+<span class="lang-hi">ज़्यादातर असली एजेंट के लिए हाँ (Python)। लेकिन no-code tools (जैसे n8n, Zapier AI) से भी शुरुआत हो सकती है।</span>
+<span class="lang-en">For most real agents, yes (Python). But you can start with no-code tools like n8n or Zapier AI.</span>
+</div>
+</details>
+<details class="faq-item">
+<summary>Q6. <span class="lang-hi">एजेंट बनाना महँगा है?</span><span class="lang-en">Is building an agent expensive?</span></summary>
+<div class="faq-body">
+<span class="lang-hi">छोटे एजेंट सस्ते हैं (open-source LLM + free tools)। लागत बढ़ती है जब API calls, बड़े models और multi-agent loops इस्तेमाल हों।</span>
+<span class="lang-en">Small agents are cheap (open-source LLM + free tools). Costs rise with API calls, bigger models, and multi-agent loops.</span>
+</div>
+</details>
 </section>
-
 <!-- ==================== RELATED ==================== -->
 <div class="related-topics">
-  <h2><span class="lang-hi">🔗 आगे क्या पढ़ें?</span><span class="lang-en">🔗 Related Topics</span></h2>
-  <div class="related-grid">
-    <a href="/engineering/future-tech/ai-kya-hai/"><span class="lang-hi">AI क्या है?</span><span class="lang-en">What is AI?</span></a>
-    <a href="/engineering/future-tech/machine-learning-kya-hai/"><span class="lang-hi">मशीन लर्निंग क्या है?</span><span class="lang-en">What is Machine Learning?</span></a>
-    <a href="/engineering/future-tech/deep-learning-kya-hai/"><span class="lang-hi">डीप लर्निंग क्या है?</span><span class="lang-en">What is Deep Learning?</span></a>
-    <a href="/engineering/future-tech/neural-network-kya-hai/"><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span><span class="lang-en">What is a Neural Network?</span></a>
-    <a href="/engineering/future-tech/generative-ai-kya-hai/"><span class="lang-hi">जनरेटिव AI क्या है?</span><span class="lang-en">What is Generative AI?</span></a>
-    <a href="/engineering/future-tech/nlp-kya-hai/"><span class="lang-hi">NLP क्या है?</span><span class="lang-en">What is NLP?</span></a>
-  </div>
+<h2><span class="lang-hi">🔗 आगे क्या पढ़ें?</span><span class="lang-en">🔗 Related Topics</span></h2>
+<div class="related-grid">
+<a href="/engineering/future-tech/ai-kya-hai/"><span class="lang-hi">AI क्या है?</span><span class="lang-en">What is AI?</span></a>
+<a href="/engineering/future-tech/machine-learning-kya-hai/"><span class="lang-hi">मशीन लर्निंग क्या है?</span><span class="lang-en">What is Machine Learning?</span></a>
+<a href="/engineering/future-tech/deep-learning-kya-hai/"><span class="lang-hi">डीप लर्निंग क्या है?</span><span class="lang-en">What is Deep Learning?</span></a>
+<a href="/engineering/future-tech/neural-network-kya-hai/"><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span><span class="lang-en">What is a Neural Network?</span></a>
+<a href="/engineering/future-tech/generative-ai-kya-hai/"><span class="lang-hi">जनरेटिव AI क्या है?</span><span class="lang-en">What is Generative AI?</span></a>
+<a href="/engineering/future-tech/nlp-kya-hai/"><span class="lang-hi">NLP क्या है?</span><span class="lang-en">What is NLP?</span></a>
 </div>
-
+</div>
 <div class="conclusion">
-  <h2><span class="lang-hi">✅ निष्कर्ष</span><span class="lang-en">✅ Conclusion</span></h2>
-  <p>
-    <span class="lang-hi">AI एजेंट AI का अगला बड़ा कदम है — जहाँ AI सिर्फ जवाब नहीं देगा, बल्कि काम भी करेगा। LLM + Planning + Memory + Tools + Guardrails — यही पाँच चीज़ें इसे बनाती हैं। आज ही एक छोटा एजेंट बनाकर शुरुआत करें।</span>
-    <span class="lang-en">AI Agents are AI's next big step — where AI doesn't just answer, it does the work. LLM + Planning + Memory + Tools + Guardrails — those five things make it. Start today by building a small agent.</span>
-  </p>
+<h2><span class="lang-hi">✅ निष्कर्ष</span><span class="lang-en">✅ Conclusion</span></h2>
+<p>
+<span class="lang-hi">AI एजेंट AI का अगला बड़ा कदम है — जहाँ AI सिर्फ जवाब नहीं देगा, बल्कि काम भी करेगा। LLM + Planning + Memory + Tools + Guardrails — यही पाँच चीज़ें इसे बनाती हैं। आज ही एक छोटा एजेंट बनाकर शुरुआत करें।</span>
+<span class="lang-en">AI Agents are AI's next big step — where AI doesn't just answer, it does the work. LLM + Planning + Memory + Tools + Guardrails — those five things make it. Start today by building a small agent.</span>
+</p>
 </div>
-
 </div><!-- /.container -->
-
-<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
-
-
-
+<button aria-label="Scroll to top" class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <!-- ==================== JSON-LD ==================== -->
 <script type="application/ld+json">
 {
@@ -1239,7 +1137,6 @@ body.dark{background:#111720;--bg-alt:#1a2230;--primary-dark:#c9c1ff;--primary:#
   "image": "https://www.itistudycentre.in/images/ai-agent-guide.png"
 }
 </script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1256,7 +1153,6 @@ body.dark{background:#111720;--bg-alt:#1a2230;--primary-dark:#c9c1ff;--primary:#
   ]
 }
 </script>
-
 <!-- ==================== JS ==================== -->
 <script>
 /* ---------- Language ---------- */
@@ -1444,7 +1340,6 @@ window.addEventListener('DOMContentLoaded', function(){
   if(y) y.textContent = new Date().getFullYear();
 });
 </script>
-
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>
 <script>
