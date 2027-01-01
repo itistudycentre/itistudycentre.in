@@ -124,7 +124,28 @@
 .br{text-align:left;margin:6px 0}.br>div{background:#8884;border-radius:8px}.br i{display:block;color:#fff;border-radius:8px;padding:4px 8px;font-style:normal}
 .soon{padding:14px;border:1px dashed #888;border-radius:12px;font-weight:600}
 </style>
-<style>span.lang-en{display:block;margin-top:3px}.lang-toggle{display:none}</style><style>span.lang-hi{display:block}</style></head>
+<style>span.lang-en{display:block;margin-top:3px}.lang-toggle{display:none}</style><style>span.lang-hi{display:block}</style><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;700&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#3b2a8f;--primary-dark:#21165c;--accent:#f2a20c;--bg-alt:#f1effc;--border:#d9d4f3}
+body{font-family:'Mukta','Noto Sans Devanagari',sans-serif;font-size:18px;background:#fbfaff}
+h1,section h2{font-family:'Rozha One','Noto Serif Devanagari',serif;font-weight:400}
+.site-header{background:#21165c}
+.hero{background:#21165c;padding:56px 16px 44px}
+.hero h1{font-size:clamp(2.2rem,8vw,4rem)}
+.mach{max-width:640px;margin:30px auto 0;min-height:170px}
+.tk{display:inline-block;margin:5px;padding:8px 16px;background:#fff;color:#21165c;border-radius:6px 16px;font-weight:700;font-size:1.3rem;animation:drop .6s both}
+.tk small{display:block;font-size:.8rem;color:#9a3412;font-family:monospace}
+@keyframes drop{from{opacity:0;transform:translateY(-34px) rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){.tk{animation:none}}
+section{background:#fff;border-radius:6px 32px;padding:26px 20px;border:1px solid var(--border)}
+section h2{display:block;font-size:1.9rem;border:0;border-left:10px solid var(--accent);padding:0 0 0 14px}
+.deep{margin-top:18px;padding:16px 18px;border-radius:16px;background:#fff6e0;color:#3b2600;border:2px dashed #f2a20c}
+.deep p{margin:0}
+.deep p+p{margin-top:8px}
+.pg button,.pg select,.qz button{font:inherit;padding:10px 14px;margin:6px 6px 0 0;border:2px solid #3b2a8f;border-radius:12px;background:#fff;color:#21165c}
+.out{margin-top:12px;padding:14px;border-radius:12px;background:#21165c;color:#fff}
+.qz button{display:block;width:100%;text-align:left}.qz button.ok{background:#15803d;color:#fff}.qz button.no{background:#b91c1c;color:#fff}
+</style></head>
 <body class="show-hi">
 <div id="header-container"></div>
 <script defer="" src="/js/header-loader.js"></script>
@@ -174,7 +195,7 @@
 <p>जब न्यूरल नेटवर्क में बहुत सारी <strong>Hidden Layers</strong> होती हैं, तो इसे <strong>डीप लर्निंग (Deep Learning)</strong> कहते हैं।</p>
 <div class="highlight-box">💡 <strong>एक लाइन में:</strong> न्यूरल नेटवर्क = कंप्यूटर का डिजिटल दिमाग़, जो उदाहरणों से सीखता है।</div>
 </div>
-<figure class="chart"><i></i><div class="pics"><div class="bx c1"><em>📊</em><b><span class="lang-en">Examples</span><span class="lang-hi">उदाहरण</span></b></div><div class="bx c2"><em>🧠</em><b><span class="lang-en">Network learns patterns</span><span class="lang-hi">नेटवर्क पैटर्न सीखता है</span></b></div><div class="bx c4"><em>✅</em><b><span class="lang-en">Prediction</span><span class="lang-hi">अनुमान</span></b></div></div><figcaption><span class="lang-en">From examples to prediction</span><span class="lang-hi">उदाहरण से अनुमान तक</span></figcaption></figure></section>
+<figure class="chart"><i></i><div class="pics"><div class="bx c1"><em>📊</em><b><span class="lang-en">Examples</span><span class="lang-hi">उदाहरण</span></b></div><div class="bx c2"><em>🧠</em><b><span class="lang-en">Network learns patterns</span><span class="lang-hi">नेटवर्क पैटर्न सीखता है</span></b></div><div class="bx c4"><em>✅</em><b><span class="lang-en">Prediction</span><span class="lang-hi">अनुमान</span></b></div></div><figcaption><span class="lang-en">From examples to prediction</span><span class="lang-hi">उदाहरण से अनुमान तक</span></figcaption></figure><div class="deep"><p><span class="lang-en">💡 Picture a team passing notes. Each member gives some notes more importance than others, adds them up and passes a result forward. The team gets better when its mistakes are pointed out.</span><span class="lang-hi">💡 एक टीम की कल्पना कीजिए जो पर्चियाँ आगे बढ़ाती है। हर सदस्य कुछ पर्चियों को ज़्यादा महत्व देता है, उन्हें जोड़कर नतीजा आगे भेजता है। गलती बताने पर टीम बेहतर होती जाती है।</span></p></div></section>
 <!-- 2. HISTORY -->
 <section id="sec-history">
 <h2><span class="lang-en">2. History (Timeline)</span><span class="lang-hi">2. इतिहास (टाइमलाइन)</span></h2>
@@ -217,12 +238,12 @@
 <p class="lang-en">Activation decides neuron firing strength; Loss Function measures prediction error.</p><p class="lang-hi">Activation तय करता है कि न्यूरॉन कितना सक्रिय होगा; Loss Function गलती का माप बताता है।</p>
 </div>
 </div>
-</section>
+<div class="deep"><p><span class="lang-en">💡 Worked example: inputs 2 and 3, weights 0.5 and 1, bias −1. The sum is 2×0.5 + 3×1 − 1 = 3. With ReLU the output stays 3, because ReLU only turns negative values into zero.</span><span class="lang-hi">💡 हल किया उदाहरण: इनपुट 2 और 3, weights 0.5 और 1, bias −1। जोड़ 2×0.5 + 3×1 − 1 = 3 हुआ। ReLU में आउटपुट 3 ही रहता है, क्योंकि ReLU सिर्फ़ ऋणात्मक मान को शून्य करता है।</span></p></div></section>
 <!-- 5. ACTIVATION FUNCTIONS SVG CHARTS -->
 <section id="sec-activation">
 <h2><span class="lang-en">5. Activation Functions (Comparison Charts)</span><span class="lang-hi">5. Activation Functions (तुलनात्मक चार्ट)</span></h2>
 <figure class="chart"><div class="three"><div><b>Sigmoid</b><svg aria-label="Sigmoid" role="img" viewbox="0 0 300 180"><path d="M20 10V160H285M150 10V160" fill="none" opacity=".5" stroke="currentColor"></path><path d="M20 149 L33 149 L46 148 L59 146 L72 144 L85 140 L98 135 L111 126 L124 115 L137 101 L150 85 L163 69 L176 55 L189 44 L202 35 L215 30 L228 26 L241 24 L254 22 L267 21 L280 21" fill="none" stroke="#1a73e8" stroke-width="4"></path></svg><small><span class="lang-en">Output 0 to 1</span><span class="lang-hi">आउटपुट 0 से 1</span></small></div><div><b>Tanh</b><svg aria-label="Tanh" role="img" viewbox="0 0 300 180"><path d="M20 10V160H285M150 10V160" fill="none" opacity=".5" stroke="currentColor"></path><path d="M20 150 L33 150 L46 150 L59 150 L72 150 L85 149 L98 148 L111 144 L124 135 L137 115 L150 85 L163 55 L176 35 L189 26 L202 22 L215 21 L228 20 L241 20 L254 20 L267 20 L280 20" fill="none" stroke="#9c27b0" stroke-width="4"></path></svg><small><span class="lang-en">Output -1 to 1</span><span class="lang-hi">आउटपुट -1 से 1</span></small></div><div><b>ReLU</b><svg aria-label="ReLU" role="img" viewbox="0 0 300 180"><path d="M20 10V160H285M150 10V160" fill="none" opacity=".5" stroke="currentColor"></path><path d="M20 150 L33 150 L46 150 L59 150 L72 150 L85 150 L98 150 L111 150 L124 150 L137 150 L150 150 L163 137 L176 124 L189 111 L202 98 L215 85 L228 72 L241 59 L254 46 L267 33 L280 20" fill="none" stroke="#ff6b35" stroke-width="4"></path></svg><small><span class="lang-en">0 if negative, else the same number</span><span class="lang-hi">ऋणात्मक पर 0, धनात्मक पर वही संख्या</span></small></div></div><figcaption><span class="lang-en">Three main activation functions</span><span class="lang-hi">तीन मुख्य Activation Functions</span></figcaption></figure>
-</section>
+<div class="deep"><p><span class="lang-en">💡 Without an activation function, many layers behave like one simple straight-line calculation. The activation adds the bend that lets a network learn complex shapes.</span><span class="lang-hi">💡 Activation function के बिना कई परतें भी एक सीधी-रेखा वाली साधारण गणना जैसी रहती हैं। यही वह मोड़ जोड़ता है जिससे नेटवर्क जटिल आकार सीख पाता है।</span></p></div></section>
 <!-- 6. MAJOR TYPES -->
 <section id="sec-types">
 <h2><span class="lang-en">6. Major Types</span><span class="lang-hi">6. प्रमुख प्रकार</span></h2>
@@ -247,12 +268,12 @@
 <section id="sec-training">
 <h2><span class="lang-en">7. Training, Loss Curve &amp; Optimizer</span><span class="lang-hi">7. ट्रेनिंग, Loss Curve और Optimizer</span></h2>
 <figure class="chart"><div class="pics"><div class="bx c1"><em>➡️</em><b><span class="lang-en">1. Predict (forward)</span><span class="lang-hi">1. अनुमान (Forward)</span></b></div><div class="bx c5"><em>📏</em><b><span class="lang-en">2. Measure loss</span><span class="lang-hi">2. गलती (Loss)</span></b></div><div class="bx c2"><em>⬅️</em><b><span class="lang-en">3. Backpropagation</span><span class="lang-hi">3. Backpropagation</span></b></div><div class="bx c4"><em>🔧</em><b><span class="lang-en">4. Update weights</span><span class="lang-hi">4. Weights सुधारें</span></b></div></div><svg aria-label="loss falls during training" role="img" viewbox="0 0 300 180"><path d="M20 10V160H285" fill="none" opacity=".5" stroke="currentColor"></path><path d="M20 20 L33 40 L46 57 L59 71 L72 83 L85 94 L98 102 L111 110 L124 116 L137 121 L150 125 L163 129 L176 132 L189 135 L202 137 L215 139 L228 141 L241 142 L254 144 L267 145 L280 145" fill="none" stroke="#e53935" stroke-width="4"></path></svg><div><span class="lang-en">Up: loss | Across: epochs →</span><span class="lang-hi">खड़ा: Loss (गलती) | आड़ा: Epoch →</span></div><figcaption><span class="lang-en">Loss falls as training goes on (illustrative graph)</span><span class="lang-hi">ट्रेनिंग के साथ गलती घटती है (काल्पनिक ग्राफ)</span></figcaption></figure>
-</section>
+<div class="deep"><p><span class="lang-en">💡 Think of walking downhill in fog. You feel the slope under your feet and take a small step down. The learning rate is the step size: too large overshoots, too small is very slow.</span><span class="lang-hi">💡 कोहरे में पहाड़ी से उतरने के बारे में सोचिए। आप पैरों से ढलान महसूस करके छोटा कदम नीचे रखते हैं। Learning rate यही कदम का आकार है: बहुत बड़ा हो तो लक्ष्य छूटता है, बहुत छोटा हो तो बहुत धीमा।</span></p></div></section>
 <!-- 8. OVERFITTING VS UNDERFITTING -->
 <section id="sec-overfit">
 <h2><span class="lang-en">8. Overfitting vs Underfitting (Bar Chart)</span><span class="lang-hi">8. Overfitting बनाम Underfitting (ग्राफ)</span></h2>
 <figure class="chart"><b><span class="lang-en">❌ Underfitting</span><span class="lang-hi">❌ Underfitting</span></b><div class="br"><span><span class="lang-en">Training</span><span class="lang-hi">ट्रेनिंग</span></span><div><i class="c1" style="width:55%">55%</i></div></div><div class="br"><span><span class="lang-en">Test</span><span class="lang-hi">टेस्ट</span></span><div><i class="c3" style="width:52%">52%</i></div></div><b><span class="lang-en">✅ Good fit</span><span class="lang-hi">✅ सही फिट</span></b><div class="br"><span><span class="lang-en">Training</span><span class="lang-hi">ट्रेनिंग</span></span><div><i class="c1" style="width:92%">92%</i></div></div><div class="br"><span><span class="lang-en">Test</span><span class="lang-hi">टेस्ट</span></span><div><i class="c3" style="width:89%">89%</i></div></div><b><span class="lang-en">⚠️ Overfitting</span><span class="lang-hi">⚠️ Overfitting</span></b><div class="br"><span><span class="lang-en">Training</span><span class="lang-hi">ट्रेनिंग</span></span><div><i class="c1" style="width:99%">99%</i></div></div><div class="br"><span><span class="lang-en">Test</span><span class="lang-hi">टेस्ट</span></span><div><i class="c3" style="width:65%">65%</i></div></div><figcaption><span class="lang-en">Accuracy compared (illustrative numbers)</span><span class="lang-hi">सटीकता की तुलना (काल्पनिक आँकड़े)</span></figcaption></figure>
-</section>
+<div class="deep"><p><span class="lang-en">💡 It is like a student who memorises old question papers. Marks look excellent in practice and drop when the questions change. More varied data and testing on unseen examples help.</span><span class="lang-hi">💡 यह उस छात्र जैसा है जो पुराने प्रश्नपत्र रट लेता है। अभ्यास में नंबर शानदार आते हैं, पर सवाल बदलते ही गिर जाते हैं। विविध डेटा और अनदेखे उदाहरणों पर जाँच मदद करती है।</span></p></div></section>
 <!-- 9. EXAMPLES -->
 <section id="sec-examples">
 <h2><span class="lang-en">9. Real-Life Examples</span><span class="lang-hi">9. रोज़मर्रा के उदाहरण</span></h2>
@@ -283,6 +304,8 @@
 </div>
 </section>
 <!-- 11. FAQ -->
+<section id="sec-play"><h2><span class="lang-en">🏋️ Train it yourself</span><span class="lang-hi">🏋️ खुद ट्रेन करें</span></h2><p><span class="lang-en">Train a tiny network of one weight. It must learn that output = input × 3. Press the button and watch the weight move towards 3 and the error shrink.</span><span class="lang-hi">एक weight वाला नन्हा नेटवर्क खुद ट्रेन कीजिए। उसे सीखना है कि आउटपुट = इनपुट × 3। बटन दबाइए और देखिए कि weight 3 की ओर बढ़ता है और गलती घटती है।</span></p><div class="pg"><button id="tr">▶ <span class="lang-en">Train one step</span><span class="lang-hi">एक कदम ट्रेन करें</span></button><button id="rs">↻</button><div class="out" id="to" aria-live="polite"></div><div style="height:16px;background:#f2a20c;border-radius:8px;margin-top:8px" id="eb"></div></div></section>
+<section id="sec-quiz"><h2><span class="lang-en">📝 Quick quiz</span><span class="lang-hi">📝 छोटा क्विज़</span></h2><div class="qz"><p><span class="lang-en">What changes during training?</span><span class="lang-hi">ट्रेनिंग में क्या बदलता है?</span></p><button onclick="this.className='ok'">Weights and bias</button><button onclick="this.className='no'">Keyboard / कीबोर्ड</button></div><div class="qz"><p><span class="lang-en">Great on training data, poor on new data is called?</span><span class="lang-hi">ट्रेनिंग पर अच्छा, नए डेटा पर खराब, इसे क्या कहते हैं?</span></p><button onclick="this.className='no'">Underfitting</button><button onclick="this.className='ok'">Overfitting</button></div></section>
 <section id="sec-faq">
 <h2><span class="lang-en">11. FAQ</span><span class="lang-hi">11. FAQ</span></h2>
 <div class="lang-en">
@@ -320,5 +343,10 @@ window.addEventListener('scroll',function(){
 <script>if(new URLSearchParams(location.search).get('lang')==='en')setLang('en');</script>
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>
-</body>
+<script>
+(function(){var h=document.querySelector('.hero');if(h){var m=document.createElement('div');m.className='mach';h.appendChild(m);['● ● ●','➜','● ● ● ●','➜','🎯'].forEach(function(w,i){var t=document.createElement('span');t.className='tk';t.style.animationDelay=i*.4+'s';t.textContent=w;m.appendChild(t)})}
+var w=0,n=0,o=document.getElementById('to'),b=document.getElementById('eb');
+function draw(){var e=Math.abs(3-w);o.textContent='Step '+n+' | weight = '+w.toFixed(2)+' | 2 × weight = '+(2*w).toFixed(2)+' (target 6) | error '+(2*e).toFixed(2);b.style.width=(e/3*100)+'%'}
+document.getElementById('tr').onclick=function(){w+=(3-w)*.4;n++;draw()};document.getElementById('rs').onclick=function(){w=0;n=0;draw()};draw()})();
+</script></body>
 </html>

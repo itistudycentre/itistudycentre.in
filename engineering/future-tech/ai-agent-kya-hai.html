@@ -1,1586 +1,1455 @@
 <!DOCTYPE html>
-
 <html lang="hi">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>AI क्या है? | What is Artificial Intelligence? – पूरी गाइड (Hindi &amp; English)</title>
-<meta content="AI kya hai? Artificial Intelligence की आसान और पूरी जानकारी हिंदी और English में – इतिहास, प्रकार (Narrow, AGI, ASI), AI vs Human, कैसे काम करता है, India में रोज़मर्रा के उदाहरण, Deepfake सुरक्षा, ITI छात्रों के लिए करियर, क्विज़ और FAQ।" name="description"/>
-<meta content="AI kya hai, what is AI, artificial intelligence in hindi, AI ke prakar, Narrow AI, AGI, AI vs human, how AI works, India me AI, UPI AI, Bhashini, AI deepfake safety, ITI AI career, ITI Study Centre" name="keywords"/>
-<link href="https://www.itistudycentre.in/engineering/future-tech/ai-kya-hai/" rel="canonical"/>
-<meta content="article" property="og:type"/>
-<meta content="AI क्या है? आसान और पूरी गाइड" property="og:title"/>
-<meta content="AI की बुनियादी समझ, यह कैसे काम करता है, AI vs Human, भारत में रोज़मर्रा के उदाहरण, Deepfake सुरक्षा, ITI करियर और क्विज़ — हिंदी और English में।" property="og:description"/>
-<meta content="https://www.itistudycentre.in/engineering/future-tech/ai-kya-hai/" property="og:url"/>
-<meta content="https://www.itistudycentre.in/images/ai-kya-hai-guide.png" property="og:image"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="AI क्या है? आसान और पूरी गाइड" name="twitter:title"/>
-<meta content="AI की बुनियादी समझ, यह कैसे काम करता है, AI vs Human, भारत में उदाहरण, Deepfake सुरक्षा, ITI करियर और क्विज़।" name="twitter:description"/>
-<meta content="https://www.itistudycentre.in/images/ai-kya-hai-guide.png" name="twitter:image"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Kya Hai? | What is an AI Agent? – Full Guide</title>
+<meta name="description" content="AI Agent kya hai? AI Agent ka full guide Hindi & English me – components, ReAct loop, how it works, types, examples, frameworks, memory, uses, FAQ, quiz.">
+<meta name="keywords" content="ai agent kya hai, what is ai agent, ai agent in hindi, agentic ai, autonomous ai, planning memory tools, ReAct loop, multi agent, langchain, crewai, autogen, llama index, mcp">
+<link rel="canonical" href="https://www.itistudycentre.in/engineering/future-tech/ai-agent-kya-hai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI एजेंट क्या है? चार्ट के साथ पूरी गाइड">
+<meta property="og:description" content="AI Agent ka full guide – ReAct loop, components, types, frameworks, examples, quiz aur FAQ ke saath.">
+<meta property="og:url" content="https://www.itistudycentre.in/engineering/future-tech/ai-agent-kya-hai/">
+<meta property="og:image" content="https://www.itistudycentre.in/images/ai-agent-guide.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI एजेंट क्या है? पूरी गाइड">
+<meta name="twitter:description" content="AI Agent ka full guide – ReAct loop, components, types, frameworks, examples, quiz aur FAQ ke saath.">
+<meta name="twitter:image" content="https://www.itistudycentre.in/images/ai-agent-guide.png">
+<link rel="stylesheet" href="/css/style.css">
+
 <style>
-  :root {
-    --primary: #1a73e8;
-    --primary-dark: #0d47a1;
-    --primary-light: #e8f0fe;
-    --accent: #ff6b35;
-    --accent-dark: #e55a2b;
-    --text: #202124;
-    --text-light: #4a4d52;
-    --bg: #ffffff;
-    --bg-alt: #f4f6f9;
-    --border: #dfe3e8;
-    --success: #1e8e3e;
-    --warning: #f29900;
-    --danger: #d93025;
-    --purple: #6a1b9a;
-    --teal: #00796b;
-    --pink: #c2185b;
-    --radius: 12px;
-    --radius-lg: 18px;
-    --shadow: 0 2px 10px rgba(0,0,0,0.06);
-    --shadow-md: 0 6px 18px rgba(0,0,0,0.09);
-    --shadow-lg: 0 10px 28px rgba(0,0,0,0.12);
+  :root{
+    --primary:#1a73e8; --primary-dark:#0d47a1; --primary-light:#e8f0fe;
+    --accent:#ff6b35; --text:#202124; --text-light:#4a4d52;
+    --bg:#ffffff; --bg-alt:#f4f6f9; --border:#dfe3e8;
+    --success:#1e8e3e; --warning:#f29900; --danger:#b3261e;
+    --radius:12px; --shadow:0 2px 10px rgba(0,0,0,.06);
+    --shadow-lg:0 10px 28px rgba(0,0,0,.12);
+    --code-bg:#0f172a; --code-fg:#e2e8f0;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Mangal', system-ui, -apple-system, Arial, sans-serif;
-    line-height: 1.85;
-    color: var(--text);
-    background: var(--bg);
-    font-size: 16.5px;
-    transition: background 0.25s, color 0.25s;
+  body.dark{
+    --primary:#5b9bff; --primary-dark:#8ab4f8; --primary-light:#1b2430;
+    --text:#e8eaed; --text-light:#b0b6bd;
+    --bg:#0f1216; --bg-alt:#161b22; --border:#2a313a;
+    --shadow:0 2px 10px rgba(0,0,0,.4); --shadow-lg:0 10px 28px rgba(0,0,0,.6);
+    --code-bg:#0b1020; --code-fg:#dbe4f0;
   }
-  body.show-hi .lang-en, body.show-hi .lang-en * { display: none !important; }
-  body.show-en .lang-hi, body.show-en .lang-hi * { display: none !important; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI','Noto Sans Devanagari','Mangal',system-ui,-apple-system,Arial,sans-serif;
+       line-height:1.78;color:var(--text);background:var(--bg);font-size:16.5px;
+       transition:background .25s,color .25s}
 
-  /* Progress */
-  .progress-bar {
-    position: fixed; top: 0; left: 0; height: 4px;
-    background: linear-gradient(90deg, var(--accent), var(--primary));
-    width: 0%; z-index: 1001;
-    transition: width 0.1s ease-out;
-  }
+  /* ---- Language visibility (FIXED) ---- */
+  body.show-hi .lang-en{display:none !important}
+  body.show-en .lang-hi{display:none !important}
 
-  /* Header */
-  .site-header {
-    background: var(--primary); color: white; padding: 12px 24px;
-    position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow-md);
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 10px;
-  }
-  .site-header .logo {
-    font-size: 1.25rem; font-weight: 700; color: white;
-    text-decoration: none; letter-spacing: 0.3px;
-  }
+  /* ---- Progress bar (FIXED: has id) ---- */
+  .progress-bar{position:fixed;top:0;left:0;height:4px;background:var(--accent);
+                width:0%;z-index:1001;transition:width .1s ease-out}
 
-  /* Hero */
-  .hero {
-    background:
-      radial-gradient(circle at 15% 20%, rgba(255,255,255,.16) 0, transparent 40%),
-      radial-gradient(circle at 85% 80%, rgba(255,107,53,.25) 0, transparent 45%),
-      radial-gradient(circle, rgba(255,255,255,.10) 1.5px, transparent 2px) 0 0 / 28px 28px,
-      linear-gradient(135deg, #0b2f6b 0%, #1a73e8 55%, #2b8af7 100%);
-    color: white; padding: 62px 20px 56px; text-align: center;
-    position: relative; overflow: hidden;
-  }
-  .hero::before {
-    content: ""; position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
-    pointer-events: none;
-  }
-  .hero .badge {
-    display: inline-block; background: rgba(255,255,255,0.2);
-    padding: 6px 15px; border-radius: 20px; font-size: 0.85rem;
-    font-weight: 600; margin-bottom: 14px; letter-spacing: 0.5px;
-    backdrop-filter: blur(6px);
-  }
-  .hero h1 { font-size: 2.4rem; margin-bottom: 14px; line-height: 1.28; position: relative; }
-  .hero p { font-size: 1.1rem; opacity: 0.96; max-width: 780px; margin: 0 auto; position: relative; }
-  .hero-meta {
-    margin-top: 20px; font-size: 0.85rem; opacity: 0.9;
-    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative;
-  }
-  .hero-meta span {
-    background: rgba(255,255,255,0.12); padding: 5px 12px; border-radius: 20px;
-  }
+  /* ---- Header ---- */
+  .site-header{background:var(--primary);color:#fff;padding:12px 24px;position:sticky;top:0;
+               z-index:1000;box-shadow:var(--shadow);display:flex;justify-content:space-between;
+               align-items:center;flex-wrap:wrap;gap:10px}
+  .site-header .logo{font-size:1.25rem;font-weight:700;color:#fff;text-decoration:none}
+  .header-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .lang-toggle{display:flex;gap:4px;background:rgba(255,255,255,.18);border-radius:25px;padding:4px}
+  .lang-toggle button{background:transparent;border:none;color:#fff;padding:6px 16px;
+                      border-radius:20px;cursor:pointer;font-size:.88rem;font-weight:600;transition:.25s}
+  .lang-toggle button.active{background:#fff;color:var(--primary-dark)}
+  .icon-btn{background:rgba(255,255,255,.18);border:none;color:#fff;width:38px;height:38px;
+            border-radius:50%;cursor:pointer;font-size:1.05rem;display:grid;place-items:center;transition:.2s}
+  .icon-btn:hover{background:rgba(255,255,255,.32)}
 
-  /* Container */
-  .container { max-width: 1020px; margin: 0 auto; padding: 30px 20px 45px; }
+  /* ---- Hero ---- */
+  .hero{background:linear-gradient(135deg,#0d47a1 0%,#1a73e8 60%,#4285f4 100%);
+        color:#fff;padding:58px 20px 52px;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.2);padding:5px 14px;
+               border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:14px}
+  .hero h1{font-size:2.3rem;margin-bottom:14px;line-height:1.3}
+  .hero p{font-size:1.1rem;opacity:.95;max-width:760px;margin:0 auto}
+  .hero-meta{margin-top:16px;font-size:.85rem;opacity:.85;display:flex;gap:14px;
+             justify-content:center;flex-wrap:wrap}
 
-  /* TOC */
-  .toc {
-    background: linear-gradient(135deg, #f8faff, #f4f6f9);
-    border: 1px solid var(--border);
-    border-left: 5px solid var(--primary); border-radius: var(--radius-lg);
-    padding: 24px 28px; margin: 20px 0 36px; box-shadow: var(--shadow);
-  }
-  .toc h2 { font-size: 1.2rem; margin-bottom: 16px; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
-  .toc ol {
-    padding-left: 22px; display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 7px 22px; counter-reset: tocc;
-  }
-  .toc li { font-size: 0.95rem; line-height: 1.6; }
-  .toc a {
-    color: var(--primary-dark); text-decoration: none; font-weight: 500;
-    transition: 0.2s;
-  }
-  .toc a:hover { color: var(--accent); text-decoration: underline; padding-left: 2px; }
+  /* ---- Layout ---- */
+  .container{max-width:1020px;margin:0 auto;padding:30px 20px 45px}
 
-  /* Sections */
-  section { margin: 52px 0; scroll-margin-top: 90px; }
-  section h2 {
-    font-size: 1.68rem; color: var(--primary-dark);
-    border-bottom: 3px solid var(--accent); padding-bottom: 9px;
-    margin-bottom: 22px; display: inline-block; line-height: 1.35;
-    position: relative;
-  }
-  section h2::before {
-    content: ""; position: absolute; bottom: -3px; left: 0;
-    width: 40%; height: 3px; background: var(--primary);
-  }
-  section h3 {
-    font-size: 1.2rem; color: var(--primary); margin: 26px 0 11px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  section h3::before {
-    content: "▸"; color: var(--accent); font-size: 1.15rem;
-  }
-  section p { margin-bottom: 15px; }
-  section strong { color: var(--primary-dark); }
+  /* ---- TOC ---- */
+  .toc{background:var(--bg-alt);border:1px solid var(--border);border-left:5px solid var(--primary);
+       border-radius:var(--radius);padding:22px 26px;margin:25px 0 35px;box-shadow:var(--shadow)}
+  .toc h2{font-size:1.2rem;margin-bottom:14px;color:var(--primary-dark);border:none;padding:0}
+  .toc ol{padding-left:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+          gap:6px 20px}
+  .toc a{color:var(--primary-dark);text-decoration:none;font-weight:500}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
 
-  /* Boxes */
-  .highlight-box {
-    background: linear-gradient(135deg, #fff8e1, #fff3cd);
-    border-left: 5px solid var(--accent);
-    padding: 16px 22px; border-radius: var(--radius);
-    margin: 20px 0; font-weight: 500; color: #3e2723;
-    box-shadow: var(--shadow);
-  }
-  .warn-box {
-    background: linear-gradient(135deg, #fdecea, #fce4e2);
-    border-left: 5px solid var(--danger);
-    padding: 16px 22px; border-radius: var(--radius);
-    margin: 20px 0; color: #5c120d;
-    box-shadow: var(--shadow);
-  }
-  .info-box {
-    background: linear-gradient(135deg, #e8f0fe, #dbeafe);
-    border-left: 5px solid var(--primary);
-    padding: 16px 22px; border-radius: var(--radius);
-    margin: 20px 0; color: #0d2e5c;
-  }
-  .success-box {
-    background: linear-gradient(135deg, #e8f5e9, #dff3e4);
-    border-left: 5px solid var(--success);
-    padding: 16px 22px; border-radius: var(--radius);
-    margin: 20px 0; color: #10401f;
-  }
+  /* ---- Sections ---- */
+  section{margin:46px 0;scroll-margin-top:88px}
+  section h2{font-size:1.65rem;color:var(--primary-dark);border-bottom:3px solid var(--accent);
+             padding-bottom:8px;margin-bottom:20px;display:inline-block;line-height:1.35}
+  section h3{font-size:1.22rem;color:var(--primary);margin:24px 0 10px}
+  section p{margin-bottom:15px}
 
-  /* Info Card Grid */
-  .info-card-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px; margin: 22px 0;
-  }
-  .info-card {
-    background: var(--bg-alt); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 18px 20px; border-top: 4px solid var(--primary);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-  .info-card h4 {
-    color: var(--primary-dark); margin-bottom: 8px; font-size: 1.05rem;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .info-card p { margin: 0; font-size: 0.93rem; color: var(--text-light); line-height: 1.65; }
+  /* ---- SVG chart cards ---- */
+  .chart-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);
+              padding:18px;margin:22px 0;box-shadow:var(--shadow);text-align:center}
+  .chart-card svg{width:100%;max-width:860px;height:auto;display:block;margin:0 auto}
+  .chart-card figcaption{font-size:.88rem;color:var(--text-light);margin-top:10px;font-style:italic}
+  .chart-title{font-size:1.05rem;font-weight:700;color:var(--primary-dark);margin-bottom:10px}
+  .node{cursor:pointer;transition:opacity .25s, transform .25s}
+  .node:hover{opacity:.88}
+  .node.active > rect, .node.active > circle{stroke:#ff6b35;stroke-width:3}
+  .arrow{stroke:var(--text-light);stroke-width:2;fill:none}
+  .svg-label{fill:#fff;font-size:14px;font-weight:600;text-anchor:middle;pointer-events:none}
+  .svg-sub{fill:#fff;font-size:11px;text-anchor:middle;opacity:.85;pointer-events:none}
 
-  /* Stat Grid */
-  .stat-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 14px; margin: 22px 0;
-  }
-  .stat-card {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: white; padding: 20px 16px; border-radius: var(--radius-lg);
-    text-align: center; box-shadow: var(--shadow-md);
-    transition: transform 0.2s;
-  }
-  .stat-card:hover { transform: translateY(-4px); }
-  .stat-card .stat-num { font-size: 1.85rem; font-weight: 800; line-height: 1.1; }
-  .stat-card .stat-label { font-size: 0.85rem; opacity: 0.92; margin-top: 6px; line-height: 1.4; }
-  .stat-card:nth-child(2n) { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); }
-  .stat-card:nth-child(3n) { background: linear-gradient(135deg, var(--purple), #4a148c); }
-  .stat-card:nth-child(5n) { background: linear-gradient(135deg, var(--teal), #004d40); }
+  /* ---- Component interactive grid ---- */
+  .comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+  .comp-card{background:var(--bg-alt);border:1px solid var(--border);border-top:5px solid var(--primary);
+             border-radius:var(--radius);padding:16px;cursor:pointer;transition:.2s;text-align:left}
+  .comp-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .comp-card h4{font-size:1.05rem;color:var(--primary-dark);margin-bottom:6px;display:flex;
+                align-items:center;gap:8px}
+  .comp-card p{font-size:.92rem;color:var(--text-light);margin:0}
+  .comp-card .more{max-height:0;overflow:hidden;transition:max-height .35s ease;font-size:.88rem;
+                   color:var(--text-light);margin-top:0}
+  .comp-card.open .more{max-height:260px;margin-top:10px}
+  .comp-card .more code{background:var(--code-bg);color:var(--code-fg);padding:1px 5px;border-radius:4px;font-size:.82rem}
 
-  /* Step Cards */
-  .step-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px; margin: 22px 0;
-  }
-  .step-card {
-    background: white; border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 18px 16px;
-    position: relative; box-shadow: var(--shadow);
-    border-bottom: 4px solid var(--accent);
-  }
-  .step-card .step-num {
-    position: absolute; top: -14px; left: 16px;
-    background: var(--accent); color: white;
-    width: 30px; height: 30px; border-radius: 50%;
-    display: grid; place-items: center; font-weight: 800;
-    font-size: 0.9rem; box-shadow: var(--shadow);
-  }
-  .step-card h4 { margin: 10px 0 8px; color: var(--primary-dark); font-size: 1.02rem; }
-  .step-card p { font-size: 0.88rem; margin: 0; color: var(--text-light); line-height: 1.6; }
+  /* ---- Info boxes ---- */
+  .highlight-box{background:var(--primary-light);border-left:5px solid var(--accent);
+                 padding:15px 20px;border-radius:var(--radius);margin:20px 0;
+                 font-weight:500;color:var(--text)}
+  .warn-box{background:#fff3e0;border-left:5px solid var(--warning);padding:15px 20px;
+            border-radius:var(--radius);margin:20px 0;color:#3e2723;font-weight:500}
+  body.dark .warn-box{background:#2a2113;color:#f5d9a8}
+  .warn-box ul{margin:8px 0 0 20px}
+  .warn-box li{margin:4px 0}
 
-  /* Table */
-  .table-wrap {
-    overflow-x: auto; margin: 22px 0; border-radius: var(--radius);
-    box-shadow: var(--shadow); border: 1px solid var(--border);
-    background: white;
-  }
-  table { width: 100%; border-collapse: collapse; background: white; font-size: 0.94rem; }
-  thead { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
-  th, td {
-    padding: 13px 16px; text-align: left;
-    border-bottom: 1px solid var(--border); vertical-align: top;
-  }
-  th { font-weight: 700; letter-spacing: 0.2px; }
-  tbody tr:last-child td { border-bottom: none; }
-  tbody tr:nth-child(even) { background: #fafbfc; }
-  tbody tr:hover { background: var(--primary-light); }
-  td strong { color: var(--primary-dark); }
+  /* ---- Tables ---- */
+  .table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);
+              box-shadow:var(--shadow);border:1px solid var(--border)}
+  table{width:100%;border-collapse:collapse;background:var(--bg);font-size:.95rem}
+  thead{background:var(--primary);color:#fff}
+  th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:var(--bg-alt)}
+  tbody tr:hover{background:var(--primary-light)}
+  td code{background:var(--code-bg);color:var(--code-fg);padding:2px 6px;border-radius:4px;font-size:.85rem}
 
-  /* Lists */
-  ul.styled { list-style: none; padding-left: 0; margin: 16px 0; }
-  ul.styled li {
-    padding: 10px 0 10px 34px; position: relative;
-    border-bottom: 1px solid #f0f0f0;
-  }
-  ul.styled li:last-child { border-bottom: none; }
-  ul.styled li::before { content: "✅"; position: absolute; left: 0; top: 10px; }
-  ul.warning li::before { content: "⚠️"; }
-  ul.myth li::before { content: "❌"; }
-  ul.myth li:nth-child(even)::before { content: "📌"; }
+  /* ---- Flip cards (types) ---- */
+  .flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+  .flip{perspective:1000px;height:170px;cursor:pointer}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .55s;
+              transform-style:preserve-3d}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;
+    border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;
+    justify-content:center;text-align:center;border:1px solid var(--border)}
+  .flip-front{background:var(--bg-alt);color:var(--text)}
+  .flip-front .emoji{font-size:1.8rem;margin-bottom:6px}
+  .flip-front h4{color:var(--primary-dark);font-size:1rem}
+  .flip-front small{color:var(--text-light);font-size:.78rem;margin-top:6px}
+  .flip-back{background:var(--primary);color:#fff;transform:rotateY(180deg);font-size:.88rem;line-height:1.5}
 
-  /* Hub Cards */
-  .hub-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 18px; margin: 24px 0;
-  }
-  .hub-card {
-    display: flex; flex-direction: column; justify-content: space-between;
-    background: linear-gradient(160deg, #ffffff, #f4f6f9);
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--primary); border-radius: var(--radius-lg);
-    padding: 20px; text-decoration: none; color: var(--text);
-    box-shadow: var(--shadow); transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
-  }
-  .hub-card:hover {
-    transform: translateY(-4px); box-shadow: var(--shadow-lg);
-    border-top-color: var(--accent);
-  }
-  .hub-card .hub-icon {
-    font-size: 1.9rem; margin-bottom: 8px;
-    width: 48px; height: 48px; display: grid; place-items: center;
-    background: var(--primary-light); border-radius: 12px;
-  }
-  .hub-card h4 { color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 8px; }
-  .hub-card p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 14px; line-height: 1.6; flex: 1; }
-  .hub-card .hub-link { font-size: 0.88rem; font-weight: 700; color: var(--primary); }
-  .hub-card:hover .hub-link { color: var(--accent); }
+  /* ---- ReAct controls ---- */
+  .react-controls{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .btn{background:var(--primary);color:#fff;border:none;padding:9px 20px;border-radius:24px;
+       cursor:pointer;font-weight:600;font-size:.9rem;transition:.2s}
+  .btn:hover{background:var(--primary-dark)}
+  .btn.ghost{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+  .btn.ghost:hover{background:var(--primary-light)}
+  .react-status{text-align:center;font-size:.9rem;color:var(--text-light);margin-top:10px;
+                min-height:22px;font-weight:600}
 
-  /* Charts */
-  .chart {
-    margin: 24px 0; text-align: center;
-    background: linear-gradient(160deg, #ffffff, #f8faff);
-    border: 1px solid var(--border); border-radius: var(--radius-lg);
-    padding: 20px; box-shadow: var(--shadow);
-    overflow-x: auto;
-  }
-  .chart svg { width: 100%; max-width: 860px; height: auto; display: block; margin: 0 auto; }
-  .chart figcaption {
-    font-size: 0.88rem; margin-top: 12px; color: var(--text-light);
-    font-style: italic; padding-top: 10px; border-top: 1px dashed var(--border);
-  }
+  /* ---- Quiz ---- */
+  .quiz{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);
+        padding:22px;margin:26px 0}
+  .quiz h3{color:var(--primary-dark);margin-bottom:16px;font-size:1.2rem}
+  .q{margin-bottom:20px;padding-bottom:16px;border-bottom:1px dashed var(--border)}
+  .q:last-of-type{border-bottom:none}
+  .q-text{font-weight:600;margin-bottom:10px}
+  .opts{display:grid;gap:8px}
+  .opt{background:var(--bg);border:2px solid var(--border);border-radius:10px;padding:10px 14px;
+       text-align:left;cursor:pointer;font-size:.93rem;color:var(--text);transition:.2s;
+       font-family:inherit;width:100%}
+  .opt:hover{border-color:var(--primary);background:var(--primary-light)}
+  .opt.selected{border-color:var(--primary);background:var(--primary-light)}
+  .opt.correct{border-color:var(--success);background:#e6f4ea;color:#0d652d}
+  body.dark .opt.correct{background:#12261a;color:#a8e6bd}
+  .opt.wrong{border-color:var(--danger);background:#fce8e6;color:#8c1d18}
+  body.dark .opt.wrong{background:#2a1110;color:#f5b7b1}
+  .quiz-result{margin-top:16px;padding:14px 18px;border-radius:var(--radius);
+               background:var(--primary-light);font-weight:600;display:none}
+  .quiz-result.show{display:block}
 
-  /* FAQ */
-  details.faq-item {
-    background: var(--bg-alt); border: 1px solid var(--border);
-    border-radius: var(--radius); margin: 12px 0; overflow: hidden;
-    transition: 0.2s;
-  }
-  details.faq-item[open] {
-    background: white; box-shadow: var(--shadow-md);
-    border-color: var(--primary);
-  }
-  details.faq-item summary {
-    padding: 16px 20px; font-size: 1.02rem; color: var(--primary-dark);
-    font-weight: 600; cursor: pointer; list-style: none;
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    transition: 0.2s;
-  }
-  details.faq-item summary:hover { background: var(--primary-light); }
-  details.faq-item summary::-webkit-details-marker { display: none; }
-  details.faq-item summary::after {
-    content: "+"; font-size: 1.4rem; color: var(--primary);
-    flex-shrink: 0; font-weight: 700; transition: 0.2s;
-  }
-  details.faq-item[open] summary::after { content: "−"; color: var(--accent); transform: rotate(180deg); }
-  details.faq-item .faq-body {
-    padding: 0 20px 18px; color: var(--text-light);
-    border-top: 1px solid var(--bg-alt); line-height: 1.75;
-  }
+  /* ---- FAQ ---- */
+  details.faq-item{background:var(--bg-alt);border:1px solid var(--border);
+                   border-radius:var(--radius);margin:11px 0;overflow:hidden}
+  details.faq-item[open]{background:var(--bg);border-color:var(--primary);box-shadow:var(--shadow)}
+  details.faq-item summary{padding:15px 20px;font-weight:600;color:var(--primary-dark);
+                           cursor:pointer;list-style:none;display:flex;
+                           justify-content:space-between;align-items:center;gap:10px}
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:"+";font-size:1.3rem;color:var(--primary);flex-shrink:0}
+  details.faq-item[open] summary::after{content:"−";color:var(--accent)}
+  details.faq-item .faq-body{padding:0 20px 16px;color:var(--text-light)}
 
-  /* Related topics */
-  .related-topics {
-    background: linear-gradient(135deg, #f8faff, #eef3fb);
-    border-radius: var(--radius-lg);
-    padding: 26px; margin: 40px 0;
-    border: 1px solid var(--border); box-shadow: var(--shadow);
-  }
-  .related-topics h2 {
-    border: none; margin-bottom: 18px; font-size: 1.32rem;
-    color: var(--primary-dark); display: flex; align-items: center; gap: 8px;
-  }
-  .related-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 13px;
-  }
-  .related-grid a {
-    display: block; background: white; padding: 14px 16px;
-    border-radius: var(--radius); text-decoration: none;
-    color: var(--primary-dark); font-weight: 600; box-shadow: var(--shadow);
-    border-left: 4px solid var(--primary); transition: 0.22s;
-    font-size: 0.94rem;
-  }
-  .related-grid a:hover {
-    transform: translateY(-2px); border-left-color: var(--accent);
-    color: var(--accent); box-shadow: var(--shadow-md);
-  }
+  /* ---- Glossary tooltip ---- */
+  .gloss{border-bottom:1px dotted var(--primary);cursor:help;font-weight:600;color:var(--primary-dark)}
 
-  /* Conclusion */
-  .conclusion {
-    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
-    border-radius: var(--radius-lg); padding: 28px 26px;
-    border-left: 5px solid var(--success); margin: 40px 0 22px;
-    box-shadow: var(--shadow);
-  }
-  .conclusion h2 { border: none; color: var(--success); margin-bottom: 14px; font-size: 1.5rem; }
-  .conclusion h2::before { display: none; }
+  /* ---- Roadmap ---- */
+  .roadmap{display:grid;gap:12px;margin:22px 0}
+  .step{display:flex;gap:14px;background:var(--bg-alt);border:1px solid var(--border);
+        border-left:5px solid var(--primary);border-radius:var(--radius);padding:14px 18px}
+  .step .num{font-size:1.4rem;font-weight:800;color:var(--primary);flex-shrink:0;line-height:1}
+  .step h4{color:var(--primary-dark);margin-bottom:4px;font-size:1rem}
+  .step p{margin:0;font-size:.92rem;color:var(--text-light)}
 
-  /* Footer */
-  .site-footer {
-    background: #202124; color: #e0e0e0; text-align: center;
-    padding: 30px 20px; margin-top: 40px; font-size: 0.92rem;
-  }
-  .site-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  /* ---- Related / Conclusion ---- */
+  .related-topics{background:var(--bg-alt);border-radius:var(--radius);padding:25px;
+                  margin:35px 0;border:1px solid var(--border)}
+  .related-topics h2{border:none;margin-bottom:16px;font-size:1.35rem;padding:0}
+  .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .related-grid a{display:block;background:var(--bg);padding:14px 16px;border-radius:var(--radius);
+                  text-decoration:none;color:var(--primary-dark);font-weight:600;
+                  box-shadow:var(--shadow);border-left:4px solid var(--primary);transition:.2s}
+  .related-grid a:hover{transform:translateY(-2px);border-left-color:var(--accent);color:var(--accent)}
 
-  /* Quiz */
-  .quiz-wrap {
-    background: linear-gradient(160deg, #ffffff, #f8faff);
-    border: 1px solid var(--border); border-radius: var(--radius-lg);
-    padding: 22px; box-shadow: var(--shadow);
-  }
-  .quiz .q { margin: 20px 0; padding-bottom: 6px; }
-  .quiz .q p { margin-bottom: 10px; }
-  .quiz button {
-    display: block; width: 100%; text-align: left; margin: 7px 0;
-    padding: 11px 16px; border: 1px solid var(--border);
-    border-radius: 10px; background: white; color: var(--text);
-    font: inherit; cursor: pointer; transition: 0.15s;
-    font-size: 0.94rem;
-  }
-  .quiz button:hover { border-color: var(--primary); background: var(--primary-light); transform: translateX(3px); }
-  .quiz button.ok { border-color: var(--success); background: #dff3e4; color: #10401f; font-weight: 700; }
-  .quiz button.no { border-color: var(--danger); background: #fde3e1; color: #5c120d; font-weight: 700; }
-  .quiz-score {
-    margin-top: 18px; padding: 14px 20px; border-radius: var(--radius);
-    background: var(--primary-light); border-left: 4px solid var(--primary);
-    font-weight: 600; color: var(--primary-dark);
-    display: none;
-  }
-  .quiz-score.show { display: block; }
+  .conclusion{background:linear-gradient(135deg,#e8f5e9 0%,#f1f8e9 100%);
+              border-radius:var(--radius);padding:26px;border-left:5px solid var(--success);
+              margin:35px 0 20px}
+  body.dark .conclusion{background:linear-gradient(135deg,#12261a 0%,#16241c 100%)}
+  .conclusion h2{border:none;color:var(--success);margin-bottom:12px;padding:0}
 
-  /* Scroll top */
-  .scroll-top {
-    position: fixed; bottom: 24px; right: 24px; background: var(--primary);
-    color: white; width: 48px; height: 48px; border-radius: 50%;
-    border: none; cursor: pointer; font-size: 1.3rem;
-    box-shadow: var(--shadow-lg); display: none; z-index: 999; place-items: center;
-    transition: 0.2s;
-  }
-  .scroll-top:hover { background: var(--accent); transform: scale(1.08); }
-  .scroll-top.visible { display: grid; }
+  .site-footer{background:#202124;color:#e0e0e0;text-align:center;padding:28px 20px;
+               margin-top:40px;font-size:.92rem}
+  .site-footer a{color:var(--accent);text-decoration:none;font-weight:600}
 
-  /* Responsive */
-  @media (max-width: 768px) {
-    .hero { padding: 46px 16px; }
-    .hero h1 { font-size: 1.72rem; }
-    .hero p { font-size: 1rem; }
-    section h2 { font-size: 1.36rem; }
-    .container { padding: 20px 15px; }
-    .toc ol { grid-template-columns: 1fr; }
-    .stat-grid { grid-template-columns: repeat(2, 1fr); }
-    .step-grid { grid-template-columns: 1fr; }
-    .info-card-grid { grid-template-columns: 1fr; }
-    .hub-grid { grid-template-columns: 1fr; }
-    body { font-size: 16px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    * { transition: none !important; }
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark; --bg: #111720; --bg-alt: #1a2230;
-      --text: #e8eaed; --text-light: #bdc4cf; --border: #323d4f;
-      --primary-dark: #9cc2ff; --primary-light: #22324d;
-    }
-    table, details.faq-item[open], .related-grid a, .step-card, .quiz button { background: var(--bg-alt); }
-    tbody tr:nth-child(even) { background: #1f2938; }
-    tbody tr:hover { background: var(--primary-light); }
-    .highlight-box { background: #33290f; color: #ffe9b0; }
-    .warn-box { background: #2a1110; color: #f5b7b1; }
-    .info-box { background: #14263f; color: #cfe1ff; }
-    .success-box { background: #14291b; color: #b8e6c7; }
-    .conclusion { background: #14291b; }
-    .site-header, thead { background: #1557b0; }
-    .hub-card { background: linear-gradient(160deg, #1a2230, #16202e); }
-    .quiz button.ok { background: #12261a; color: #a8e6bd; }
-    .quiz button.no { background: #2a1110; color: #f5b7b1; }
-    .chart { background: linear-gradient(160deg, #16202e, #1a2230); }
-    .toc { background: linear-gradient(135deg, #1a2230, #16202e); }
+  .scroll-top{position:fixed;bottom:24px;right:24px;background:var(--primary);color:#fff;
+              width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+              font-size:1.25rem;box-shadow:var(--shadow-lg);display:none;z-index:999}
+  .scroll-top.visible{display:grid;place-items:center}
+
+  @media(max-width:768px){
+    .hero h1{font-size:1.7rem}
+    .container{padding:20px 15px}
+    .toc ol{grid-template-columns:1fr}
+    .chart-card{padding:12px}
+    .flip{height:190px}
+    .svg-label{font-size:12px}
   }
 </style>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;700&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#3b2a8f;--primary-dark:#21165c;--accent:#f2a20c;--bg-alt:#f1effc;--border:#d9d4f3}
+body{font-family:'Mukta','Noto Sans Devanagari',sans-serif;font-size:18px;background:#fbfaff}
+h1,section h2{font-family:'Rozha One','Noto Serif Devanagari',serif;font-weight:400}
+.site-header{background:#21165c}
+.hero{background:#21165c;padding:56px 16px 44px}
+.hero h1{font-size:clamp(2.2rem,8vw,4rem)}
+.mach{max-width:640px;margin:30px auto 0;min-height:170px}
+.tk{display:inline-block;margin:5px;padding:8px 16px;background:#fff;color:#21165c;border-radius:6px 16px;font-weight:700;font-size:1.3rem;animation:drop .6s both}
+.tk small{display:block;font-size:.8rem;color:#9a3412;font-family:monospace}
+@keyframes drop{from{opacity:0;transform:translateY(-34px) rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){.tk{animation:none}}
+section{background:#fff;border-radius:6px 32px;padding:26px 20px;border:1px solid var(--border)}
+section h2{display:block;font-size:1.9rem;border:0;border-left:10px solid var(--accent);padding:0 0 0 14px}
+.deep{margin-top:18px;padding:16px 18px;border-radius:16px;background:#fff6e0;color:#3b2600;border:2px dashed #f2a20c}
+.deep p{margin:0}
+.deep p+p{margin-top:8px}
+.pg button,.pg select,.qz button{font:inherit;padding:10px 14px;margin:6px 6px 0 0;border:2px solid #3b2a8f;border-radius:12px;background:#fff;color:#21165c}
+.out{margin-top:12px;padding:14px;border-radius:12px;background:#21165c;color:#fff}
+.qz button{display:block;width:100%;text-align:left}.qz button.ok{background:#15803d;color:#fff}.qz button.no{background:#b91c1c;color:#fff}
+body.dark{background:#111720;--bg-alt:#1a2230;--primary-dark:#c9c1ff;--primary:#a99cff;--border:#37415a}body.dark section{background:#161d2a}@media(prefers-color-scheme:dark){body{background:#111720;--bg-alt:#1a2230;--primary-dark:#c9c1ff;--primary:#a99cff;--border:#37415a}section{background:#161d2a}}</style><style>body.dark{background:#111720;--bg-alt:#1a2230;--primary-dark:#c9c1ff;--primary:#a99cff;--border:#37415a}body.dark section{background:#161d2a}</style></head>
 <body class="show-hi">
-<div id="header-container"></div>
-<script defer="" src="/js/header-loader.js"></script>
-
-
-
 <div id="header-placeholder"></div>
+
 <div class="progress-bar" id="progressBar"></div>
-<!-- HERO -->
+
+
+
 <div class="hero">
-<span class="badge lang-en">🚀 Future Technology Pillar Guide • 2026</span>
-<span class="badge lang-hi">🚀 फ्यूचर टेक्नोलॉजी मुख्य गाइड • 2026</span>
-<h1 class="lang-en">What is Artificial Intelligence (AI)? – Complete Guide</h1>
-<h1 class="lang-hi">AI क्या है? – आसान और पूरी गाइड</h1>
-<p class="lang-en">From zero to clear understanding — core meaning, how AI actually works, AI vs human intelligence, history, capability types, India daily-life uses, deepfake safety, ITI careers, and links to every AI sub-topic.</p>
-<p class="lang-hi">शून्य से स्पष्ट समझ तक — मूल अर्थ, AI असल में कैसे काम करता है, इंसान vs AI, इतिहास, क्षमता के प्रकार, भारत में रोज़मर्रा का इस्तेमाल, Deepfake सुरक्षा, ITI करियर और हर AI सब-टॉपिक के लिंक।</p>
-<div class="hero-meta">
-<span>⏱️ <span id="readTime">—</span> min read</span>
-<span>📊 <span class="lang-en">14 core sections</span><span class="lang-hi">14 मुख्य सेक्शन</span></span>
-<span>🧠 <span class="lang-en">5-Q Quiz + 8 FAQ</span><span class="lang-hi">5-प्रश्न क्विज़ + 8 FAQ</span></span>
+  <span class="badge">📘 Full Guide • 2025</span>
+  <h1>
+    <span class="lang-hi">AI एजेंट क्या है? – पूरी गाइड</span>
+    <span class="lang-en">What is an AI Agent? – Full Guide</span>
+  </h1>
+  <p>
+    <span class="lang-hi">चैटबॉट से आगे का कदम—AI जो खुद योजना बनाकर, टूल्स इस्तेमाल करके काम पूरा करता है।</span>
+    <span class="lang-en">The next step beyond chatbots—AI that plans, uses tools, and completes work on its own.</span>
+  </p>
+  <div class="hero-meta">
+    <span>⏱️ <span id="readTime">—</span> min read</span>
+    <span>📊 <span class="lang-hi">17 सेक्शन</span><span class="lang-en">17 sections</span></span>
+    <span>🧠 <span class="lang-hi">क्विज़ शामिल</span><span class="lang-en">Quiz included</span></span>
+  </div>
 </div>
-</div>
+
 <div class="container">
-<!-- TOC -->
+
 <nav class="toc">
-<h2><span class="lang-en">📖 Table of Contents</span><span class="lang-hi">📖 विषय-सूची</span></h2>
-<ol>
-<li><a href="#sec-what"><span class="lang-en">1. What is AI?</span><span class="lang-hi">1. AI क्या है?</span></a></li>
-<li><a href="#sec-how"><span class="lang-en">2. How AI Works</span><span class="lang-hi">2. AI कैसे काम करता है?</span></a></li>
-<li><a href="#sec-human"><span class="lang-en">3. AI vs Human Intelligence</span><span class="lang-hi">3. AI vs इंसानी दिमाग़</span></a></li>
-<li><a href="#sec-history"><span class="lang-en">4. History of AI</span><span class="lang-hi">4. AI का इतिहास</span></a></li>
-<li><a href="#sec-types"><span class="lang-en">5. Types of AI</span><span class="lang-hi">5. AI के प्रकार</span></a></li>
-<li><a href="#sec-hub"><span class="lang-en">6. AI Family Tree</span><span class="lang-hi">6. AI फैमिली ट्री</span></a></li>
-<li><a href="#sec-india"><span class="lang-en">7. AI in Daily Life (India)</span><span class="lang-hi">7. रोज़मर्रा में AI (भारत)</span></a></li>
-<li><a href="#sec-cases"><span class="lang-en">8. India Case Studies</span><span class="lang-hi">8. भारत की केस स्टडीज़</span></a></li>
-<li><a href="#sec-pros-cons"><span class="lang-en">9. Benefits &amp; Limitations</span><span class="lang-hi">9. फायदे और सीमाएँ</span></a></li>
-<li><a href="#sec-safety"><span class="lang-en">10. Deepfake &amp; Safety</span><span class="lang-hi">10. Deepfake और सुरक्षा</span></a></li>
-<li><a href="#sec-career"><span class="lang-en">11. AI &amp; ITI Trades</span><span class="lang-hi">11. ITI ट्रेड्स और AI</span></a></li>
-<li><a href="#sec-myths"><span class="lang-en">12. Myths &amp; Facts</span><span class="lang-hi">12. मिथक और सच</span></a></li>
-<li><a href="#sec-quiz"><span class="lang-en">13. Quiz</span><span class="lang-hi">13. क्विज़</span></a></li>
-<li><a href="#sec-faq"><span class="lang-en">14. FAQ</span><span class="lang-hi">14. अक्सर पूछे सवाल</span></a></li>
-</ol>
+  <h2><span class="lang-hi">📖 विषय-सूची</span><span class="lang-en">📖 Table of Contents</span></h2>
+  <ol>
+    <li><a href="#sec-what"><span class="lang-hi">AI एजेंट क्या है?</span><span class="lang-en">What is an AI Agent?</span></a></li>
+    <li><a href="#sec-vs"><span class="lang-hi">चैटबॉट vs AI एजेंट</span><span class="lang-en">Chatbot vs AI Agent</span></a></li>
+    <li><a href="#sec-workflow"><span class="lang-hi">एजेंट vs वर्कफ़्लो</span><span class="lang-en">Agent vs Workflow</span></a></li>
+    <li><a href="#sec-components"><span class="lang-hi">मुख्य घटक</span><span class="lang-en">Main Components</span></a></li>
+    <li><a href="#sec-how"><span class="lang-hi">ReAct लूप – कैसे काम करता है?</span><span class="lang-en">ReAct Loop – How It Works</span></a></li>
+    <li><a href="#sec-memory"><span class="lang-hi">मेमोरी के प्रकार</span><span class="lang-en">Memory Types</span></a></li>
+    <li><a href="#sec-types"><span class="lang-hi">AI एजेंट के प्रकार</span><span class="lang-en">Types of AI Agents</span></a></li>
+    <li><a href="#sec-frameworks"><span class="lang-hi">फ्रेमवर्क्स</span><span class="lang-en">Frameworks</span></a></li>
+    <li><a href="#sec-examples"><span class="lang-hi">उदाहरण</span><span class="lang-en">Examples</span></a></li>
+    <li><a href="#sec-uses"><span class="lang-hi">उपयोग (Use Cases)</span><span class="lang-en">Use Cases</span></a></li>
+    <li><a href="#sec-pros-cons"><span class="lang-hi">फायदे और सीमाएँ</span><span class="lang-en">Advantages &amp; Limitations</span></a></li>
+    <li><a href="#sec-security"><span class="lang-hi">सुरक्षा और Guardrails</span><span class="lang-en">Security &amp; Guardrails</span></a></li>
+    <li><a href="#sec-career"><span class="lang-hi">करियर रोडमैप</span><span class="lang-en">Career Roadmap</span></a></li>
+    <li><a href="#sec-future"><span class="lang-hi">भविष्य</span><span class="lang-en">Future</span></a></li>
+    <li><a href="#sec-quiz"><span class="lang-hi">क्विज़</span><span class="lang-en">Quiz</span></a></li>
+    <li><a href="#sec-faq"><span class="lang-hi">FAQ</span><span class="lang-en">FAQ</span></a></li>
+  </ol>
 </nav>
-<!-- 1. WHAT -->
+
+<!-- ==================== 1. WHAT ==================== -->
 <section id="sec-what">
-<h2><span class="lang-en">1. What is AI?</span><span class="lang-hi">1. AI क्या है?</span></h2>
-<figure class="chart">
-<svg aria-label="What AI tries to do" role="img" viewbox="0 0 820 200">
-<defs>
-<lineargradient id="g1" x1="0" x2="0" y1="0" y2="1">
-<stop offset="0%" stop-color="#1557b0"></stop><stop offset="100%" stop-color="#0d47a1"></stop>
-</lineargradient>
-<lineargradient id="g2" x1="0" x2="0" y1="0" y2="1">
-<stop offset="0%" stop-color="#8e24aa"></stop><stop offset="100%" stop-color="#6a1b9a"></stop>
-</lineargradient>
-<lineargradient id="g3" x1="0" x2="0" y1="0" y2="1">
-<stop offset="0%" stop-color="#d84315"></stop><stop offset="100%" stop-color="#b34700"></stop>
-</lineargradient>
-<lineargradient id="g4" x1="0" x2="0" y1="0" y2="1">
-<stop offset="0%" stop-color="#2e7d32"></stop><stop offset="100%" stop-color="#1b6e34"></stop>
-</lineargradient>
-<lineargradient id="g5" x1="0" x2="0" y1="0" y2="1">
-<stop offset="0%" stop-color="#c62828"></stop><stop offset="100%" stop-color="#b3261e"></stop>
-</lineargradient>
-</defs>
-<rect fill="url(#g1)" height="96" rx="14" width="150" x="10" y="30"></rect>
-<text font-size="32" text-anchor="middle" x="85" y="72">👀</text>
-<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="85" y="100">Seeing</text>
-<text fill="#cfe1ff" font-size="10" text-anchor="middle" x="85" y="116">(Computer Vision)</text>
-<rect fill="url(#g2)" height="96" rx="14" width="150" x="178" y="30"></rect>
-<text font-size="32" text-anchor="middle" x="253" y="72">👂</text>
-<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="253" y="100">Listening</text>
-<text fill="#f3e5f5" font-size="10" text-anchor="middle" x="253" y="116">(Speech AI)</text>
-<rect fill="url(#g3)" height="96" rx="14" width="160" x="346" y="30"></rect>
-<text font-size="32" text-anchor="middle" x="426" y="72">💬</text>
-<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="426" y="100">Language</text>
-<text fill="#ffe0d0" font-size="10" text-anchor="middle" x="426" y="116">(NLP / LLM)</text>
-<rect fill="url(#g4)" height="96" rx="14" width="140" x="524" y="30"></rect>
-<text font-size="32" text-anchor="middle" x="594" y="72">🧠</text>
-<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="594" y="100">Learning</text>
-<text fill="#d4f0da" font-size="10" text-anchor="middle" x="594" y="116">(ML / DL)</text>
-<rect fill="url(#g5)" height="96" rx="14" width="130" x="682" y="30"></rect>
-<text font-size="32" text-anchor="middle" x="747" y="72">✅</text>
-<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="747" y="100">Deciding</text>
-<text fill="#ffd6d2" font-size="10" text-anchor="middle" x="747" y="116">(Reasoning)</text>
-<!-- Arrow line -->
-<line stroke="#90a4ae" stroke-dasharray="3,3" stroke-width="2" x1="160" x2="178" y1="78" y2="78"></line>
-<line stroke="#90a4ae" stroke-dasharray="3,3" stroke-width="2" x1="328" x2="346" y1="78" y2="78"></line>
-<line stroke="#90a4ae" stroke-dasharray="3,3" stroke-width="2" x1="506" x2="524" y1="78" y2="78"></line>
-<line stroke="#90a4ae" stroke-dasharray="3,3" stroke-width="2" x1="664" x2="682" y1="78" y2="78"></line>
-</svg>
-<figcaption>
-<span class="lang-en">Five core abilities AI tries to replicate — each is a separate sub-field</span>
-<span class="lang-hi">AI जिन 5 मुख्य क्षमताओं की नकल करता है — हर एक अलग सब-फील्ड है</span>
-</figcaption>
-</figure>
-<div class="lang-en">
-<p><strong>AI (Artificial Intelligence)</strong> is the branch of computer science that enables machines to perform tasks that normally require human intelligence — such as understanding language, recognizing images, finding patterns in data, and solving problems.</p>
-<p>AI is <strong>not a robot</strong> and <strong>not magic</strong>. It is software trained on large amounts of data to recognize patterns and make predictions or decisions.</p>
-<div class="highlight-box">💡 <strong>In one line:</strong> AI = Software that learns from data to think, predict, and help make decisions.</div>
-</div>
-<div class="lang-hi">
-<p><strong>AI (आर्टिफिशियल इंटेलिजेंस / कृत्रिम बुद्धिमत्ता)</strong> कंप्यूटर विज्ञान की वह शाखा है जिसमें मशीनों को ऐसे काम करने लायक बनाया जाता है जिनके लिए आम तौर पर इंसानी दिमाग़ चाहिए होता है — जैसे भाषा समझना, तस्वीर पहचानना, डेटा में पैटर्न ढूंढना और समस्या हल करना।</p>
-<p>AI कोई <strong>रोबोट नहीं</strong> है और न ही कोई <strong>जादू</strong>। यह एक सॉफ्टवेयर है जो ढेर सारे डेटा से पैटर्न सीखकर अनुमान और फैसले लेता है।</p>
-<div class="highlight-box">💡 <strong>एक लाइन में:</strong> AI = वह सॉफ्टवेयर जो डेटा से सीखकर सोचने, अनुमान लगाने और फैसले में मदद करता है।</div>
-</div>
-<div class="stat-grid">
-<div class="stat-card">
-<div class="stat-num">1956</div>
-<div class="stat-label lang-en">Year the term "AI" was coined</div>
-<div class="stat-label lang-hi">"AI" शब्द पहली बार इस्तेमाल हुआ</div>
-</div>
-<div class="stat-card">
-<div class="stat-num">3</div>
-<div class="stat-label lang-en">Capability levels (ANI, AGI, ASI)</div>
-<div class="stat-label lang-hi">क्षमता स्तर (ANI, AGI, ASI)</div>
-</div>
-<div class="stat-card">
-<div class="stat-num">22+</div>
-<div class="stat-label lang-en">Indian languages Bhashini supports</div>
-<div class="stat-label lang-hi">भाषिणी द्वारा समर्थित भारतीय भाषाएँ</div>
-</div>
-<div class="stat-card">
-<div class="stat-num">24/7</div>
-<div class="stat-label lang-en">AI works without fatigue</div>
-<div class="stat-label lang-hi">AI बिना थके काम करता है</div>
-</div>
-</div>
-</section>
-<!-- 2. HOW AI WORKS (NEW) -->
-<section id="sec-how">
-<h2><span class="lang-en">2. How AI Actually Works (Behind the Scenes)</span><span class="lang-hi">2. AI असल में कैसे काम करता है? (पर्दे के पीछे)</span></h2>
-<div class="lang-en">
-<p>Every AI — from Google Maps to ChatGPT — follows the same 5-stage pipeline. Understand this, and you understand 90% of AI.</p>
-</div>
-<div class="lang-hi">
-<p>हर AI — Google Maps से लेकर ChatGPT तक — एक ही 5-स्टेप पाइपलाइन पर चलता है। इसे समझ लिया, तो आप 90% AI समझ गए।</p>
-</div>
-<figure class="chart">
-<svg aria-label="AI Pipeline" role="img" viewbox="0 0 860 240">
-<defs>
-<marker id="arrow" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
-<path d="M0,0 L6,4 L0,8 Z" fill="#455a64"></path>
-</marker>
-</defs>
-<!-- Step boxes -->
-<rect fill="#e3f2fd" height="76" rx="12" stroke="#1976d2" stroke-width="2" width="140" x="10" y="20"></rect>
-<text font-size="26" text-anchor="middle" x="80" y="54">📦</text>
-<text fill="#0d47a1" font-size="12.5" font-weight="700" text-anchor="middle" x="80" y="78">1. Data</text>
-<text fill="#4a4d52" font-size="9.5" text-anchor="middle" x="80" y="92">Collect samples</text>
-<rect fill="#e8f5e9" height="76" rx="12" stroke="#388e3c" stroke-width="2" width="140" x="185" y="20"></rect>
-<text font-size="26" text-anchor="middle" x="255" y="54">🧹</text>
-<text fill="#1b6e34" font-size="12.5" font-weight="700" text-anchor="middle" x="255" y="78">2. Clean</text>
-<text fill="#4a4d52" font-size="9.5" text-anchor="middle" x="255" y="92">Remove errors</text>
-<rect fill="#fff3e0" height="76" rx="12" stroke="#ef6c00" stroke-width="2" width="140" x="360" y="20"></rect>
-<text font-size="26" text-anchor="middle" x="430" y="54">🎓</text>
-<text fill="#b34700" font-size="12.5" font-weight="700" text-anchor="middle" x="430" y="78">3. Train</text>
-<text fill="#4a4d52" font-size="9.5" text-anchor="middle" x="430" y="92">Find patterns</text>
-<rect fill="#f3e5f5" height="76" rx="12" stroke="#7b1fa2" stroke-width="2" width="140" x="535" y="20"></rect>
-<text font-size="26" text-anchor="middle" x="605" y="54">🧪</text>
-<text fill="#6a1b9a" font-size="12.5" font-weight="700" text-anchor="middle" x="605" y="78">4. Test</text>
-<text fill="#4a4d52" font-size="9.5" text-anchor="middle" x="605" y="92">Check accuracy</text>
-<rect fill="#ffebee" height="76" rx="12" stroke="#c62828" stroke-width="2" width="140" x="710" y="20"></rect>
-<text font-size="26" text-anchor="middle" x="780" y="54">🚀</text>
-<text fill="#b3261e" font-size="12.5" font-weight="700" text-anchor="middle" x="780" y="78">5. Deploy</text>
-<text fill="#4a4d52" font-size="9.5" text-anchor="middle" x="780" y="92">Serve predictions</text>
-<!-- Arrows -->
-<line marker-end="url(#arrow)" stroke="#455a64" stroke-width="2.5" x1="150" x2="185" y1="58" y2="58"></line>
-<line marker-end="url(#arrow)" stroke="#455a64" stroke-width="2.5" x1="325" x2="360" y1="58" y2="58"></line>
-<line marker-end="url(#arrow)" stroke="#455a64" stroke-width="2.5" x1="500" x2="535" y1="58" y2="58"></line>
-<line marker-end="url(#arrow)" stroke="#455a64" stroke-width="2.5" x1="675" x2="710" y1="58" y2="58"></line>
-<!-- Feedback loop -->
-<path d="M780 100 Q780 180, 430 180 Q80 180, 80 100" fill="none" stroke="#ff6b35" stroke-dasharray="5,5" stroke-width="2.5"></path>
-<rect fill="#ff6b35" height="26" rx="8" width="200" x="330" y="167"></rect>
-<text fill="#fff" font-size="11" font-weight="700" text-anchor="middle" x="430" y="184">🔄 Feedback: improve model</text>
-<!-- Example bar -->
-<rect fill="#f4f6f9" height="34" rx="8" width="820" x="20" y="205"></rect>
-<text fill="#4a4d52" font-size="11" text-anchor="middle" x="430" y="227">
-<tspan fill="#0d47a1" font-weight="700">Example (Spam filter):</tspan> 10,000 emails → remove junk → learn spam words → 95% accuracy → inbox filter live
+  <h2><span class="lang-hi">1. AI एजेंट क्या है?</span><span class="lang-en">1. What is an AI Agent?</span></h2>
+
+  <p>
+    <span class="lang-hi"><strong>AI एजेंट</strong> एक ऐसा AI सिस्टम है जो <strong>खुद योजना बनाकर, टूल्स का इस्तेमाल करके, और कई चरणों वाला काम पूरा कर सकता है</strong>—बिना हर कदम पर इंसान के निर्देश के।</span>
+    <span class="lang-en">An <strong>AI Agent</strong> is an AI system that can <strong>plan on its own, use tools, and complete multi-step tasks</strong>—without human guidance at every step.</span>
+  </p>
+
+  <p>
+    <span class="lang-hi">सरल शब्दों में, यह एक ऐसा "डिजिटल कर्मचारी" है जो आपकी बात सुनकर, खुद सोचकर, और ज़रूरी टूल्स का इस्तेमाल करके काम पूरा कर देता है। इसका दिमाग़ एक <span class="gloss" title="Large Language Model – जैसे GPT, Gemini, Claude">LLM</span> होता है।</span>
+    <span class="lang-en">In simple words, it's a "digital employee" that listens to you, thinks on its own, and completes the work using the necessary tools. Its brain is an <span class="gloss" title="Large Language Model – e.g. GPT, Gemini, Claude">LLM</span>.</span>
+  </p>
+
+  <figure class="chart-card">
+    <div class="chart-title">
+      <span class="lang-hi">🧩 AI एजेंट का आर्किटेक्चर (किसी भी बॉक्स पर क्लिक करें)</span>
+      <span class="lang-en">🧩 AI Agent Architecture (click any box)</span>
+    </div>
+    <svg viewBox="0 0 760 380" role="img" aria-label="AI Agent architecture diagram">
+      <defs>
+        <marker id="arrowHead" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 Z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- Guardrails outer box -->
+      <rect x="8" y="8" width="744" height="364" rx="18" fill="none"
+            stroke="#f29900" stroke-width="2" stroke-dasharray="8 6" opacity=".7"/>
+      <text x="380" y="30" class="svg-sub" fill="#f29900" style="fill:#f29900;opacity:1">
+        🛡️ GUARDRAILS — permissions, sandbox, human-in-the-loop
       </text>
-</svg>
-<figcaption>
-<span class="lang-en">The 5-step AI pipeline — same pattern for spam filters, face unlock, and ChatGPT</span>
-<span class="lang-hi">5-स्टेप AI पाइपलाइन — स्पैम फ़िल्टर, फेस अनलॉक और ChatGPT सब इसी पैटर्न पर चलते हैं</span>
-</figcaption>
-</figure>
-<div class="step-grid">
-<div class="step-card">
-<span class="step-num">1</span>
-<h4><span class="lang-en">Data Collection</span><span class="lang-hi">डेटा इकट्ठा करना</span></h4>
-<p><span class="lang-en">Examples are gathered — photos, text, sensor readings. Quality &amp; quantity both matter.</span><span class="lang-hi">उदाहरण जमा किए जाते हैं — फोटो, टेक्स्ट, सेंसर डेटा। गुणवत्ता और मात्रा दोनों ज़रूरी।</span></p>
-</div>
-<div class="step-card">
-<span class="step-num">2</span>
-<h4><span class="lang-en">Cleaning &amp; Labeling</span><span class="lang-hi">सफाई और लेबलिंग</span></h4>
-<p><span class="lang-en">Garbage in = garbage out. Errors removed; labels assigned ("this is a cat", "this is spam").</span><span class="lang-hi">गलत डेटा = गलत जवाब। गलतियाँ हटाकर लेबल लगाए जाते हैं ("यह बिल्ली है", "यह स्पैम है")।</span></p>
-</div>
-<div class="step-card">
-<span class="step-num">3</span>
-<h4><span class="lang-en">Training the Model</span><span class="lang-hi">मॉडल को ट्रेन करना</span></h4>
-<p><span class="lang-en">An algorithm scans data, adjusts internal "weights", and learns patterns that link input → output.</span><span class="lang-hi">एल्गोरिदम डेटा को स्कैन करता है, "वेट" बदलता है और इनपुट → आउटपुट के पैटर्न सीखता है।</span></p>
-</div>
-<div class="step-card">
-<span class="step-num">4</span>
-<h4><span class="lang-en">Testing Accuracy</span><span class="lang-hi">सटीकता जाँचना</span></h4>
-<p><span class="lang-en">Model is tested on unseen data. If accuracy is low, retrain with better data or settings.</span><span class="lang-hi">नए डेटा पर मॉडल टेस्ट होता है। कम सटीकता हो तो बेहतर डेटा/सेटिंग से फिर ट्रेन करते हैं।</span></p>
-</div>
-<div class="step-card">
-<span class="step-num">5</span>
-<h4><span class="lang-en">Deployment</span><span class="lang-hi">डिप्लॉयमेंट</span></h4>
-<p><span class="lang-en">Trained model is placed inside an app, website, or device to serve live predictions.</span><span class="lang-hi">ट्रेन किया मॉडल ऐप, वेबसाइट या डिवाइस में लगाया जाता है — लाइव भविष्यवाणी के लिए।</span></p>
-</div>
-</div>
-<div class="info-box">
-<strong class="lang-en">💡 Key idea:</strong>
-<span class="lang-en">AI does not "know" facts like a book — it stores patterns and probabilities learned from data. That's why it can be confidently wrong (hallucinate).</span>
-<strong class="lang-hi">💡 मुख्य बात:</strong>
-<span class="lang-hi">AI किताब की तरह तथ्य नहीं "जानता" — वह डेटा से सीखे पैटर्न और सम्भावनाएँ रखता है। इसीलिए वह पूरे भरोसे से गलत भी हो सकता है (Hallucination)।</span>
-</div>
+
+      <!-- Central LLM -->
+      <g class="node" data-node="llm">
+        <rect x="285" y="155" width="190" height="76" rx="14" fill="#1557b0"/>
+        <text x="380" y="188" class="svg-label">🧠 LLM</text>
+        <text x="380" y="210" class="svg-sub">
+          <tspan class="lang-hi">दिमाग़ / Reasoner</tspan>
+          <tspan class="lang-en">The Brain / Reasoner</tspan>
+        </text>
+      </g>
+
+      <!-- Planning -->
+      <g class="node" data-node="planning">
+        <rect x="40" y="56" width="170" height="62" rx="12" fill="#7b1fa2"/>
+        <text x="125" y="82" class="svg-label">🧭 Planning</text>
+        <text x="125" y="101" class="svg-sub">
+          <tspan class="lang-hi">योजना बनाना</tspan>
+          <tspan class="lang-en">Break task into steps</tspan>
+        </text>
+      </g>
+
+      <!-- Tools -->
+      <g class="node" data-node="tools">
+        <rect x="550" y="56" width="170" height="62" rx="12" fill="#b34700"/>
+        <text x="635" y="82" class="svg-label">🛠️ Tools</text>
+        <text x="635" y="101" class="svg-sub">
+          <tspan class="lang-hi">search, API, code</tspan>
+          <tspan class="lang-en">search, API, code</tspan>
+        </text>
+      </g>
+
+      <!-- Memory -->
+      <g class="node" data-node="memory">
+        <rect x="40" y="266" width="170" height="62" rx="12" fill="#1b6e34"/>
+        <text x="125" y="292" class="svg-label">💾 Memory</text>
+        <text x="125" y="311" class="svg-sub">
+          <tspan class="lang-hi">context + long-term</tspan>
+          <tspan class="lang-en">context + long-term</tspan>
+        </text>
+      </g>
+
+      <!-- Action -->
+      <g class="node" data-node="action">
+        <rect x="550" y="266" width="170" height="62" rx="12" fill="#b3261e"/>
+        <text x="635" y="292" class="svg-label">⚡ Action</text>
+        <text x="635" y="311" class="svg-sub">
+          <tspan class="lang-hi">ईमेल, फ़ाइल, API call</tspan>
+          <tspan class="lang-en">email, file, API call</tspan>
+        </text>
+      </g>
+
+      <!-- Arrows -->
+      <path class="arrow" d="M210 92 L292 168" marker-end="url(#arrowHead)" style="color:var(--text-light)"/>
+      <path class="arrow" d="M550 92 L468 168" marker-end="url(#arrowHead)" style="color:var(--text-light)"/>
+      <path class="arrow" d="M210 292 L292 218" marker-end="url(#arrowHead)" style="color:var(--text-light)"/>
+      <path class="arrow" d="M550 292 L468 218" marker-end="url(#arrowHead)" style="color:var(--text-light)"/>
+    </svg>
+    <figcaption>
+      <span class="lang-hi">AI एजेंट = LLM (दिमाग़) + Planning + Memory + Tools + Action + Guardrails</span>
+      <span class="lang-en">AI Agent = LLM (brain) + Planning + Memory + Tools + Action + Guardrails</span>
+    </figcaption>
+  </figure>
+
+  <div class="highlight-box">
+    <span class="lang-hi">💡 एक पंक्ति में: <strong>AI एजेंट = AI जो खुद काम करता है, सिर्फ जवाब नहीं देता।</strong></span>
+    <span class="lang-en">💡 In one line: <strong>AI Agent = AI that does the work, not just gives answers.</strong></span>
+  </div>
+<div class="deep"><p><span class="lang-en">💡 Ask a chatbot for a train plan and you get advice. An agent with the right tools could search trains, compare timings and prepare a booking, then wait for your approval.</span><span class="lang-hi">💡 चैटबॉट से यात्रा की योजना पूछें तो सलाह मिलती है। सही टूल वाला एजेंट ट्रेन खोजकर, समय मिलाकर बुकिंग तैयार कर सकता है और फिर आपकी मंज़ूरी का इंतज़ार कर सकता है।</span></p></div></section>
+
+<!-- ==================== 2. CHATBOT VS AGENT ==================== -->
+<section id="sec-vs">
+  <h2><span class="lang-hi">2. चैटबॉट vs AI एजेंट</span><span class="lang-en">2. Chatbot vs AI Agent</span></h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="lang-hi">पहलू</span><span class="lang-en">Aspect</span></th>
+          <th><span class="lang-hi">चैटबॉट</span><span class="lang-en">Chatbot</span></th>
+          <th><span class="lang-hi">AI एजेंट</span><span class="lang-en">AI Agent</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="lang-hi">काम</span><span class="lang-en">Role</span></td>
+          <td><span class="lang-hi">जवाब देना</span><span class="lang-en">Answering</span></td>
+          <td><span class="lang-hi">काम पूरा करना</span><span class="lang-en">Completing tasks</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-hi">स्टेप</span><span class="lang-en">Steps</span></td>
+          <td><span class="lang-hi">एक</span><span class="lang-en">One</span></td>
+          <td><span class="lang-hi">कई (multi-step)</span><span class="lang-en">Multiple (multi-step)</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-hi">टूल्स</span><span class="lang-en">Tools</span></td>
+          <td><span class="lang-hi">नहीं</span><span class="lang-en">No</span></td>
+          <td><span class="lang-hi">हाँ (search, API, code)</span><span class="lang-en">Yes (search, API, code)</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-hi">योजना</span><span class="lang-en">Planning</span></td>
+          <td><span class="lang-hi">नहीं</span><span class="lang-en">No</span></td>
+          <td><span class="lang-hi">खुद बनाता है</span><span class="lang-en">Creates itself</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-hi">याददाश्त</span><span class="lang-en">Memory</span></td>
+          <td><span class="lang-hi">सिर्फ़ बातचीत</span><span class="lang-en">Conversation only</span></td>
+          <td><span class="lang-hi">शॉर्ट + लॉन्ग-टर्म</span><span class="lang-en">Short + long-term</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-hi">उदाहरण</span><span class="lang-en">Example</span></td>
+          <td><span class="lang-hi">"मौसम कैसा है?" → "धूप है"</span><span class="lang-en">"How's the weather?" → "Sunny"</span></td>
+          <td><span class="lang-hi">"कल की मीटिंग तय करो" → calendar check + invite भेजना</span><span class="lang-en">"Schedule tomorrow's meeting" → checks calendar + sends invite</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </section>
-<!-- 3. AI VS HUMAN -->
-<section id="sec-human">
-<h2><span class="lang-en">3. AI vs Human Intelligence</span><span class="lang-hi">3. AI vs इंसानी दिमाग़</span></h2>
-<div class="lang-en">
-<p>AI is extremely fast at calculations and pattern matching, but humans still lead in common sense, emotions, and real-world judgment.</p>
-</div>
-<div class="lang-hi">
-<p>AI गणना और पैटर्न पहचानने में बहुत तेज़ है, लेकिन समझदारी (common sense), भावनाएँ और असली दुनिया के फैसलों में इंसान अभी भी आगे है।</p>
-</div>
-<figure class="chart">
-<svg aria-label="AI vs Human bar chart" role="img" viewbox="0 0 820 320">
-<!-- Legend -->
-<rect fill="#1a73e8" height="14" rx="3" width="14" x="20" y="12"></rect>
-<text fill="#0d47a1" font-size="12" font-weight="700" x="40" y="24">Human</text>
-<rect fill="#ff6b35" height="14" rx="3" width="14" x="120" y="12"></rect>
-<text fill="#b34700" font-size="12" font-weight="700" x="140" y="24">AI</text>
-<!-- Row 1: Speed -->
-<text fill="#202124" font-size="12.5" font-weight="600" x="20" y="62">Speed / Scale</text>
-<rect fill="#e0e0e0" height="14" rx="7" width="600" x="150" y="50"></rect>
-<rect fill="#1a73e8" height="14" rx="7" width="150" x="150" y="50"></rect>
-<text fill="#0d47a1" font-size="10.5" font-weight="700" x="308" y="61">25%</text>
-<rect fill="#ff6b35" height="14" rx="7" width="590" x="150" y="70"></rect>
-<text fill="#b34700" font-size="10.5" font-weight="700" x="748" y="81">98%</text>
-<!-- Row 2: Common Sense -->
-<text fill="#202124" font-size="12.5" font-weight="600" x="20" y="124">Common Sense</text>
-<rect fill="#e0e0e0" height="14" rx="7" width="600" x="150" y="112"></rect>
-<rect fill="#1a73e8" height="14" rx="7" width="570" x="150" y="112"></rect>
-<text fill="#0d47a1" font-size="10.5" font-weight="700" x="728" y="123">95%</text>
-<rect fill="#ff6b35" height="14" rx="7" width="200" x="150" y="132"></rect>
-<text fill="#b34700" font-size="10.5" font-weight="700" x="358" y="143">33%</text>
-<!-- Row 3: Emotions -->
-<text fill="#202124" font-size="12.5" font-weight="600" x="20" y="186">Emotions</text>
-<rect fill="#e0e0e0" height="14" rx="7" width="600" x="150" y="174"></rect>
-<rect fill="#1a73e8" height="14" rx="7" width="600" x="150" y="174"></rect>
-<text fill="#0d47a1" font-size="10.5" font-weight="700" x="758" y="185">100%</text>
-<rect fill="#ff6b35" height="14" rx="7" width="60" x="150" y="194"></rect>
-<text fill="#b34700" font-size="10.5" font-weight="700" x="218" y="205">10%</text>
-<!-- Row 4: Creativity -->
-<text fill="#202124" font-size="12.5" font-weight="600" x="20" y="248">Original Creativity</text>
-<rect fill="#e0e0e0" height="14" rx="7" width="600" x="150" y="236"></rect>
-<rect fill="#1a73e8" height="14" rx="7" width="540" x="150" y="236"></rect>
-<text fill="#0d47a1" font-size="10.5" font-weight="700" x="698" y="247">90%</text>
-<rect fill="#ff6b35" height="14" rx="7" width="360" x="150" y="256"></rect>
-<text fill="#b34700" font-size="10.5" font-weight="700" x="518" y="267">60% (remix)</text>
-</svg>
-<figcaption>
-<span class="lang-en">Approximate strengths — AI dominates speed, humans dominate judgment</span>
-<span class="lang-hi">अनुमानित ताकत — गति में AI आगे, समझदारी में इंसान आगे</span>
-</figcaption>
-</figure>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th><span class="lang-en">Quality</span><span class="lang-hi">गुण</span></th>
-<th><span class="lang-en">Human Brain</span><span class="lang-hi">इंसानी दिमाग़</span></th>
-<th><span class="lang-en">AI System</span><span class="lang-hi">AI सिस्टम</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="lang-en">Speed &amp; Scale</span><span class="lang-hi">गति और पैमाना</span></td>
-<td><span class="lang-en">Limited, gets tired</span><span class="lang-hi">सीमित, थक जाता है</span></td>
-<td><span class="lang-en">Millions of records in seconds, 24/7</span><span class="lang-hi">सेकंडों में लाखों रिकॉर्ड, 24/7</span></td>
-</tr>
-<tr>
-<td><span class="lang-en">Common Sense</span><span class="lang-hi">व्यावहारिक समझ</span></td>
-<td><span class="lang-en">High — understands real world</span><span class="lang-hi">ज़्यादा — असली दुनिया समझता है</span></td>
-<td><span class="lang-en">Weak — can make silly mistakes</span><span class="lang-hi">कमज़ोर — बड़ी गलतियाँ कर सकता है</span></td>
-</tr>
-<tr>
-<td><span class="lang-en">Emotions &amp; Empathy</span><span class="lang-hi">भावनाएँ और सहानुभूति</span></td>
-<td><span class="lang-en">Real feelings &amp; care</span><span class="lang-hi">असली भावनाएँ और परवाह</span></td>
-<td><span class="lang-en">Only simulates words, feels nothing</span><span class="lang-hi">सिर्फ़ शब्दों की नकल, भावना नहीं</span></td>
-</tr>
-<tr>
-<td><span class="lang-en">Creativity</span><span class="lang-hi">रचनात्मकता</span></td>
-<td><span class="lang-en">Original ideas from life experience</span><span class="lang-hi">जीवन के अनुभव से नए विचार</span></td>
-<td><span class="lang-en">Remixes patterns from training data</span><span class="lang-hi">ट्रेनिंग डेटा के पैटर्न का नया मेल</span></td>
-</tr>
-<tr>
-<td><span class="lang-en">Accountability</span><span class="lang-hi">ज़िम्मेदारी</span></td>
-<td><span class="lang-en">Can take moral responsibility</span><span class="lang-hi">नैतिक ज़िम्मेदारी ले सकता है</span></td>
-<td><span class="lang-en">Tool only — humans remain responsible</span><span class="lang-hi">सिर्फ़ औज़ार — ज़िम्मेदारी इंसान की</span></td>
-</tr>
-<tr>
-<td><span class="lang-en">Learning New Skill</span><span class="lang-hi">नया कौशल सीखना</span></td>
-<td><span class="lang-en">Slow, needs practice &amp; effort</span><span class="lang-hi">धीमा, अभ्यास और मेहनत चाहिए</span></td>
-<td><span class="lang-en">Fast, but only within training data</span><span class="lang-hi">तेज़, पर सिर्फ़ ट्रेनिंग डेटा की सीमा में</span></td>
-</tr>
-<tr>
-<td><span class="lang-en">Energy &amp; Running Cost</span><span class="lang-hi">ऊर्जा और खर्च</span></td>
-<td><span class="lang-en">~20W (just body food)</span><span class="lang-hi">~20W (खाने से)</span></td>
-<td><span class="lang-en">Heavy GPU farms consume MW electricity</span><span class="lang-hi">भारी GPU फार्म कई MW बिजली खाते हैं</span></td>
-</tr>
-</tbody>
-</table>
-</div>
+
+<!-- ==================== 3. AGENT VS WORKFLOW ==================== -->
+<section id="sec-workflow">
+  <h2><span class="lang-hi">3. एजेंट vs वर्कफ़्लो — कब क्या चुनें?</span><span class="lang-en">3. Agent vs Workflow — When to Use What?</span></h2>
+
+  <p>
+    <span class="lang-hi">हर काम के लिए एजेंट ज़रूरी नहीं। अगर काम <strong>तय (fixed) और predictable</strong> है, तो सादा वर्कफ़्लो सस्ता और भरोसेमंद होता है। एजेंट तब चाहिए जब <strong>रास्ता तय न हो</strong>।</span>
+    <span class="lang-en">You don't need an agent for everything. If the task is <strong>fixed and predictable</strong>, a simple workflow is cheaper and more reliable. Use an agent when <strong>the path isn't fixed</strong>.</span>
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="lang-hi">पहलू</span><span class="lang-en">Aspect</span></th>
+          <th><span class="lang-hi">वर्कफ़्लो (Workflow)</span><span class="lang-en">Workflow</span></th>
+          <th><span class="lang-hi">एजेंट (Agent)</span><span class="lang-en">Agent</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="lang-hi">रास्ता</span><span class="lang-en">Path</span></td>
+          <td><span class="lang-hi">पहले से तय</span><span class="lang-en">Pre-defined</span></td>
+          <td><span class="lang-hi">खुद तय करता है</span><span class="lang-en">Decides itself</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-hi">लागत</span><span class="lang-en">Cost</span></td>
+          <td><span class="lang-hi">कम, predictable</span><span class="lang-en">Low, predictable</span></td>
+          <td><span class="lang-hi">ज़्यादा, variable</span><span class="lang-en">Higher, variable</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-hi">भरोसा</span><span class="lang-en">Reliability</span></td>
+          <td><span class="lang-hi">ज़्यादा</span><span class="lang-en">High</span></td>
+          <td><span class="lang-hi">कम (गलती की गुंजाइश)</span><span class="lang-en">Lower (can go off-track)</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-hi">उदाहरण</span><span class="lang-en">Example</span></td>
+          <td><span class="lang-hi">"हर नए ईमेल को summarise करो"</span><span class="lang-en">"Summarise every new email"</span></td>
+          <td><span class="lang-hi">"इस प्रोजेक्ट के लिए research करके रिपोर्ट बनाओ"</span><span class="lang-en">"Research this project and build a report"</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-box">
+    <span class="lang-hi">🎯 <strong>नियम:</strong> पहले वर्कफ़्लो से शुरू करो। एजेंट तभी जब आप कह न सकें "इस काम के steps क्या होंगे?"।</span>
+    <span class="lang-en">🎯 <strong>Rule:</strong> Start with a workflow. Use an agent only when you can't say in advance "what are the steps?".</span>
+  </div>
+<div class="deep"><p><span class="lang-en">💡 If the steps are the same every time, write a workflow: it is cheaper and easier to check. Use an agent when the next step depends on what was just found.</span><span class="lang-hi">💡 कदम हर बार एक जैसे हों तो workflow बनाइए: वह सस्ता है और जाँचना आसान है। अगला कदम अभी मिले नतीजे पर निर्भर हो, तब एजेंट लीजिए।</span></p></div></section>
+
+<!-- ==================== 4. COMPONENTS ==================== -->
+<section id="sec-components">
+  <h2><span class="lang-hi">4. मुख्य घटक</span><span class="lang-en">4. Main Components</span></h2>
+
+  <p>
+    <span class="lang-hi">AI एजेंट के 5 प्रमुख हिस्से होते हैं — किसी भी कार्ड पर क्लिक करके और जानें।</span>
+    <span class="lang-en">An AI Agent has 5 main parts — click any card to learn more.</span>
+  </p>
+
+  <div class="comp-grid">
+    <div class="comp-card" onclick="this.classList.toggle('open')">
+      <h4>🧭 <span class="lang-hi">Planning (योजना)</span><span class="lang-en">Planning</span></h4>
+      <p><span class="lang-hi">बड़े काम को छोटे कदमों में बाँटना।</span><span class="lang-en">Breaking a big task into small steps.</span></p>
+      <div class="more">
+        <span class="lang-hi">तकनीकें: task decomposition, reflection (खुद की गलती सुधारना), tree-of-thought। यह तय करता है "पहले क्या, फिर क्या"।</span>
+        <span class="lang-en">Techniques: task decomposition, reflection (self-critique), tree-of-thought. Decides "what first, what next".</span>
+      </div>
+    </div>
+
+    <div class="comp-card" onclick="this.classList.toggle('open')">
+      <h4>🧠 <span class="lang-hi">LLM (दिमाग़)</span><span class="lang-en">LLM (Brain)</span></h4>
+      <p><span class="lang-hi">सोचने और फ़ैसला लेने वाला हिस्सा।</span><span class="lang-en">The part that reasons and decides.</span></p>
+      <div class="more">
+        <span class="lang-hi">जैसे <code>GPT-4o</code>, <code>Gemini</code>, <code>Claude</code>, <code>Llama</code>। यह text समझता है, plan बनाता है, और बताता है कि कौन-सा tool call करना है।</span>
+        <span class="lang-en">e.g. <code>GPT-4o</code>, <code>Gemini</code>, <code>Claude</code>, <code>Llama</code>. Understands text, makes plans, and decides which tool to call.</span>
+      </div>
+    </div>
+
+    <div class="comp-card" onclick="this.classList.toggle('open')">
+      <h4>💾 <span class="lang-hi">Memory (याददाश्त)</span><span class="lang-en">Memory</span></h4>
+      <p><span class="lang-hi">पिछली बातें और काम याद रखना।</span><span class="lang-en">Remembering past chats and tasks.</span></p>
+      <div class="more">
+        <span class="lang-hi">दो तरह: <strong>short-term</strong> (context window) और <strong>long-term</strong> (vector DB / database)। इसके बिना एजेंट हर बार "भूल" जाता है।</span>
+        <span class="lang-en">Two kinds: <strong>short-term</strong> (context window) and <strong>long-term</strong> (vector DB / database). Without it, the agent "forgets" everything.</span>
+      </div>
+    </div>
+
+    <div class="comp-card" onclick="this.classList.toggle('open')">
+      <h4>🛠️ <span class="lang-hi">Tools (औज़ार)</span><span class="lang-en">Tools</span></h4>
+      <p><span class="lang-hi">बाहरी टूल्स का इस्तेमाल।</span><span class="lang-en">Using external tools.</span></p>
+      <div class="more">
+        <span class="lang-hi">search engine, calculator, API, code interpreter, database, file system। LLM इन्हें <code>function calling</code> के ज़रिए बुलाता है।</span>
+        <span class="lang-en">search engine, calculator, API, code interpreter, database, file system. The LLM calls them via <code>function calling</code>.</span>
+      </div>
+    </div>
+
+    <div class="comp-card" onclick="this.classList.toggle('open')">
+      <h4>⚡ <span class="lang-hi">Action (काम)</span><span class="lang-en">Action</span></h4>
+      <p><span class="lang-hi">वास्तविक काम करना।</span><span class="lang-en">Actually doing the work.</span></p>
+      <div class="more">
+        <span class="lang-hi">ईमेल भेजना, फ़ाइल बनाना, डेटा अपडेट करना, pull request खोलना। यही एजेंट को चैटबॉट से अलग बनाता है।</span>
+        <span class="lang-en">Sending emails, creating files, updating data, opening pull requests. This is what separates an agent from a chatbot.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <span class="lang-hi">🧠 <strong>आसान उदाहरण:</strong> आप कहते हैं "ट्रिप प्लान करो" — एजेंट खुद flights देखेगा, hotels ढूंढेगा, budget check करेगा, और booking कर देगा।</span>
+    <span class="lang-en">🧠 <strong>Simple example:</strong> You say "Plan a trip" — the agent looks up flights, finds hotels, checks budget, and makes the booking on its own.</span>
+  </div>
 </section>
-<!-- 4. HISTORY -->
-<section id="sec-history">
-<h2><span class="lang-en">4. History of AI</span><span class="lang-hi">4. AI का इतिहास</span></h2>
-<figure class="chart">
-<svg aria-label="AI history timeline" role="img" viewbox="0 0 860 280">
-<line stroke="url(#tgrad)" stroke-width="5" x1="40" x2="820" y1="140" y2="140"></line>
-<defs>
-<lineargradient id="tgrad" x1="0" x2="1" y1="0" y2="0">
-<stop offset="0%" stop-color="#1557b0"></stop>
-<stop offset="35%" stop-color="#7b1fa2"></stop>
-<stop offset="60%" stop-color="#b34700"></stop>
-<stop offset="85%" stop-color="#1b6e34"></stop>
-<stop offset="100%" stop-color="#ff6b35"></stop>
-</lineargradient>
-</defs>
-<!-- Node 1 -->
-<circle cx="90" cy="140" fill="#1557b0" r="14"></circle>
-<text fill="#0d47a1" font-size="14" font-weight="800" text-anchor="middle" x="90" y="112">1950</text>
-<text fill="#202124" font-size="11.5" text-anchor="middle" x="90" y="176">Turing Test</text>
-<text fill="#4a4d52" font-size="10" text-anchor="middle" x="90" y="192">"Can machines think?"</text>
-<!-- Node 2 -->
-<circle cx="235" cy="140" fill="#7b1fa2" r="14"></circle>
-<text fill="#6a1b9a" font-size="14" font-weight="800" text-anchor="middle" x="235" y="112">1956</text>
-<text fill="#202124" font-size="11.5" text-anchor="middle" x="235" y="176">Dartmouth</text>
-<text fill="#4a4d52" font-size="10" text-anchor="middle" x="235" y="192">"AI" name coined</text>
-<!-- Node 3 -->
-<circle cx="385" cy="140" fill="#00897b" r="14"></circle>
-<text fill="#00695c" font-size="14" font-weight="800" text-anchor="middle" x="385" y="112">1980s</text>
-<text fill="#202124" font-size="11.5" text-anchor="middle" x="385" y="176">Expert Systems</text>
-<text fill="#4a4d52" font-size="10" text-anchor="middle" x="385" y="192">Rule-based AI</text>
-<!-- Node 4 -->
-<circle cx="515" cy="140" fill="#b34700" r="14"></circle>
-<text fill="#b34700" font-size="14" font-weight="800" text-anchor="middle" x="515" y="112">1997</text>
-<text fill="#202124" font-size="11.5" text-anchor="middle" x="515" y="176">Deep Blue</text>
-<text fill="#4a4d52" font-size="10" text-anchor="middle" x="515" y="192">beats Kasparov</text>
-<!-- Node 5 -->
-<circle cx="640" cy="140" fill="#1b6e34" r="14"></circle>
-<text fill="#1b6e34" font-size="14" font-weight="800" text-anchor="middle" x="640" y="112">2012</text>
-<text fill="#202124" font-size="11.5" text-anchor="middle" x="640" y="176">Deep Learning</text>
-<text fill="#4a4d52" font-size="10" text-anchor="middle" x="640" y="192">ImageNet leap</text>
-<!-- Node 6 -->
-<circle cx="750" cy="140" fill="#c62828" r="14"></circle>
-<text fill="#b3261e" font-size="14" font-weight="800" text-anchor="middle" x="750" y="112">2017</text>
-<text fill="#202124" font-size="11.5" text-anchor="middle" x="750" y="176">Transformer</text>
-<text fill="#4a4d52" font-size="10" text-anchor="20" x="750" y="192">Base of LLMs</text>
-<!-- Node 7 -->
-<circle cx="830" cy="140" fill="#ff6b35" r="16"></circle>
-<text fill="#b34700" font-size="14" font-weight="800" text-anchor="middle" x="830" y="112">2022+</text>
-<text fill="#202124" font-size="11.5" text-anchor="middle" x="830" y="176">ChatGPT / Bhashini</text>
-<text fill="#4a4d52" font-size="10" text-anchor="middle" x="830" y="192">AI for everyone</text>
-<!-- Winter bar -->
-<rect fill="#e0e0e0" height="18" rx="9" width="100" x="310" y="215"></rect>
-<text fill="#4a4d52" font-size="10" text-anchor="middle" x="360" y="228">❄ AI Winters (funding drops)</text>
-</svg>
-<figcaption>
-<span class="lang-en">Key milestones in Artificial Intelligence (1950 → 2026)</span>
-<span class="lang-hi">आर्टिफिशियल इंटेलिजेंस के मुख्य पड़ाव (1950 → 2026)</span>
-</figcaption>
-</figure>
-<div class="lang-en">
-<ul class="styled">
-<li><strong>1950:</strong> Alan Turing proposed the Turing Test to check if a machine can think like a human.</li>
-<li><strong>1956:</strong> Dartmouth Conference gave the field the name <em>Artificial Intelligence</em> (coined by John McCarthy).</li>
-<li><strong>1980s–90s:</strong> Rule-based Expert Systems were used in factories and offices (e.g., MYCIN for medical diagnosis).</li>
-<li><strong>1997:</strong> IBM Deep Blue beat chess champion Garry Kasparov — first time a computer beat a world champion at chess.</li>
-<li><strong>2012:</strong> Deep Learning (AlexNet) achieved a giant leap in image recognition — the modern AI era began.</li>
-<li><strong>2017:</strong> The Transformer architecture (from Google's "Attention Is All You Need" paper) became the base of every modern LLM.</li>
-<li><strong>2022–2026:</strong> ChatGPT, Gemini, Bhashini, and open-source models brought AI to smartphones and everyday Indian users.</li>
-</ul>
-</div>
-<div class="lang-hi">
-<ul class="styled">
-<li><strong>1950:</strong> एलन ट्यूरिंग ने "ट्यूरिंग टेस्ट" दिया — क्या मशीन इंसान की तरह सोच सकती है?</li>
-<li><strong>1956:</strong> डार्टमाउथ सम्मेलन में इस क्षेत्र का नाम <em>Artificial Intelligence</em> रखा गया (जॉन मैकार्थी ने दिया)।</li>
-<li><strong>1980–90 का दशक:</strong> नियमों पर चलने वाले एक्सपर्ट सिस्टम (जैसे MYCIN) का ज़माना।</li>
-<li><strong>1997:</strong> IBM के Deep Blue ने विश्व शतरंज चैंपियन गैरी कास्पारोव को हराया।</li>
-<li><strong>2012:</strong> डीप लर्निंग (AlexNet) से तस्वीर पहचानने में बड़ी छलांग — आधुनिक AI युग शुरू।</li>
-<li><strong>2017:</strong> ट्रांसफॉर्मर आर्किटेक्चर ("Attention Is All You Need" पेपर) हर आधुनिक LLM की नींव बना।</li>
-<li><strong>2022–2026:</strong> ChatGPT, Gemini, भाषिणी और ओपन-सोर्स मॉडल AI को आम भारतीयों के स्मार्टफोन तक ले आए।</li>
-</ul>
-</div>
-</section>
-<!-- 5. TYPES -->
+
+<!-- ==================== 5. REACT LOOP ==================== -->
+<section id="sec-how">
+  <h2><span class="lang-hi">5. ReAct लूप — कैसे काम करता है?</span><span class="lang-en">5. The ReAct Loop — How It Works</span></h2>
+
+  <p>
+    <span class="lang-hi">ज़्यादातर आधुनिक एजेंट <span class="gloss" title="Reason + Act — सोचो, फिर करो, फिर देखो">ReAct</span> पैटर्न पर चलते हैं: <strong>Reason → Act → Observe → Repeat</strong>। यह लूप तब तक चलता है जब तक काम पूरा न हो।</span>
+    <span class="lang-en">Most modern agents run on the <span class="gloss" title="Reason + Act — think, then do, then look">ReAct</span> pattern: <strong>Reason → Act → Observe → Repeat</strong>. This loop runs until the task is done.</span>
+  </p>
+
+  <figure class="chart-card">
+    <div class="chart-title">
+      <span class="lang-hi">🔄 ReAct लूप — नीचे "Play" दबाकर स्टेप-बाय-स्टेप देखें</span>
+      <span class="lang-en">🔄 The ReAct Loop — press "Play" to watch step-by-step</span>
+    </div>
+    <svg id="reactSvg" viewBox="0 0 760 470" role="img" aria-label="ReAct loop flowchart">
+      <defs>
+        <marker id="arrowHead2" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 Z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- Goal -->
+      <g class="node react-node" id="rn-goal">
+        <rect x="270" y="16" width="220" height="58" rx="12" fill="#455a64"/>
+        <text x="380" y="42" class="svg-label">🎯 <tspan class="lang-hi">लक्ष्य</tspan><tspan class="lang-en">Goal</tspan></text>
+        <text x="380" y="62" class="svg-sub">
+          <tspan class="lang-hi">"कल की मीटिंग तय करो"</tspan>
+          <tspan class="lang-en">"Schedule tomorrow's meeting"</tspan>
+        </text>
+      </g>
+
+      <!-- Think -->
+      <g class="node react-node" id="rn-think">
+        <rect x="270" y="118" width="220" height="58" rx="12" fill="#1557b0"/>
+        <text x="380" y="144" class="svg-label">🧠 <tspan class="lang-hi">सोचो (Reason)</tspan><tspan class="lang-en">Think (Reason)</tspan></text>
+        <text x="380" y="164" class="svg-sub">
+          <tspan class="lang-hi">"मुझे कैलेंडर देखना होगा"</tspan>
+          <tspan class="lang-en">"I need to check the calendar"</tspan>
+        </text>
+      </g>
+
+      <!-- Act -->
+      <g class="node react-node" id="rn-act">
+        <rect x="270" y="220" width="220" height="58" rx="12" fill="#7b1fa2"/>
+        <text x="380" y="246" class="svg-label">🛠️ <tspan class="lang-hi">करो (Act)</tspan><tspan class="lang-en">Act (Tool call)</tspan></text>
+        <text x="380" y="266" class="svg-sub">
+          <tspan class="lang-hi">calendar API call</tspan>
+          <tspan class="lang-en">call calendar API</tspan>
+        </text>
+      </g>
+
+      <!-- Observe -->
+      <g class="node react-node" id="rn-observe">
+        <rect x="270" y="322" width="220" height="58" rx="12" fill="#1b6e34"/>
+        <text x="380" y="348" class="svg-label">👁️ <tspan class="lang-hi">देखो (Observe)</tspan><tspan class="lang-en">Observe</tspan></text>
+        <text x="380" y="368" class="svg-sub">
+          <tspan class="lang-hi">"3 बजे खाली है"</tspan>
+          <tspan class="lang-en">"3 PM is free"</tspan>
+        </text>
+      </g>
+
+      <!-- Final answer -->
+      <g class="node react-node" id="rn-final">
+        <rect x="24" y="118" width="196" height="58" rx="12" fill="#b34700"/>
+        <text x="122" y="144" class="svg-label">✅ <tspan class="lang-hi">अंतिम जवाब</tspan><tspan class="lang-en">Final Answer</tspan></text>
+        <text x="122" y="164" class="svg-sub">
+          <tspan class="lang-hi">invite भेज दिया</tspan>
+          <tspan class="lang-en">invite sent</tspan>
+        </text>
+      </g>
+
+      <!-- Down arrows -->
+      <path class="arrow" d="M380 74 L380 118" marker-end="url(#arrowHead2)" style="color:var(--text-light)"/>
+      <path class="arrow" d="M380 176 L380 220" marker-end="url(#arrowHead2)" style="color:var(--text-light)"/>
+      <path class="arrow" d="M380 278 L380 322" marker-end="url(#arrowHead2)" style="color:var(--text-light)"/>
+
+      <!-- Loop arrow: Observe -> Think -->
+      <path class="arrow" d="M490 351 C 620 351, 620 147, 490 147"
+            marker-end="url(#arrowHead2)" stroke-dasharray="7 5" style="color:#ff6b35"/>
+      <text x="640" y="250" class="svg-sub" style="fill:#ff6b35;opacity:1">
+        <tspan class="lang-hi">लूप</tspan><tspan class="lang-en">LOOP</tspan>
+      </text>
+
+      <!-- Final answer arrow -->
+      <path class="arrow" d="M270 147 L220 147" marker-end="url(#arrowHead2)" style="color:var(--text-light)"/>
+    </svg>
+    <div class="react-controls">
+      <button class="btn" id="btnPlay" onclick="playReact()">
+        <span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span>
+      </button>
+      <button class="btn ghost" onclick="stopReact()">
+        <span class="lang-hi">⏹ Reset</span><span class="lang-en">⏹ Reset</span>
+      </button>
+    </div>
+    <div class="react-status" id="reactStatus"></div>
+    <figcaption>
+      <span class="lang-hi">हर cycle में एजेंट सोचता है, टूल चलाता है, नतीजा देखता है — और फिर से सोचता है।</span>
+      <span class="lang-en">Each cycle: the agent thinks, calls a tool, observes the result — and thinks again.</span>
+    </figcaption>
+  </figure>
+
+  <h3><span class="lang-hi">स्टेप-बाय-स्टेप</span><span class="lang-en">Step by step</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th><span class="lang-hi">स्टेप</span><span class="lang-en">Step</span></th>
+          <th><span class="lang-hi">क्या होता है</span><span class="lang-en">What happens</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><span class="lang-hi">लक्ष्य समझना</span><span class="lang-en">Understand goal</span></td>
+          <td><span class="lang-hi">यूज़र का काम/लक्ष्य पढ़ता है</span><span class="lang-en">Reads the user's task/goal</span></td></tr>
+        <tr><td>2</td><td><span class="lang-hi">योजना बनाना</span><span class="lang-en">Make a plan</span></td>
+          <td><span class="lang-hi">छोटे-छोटे कदमों की सूची बनाता है</span><span class="lang-en">Creates a list of small steps</span></td></tr>
+        <tr><td>3</td><td><span class="lang-hi">टूल चुनना</span><span class="lang-en">Choose tool</span></td>
+          <td><span class="lang-hi">कौन-सा टूल ज़रूरी है, तय करता है</span><span class="lang-en">Decides which tool is needed</span></td></tr>
+        <tr><td>4</td><td><span class="lang-hi">एक्शन लेना</span><span class="lang-en">Take action</span></td>
+          <td><span class="lang-hi">टूल चलाकर असली काम करता है</span><span class="lang-en">Calls the tool and does the real work</span></td></tr>
+        <tr><td>5</td><td><span class="lang-hi">परिणाम जाँचना</span><span class="lang-en">Check result</span></td>
+          <td><span class="lang-hi">काम सही हुआ या नहीं — देखता है</span><span class="lang-en">Verifies whether it worked</span></td></tr>
+        <tr><td>6</td><td><span class="lang-hi">अगला कदम</span><span class="lang-en">Next step</span></td>
+          <td><span class="lang-hi">ज़रूरत पड़े तो दोहराता है, वरना जवाब देता है</span><span class="lang-en">Repeats if needed, else gives the answer</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+<div class="deep"><p><span class="lang-en">💡 The loop must have a stopping rule, such as a step limit or a finished goal. Without it an agent can repeat itself and waste time and money.</span><span class="lang-hi">💡 लूप के लिए रुकने का नियम ज़रूरी है, जैसे कदमों की सीमा या पूरा हुआ लक्ष्य। इसके बिना एजेंट एक ही काम दोहराकर समय और पैसा बर्बाद कर सकता है।</span></p></div></section>
+
+<!-- ==================== 6. MEMORY ==================== -->
+<section id="sec-memory">
+  <h2><span class="lang-hi">6. मेमोरी के प्रकार</span><span class="lang-en">6. Types of Memory</span></h2>
+
+  <p>
+    <span class="lang-hi">मेमोरी के बिना एजेंट हर बार शून्य से शुरू करता है। इसलिए मेमोरी को समझना ज़रूरी है।</span>
+    <span class="lang-en">Without memory, an agent starts from zero every time. So understanding memory matters.</span>
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="lang-hi">प्रकार</span><span class="lang-en">Type</span></th>
+          <th><span class="lang-hi">क्या रखता है</span><span class="lang-en">Stores</span></th>
+          <th><span class="lang-hi">कहाँ रहता है</span><span class="lang-en">Where it lives</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="lang-hi">Short-term (Working)</span><span class="lang-en">Short-term (Working)</span></td>
+          <td><span class="lang-hi">अभी की बातचीत</span><span class="lang-en">Current conversation</span></td>
+          <td><code>context window</code></td>
+        </tr>
+        <tr>
+          <td><span class="lang-hi">Long-term</span><span class="lang-en">Long-term</span></td>
+          <td><span class="lang-hi">पुरानी जानकारी, preferences</span><span class="lang-en">Past info, preferences</span></td>
+          <td><code>vector DB</code> / <code>SQL</code></td>
+        </tr>
+        <tr>
+          <td><span class="lang-hi">Episodic</span><span class="lang-en">Episodic</span></td>
+          <td><span class="lang-hi">"कब क्या हुआ" — घटनाएँ</span><span class="lang-en">"What happened when" — events</span></td>
+          <td><span class="lang-hi">log / database</span><span class="lang-en">log / database</span></td>
+        </tr>
+        <tr>
+          <td><span class="lang-hi">Semantic</span><span class="lang-en">Semantic</span></td>
+          <td><span class="lang-hi">तथ्य और ज्ञान</span><span class="lang-en">Facts and knowledge</span></td>
+          <td><code>RAG</code> / knowledge base</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-box">
+    <span class="lang-hi">📚 <span class="gloss" title="Retrieval-Augmented Generation — बाहरी डेटा ढूंढकर जवाब देना">RAG</span> = एजेंट को आपके documents/PDFs से जवाब देने की सुविधा। यह semantic memory का सबसे आम रूप है।</span>
+    <span class="lang-en">📚 <span class="gloss" title="Retrieval-Augmented Generation — fetch external data before answering">RAG</span> = letting the agent answer from your documents/PDFs. It's the most common form of semantic memory.</span>
+  </div>
+<div class="deep"><p><span class="lang-en">💡 Short-term memory is like the notes on your desk during one job. Long-term memory is like a register you open again next week. Store private details only when truly needed.</span><span class="lang-hi">💡 अल्पकालिक मेमोरी काम के दौरान मेज़ पर रखी पर्ची जैसी है। दीर्घकालिक मेमोरी वह रजिस्टर है जिसे अगले हफ़्ते फिर खोलते हैं। निजी जानकारी तभी रखें जब सचमुच ज़रूरत हो।</span></p></div></section>
+
+<!-- ==================== 7. TYPES ==================== -->
 <section id="sec-types">
-<h2><span class="lang-en">5. Types of AI (By Capability)</span><span class="lang-hi">5. AI के प्रकार (क्षमता के आधार पर)</span></h2>
-<figure class="chart">
-<svg aria-label="Narrow, General and Super AI levels" role="img" viewbox="0 0 840 280">
-<!-- Narrow -->
-<rect fill="#e8f5e9" height="200" rx="16" stroke="#1b6e34" stroke-width="2.5" width="260" x="20" y="40"></rect>
-<text font-size="26" text-anchor="middle" x="150" y="75">🤖</text>
-<text fill="#1b6e34" font-size="15" font-weight="800" text-anchor="middle" x="150" y="102">Narrow AI (ANI)</text>
-<text fill="#202124" font-size="11" text-anchor="middle" x="150" y="124">One task expert</text>
-<text fill="#4a4d52" font-size="10.5" text-anchor="middle" x="150" y="142">ChatGPT, Maps, Face unlock</text>
-<rect fill="#1b6e34" height="46" rx="10" width="200" x="50" y="165"></rect>
-<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="150" y="193">✅ Exists Today</text>
-<!-- General -->
-<rect fill="#fff3e0" height="200" rx="16" stroke="#b34700" stroke-width="2.5" width="260" x="290" y="40"></rect>
-<text font-size="26" text-anchor="middle" x="420" y="75">🧠</text>
-<text fill="#b34700" font-size="15" font-weight="800" text-anchor="middle" x="420" y="102">General AI (AGI)</text>
-<text fill="#202124" font-size="11" text-anchor="middle" x="420" y="124">Human-level anywhere</text>
-<text fill="#4a4d52" font-size="10.5" text-anchor="middle" x="420" y="142">Research goal — not built yet</text>
-<rect fill="#b34700" height="46" rx="10" width="200" x="320" y="165"></rect>
-<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="420" y="193">⏳ Not Yet</text>
-<!-- Super -->
-<rect fill="#f3e5f5" height="200" rx="16" stroke="#6a1b9a" stroke-width="2.5" width="260" x="560" y="40"></rect>
-<text font-size="26" text-anchor="middle" x="690" y="75">🔮</text>
-<text fill="#6a1b9a" font-size="15" font-weight="800" text-anchor="middle" x="690" y="102">Super AI (ASI)</text>
-<text fill="#202124" font-size="11" text-anchor="middle" x="690" y="124">Smarter than all humans</text>
-<text fill="#4a4d52" font-size="10.5" text-anchor="middle" x="690" y="142">Theoretical / sci-fi</text>
-<rect fill="#6a1b9a" height="46" rx="10" width="200" x="590" y="165"></rect>
-<text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="690" y="193">🔮 Hypothetical</text>
-</svg>
-<figcaption>
-<span class="lang-en">Three capability levels of AI — only Narrow AI exists today</span>
-<span class="lang-hi">AI के तीन स्तर — आज सिर्फ़ नैरो AI मौजूद है</span>
-</figcaption>
-</figure>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th><span class="lang-en">Level</span><span class="lang-hi">स्तर</span></th>
-<th><span class="lang-en">Meaning</span><span class="lang-hi">अर्थ</span></th>
-<th><span class="lang-en">Status</span><span class="lang-hi">स्थिति</span></th>
-<th><span class="lang-en">Example</span><span class="lang-hi">उदाहरण</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>1. Narrow AI (ANI)</strong></td>
-<td><span class="lang-en">Expert in one specific task only</span><span class="lang-hi">सिर्फ़ एक खास काम में माहिर</span></td>
-<td><span class="lang-en">Exists everywhere today</span><span class="lang-hi">आज हर जगह मौजूद</span></td>
-<td><span class="lang-en">Google Maps, Face Unlock, ChatGPT</span><span class="lang-hi">Google Maps, फेस अनलॉक, ChatGPT</span></td>
-</tr>
-<tr>
-<td><strong>2. General AI (AGI)</strong></td>
-<td><span class="lang-en">Human-level ability across all tasks</span><span class="lang-hi">इंसान की तरह हर काम कर सके</span></td>
-<td><span class="lang-en">Research stage (not built yet)</span><span class="lang-hi">शोध के स्तर पर (अभी नहीं बना)</span></td>
-<td><span class="lang-en">Theoretical goal</span><span class="lang-hi">लक्ष्य</span></td>
-</tr>
-<tr>
-<td><strong>3. Super AI (ASI)</strong></td>
-<td><span class="lang-en">Far smarter than all humans combined</span><span class="lang-hi">सभी इंसानों से कई गुना आगे</span></td>
-<td><span class="lang-en">Hypothetical / future concept</span><span class="lang-hi">केवल कल्पना</span></td>
-<td><span class="lang-en">Sci-fi discussions</span><span class="lang-hi">विज्ञान-कथा विमर्श</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="info-box">
-<strong class="lang-en">🎯 Reality check:</strong>
-<span class="lang-en">Despite what social media says, <em>no AGI exists as of 2026</em>. Everything you use — ChatGPT, Gemini, Maps, YouTube — is Narrow AI. It looks general because it's trained on huge data, but it still fails on new tasks outside its training.</span>
-<strong class="lang-hi">🎯 ज़मीनी सच:</strong>
-<span class="lang-hi">सोशल मीडिया जो कहे, <em>2026 तक कोई AGI मौजूद नहीं</em>। आप जो भी इस्तेमाल करते हैं — ChatGPT, Gemini, Maps, YouTube — सब Narrow AI है। यह बड़ा लगता है क्योंकि ढेर डेटा पर ट्रेन है, पर नए कामों में अभी भी फेल हो जाता है।</span>
-</div>
+  <h2><span class="lang-hi">7. AI एजेंट के प्रकार</span><span class="lang-en">7. Types of AI Agents</span></h2>
+
+  <p>
+    <span class="lang-hi">कार्ड पर क्लिक करके पलटें (flip) और विवरण देखें।</span>
+    <span class="lang-en">Click a card to flip it and see details.</span>
+  </p>
+
+  <div class="flip-grid">
+    <div class="flip" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">⚡</div>
+          <h4>Reactive Agent</h4>
+          <small><span class="lang-hi">तुरंत प्रतिक्रिया</span><span class="lang-en">Instant reaction</span></small>
+        </div>
+        <div class="flip-back">
+          <span class="lang-hi">मौजूदा स्थिति पर तुरंत प्रतिक्रिया देता है। कोई योजना या याददाश्त नहीं। जैसे: थर्मोस्टेट, स्पैम फ़िल्टर।</span>
+          <span class="lang-en">Reacts instantly to the current situation. No planning or memory. E.g. thermostat, spam filter.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">🎯</div>
+          <h4>Goal-based Agent</h4>
+          <small><span class="lang-hi">लक्ष्य की योजना</span><span class="lang-en">Plans for a goal</span></small>
+        </div>
+        <div class="flip-back">
+          <span class="lang-hi">तय लक्ष्य तक पहुँचने के लिए खुद योजना बनाता है। जैसे: GPS navigation, game AI।</span>
+          <span class="lang-en">Builds its own plan to reach a set goal. E.g. GPS navigation, game AI.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">⚖️</div>
+          <h4>Utility-based Agent</h4>
+          <small><span class="lang-hi">सबसे अच्छा परिणाम</span><span class="lang-en">Best outcome</span></small>
+        </div>
+        <div class="flip-back">
+          <span class="lang-hi">कई विकल्पों में से सबसे फ़ायदेमंद चुनता है — cost, speed, quality का हिसाब लगाकर।</span>
+          <span class="lang-en">Picks the most beneficial option among many — weighing cost, speed, and quality.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">📈</div>
+          <h4>Learning Agent</h4>
+          <small><span class="lang-hi">अनुभव से सीखना</span><span class="lang-en">Learns from experience</span></small>
+        </div>
+        <div class="flip-back">
+          <span class="lang-hi">अनुभव से सीखकर खुद को बेहतर बनाता है। जैसे: recommendation system।</span>
+          <span class="lang-en">Improves itself by learning from experience. E.g. recommendation systems.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">🔁</div>
+          <h4>ReAct Agent</h4>
+          <small><span class="lang-hi">सोचो + करो</span><span class="lang-en">Think + Act</span></small>
+        </div>
+        <div class="flip-back">
+          <span class="lang-hi">Reason → Act → Observe का लूप चलाता है। यह आज का सबसे आम LLM आधारित एजेंट है।</span>
+          <span class="lang-en">Runs the Reason → Act → Observe loop. The most common LLM-based agent today.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">🗺️</div>
+          <h4>Plan-and-Execute</h4>
+          <small><span class="lang-hi">पहले प्लान, फिर काम</span><span class="lang-en">Plan first, then work</span></small>
+        </div>
+        <div class="flip-back">
+          <span class="lang-hi">पहले पूरी योजना बनाता है, फिर एक-एक कदम चलाता है। बड़े कामों के लिए अच्छा।</span>
+          <span class="lang-en">Makes the full plan first, then executes step by step. Good for large tasks.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">🪞</div>
+          <h4>Reflection Agent</h4>
+          <small><span class="lang-hi">खुद को सुधारना</span><span class="lang-en">Self-critique</span></small>
+        </div>
+        <div class="flip-back">
+          <span class="lang-hi">अपने ही जवाब की समीक्षा करके सुधारता है। कोड लिखने और राइटिंग में बहुत उपयोगी।</span>
+          <span class="lang-en">Reviews its own output and improves it. Very useful for coding and writing.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="emoji">🤝</div>
+          <h4>Multi-Agent System</h4>
+          <small><span class="lang-hi">कई एजेंट = टीम</span><span class="lang-en">Many agents = a team</span></small>
+        </div>
+        <div class="flip-back">
+          <span class="lang-hi">कई एजेंट मिलकर काम करते हैं — एक researcher, एक writer, एक reviewer। जैसे CrewAI, AutoGen में।</span>
+          <span class="lang-en">Several agents work together — a researcher, a writer, a reviewer. E.g. in CrewAI, AutoGen.</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
-<!-- 6. HUB / FAMILY TREE -->
-<section id="sec-hub">
-<h2><span class="lang-en">6. AI Family Tree – Explore Sub-Topics</span><span class="lang-hi">6. AI फैमिली ट्री – सब-टॉपिक्स जानें</span></h2>
-<div class="lang-en">
-<p>AI is a big umbrella. Each sub-field solves a different problem. Click any card to read its dedicated deep-dive page (zero repetition — every topic has its own full guide).</p>
-</div>
-<div class="lang-hi">
-<p>AI एक बड़ा छत्र है। हर सब-फील्ड अलग समस्या हल करता है। नीचे किसी भी कार्ड पर क्लिक करके उसकी पूरी अलग गाइड पढ़ें (कोई दोहराव नहीं — हर टॉपिक का अपना पूरा पेज है)।</p>
-</div>
-<!-- Venn diagram -->
-<figure class="chart">
-<svg aria-label="AI contains ML contains DL contains NN" role="img" viewbox="0 0 620 420">
-<!-- AI outer -->
-<circle cx="310" cy="230" fill="#e3f2fd" r="200" stroke="#1557b0" stroke-width="2.5"></circle>
-<text fill="#0d47a1" font-size="14" font-weight="800" x="140" y="70">Artificial Intelligence</text>
-<!-- ML middle -->
-<circle cx="310" cy="230" fill="#e8f5e9" r="160" stroke="#2e7d32" stroke-width="2.5"></circle>
-<text fill="#1b6e34" font-size="14" font-weight="800" x="180" y="110">Machine Learning</text>
-<!-- DL inner -->
-<circle cx="310" cy="230" fill="#fff3e0" r="110" stroke="#ef6c00" stroke-width="2.5"></circle>
-<text fill="#b34700" font-size="14" font-weight="800" x="230" y="145">Deep Learning</text>
-<!-- NN core -->
-<circle cx="310" cy="230" fill="#f3e5f5" r="60" stroke="#6a1b9a" stroke-width="2.5"></circle>
-<text fill="#6a1b9a" font-size="12.5" font-weight="800" text-anchor="middle" x="310" y="225">Neural</text>
-<text fill="#6a1b9a" font-size="12.5" font-weight="800" text-anchor="middle" x="310" y="242">Networks</text>
-<!-- Side labels -->
-<text fill="#4a4d52" font-size="10.5" x="20" y="405">AI ⊃ ML ⊃ DL ⊃ NN — each circle is a subset of the one before it</text>
-</svg>
-<figcaption>
-<span class="lang-en">Concentric relationship: every Neural Network is Deep Learning, every Deep Learning is Machine Learning, every ML is AI</span>
-<span class="lang-hi">गोल-गोल संबंध: हर Neural Network, DL है; हर DL, ML है; हर ML, AI है</span>
-</figcaption>
-</figure>
-<!-- Family tree -->
-<figure class="chart">
-<svg aria-label="AI Family Tree" role="img" viewbox="0 0 840 420">
-<rect fill="#0d47a1" height="58" rx="12" width="220" x="310" y="14"></rect>
-<text fill="#fff" font-size="14" font-weight="800" text-anchor="middle" x="420" y="40">Artificial Intelligence</text>
-<text fill="#dbeafe" font-size="11" text-anchor="middle" x="420" y="58">Umbrella Field</text>
-<path d="M380 72 L 175 120" fill="none" stroke="#455a64" stroke-width="2.5"></path>
-<path d="M460 72 L 665 120" fill="none" stroke="#455a64" stroke-width="2.5"></path>
-<!-- Left ML branch -->
-<rect fill="#1557b0" height="62" rx="10" width="240" x="55" y="120"></rect>
-<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="175" y="146">🤖 Machine Learning (ML)</text>
-<text fill="#e8f0fe" font-size="10.5" text-anchor="middle" x="175" y="164">Learns rules from data</text>
-<path d="M175 182 L 175 220" fill="none" stroke="#455a64" stroke-width="2.5"></path>
-<rect fill="#7b1fa2" height="58" rx="10" width="240" x="55" y="220"></rect>
-<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="175" y="244">🧠 Deep Learning (DL)</text>
-<text fill="#f3e5f5" font-size="10.5" text-anchor="middle" x="175" y="262">Multi-layer neural nets</text>
-<path d="M175 278 L 175 308" fill="none" stroke="#455a64" stroke-width="2.5"></path>
-<rect fill="#b34700" height="52" rx="10" width="240" x="55" y="308"></rect>
-<text fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle" x="175" y="338">🔗 Neural Network (NN)</text>
-<!-- Right branch -->
-<rect fill="#1b6e34" height="58" rx="10" width="240" x="545" y="120"></rect>
-<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="665" y="146">✨ Generative AI</text>
-<text fill="#e8f5e9" font-size="10.5" text-anchor="middle" x="665" y="164">Text, image, video, code</text>
-<path d="M665 178 L 665 210" fill="none" stroke="#455a64" stroke-width="2.5"></path>
-<rect fill="#b3261e" height="58" rx="10" width="240" x="545" y="210"></rect>
-<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="665" y="234">🗣️ NLP</text>
-<text fill="#ffebee" font-size="10.5" text-anchor="middle" x="665" y="252">Human language understanding</text>
-<path d="M665 268 L 665 296" fill="none" stroke="#455a64" stroke-width="2.5"></path>
-<rect fill="#455a64" height="58" rx="10" width="240" x="545" y="296"></rect>
-<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="665" y="320">⚡ AI Agent</text>
-<text fill="#eceff1" font-size="10.5" text-anchor="middle" x="665" y="338">Plans &amp; completes tasks</text>
-</svg>
-<figcaption>
-<span class="lang-en">AI Family Tree — foundation (ML/DL/NN) and applications (GenAI/NLP/Agent)</span>
-<span class="lang-hi">AI फैमिली ट्री — नींव (ML/DL/NN) और अनुप्रयोग (GenAI/NLP/Agent)</span>
-</figcaption>
-</figure>
-<div class="hub-grid">
-<a class="hub-card" href="./machine-learning-kya-hai.html">
-<div>
-<div class="hub-icon">🤖</div>
-<h4><span class="lang-en">Machine Learning (ML)</span><span class="lang-hi">मशीन लर्निंग क्या है?</span></h4>
-<p><span class="lang-en">How machines learn from data — Supervised, Unsupervised, Reinforcement learning, 10 algorithms, pipeline, evaluation.</span><span class="lang-hi">मशीनें डेटा से कैसे सीखती हैं — Supervised, Unsupervised, RL, 10 एल्गोरिदम, पाइपलाइन और मूल्यांकन।</span></p>
-</div>
-<span class="hub-link"><span class="lang-en">Read ML Guide →</span><span class="lang-hi">पूरी ML गाइड पढ़ें →</span></span>
-</a>
-<a class="hub-card" href="./neural-network-kya-hai.html">
-<div>
-<div class="hub-icon">🔗</div>
-<h4><span class="lang-en">Neural Network (NN)</span><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span></h4>
-<p><span class="lang-en">Perceptron with interactive calculator, weights, bias, activation functions, layers, backpropagation.</span><span class="lang-hi">इंटरैक्टिव कैलकुलेटर सहित परसेप्ट्रॉन, वेट, बायस, एक्टिवेशन फंक्शन्स, लेयर और बैकप्रोपेगेशन।</span></p>
-</div>
-<span class="hub-link"><span class="lang-en">Read Neural Network →</span><span class="lang-hi">पूरी NN गाइड पढ़ें →</span></span>
-</a>
-<a class="hub-card" href="./deep-learning-kya-hai.html">
-<div>
-<div class="hub-icon">🧠</div>
-<h4><span class="lang-en">Deep Learning (DL)</span><span class="lang-hi">डीप लर्निंग क्या है?</span></h4>
-<p><span class="lang-en">CNN, RNN/LSTM, Transformers, GPU/TPU, why deep networks beat classical ML on complex data.</span><span class="lang-hi">CNN, RNN/LSTM, Transformer, GPU/TPU और जटिल डेटा पर DL की जीत।</span></p>
-</div>
-<span class="hub-link"><span class="lang-en">Read Deep Learning →</span><span class="lang-hi">पूरी DL गाइड पढ़ें →</span></span>
-</a>
-<a class="hub-card" href="./nlp-kya-hai.html">
-<div>
-<div class="hub-icon">🗣️</div>
-<h4><span class="lang-en">NLP</span><span class="lang-hi">NLP क्या है?</span></h4>
-<p><span class="lang-en">Tokenization, embeddings, NER, sentiment, machine translation, Bhashini and Indian language NLP.</span><span class="lang-hi">टोकनाइज़ेशन, एम्बेडिंग, NER, सेंटिमेंट, अनुवाद, भाषिणी और भारतीय भाषाएँ।</span></p>
-</div>
-<span class="hub-link"><span class="lang-en">Read NLP Guide →</span><span class="lang-hi">पूरी NLP गाइड पढ़ें →</span></span>
-</a>
-<a class="hub-card" href="./generative-ai-kya-hai.html">
-<div>
-<div class="hub-icon">✨</div>
-<h4><span class="lang-en">Generative AI</span><span class="lang-hi">जनरेटिव AI क्या है?</span></h4>
-<p><span class="lang-en">LLMs, diffusion, prompting, text/image/video/audio/code generation, popular 2026 tools.</span><span class="lang-hi">LLM, डिफ्यूज़न, प्रॉम्प्टिंग, टेक्स्ट/फोटो/वीडियो/ऑडियो/कोड जनरेशन और 2026 के टूल्स।</span></p>
-</div>
-<span class="hub-link"><span class="lang-en">Read Generative AI →</span><span class="lang-hi">पूरी GenAI गाइड पढ़ें →</span></span>
-</a>
-<a class="hub-card" href="./ai-agent-kya-hai.html">
-<div>
-<div class="hub-icon">⚡</div>
-<h4><span class="lang-en">AI Agent</span><span class="lang-hi">AI एजेंट क्या है?</span></h4>
-<p><span class="lang-en">ReAct loop, memory types, LangChain/CrewAI/AutoGen, guardrails, agent career roadmap.</span><span class="lang-hi">ReAct लूप, मेमोरी, LangChain/CrewAI, गार्डरेल्स और करियर रोडमैप।</span></p>
-</div>
-<span class="hub-link"><span class="lang-en">Read AI Agent Guide →</span><span class="lang-hi">पूरी AI Agent गाइड पढ़ें →</span></span>
-</a>
-</div>
+
+<!-- ==================== 8. FRAMEWORKS ==================== -->
+<section id="sec-frameworks">
+  <h2><span class="lang-hi">8. फ्रेमवर्क्स — एजेंट बनाने के टूल्स</span><span class="lang-en">8. Frameworks — Tools to Build Agents</span></h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="lang-hi">फ्रेमवर्क</span><span class="lang-en">Framework</span></th>
+          <th><span class="lang-hi">के लिए सबसे अच्छा</span><span class="lang-en">Best for</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>LangChain</code></td>
+          <td><span class="lang-hi">LLM + tools + memory जोड़ने का सबसे लोकप्रिय तरीका</span><span class="lang-en">The most popular way to wire LLM + tools + memory</span></td></tr>
+        <tr><td><code>LangGraph</code></td>
+          <td><span class="lang-hi">स्टेटफुल, ग्राफ़ आधारित मल्टी-एजेंट वर्कफ़्लो</span><span class="lang-en">Stateful, graph-based multi-agent workflows</span></td></tr>
+        <tr><td><code>CrewAI</code></td>
+          <td><span class="lang-hi">"टीम" बनाना — researcher, writer, reviewer एजेंट</span><span class="lang-en">Building a "team" — researcher, writer, reviewer agents</span></td></tr>
+        <tr><td><code>AutoGen</code> (Microsoft)</td>
+          <td><span class="lang-hi">कई एजेंट आपस में बातचीत करके काम करें</span><span class="lang-en">Multiple agents conversing to solve a task</span></td></tr>
+        <tr><td><code>LlamaIndex</code></td>
+          <td><span class="lang-hi">RAG और डेटा-हैवी एजेंट्स</span><span class="lang-en">RAG and data-heavy agents</span></td></tr>
+        <tr><td><code>MCP</code> (Model Context Protocol)</td>
+          <td><span class="lang-hi">टूल्स को एजेंट से जोड़ने का नया स्टैंडर्ड</span><span class="lang-en">A new standard for connecting tools to agents</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-box">
+    <span class="lang-hi">🚀 <strong>शुरुआत कैसे करें:</strong> पहले एक simple <code>LLM + 1 tool</code> बनाओ (जैसे weather API)। फिर memory जोड़ो। फिर ReAct loop। फिर multi-agent।</span>
+    <span class="lang-en">🚀 <strong>How to start:</strong> First build a simple <code>LLM + 1 tool</code> (e.g. a weather API). Then add memory. Then the ReAct loop. Then multi-agent.</span>
+  </div>
 </section>
-<!-- 7. INDIA DAILY LIFE -->
-<section id="sec-india">
-<h2><span class="lang-en">7. AI in Daily Life (India Focus)</span><span class="lang-hi">7. रोज़मर्रा की ज़िंदगी में AI (भारत)</span></h2>
-<div class="lang-en">
-<p>You don't need a lab to see AI. It is already inside Indian apps, railways, farming, and UPI.</p>
-</div>
-<div class="lang-hi">
-<p>AI देखने के लिए किसी लैब की ज़रूरत नहीं। यह भारतीय ऐप्स, रेलवे, खेती और UPI में पहले से मौजूद है।</p>
-</div>
-<div class="info-card-grid">
-<div class="info-card">
-<h4>🏦 <span class="lang-en">UPI &amp; Banking Fraud</span><span class="lang-hi">UPI और बैंक धोखाधड़ी</span></h4>
-<p><span class="lang-en">Banks use ML/AI to flag unusual transactions in milliseconds before money leaves.</span><span class="lang-hi">बैंक AI से असामान्य लेन-देन को मिलीसेकंड में पकड़ते हैं, पैसा जाने से पहले।</span></p>
-</div>
-<div class="info-card">
-<h4>🗣️ <span class="lang-en">Bhashini Voice Translation</span><span class="lang-hi">भाषिणी आवाज़ अनुवाद</span></h4>
-<p><span class="lang-en">Indian government's Bhashini translates speech across 22+ Indian languages.</span><span class="lang-hi">भारत सरकार की भाषिणी 22+ भारतीय भाषाओं में बोली का अनुवाद करती है।</span></p>
-</div>
-<div class="info-card">
-<h4>🚆 <span class="lang-en">Railways &amp; Maps</span><span class="lang-hi">रेलवे और मैप्स</span></h4>
-<p><span class="lang-en">Train seat availability prediction, face-recognition entry, and live traffic routing.</span><span class="lang-hi">ट्रेन सीट उपलब्धता अनुमान, फेस-रिकग्निशन एंट्री और लाइव ट्रैफिक रूटिंग।</span></p>
-</div>
-<div class="info-card">
-<h4>🌾 <span class="lang-en">Smart Farming</span><span class="lang-hi">स्मार्ट खेती</span></h4>
-<p><span class="lang-en">Crop disease detection from phone photos, mandi price forecasts, and rain alerts.</span><span class="lang-hi">फोन की फोटो से फसल रोग पहचान, मंडी भाव अनुमान और बारिश के अलर्ट।</span></p>
-</div>
-<div class="info-card">
-<h4>📱 <span class="lang-en">Phone Camera &amp; Assistants</span><span class="lang-hi">फोन कैमरा और असिस्टेंट</span></h4>
-<p><span class="lang-en">Face unlock, night mode photography, spam SMS filtering, Hindi voice typing.</span><span class="lang-hi">फेस अनलॉक, नाइट मोड फोटो, स्पैम SMS फ़िल्टर और हिंदी वॉइस टाइपिंग।</span></p>
-</div>
-<div class="info-card">
-<h4>🎬 <span class="lang-en">YouTube / Instagram Feeds</span><span class="lang-hi">YouTube / Instagram फीड</span></h4>
-<p><span class="lang-en">Recommendation engines decide what video or reel you see next.</span><span class="lang-hi">रिकमेंडेशन इंजन तय करता है कि आपको अगला वीडियो या रील कौन-सा दिखे।</span></p>
-</div>
-</div>
+
+<!-- ==================== 9. EXAMPLES ==================== -->
+<section id="sec-examples">
+  <h2><span class="lang-hi">9. उदाहरण</span><span class="lang-en">9. Examples</span></h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="lang-hi">एजेंट</span><span class="lang-en">Agent</span></th>
+          <th><span class="lang-hi">क्या करता है</span><span class="lang-en">What it does</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>AutoGPT</strong></td>
+          <td><span class="lang-hi">Open-source एजेंट जो दिए गए लक्ष्य के लिए कदम खुद तय करके काम करता है।</span><span class="lang-en">Open-source agent that plans its own steps toward a goal you give.</span></td></tr>
+        <tr><td><strong>Devin</strong> (Cognition)</td>
+          <td><span class="lang-hi">कोड लिखने वाला AI software engineer।</span><span class="lang-en">An AI software engineer that writes code.</span></td></tr>
+        <tr><td><strong>ChatGPT with tools</strong></td>
+          <td><span class="lang-hi">web search, code interpreter, image generation के साथ।</span><span class="lang-en">With web search, code interpreter, image generation.</span></td></tr>
+        <tr><td><strong>GitHub Copilot coding agent</strong></td>
+          <td><span class="lang-hi">पहले Copilot Workspace (technical preview) था, जो 30 मई 2025 को बंद हुआ; अब यह काम लेकर pull request बनाता है।</span><span class="lang-en">Copilot Workspace (technical preview) ended on 30 May 2025; this agent now takes a task and opens a pull request.</span></td></tr>
+        <tr><td><strong>Claude with Computer Use</strong></td>
+          <td><span class="lang-hi">कंप्यूटर पर खुद काम करने वाला एजेंट — माउस, कीबोर्ड चलाकर।</span><span class="lang-en">An agent that works on a computer by itself — mouse and keyboard.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
-<!-- 8. CASE STUDIES (NEW) -->
-<section id="sec-cases">
-<h2><span class="lang-en">8. India Case Studies (Real-Life AI Examples)</span><span class="lang-hi">8. भारत की केस स्टडीज़ (असली AI उदाहरण)</span></h2>
-<div class="lang-en">
-<p>These are real, working AI systems used by millions of Indians today. Each one shows a different AI technique in action.</p>
-</div>
-<div class="lang-hi">
-<p>ये आज लाखों भारतीयों द्वारा इस्तेमाल किए जा रहे असली AI सिस्टम हैं। हर एक अलग AI तकनीक को दिखाता है।</p>
-</div>
-<div class="info-card-grid">
-<div class="info-card" style="border-top-color: var(--teal);">
-<h4>🚉 <span class="lang-en">Indian Railways – AI for Safety</span><span class="lang-hi">भारतीय रेलवे – सुरक्षा में AI</span></h4>
-<p><span class="lang-en">AI cameras detect people on tracks, unmanned crossings, and crowd density at stations. Helps save hundreds of lives yearly.</span><span class="lang-hi">AI कैमरे पटरियों पर लोगों, अनमैन्ड क्रॉसिंग और स्टेशन की भीड़ पकड़ते हैं। हर साल सैकड़ों जान बचती हैं।</span></p>
-</div>
-<div class="info-card" style="border-top-color: var(--purple);">
-<h4>💊 <span class="lang-en">Aadhaar / DBT – Fraud Detection</span><span class="lang-hi">आधार / DBT – धोखाधड़ी पकड़ना</span></h4>
-<p><span class="lang-en">AI finds duplicate or fake Aadhaar applications by pattern-matching millions of documents — catches fraud in real time.</span><span class="lang-hi">AI लाखों दस्तावेज़ों में पैटर्न मैच करके डुप्लीकेट या फर्जी आवेदन पकड़ता है — रियल टाइम में।</span></p>
-</div>
-<div class="info-card" style="border-top-color: var(--success);">
-<h4>🌾 <span class="lang-en">Kisan Call Center – Crop Advice</span><span class="lang-hi">किसान कॉल सेंटर – फसल सलाह</span></h4>
-<p><span class="lang-en">AI-powered chatbots + Bhashini translate farmer questions in regional languages and suggest best crops &amp; pest control.</span><span class="lang-hi">AI चैटबॉट और भाषिणी किसानों के सवाल क्षेत्रीय भाषा में अनुवाद कर सही फसल व कीट-नियंत्रण की सलाह देते हैं।</span></p>
-</div>
-<div class="info-card" style="border-top-color: var(--accent);">
-<h4>🩺 <span class="lang-en">eSanjeevani – Telemedicine</span><span class="lang-hi">ई-संजीवनी – टेलीमेडिसिन</span></h4>
-<p><span class="lang-en">AI recommends the right specialist, flags dangerous symptoms, and helps doctors prioritize urgent patients in a queue of thousands.</span><span class="lang-hi">AI सही विशेषज्ञ सुझाता है, खतरनाक लक्षण पहचानता है और हज़ारों में से ज़रूरी मरीज़ों को पहले दिखाता है।</span></p>
-</div>
-<div class="info-card" style="border-top-color: var(--pink);">
-<h4>🏦 <span class="lang-en">UPI – Real-Time Fraud Block</span><span class="lang-hi">UPI – रियल-टाइम धोखाधड़ी रोक</span></h4>
-<p><span class="lang-en">Every UPI transaction passes through an AI risk-check in under 100ms. Suspicious payments are held and alerted instantly.</span><span class="lang-hi">हर UPI लेन-देन 100ms से कम में AI जोखिम जाँच से गुज़रता है। संदिग्ध भुगतान तुरंत रोके और अलर्ट किए जाते हैं।</span></p>
-</div>
-<div class="info-card" style="border-top-color: var(--primary-dark);">
-<h4>📚 <span class="lang-en">DIKSHA – Adaptive Learning</span><span class="lang-hi">दीक्षा – अनुकूली शिक्षा</span></h4>
-<p><span class="lang-en">Government's education platform uses AI to recommend lessons based on each student's performance and pace.</span><span class="lang-hi">सरकार का शिक्षा प्लेटफॉर्म हर छात्र के प्रदर्शन और गति के अनुसार AI से पाठ सुझाता है।</span></p>
-</div>
-</div>
-<div class="success-box">
-<strong class="lang-en">✅ Takeaway:</strong>
-<span class="lang-en">India is not just using AI — it is building AI solutions for its own unique problems (languages, farming, railways, healthcare) at a global scale.</span>
-<strong class="lang-hi">✅ सीख:</strong>
-<span class="lang-hi">भारत सिर्फ़ AI इस्तेमाल नहीं कर रहा — अपनी अनोखी समस्याओं (भाषा, खेती, रेलवे, स्वास्थ्य) के लिए AI समाधान वैश्विक स्तर पर बना रहा है।</span>
-</div>
+
+<!-- ==================== 10. USE CASES ==================== -->
+<section id="sec-uses">
+  <h2><span class="lang-hi">10. उपयोग (Use Cases)</span><span class="lang-en">10. Use Cases</span></h2>
+
+  <div class="comp-grid">
+    <div class="comp-card"><h4>🎧 <span class="lang-hi">कस्टमर सपोर्ट</span><span class="lang-en">Customer Support</span></h4>
+      <p><span class="lang-hi">शिकायत सुनकर समाधान निकालना, ticket अपडेट करना।</span><span class="lang-en">Listening to complaints, finding solutions, updating tickets.</span></p></div>
+
+    <div class="comp-card"><h4>🔎 <span class="lang-hi">रिसर्च</span><span class="lang-en">Research</span></h4>
+      <p><span class="lang-hi">डेटा ढूंढना, तुलना करना, रिपोर्ट बनाना।</span><span class="lang-en">Finding data, comparing, building reports.</span></p></div>
+
+    <div class="comp-card"><h4>💻 <span class="lang-hi">कोडिंग</span><span class="lang-en">Coding</span></h4>
+      <p><span class="lang-hi">प्रोजेक्ट बनाना, bug ठीक करना, PR खोलना।</span><span class="lang-en">Building projects, fixing bugs, opening PRs.</span></p></div>
+
+    <div class="comp-card"><h4>✈️ <span class="lang-hi">ट्रैवल प्लानिंग</span><span class="lang-en">Travel Planning</span></h4>
+      <p><span class="lang-hi">फ्लाइट, होटल, इटिनरेरी बनाना।</span><span class="lang-en">Flights, hotels, itineraries.</span></p></div>
+
+    <div class="comp-card"><h4>📧 <span class="lang-hi">ईमेल/कैलेंडर</span><span class="lang-en">Email/Calendar</span></h4>
+      <p><span class="lang-hi">मीटिंग तय करना, ईमेल भेजना, reminder।</span><span class="lang-en">Scheduling meetings, sending emails, reminders.</span></p></div>
+
+    <div class="comp-card"><h4>📈 <span class="lang-hi">डेटा एनालिसिस</span><span class="lang-en">Data Analysis</span></h4>
+      <p><span class="lang-hi">Excel/CSV से insights निकालना।</span><span class="lang-en">Extracting insights from Excel/CSV.</span></p></div>
+  </div>
 </section>
-<!-- 9. PROS & CONS -->
+
+<!-- ==================== 11. PROS/CONS ==================== -->
 <section id="sec-pros-cons">
-<h2><span class="lang-en">9. Benefits &amp; Limitations of AI</span><span class="lang-hi">9. AI के फायदे और सीमाएँ</span></h2>
-<div class="lang-en">
-<h3>Advantages</h3>
-<ul class="styled">
-<li><strong>Fast &amp; tireless:</strong> Handles large tasks 24/7 without fatigue.</li>
-<li><strong>Pattern finding:</strong> Spots hidden patterns in medical scans, crops, or traffic.</li>
-<li><strong>Accessibility:</strong> Voice typing, screen readers, regional language translation help millions.</li>
-<li><strong>Repetitive work automation:</strong> Saves time on data entry, forms, and basic support.</li>
-<li><strong>Cost saving:</strong> One AI model can serve millions of users at near-zero marginal cost.</li>
-</ul>
-<h3>Limitations</h3>
-<ul class="styled warning">
-<li><strong>Hallucination:</strong> Can invent fake facts or wrong answers with full confidence.</li>
-<li><strong>No real understanding:</strong> Learns statistical patterns, not true common sense.</li>
-<li><strong>Bias:</strong> If training data is biased, answers can be unfair.</li>
-<li><strong>Data &amp; Power dependency:</strong> Needs good data and heavy computing.</li>
-<li><strong>Privacy risk:</strong> Training data may leak personal info if not handled carefully.</li>
-</ul>
-</div>
-<div class="lang-hi">
-<h3>फायदे</h3>
-<ul class="styled">
-<li><strong>तेज़ और न थकने वाला:</strong> बड़े काम 24/7 बिना थके करता है।</li>
-<li><strong>पैटर्न पहचान:</strong> मेडिकल स्कैन, फसल या ट्रैफिक में छिपे पैटर्न ढूंढ लेता है।</li>
-<li><strong>सुलभता:</strong> वॉइस टाइपिंग, स्क्रीन रीडर और क्षेत्रीय भाषा अनुवाद लाखों की मदद करते हैं।</li>
-<li><strong>दोहराव वाले काम में मदद:</strong> डेटा एंट्री, फॉर्म और बेसिक सपोर्ट में समय बचता है।</li>
-<li><strong>लागत बचत:</strong> एक AI मॉडल लाखों यूज़र की सेवा लगभग शून्य अतिरिक्त लागत में कर सकता है।</li>
-</ul>
-<h3>सीमाएँ</h3>
-<ul class="styled warning">
-<li><strong>Hallucination (गलत जानकारी):</strong> पूरे भरोसे से मनगढ़ंत या गलत जवाब दे सकता है।</li>
-<li><strong>असली समझ की कमी:</strong> यह सांख्यिकीय पैटर्न सीखता है, इंसानी समझदारी नहीं।</li>
-<li><strong>पूर्वाग्रह (Bias):</strong> अगर ट्रेनिंग डेटा पक्षपाती है तो जवाब भी unfair हो सकते हैं।</li>
-<li><strong>डेटा और बिजली पर निर्भरता:</strong> अच्छे डेटा और भारी कंप्यूटिंग की ज़रूरत पड़ती है।</li>
-<li><strong>प्राइवेसी रिस्क:</strong> ट्रेनिंग डेटा में निजी जानकारी लीक हो सकती है अगर ध्यान न दिया जाए।</li>
-</ul>
-</div>
+  <h2><span class="lang-hi">11. फायदे और सीमाएँ</span><span class="lang-en">11. Advantages &amp; Limitations</span></h2>
+
+  <h3><span class="lang-hi">✅ फायदे</span><span class="lang-en">✅ Advantages</span></h3>
+  <div class="comp-grid">
+    <div class="comp-card"><h4>⚙️ <span class="lang-hi">ऑटोमेशन</span><span class="lang-en">Automation</span></h4>
+      <p><span class="lang-hi">दोहराव वाले काम खुद करता है।</span><span class="lang-en">Handles repetitive tasks on its own.</span></p></div>
+    <div class="comp-card"><h4>⏱️ <span class="lang-hi">समय की बचत</span><span class="lang-en">Time-saving</span></h4>
+      <p><span class="lang-hi">कई घंटों का काम मिनटों में।</span><span class="lang-en">Hours of work in minutes.</span></p></div>
+    <div class="comp-card"><h4>🌙 <span class="lang-hi">24/7 उपलब्ध</span><span class="lang-en">24/7 available</span></h4>
+      <p><span class="lang-hi">कभी थकता नहीं।</span><span class="lang-en">Never tires.</span></p></div>
+    <div class="comp-card"><h4>🔀 <span class="lang-hi">बहु-काम</span><span class="lang-en">Multi-task</span></h4>
+      <p><span class="lang-hi">एक साथ कई tasks।</span><span class="lang-en">Many tasks at once.</span></p></div>
+  </div>
+
+  <h3><span class="lang-hi">⚠️ सीमाएँ</span><span class="lang-en">⚠️ Limitations</span></h3>
+  <div class="comp-grid">
+    <div class="comp-card"><h4>❌ <span class="lang-hi">गलतियाँ</span><span class="lang-en">Errors</span></h4>
+      <p><span class="lang-hi">गलत plan या action ले सकता है।</span><span class="lang-en">Can make wrong plans or take wrong actions.</span></p></div>
+    <div class="comp-card"><h4>🔐 <span class="lang-hi">सुरक्षा</span><span class="lang-en">Security</span></h4>
+      <p><span class="lang-hi">ज़रूरत से ज़्यादा permissions का खतरा।</span><span class="lang-en">Risk of giving agents too many permissions.</span></p></div>
+    <div class="comp-card"><h4>💸 <span class="lang-hi">लागत</span><span class="lang-en">Cost</span></h4>
+      <p><span class="lang-hi">API calls और टूल्स पर खर्च।</span><span class="lang-en">API calls and tools cost money.</span></p></div>
+    <div class="comp-card"><h4>🎛️ <span class="lang-hi">नियंत्रण</span><span class="lang-en">Control</span></h4>
+      <p><span class="lang-hi">पूरी तरह autonomous होने पर निरीक्षण मुश्किल।</span><span class="lang-en">Fully autonomous agents are hard to monitor.</span></p></div>
+  </div>
 </section>
-<!-- 10. DEEPFAKE & SAFETY -->
-<section id="sec-safety">
-<h2><span class="lang-en">10. Deepfake &amp; Safety in India</span><span class="lang-hi">10. Deepfake और सुरक्षा</span></h2>
-<figure class="chart">
-<svg aria-label="Deepfake warning signs" role="img" viewbox="0 0 820 200">
-<rect fill="#fdecea" height="170" rx="14" stroke="#d93025" stroke-width="2" width="820" x="0" y="15"></rect>
-<text font-size="34" text-anchor="middle" x="80" y="88">⚠️</text>
-<text fill="#b3261e" font-size="16" font-weight="800" x="140" y="66">Deepfake Warning Signs — 5 things to check</text>
-<text fill="#5c120d" font-size="12" x="140" y="92">1. Weird hands / too many fingers</text>
-<text fill="#5c120d" font-size="12" x="140" y="112">2. Unnatural blinking or frozen eyes</text>
-<text fill="#5c120d" font-size="12" x="140" y="132">3. Lip-sync mismatch with audio</text>
-<text fill="#5c120d" font-size="12" x="140" y="152">4. Odd lighting / shadows on face</text>
-<text fill="#5c120d" font-size="12" x="420" y="92">5. Background looks "melted" or blurry</text>
-<text fill="#5c120d" font-size="12" x="420" y="112">6. Voice has robotic pauses</text>
-<text fill="#5c120d" font-size="12" x="420" y="132">7. Claims "act now, don't tell anyone"</text>
-<text fill="#5c120d" font-size="12" x="420" y="152">8. Source unknown → don't forward</text>
-</svg>
-<figcaption>
-<span class="lang-en">Spot a deepfake before you believe or forward it</span>
-<span class="lang-hi">Deepfake को मानने या आगे भेजने से पहले पहचानें</span>
-</figcaption>
-</figure>
-<div class="warn-box">
-<strong class="lang-en">⚠️ AI can be misused for voice cloning, fake video calls, and scam messages. Follow these safety rules:</strong>
-<strong class="lang-hi">⚠️ AI का गलत इस्तेमाल आवाज़ की नकल, नकली वीडियो कॉल और ठगी वाले मैसेज में हो सकता है। ये सुरक्षा नियम याद रखें:</strong>
-</div>
-<div class="lang-en">
-<ul class="styled warning">
-<li><strong>Never share OTP, Aadhaar, or bank details</strong> with AI tools or unknown callers.</li>
-<li><strong>Verify "family emergency" calls:</strong> A familiar voice asking for money may be an AI voice clone — call back on the known number.</li>
-<li><strong>Check official sources:</strong> Always verify news, exam results, or scheme updates on official government websites.</li>
-<li><strong>Do not forward unverified AI images/videos:</strong> Look for weird hands, unnatural blinking, or mismatched lip-sync.</li>
-<li><strong>Use AI to understand, not copy:</strong> In studies, write in your own words and use AI as a tutor.</li>
-<li><strong>Report cyber-fraud:</strong> Dial 1930 or visit cybercrime.gov.in if you suspect deepfake scam.</li>
-</ul>
-</div>
-<div class="lang-hi">
-<ul class="styled warning">
-<li><strong>OTP, आधार या बैंक जानकारी कभी साझा न करें</strong> — किसी AI टूल या अनजान कॉलर के साथ भी नहीं।</li>
-<li><strong>"घर में इमरजेंसी" वाले कॉल जाँचें:</strong> पैसे माँगने वाली जानी-पहचानी आवाज़ भी AI क्लोन हो सकती है — पुराने नंबर पर खुद फोन करें।</li>
-<li><strong>सरकारी स्रोत जाँचें:</strong> खबर, रिज़ल्ट या योजना की जानकारी हमेशा आधिकारिक वेबसाइट से मिलाएँ।</li>
-<li><strong>बिना जाँचे AI फोटो/वीडियो आगे न भेजें:</strong> अजीब हाथ, असामान्य पलकें या होंठों का मेल बिगड़ा होना देखें।</li>
-<li><strong>AI से समझें, नकल न करें:</strong> पढ़ाई में अपने शब्दों में लिखें और AI को ट्यूटर की तरह इस्तेमाल करें।</li>
-<li><strong>साइबर धोखाधड़ी की रिपोर्ट करें:</strong> 1930 पर कॉल करें या cybercrime.gov.in पर जाएँ अगर deepfake स्कैम का शक हो।</li>
-</ul>
-</div>
-</section>
-<!-- 11. CAREER -->
+
+<!-- ==================== 12. SECURITY ==================== -->
+<section id="sec-security">
+  <h2><span class="lang-hi">12. सुरक्षा और Guardrails</span><span class="lang-en">12. Security &amp; Guardrails</span></h2>
+
+  <p>
+    <span class="lang-hi">एजेंट को असली दुनिया में काम करने की अनुमति देने से पहले ये 5 बातें ज़रूरी हैं:</span>
+    <span class="lang-en">Before letting an agent act in the real world, these 5 things matter:</span>
+  </p>
+
+  <div class="warn-box">
+    <ul>
+      <li><span class="lang-hi"><strong>Prompt Injection:</strong> कोई वेबसाइट/ईमेल में छिपा निर्देश एजेंट को भटका सकता है।</span><span class="lang-en"><strong>Prompt Injection:</strong> Hidden instructions in a website/email can hijack the agent.</span></li>
+      <li><span class="lang-hi"><strong>Least Privilege:</strong> एजेंट को सिर्फ़ ज़रूरी permissions दो — सब कुछ नहीं।</span><span class="lang-en"><strong>Least Privilege:</strong> Give the agent only the permissions it needs — not everything.</span></li>
+      <li><span class="lang-hi"><strong>Human-in-the-loop:</strong> भेजने/खरीदने/डिलीट करने से पहले इंसान से पुष्टि।</span><span class="lang-en"><strong>Human-in-the-loop:</strong> Confirm with a human before sending/buying/deleting.</span></li>
+      <li><span class="lang-hi"><strong>Sandboxing:</strong> एजेंट को अलग, सीमित environment में चलाओ।</span><span class="lang-en"><strong>Sandboxing:</strong> Run the agent in an isolated, limited environment.</span></li>
+      <li><span class="lang-hi"><strong>Logging &amp; Tracing:</strong> हर tool call और फ़ैसला record करो — debugging और audit के लिए।</span><span class="lang-en"><strong>Logging &amp; Tracing:</strong> Record every tool call and decision — for debugging and audit.</span></li>
+    </ul>
+  </div>
+<div class="deep"><p><span class="lang-en">💡 A web page or email can contain hidden instructions meant to mislead an agent. This is called prompt injection. Give the agent only the access it needs and require approval before payments or deletion.</span><span class="lang-hi">💡 किसी वेब पेज या ईमेल में एजेंट को बहकाने वाले छिपे निर्देश हो सकते हैं। इसे prompt injection कहते हैं। एजेंट को सिर्फ़ ज़रूरी अनुमति दें और भुगतान या डिलीट से पहले मंज़ूरी अनिवार्य रखें।</span></p></div></section>
+
+<!-- ==================== 13. CAREER ==================== -->
 <section id="sec-career">
-<h2><span class="lang-en">11. AI &amp; ITI Trades (Practical Use)</span><span class="lang-hi">11. ITI ट्रेड्स और AI (व्यावहारिक उपयोग)</span></h2>
-<div class="lang-en">
-<p>AI does not replace skilled technicians — it makes them faster. Here is how ITI trades use AI tools:</p>
-</div>
-<div class="lang-hi">
-<p>AI कुशल तकनीशियन की जगह नहीं लेता — बल्कि उनका काम तेज़ बनाता है। ITI ट्रेड्स में AI का इस्तेमाल ऐसे होता है:</p>
-</div>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th><span class="lang-en">ITI Trade</span><span class="lang-hi">ITI ट्रेड</span></th>
-<th><span class="lang-en">How AI Helps</span><span class="lang-hi">AI कैसे मदद करता है</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="lang-en">Electrician</span><span class="lang-hi">इलेक्ट्रीशियन</span></td>
-<td><span class="lang-en">Predicting motor/battery failure from sensor readings, smart meter &amp; solar monitoring.</span><span class="lang-hi">सेंसर रीडिंग से मोटर/बैटरी खराबी का पहले अनुमान, स्मार्ट मीटर और सोलर मॉनिटरिंग।</span></td>
-</tr>
-<tr>
-<td><span class="lang-en">Fitter / Machinist</span><span class="lang-hi">फिटर / मशीनिस्ट</span></td>
-<td><span class="lang-en">CNC tool wear alerts and camera-based quality inspection.</span><span class="lang-hi">CNC टूल घिसाव अलर्ट और कैमरे से क्वालिटी जाँच।</span></td>
-</tr>
-<tr>
-<td><span class="lang-en">Mechanic (Motor Vehicle)</span><span class="lang-hi">मैकेनिक</span></td>
-<td><span class="lang-en">OBD-II scanner + AI fault diagnosis on bikes and cars.</span><span class="lang-hi">OBD-II स्कैनर और AI से बाइक/कार की खराबी का सटीक पता।</span></td>
-</tr>
-<tr>
-<td><span class="lang-en">COPA / Data Entry</span><span class="lang-hi">COPA / डेटा एंट्री</span></td>
-<td><span class="lang-en">AI templates for documents, spreadsheets, Hindi-English translation, and basic scripting.</span><span class="lang-hi">डॉक्यूमेंट, स्प्रेडशीट, हिंदी-अंग्रेज़ी अनुवाद और बेसिक स्क्रिप्टिंग में AI टेम्पलेट।</span></td>
-</tr>
-<tr>
-<td><span class="lang-en">Welder / Fabricator</span><span class="lang-hi">वेल्डर / फैब्रिकेटर</span></td>
-<td><span class="lang-en">Robotic welding + AI weld-seam inspection using cameras.</span><span class="lang-hi">रोबोटिक वेल्डिंग और कैमरे से AI वेल्ड-सीम जाँच।</span></td>
-</tr>
-<tr>
-<td><span class="lang-en">Electronics / CCTV</span><span class="lang-hi">इलेक्ट्रॉनिक्स / CCTV</span></td>
-<td><span class="lang-en">AI-based surveillance, face detection, and smart alarm systems for homes &amp; shops.</span><span class="lang-hi">AI सर्विलांस, फेस डिटेक्शन और घर-दुकान के लिए स्मार्ट अलार्म।</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="lang-en">
-<div class="highlight-box">
-      🚀 Want an Agent-specific career roadmap? Read: <a href="./ai-agent-kya-hai.html"><strong>AI Agent Kya Hai – Career &amp; Roadmap →</strong></a>
-</div>
-</div>
-<div class="lang-hi">
-<div class="highlight-box">
-      🚀 Agent और AI डेवलपर का पूरा करियर रोडमैप पढ़ें: <a href="./ai-agent-kya-hai.html"><strong>AI एजेंट क्या है – करियर और रोडमैप →</strong></a>
-</div>
-</div>
+  <h2><span class="lang-hi">13. करियर रोडमैप — AI एजेंट डेवलपर कैसे बनें?</span><span class="lang-en">13. Career Roadmap — How to Become an AI Agent Developer</span></h2>
+
+  <div class="roadmap">
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h4><span class="lang-hi">Python + API basics</span><span class="lang-en">Python + API basics</span></h4>
+        <p><span class="lang-hi">Python, HTTP, JSON, REST API और environment variables।</span><span class="lang-en">Python, HTTP, JSON, REST APIs, and environment variables.</span></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h4><span class="lang-hi">LLM basics</span><span class="lang-en">LLM basics</span></h4>
+        <p><span class="lang-hi">prompting, tokens, temperature, context window, function calling।</span><span class="lang-en">prompting, tokens, temperature, context window, function calling.</span></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h4><span class="lang-hi">एक टूल वाला एजेंट बनाओ</span><span class="lang-en">Build a 1-tool agent</span></h4>
+        <p><span class="lang-hi">जैसे weather API बुलाकर जवाब देने वाला एजेंट।</span><span class="lang-en">e.g. an agent that calls a weather API and answers.</span></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h4><span class="lang-hi">Memory + RAG जोड़ो</span><span class="lang-en">Add memory + RAG</span></h4>
+        <p><span class="lang-hi">Vector DB (जैसे Chroma/Pinecone) और PDF से जवाब देने का सिस्टम।</span><span class="lang-en">Vector DB (e.g. Chroma/Pinecone) and answering from PDFs.</span></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">5</div>
+      <div>
+        <h4><span class="lang-hi">ReAct + Multi-agent + deployment</span><span class="lang-en">ReAct + Multi-agent + deployment</span></h4>
+        <p><span class="lang-hi">LangGraph/CrewAI सीखो, tracing (LangSmith) जोड़ो, और app deploy करो।</span><span class="lang-en">Learn LangGraph/CrewAI, add tracing (LangSmith), and deploy an app.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <span class="lang-hi">📌 <strong>ज़रूरी skills:</strong> Python, API integration, prompt engineering, basic cloud, और सबसे ज़रूरी — problem ko "steps" में तोड़ना सीखना।</span>
+    <span class="lang-en">📌 <strong>Key skills:</strong> Python, API integration, prompt engineering, basic cloud, and most importantly — learning to break problems into "steps".</span>
+  </div>
 </section>
-<!-- 12. MYTHS -->
-<section id="sec-myths">
-<h2><span class="lang-en">12. Common Myths &amp; Facts</span><span class="lang-hi">12. आम मिथक और सच</span></h2>
-<div class="lang-en">
-<ul class="styled myth">
-<li><strong>Myth:</strong> AI is a robot. <br/><strong>Fact:</strong> AI is software; a robot is hardware that may use AI.</li>
-<li><strong>Myth:</strong> AI knows everything. <br/><strong>Fact:</strong> It only knows patterns from its training data (up to a cutoff date).</li>
-<li><strong>Myth:</strong> AI has feelings. <br/><strong>Fact:</strong> It mimics empathy but does not feel.</li>
-<li><strong>Myth:</strong> AI will replace every job. <br/><strong>Fact:</strong> It transforms tasks and creates new roles.</li>
-<li><strong>Myth:</strong> AI is 100% accurate. <br/><strong>Fact:</strong> AI is probabilistic — it gives best guess, not guaranteed truth.</li>
-</ul>
-</div>
-<div class="lang-hi">
-<ul class="styled myth">
-<li><strong>मिथक:</strong> AI एक रोबोट है। <br/><strong>सच:</strong> AI सॉफ्टवेयर है; रोबोट हार्डवेयर है जो AI का इस्तेमाल कर सकता है।</li>
-<li><strong>मिथक:</strong> AI सब कुछ जानता है। <br/><strong>सच:</strong> यह सिर्फ़ अपने ट्रेनिंग डेटा के पैटर्न जानता है (एक तारीख तक)।</li>
-<li><strong>मिथक:</strong> AI में भावनाएँ होती हैं। <br/><strong>सच:</strong> यह सहानुभूति दिखा सकता है, पर महसूस नहीं करता।</li>
-<li><strong>मिथक:</strong> AI हर नौकरी छीन लेगा। <br/><strong>सच:</strong> यह काम के हिस्से बदलता है और नई भूमिकाएँ बनाता है।</li>
-<li><strong>मिथक:</strong> AI 100% सटीक होता है। <br/><strong>सच:</strong> AI संभाव्य है — यह सबसे अच्छा अनुमान देता है, गारंटीशुदा सच नहीं।</li>
-</ul>
-</div>
+
+<!-- ==================== 14. FUTURE ==================== -->
+<section id="sec-future">
+  <h2><span class="lang-hi">14. भविष्य</span><span class="lang-en">14. Future</span></h2>
+
+  <div class="comp-grid">
+    <div class="comp-card"><h4>🤝 <span class="lang-hi">Multi-agent Systems</span><span class="lang-en">Multi-agent Systems</span></h4>
+      <p><span class="lang-hi">कई एजेंट मिलकर काम करेंगे — जैसे एक टीम।</span><span class="lang-en">Multiple agents working together — like a team.</span></p></div>
+    <div class="comp-card"><h4>🚀 <span class="lang-hi">Agentic AI</span><span class="lang-en">Agentic AI</span></h4>
+      <p><span class="lang-hi">AI खुद लक्ष्य बनाकर दुनिया में काम करेगा।</span><span class="lang-en">AI setting its own goals and working in the world.</span></p></div>
+    <div class="comp-card"><h4>🧑‍💼 <span class="lang-hi">Personal AI Assistants</span><span class="lang-en">Personal AI Assistants</span></h4>
+      <p><span class="lang-hi">हर व्यक्ति का अपना AI एजेंट।</span><span class="lang-en">A personal AI agent for every person.</span></p></div>
+    <div class="comp-card"><h4>🏭 <span class="lang-hi">Business Automation</span><span class="lang-en">Business Automation</span></h4>
+      <p><span class="lang-hi">कंपनियाँ AI एजेंट्स से पूरी processes चलाएँगी।</span><span class="lang-en">Companies will run entire processes through AI agents.</span></p></div>
+  </div>
 </section>
-<!-- 13. QUIZ -->
-<section class="quiz" id="sec-quiz">
-<h2><span class="lang-en">13. Quiz — Test Your Knowledge</span><span class="lang-hi">13. क्विज़ — ज्ञान जाँचें</span></h2>
-<div class="quiz-wrap">
-<div class="lang-en">
-<div class="q">
-<p><strong>1. What type is ChatGPT or Google Maps?</strong></p>
-<button data-ok="0" type="button">Super AI (ASI)</button>
-<button data-ok="1" type="button">Narrow AI (ANI)</button>
-<button data-ok="0" type="button">General AI (AGI)</button>
-</div>
-<div class="q">
-<p><strong>2. When AI confidently invents false facts, it is called?</strong></p>
-<button data-ok="0" type="button">Bias</button>
-<button data-ok="0" type="button">Tokenization</button>
-<button data-ok="1" type="button">Hallucination</button>
-</div>
-<div class="q">
-<p><strong>3. Which is an Indian example of AI translation?</strong></p>
-<button data-ok="1" type="button">Bhashini</button>
-<button data-ok="0" type="button">Bluetooth</button>
-<button data-ok="0" type="button">QR Code</button>
-</div>
-<div class="q">
-<p><strong>4. What should you do if a familiar voice asks for money urgently?</strong></p>
-<button data-ok="0" type="button">Transfer immediately via UPI</button>
-<button data-ok="1" type="button">Call back on the known number to verify (could be AI voice clone)</button>
-<button data-ok="0" type="button">Share OTP</button>
-</div>
-<div class="q">
-<p><strong>5. Who coined the term "Artificial Intelligence" in 1956?</strong></p>
-<button data-ok="0" type="button">Alan Turing</button>
-<button data-ok="1" type="button">John McCarthy (at Dartmouth)</button>
-<button data-ok="0" type="button">Bill Gates</button>
-</div>
-</div>
-<div class="lang-hi">
-<div class="q">
-<p><strong>1. ChatGPT या Google Maps किस श्रेणी के AI हैं?</strong></p>
-<button data-ok="0" type="button">सुपर AI (ASI)</button>
-<button data-ok="1" type="button">नैरो AI (ANI)</button>
-<button data-ok="0" type="button">जनरल AI (AGI)</button>
-</div>
-<div class="q">
-<p><strong>2. AI का पूरे भरोसे से गलत तथ्य गढ़ना क्या कहलाता है?</strong></p>
-<button data-ok="0" type="button">Bias</button>
-<button data-ok="0" type="button">Tokenization</button>
-<button data-ok="1" type="button">Hallucination</button>
-</div>
-<div class="q">
-<p><strong>3. भारत में AI आधारित भाषा अनुवाद का उदाहरण कौन है?</strong></p>
-<button data-ok="1" type="button">भाषिणी (Bhashini)</button>
-<button data-ok="0" type="button">ब्लूटूथ</button>
-<button data-ok="0" type="button">QR कोड</button>
-</div>
-<div class="q">
-<p><strong>4. अगर जानी-पहचानी आवाज़ पैसे माँगे, तो सही कदम क्या है?</strong></p>
-<button data-ok="0" type="button">तुरंत UPI से पैसे भेज दें</button>
-<button data-ok="1" type="button">पुराने नंबर पर खुद फोन करके पुष्टि करें (AI वॉइस क्लोन हो सकता है)</button>
-<button data-ok="0" type="button">OTP बता दें</button>
-</div>
-<div class="q">
-<p><strong>5. 1956 में "Artificial Intelligence" शब्द किसने दिया था?</strong></p>
-<button data-ok="0" type="button">एलन ट्यूरिंग</button>
-<button data-ok="1" type="button">जॉन मैकार्थी (डार्टमाउथ में)</button>
-<button data-ok="0" type="button">बिल गेट्स</button>
-</div>
-</div>
-<div class="quiz-score" id="quizScore">
-<span class="lang-en">You answered <strong id="correctCount">0</strong> out of 5 correctly. Try again to improve!</span>
-<span class="lang-hi">आपने 5 में से <strong id="correctCountHi">0</strong> सही किए। बेहतर करने के लिए फिर से कोशिश करें!</span>
-</div>
-</div>
+
+<!-- ==================== 15. QUIZ ==================== -->
+<section id="sec-play"><h2><span class="lang-en">🤖 Run an agent</span><span class="lang-hi">🤖 एजेंट चलाकर देखें</span></h2><p><span class="lang-en">Watch an agent work on the goal “Should I carry an umbrella tomorrow?”. Press the button for each step. This is a scripted example with no live weather.</span><span class="lang-hi">देखिए कि एजेंट “क्या कल छाता ले जाऊँ?” लक्ष्य पर कैसे काम करता है। हर कदम के लिए बटन दबाइए। यह पहले से लिखा उदाहरण है, असली मौसम नहीं।</span></p><div class="pg"><button id="nx">▶ <span class="lang-en">Next step</span><span class="lang-hi">अगला कदम</span></button><div id="lg" aria-live="polite"></div></div></section>
+<section id="sec-quiz">
+  <h2><span class="lang-hi">15. क्विज़ — जाँचें कि आपने क्या सीखा</span><span class="lang-en">15. Quiz — Test What You Learned</span></h2>
+
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="b">
+      <p class="q-text"><span class="lang-hi">1. AI एजेंट और चैटबॉट में मुख्य अंतर क्या है?</span><span class="lang-en">1. What is the main difference between an AI Agent and a chatbot?</span></p>
+      <div class="opts">
+        <button class="opt" data-opt="a"><span class="lang-hi">एजेंट ज़्यादा तेज़ जवाब देता है</span><span class="lang-en">The agent replies faster</span></button>
+        <button class="opt" data-opt="b"><span class="lang-hi">एजेंट योजना बनाकर काम पूरा करता है</span><span class="lang-en">The agent plans and completes tasks</span></button>
+        <button class="opt" data-opt="c"><span class="lang-hi">एजेंट को इंटरनेट नहीं चाहिए</span><span class="lang-en">The agent doesn't need the internet</span></button>
+      </div>
+    </div>
+
+    <div class="q" data-answer="c">
+      <p class="q-text"><span class="lang-hi">2. ReAct लूप में "Act" का क्या मतलब है?</span><span class="lang-en">2. In the ReAct loop, what does "Act" mean?</span></p>
+      <div class="opts">
+        <button class="opt" data-opt="a"><span class="lang-hi">यूज़र को जवाब भेजना</span><span class="lang-en">Sending the reply to the user</span></button>
+        <button class="opt" data-opt="b"><span class="lang-hi">एजेंट बंद करना</span><span class="lang-en">Stopping the agent</span></button>
+        <button class="opt" data-opt="c"><span class="lang-hi">टूल चलाकर असली काम करना</span><span class="lang-en">Calling a tool and doing the real work</span></button>
+      </div>
+    </div>
+
+    <div class="q" data-answer="a">
+      <p class="q-text"><span class="lang-hi">3. रिसर्च-भारी काम के लिए सबसे अच्छा फ्रेमवर्क?</span><span class="lang-en">3. Best framework for RAG / data-heavy agents?</span></p>
+      <div class="opts">
+        <button class="opt" data-opt="a"><code>LlamaIndex</code></button>
+        <button class="opt" data-opt="b"><code>AutoGPT</code></button>
+        <button class="opt" data-opt="c"><code>MCP</code></button>
+      </div>
+    </div>
+
+    <div class="q" data-answer="b">
+      <p class="q-text"><span class="lang-hi">4. निम्न में से कौन सा सबसे बड़ा सुरक्षा जोखिम है?</span><span class="lang-en">4. Which of these is the biggest security risk?</span></p>
+      <div class="opts">
+        <button class="opt" data-opt="a"><span class="lang-hi">एजेंट का धीमा होना</span><span class="lang-en">The agent being slow</span></button>
+        <button class="opt" data-opt="b"><span class="lang-hi">Prompt Injection</span><span class="lang-en">Prompt Injection</span></button>
+        <button class="opt" data-opt="c"><span class="lang-hi">ज़्यादा भाषाएँ जानना</span><span class="lang-en">Knowing many languages</span></button>
+      </div>
+    </div>
+
+    <div class="q" data-answer="c">
+      <p class="q-text"><span class="lang-hi">5. "Plan-and-Execute" एजेंट क्या करता है?</span><span class="lang-en">5. What does a "Plan-and-Execute" agent do?</span></p>
+      <div class="opts">
+        <button class="opt" data-opt="a"><span class="lang-hi">हर बार नया plan बनाता है</span><span class="lang-en">Makes a new plan every time</span></button>
+        <button class="opt" data-opt="b"><span class="lang-hi">बिना योजना चलता है</span><span class="lang-en">Runs without any plan</span></button>
+        <button class="opt" data-opt="c"><span class="lang-hi">पहले पूरी योजना बनाता है, फिर एक-एक कदम चलाता है</span><span class="lang-en">Makes the full plan first, then runs step by step</span></button>
+      </div>
+    </div>
+
+    <button class="btn" onclick="checkQuiz()">
+      <span class="lang-hi">✅ जवाब जाँचें</span><span class="lang-en">✅ Check Answers</span>
+    </button>
+    <button class="btn ghost" onclick="resetQuiz()">
+      <span class="lang-hi">🔄 दोबारा</span><span class="lang-en">🔄 Reset</span>
+    </button>
+
+    <div class="quiz-result" id="quizResult"></div>
+  </div>
 </section>
-<!-- 14. FAQ -->
+
+<!-- ==================== 16. FAQ ==================== -->
 <section id="sec-faq">
-<h2><span class="lang-en">14. Frequently Asked Questions (FAQ)</span><span class="lang-hi">14. अक्सर पूछे जाने वाले सवाल (FAQ)</span></h2>
-<div class="lang-en">
-<details class="faq-item" open="">
-<summary>Q1. Is AI the same as a robot?</summary>
-<div class="faq-body">No. AI is the software (brain); a robot is a physical machine (body). A robot may use AI, but AI can run purely on phones or computers.</div>
-</details>
-<details class="faq-item">
-<summary>Q2. Can AI understand and speak Hindi?</summary>
-<div class="faq-body">Yes. Modern AI models like ChatGPT, Gemini, and India's Bhashini understand and generate Hindi and many regional languages.</div>
-</details>
-<details class="faq-item">
-<summary>Q3. Does AI have real emotions or self-awareness?</summary>
-<div class="faq-body">No. AI only predicts words and patterns that look empathetic; it has no feelings or consciousness.</div>
-</details>
-<details class="faq-item">
-<summary>Q4. Do I need coding to use AI?</summary>
-<div class="faq-body">No. Anyone can use ChatGPT, Gemini, or AI features in daily apps using plain Hindi or English. Coding is only needed if you want to build new AI models.</div>
-</details>
-<details class="faq-item">
-<summary>Q5. What is the difference between AI, ML, Deep Learning, and AI Agents?</summary>
-<div class="faq-body">AI is the whole field; ML is a way to make AI learn from data; Deep Learning uses multi-layer neural networks; AI Agents are systems that use LLMs and tools to plan and complete tasks. Use the Family Tree cards above to read each guide separately.</div>
-</details>
-<details class="faq-item">
-<summary>Q6. Is AI free to use?</summary>
-<div class="faq-body">Basic versions of ChatGPT, Gemini, and Claude are free. Paid versions add stronger models, more usage limits, and features like priority processing.</div>
-</details>
-<details class="faq-item">
-<summary>Q7. Will AI take away jobs in India?</summary>
-<div class="faq-body">AI automates tasks, not entire jobs. Roles that combine domain skill + AI tools (electrician with predictive maintenance, COPA with AI docs) will stay in high demand.</div>
-</details>
-<details class="faq-item">
-<summary>Q8. What should an ITI student learn first in AI?</summary>
-<div class="faq-body">Start with basic Python, learn to use ChatGPT/Gemini well, then pick one sub-topic (ML or AI Agents) from the Family Tree above and build 1 small project.</div>
-</details>
-</div>
-<div class="lang-hi">
-<details class="faq-item" open="">
-<summary>Q1. क्या AI और रोबोट एक ही चीज़ है?</summary>
-<div class="faq-body">नहीं। AI एक सॉफ्टवेयर (दिमाग़) है; रोबोट एक भौतिक मशीन (शरीर) है। रोबोट AI का इस्तेमाल कर सकता है, पर AI अकेले फोन या कंप्यूटर पर भी चलता है।</div>
-</details>
-<details class="faq-item">
-<summary>Q2. क्या AI हिंदी समझ और बोल सकता है?</summary>
-<div class="faq-body">हाँ। ChatGPT, Gemini और भारत की भाषिणी जैसे आधुनिक मॉडल हिंदी व अन्य भारतीय भाषाएँ अच्छे से समझते और लिखते हैं।</div>
-</details>
-<details class="faq-item">
-<summary>Q3. क्या AI में असली भावनाएँ या आत्म-चेतना होती है?</summary>
-<div class="faq-body">नहीं। AI सिर्फ़ शब्दों और पैटर्न का अनुमान लगाता है जो सहानुभूति जैसे लगते हैं; उसमें असली भावना या चेतना नहीं होती।</div>
-</details>
-<details class="faq-item">
-<summary>Q4. क्या AI इस्तेमाल करने के लिए कोडिंग सीखना ज़रूरी है?</summary>
-<div class="faq-body">नहीं। आम इस्तेमाल के लिए आप सीधे हिंदी या अंग्रेज़ी में पूछ सकते हैं। कोडिंग तभी चाहिए जब आप खुद नया AI मॉडल बनाना चाहें।</div>
-</details>
-<details class="faq-item">
-<summary>Q5. AI, ML, Deep Learning और AI Agent में क्या फर्क है?</summary>
-<div class="faq-body">AI पूरा क्षेत्र है; ML उसमें डेटा से सीखने का तरीका है; Deep Learning कई परतों वाले न्यूरल नेटवर्क का उपयोग करता है; और AI Agent वे सिस्टम हैं जो LLM और टूल्स से खुद प्लान बनाकर काम पूरा करते हैं। हर विषय की अलग पूरी गाइड ऊपर फैमिली ट्री कार्ड्स में है।</div>
-</details>
-<details class="faq-item">
-<summary>Q6. क्या AI मुफ़्त है?</summary>
-<div class="faq-body">ChatGPT, Gemini, Claude के बेसिक वर्ज़न मुफ़्त हैं। पेड वर्ज़न में मज़बूत मॉडल, ज़्यादा उपयोग सीमा और अतिरिक्त फीचर मिलते हैं।</div>
-</details>
-<details class="faq-item">
-<summary>Q7. क्या AI भारत में नौकरियाँ छीन लेगा?</summary>
-<div class="faq-body">AI काम के हिस्से ऑटोमेट करता है, पूरी नौकरी नहीं। जो लोग अपने ट्रेड के साथ AI टूल्स जोड़ेंगे (जैसे प्रेडिक्टिव मेंटेनेंस वाला इलेक्ट्रीशियन, AI डॉक्स वाला COPA), वे आगे रहेंगे।</div>
-</details>
-<details class="faq-item">
-<summary>Q8. ITI छात्र को सबसे पहले AI में क्या सीखना चाहिए?</summary>
-<div class="faq-body">पहले बेसिक Python और ChatGPT/Gemini का अच्छा इस्तेमाल सीखें, फिर ऊपर फैमिली ट्री से एक सब-टॉपिक (ML या AI Agents) चुनकर 1 छोटा प्रोजेक्ट बनाएँ।</div>
-</details>
-</div>
+  <h2><span class="lang-hi">16. FAQ — अक्सर पूछे जाने वाले सवाल</span><span class="lang-en">16. FAQ — Frequently Asked Questions</span></h2>
+
+  <details class="faq-item" open>
+    <summary>Q1. <span class="lang-hi">AI एजेंट और चैटबॉट में क्या अंतर है?</span><span class="lang-en">What's the difference between an AI Agent and a chatbot?</span></summary>
+    <div class="faq-body">
+      <span class="lang-hi">चैटबॉट जवाब देता है; AI एजेंट खुद योजना बनाकर काम पूरा करता है — टूल्स का इस्तेमाल करके कई कदम चलाता है।</span>
+      <span class="lang-en">A chatbot answers; an AI Agent plans and completes tasks on its own — using tools across multiple steps.</span>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Q2. <span class="lang-hi">AI एजेंट कैसे सीखता है?</span><span class="lang-en">How does an AI Agent learn?</span></summary>
+    <div class="faq-body">
+      <span class="lang-hi">यह आम तौर पर पहले से ट्रेन किए गए <strong>LLM</strong> पर आधारित होता है; एजेंट उस knowledge का इस्तेमाल करके plan बनाता है और tools चलाता है। कुछ एजेंट reflection से खुद को सुधारते हैं।</span>
+      <span class="lang-en">It's usually based on a pre-trained <strong>LLM</strong>; the agent uses that knowledge to plan and run tools. Some agents improve through reflection.</span>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Q3. <span class="lang-hi">क्या AI एजेंट खतरनाक हो सकता है?</span><span class="lang-en">Can an AI Agent be dangerous?</span></summary>
+    <div class="faq-body">
+      <span class="lang-hi">हाँ, अगर permissions ज़्यादा दिए जाएँ। इसलिए human-in-the-loop, सीमित permissions, sandboxing और logging ज़रूरी हैं।</span>
+      <span class="lang-en">Yes, if given too many permissions. That's why human-in-the-loop, limited permissions, sandboxing and logging are essential.</span>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Q4. <span class="lang-hi">AI एजेंट कैसे बनाएँ?</span><span class="lang-en">How to build an AI Agent?</span></summary>
+    <div class="faq-body">
+      <span class="lang-hi">LLM (जैसे ChatGPT API) + tools (search, calculator) + memory + planning framework (जैसे LangChain, LangGraph, LlamaIndex) से। शुरुआत एक टूल वाले एजेंट से करें।</span>
+      <span class="lang-en">With an LLM (like the ChatGPT API) + tools (search, calculator) + memory + a planning framework (like LangChain, LangGraph, LlamaIndex). Start with a 1-tool agent.</span>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Q5. <span class="lang-hi">क्या एजेंट बनाने के लिए coding ज़रूरी है?</span><span class="lang-en">Do I need coding to build an agent?</span></summary>
+    <div class="faq-body">
+      <span class="lang-hi">ज़्यादातर असली एजेंट के लिए हाँ (Python)। लेकिन no-code tools (जैसे n8n, Zapier AI) से भी शुरुआत हो सकती है।</span>
+      <span class="lang-en">For most real agents, yes (Python). But you can start with no-code tools like n8n or Zapier AI.</span>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Q6. <span class="lang-hi">एजेंट बनाना महँगा है?</span><span class="lang-en">Is building an agent expensive?</span></summary>
+    <div class="faq-body">
+      <span class="lang-hi">छोटे एजेंट सस्ते हैं (open-source LLM + free tools)। लागत बढ़ती है जब API calls, बड़े models और multi-agent loops इस्तेमाल हों।</span>
+      <span class="lang-en">Small agents are cheap (open-source LLM + free tools). Costs rise with API calls, bigger models, and multi-agent loops.</span>
+    </div>
+  </details>
 </section>
-<!-- RELATED -->
+
+<!-- ==================== RELATED ==================== -->
 <div class="related-topics">
-<h2><span class="lang-en">🔗 Explore Dedicated Guides (Zero Overlap)</span><span class="lang-hi">🔗 अलग-अलग पूरी गाइड्स पढ़ें</span></h2>
-<div class="related-grid">
-<a href="./machine-learning-kya-hai.html"><span class="lang-en">Machine Learning Kya Hai?</span><span class="lang-hi">मशीन लर्निंग क्या है?</span></a>
-<a href="./neural-network-kya-hai.html"><span class="lang-en">Neural Network Kya Hai?</span><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span></a>
-<a href="./deep-learning-kya-hai.html"><span class="lang-en">Deep Learning Kya Hai?</span><span class="lang-hi">डीप लर्निंग क्या है?</span></a>
-<a href="./nlp-kya-hai.html"><span class="lang-en">NLP Kya Hai?</span><span class="lang-hi">NLP क्या है?</span></a>
-<a href="./generative-ai-kya-hai.html"><span class="lang-en">Generative AI Kya Hai?</span><span class="lang-hi">जनरेटिव AI क्या है?</span></a>
-<a href="./ai-agent-kya-hai.html"><span class="lang-en">AI Agent Kya Hai?</span><span class="lang-hi">AI एजेंट क्या है?</span></a>
+  <h2><span class="lang-hi">🔗 आगे क्या पढ़ें?</span><span class="lang-en">🔗 Related Topics</span></h2>
+  <div class="related-grid">
+    <a href="/engineering/future-tech/ai-kya-hai/"><span class="lang-hi">AI क्या है?</span><span class="lang-en">What is AI?</span></a>
+    <a href="/engineering/future-tech/machine-learning-kya-hai/"><span class="lang-hi">मशीन लर्निंग क्या है?</span><span class="lang-en">What is Machine Learning?</span></a>
+    <a href="/engineering/future-tech/deep-learning-kya-hai/"><span class="lang-hi">डीप लर्निंग क्या है?</span><span class="lang-en">What is Deep Learning?</span></a>
+    <a href="/engineering/future-tech/neural-network-kya-hai/"><span class="lang-hi">न्यूरल नेटवर्क क्या है?</span><span class="lang-en">What is a Neural Network?</span></a>
+    <a href="/engineering/future-tech/generative-ai-kya-hai/"><span class="lang-hi">जनरेटिव AI क्या है?</span><span class="lang-en">What is Generative AI?</span></a>
+    <a href="/engineering/future-tech/nlp-kya-hai/"><span class="lang-hi">NLP क्या है?</span><span class="lang-en">What is NLP?</span></a>
+  </div>
 </div>
-</div>
-<!-- CONCLUSION -->
+
 <div class="conclusion">
-<h2 class="lang-en">✅ Conclusion</h2>
-<h2 class="lang-hi">✅ निष्कर्ष</h2>
-<p class="lang-en">AI is a powerful tool built on data and patterns — not human consciousness. Learn where it helps, verify its mistakes, protect yourself from deepfakes, and explore the specific field (ML, DL, NLP, GenAI, or AI Agents) that interests you.</p>
-<p class="lang-hi">AI डेटा और पैटर्न पर बना एक शक्तिशाली औज़ार है — इंसानी चेतना नहीं। समझें कि यह कहाँ मदद करता है, इसकी गलतियाँ जाँचें, Deepfake से खुद को सुरक्षित रखें, और अपनी रुचि का क्षेत्र (ML, DL, NLP, GenAI या AI Agent) अलग पेज पर विस्तार से पढ़ें।</p>
+  <h2><span class="lang-hi">✅ निष्कर्ष</span><span class="lang-en">✅ Conclusion</span></h2>
+  <p>
+    <span class="lang-hi">AI एजेंट AI का अगला बड़ा कदम है — जहाँ AI सिर्फ जवाब नहीं देगा, बल्कि काम भी करेगा। LLM + Planning + Memory + Tools + Guardrails — यही पाँच चीज़ें इसे बनाती हैं। आज ही एक छोटा एजेंट बनाकर शुरुआत करें।</span>
+    <span class="lang-en">AI Agents are AI's next big step — where AI doesn't just answer, it does the work. LLM + Planning + Memory + Tools + Guardrails — those five things make it. Start today by building a small agent.</span>
+  </p>
 </div>
+
 </div><!-- /.container -->
-<button aria-label="Scroll to top" class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="ऊपर जाएं / Back to top">↑</button>
-<!-- SCHEMA.ORG -->
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+
+
+<!-- ==================== JSON-LD ==================== -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "AI क्या है? | What is Artificial Intelligence? – पूरी गाइड",
-  "description": "AI kya hai? Artificial Intelligence की आसान और पूरी जानकारी हिंदी और English में – इतिहास, प्रकार, AI vs Human, भारत में उदाहरण, Deepfake सुरक्षा, ITI करियर और FAQ।",
+  "headline": "AI Agent Kya Hai? | What is an AI Agent? – Full Guide",
+  "description": "AI Agent ka full guide Hindi & English me – components, ReAct loop, types, frameworks, examples, uses, FAQ, quiz.",
   "inLanguage": ["hi", "en"],
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.itistudycentre.in/engineering/future-tech/ai-kya-hai/" },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.itistudycentre.in/engineering/future-tech/ai-agent-kya-hai/"
+  },
   "author": { "@type": "Organization", "name": "ITI Study Centre" },
-  "publisher": { "@type": "Organization", "name": "ITI Study Centre", "logo": { "@type": "ImageObject", "url": "https://www.itistudycentre.in/images/logo.png" } },
-  "image": "https://www.itistudycentre.in/images/ai-kya-hai-guide.png"
+  "publisher": {
+    "@type": "Organization",
+    "name": "ITI Study Centre",
+    "logo": { "@type": "ImageObject", "url": "https://www.itistudycentre.in/images/logo.png" }
+  },
+  "image": "https://www.itistudycentre.in/images/ai-agent-guide.png"
 }
 </script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"Kya AI aur robot ek hi cheez hai?","acceptedAnswer":{"@type":"Answer","text":"Nahi. AI software (dimag) hai aur robot physical machine (sharir) hai. AI bina robot ke bhi phone ya computer par chalta hai."}},
-    {"@type":"Question","name":"Kya AI Hindi samajh aur bol sakta hai?","acceptedAnswer":{"@type":"Answer","text":"Haan. ChatGPT, Gemini aur Bhashini jaise models Hindi aur anya Bharatiya bhashaon ko samajh aur likh sakte hain."}},
-    {"@type":"Question","name":"Kya AI mein asli bhavnayein hoti hain?","acceptedAnswer":{"@type":"Answer","text":"Nahi. AI sirf shabdon aur patterns ka anuman lagata hai; usme asli bhavna ya chetna nahi hoti."}},
-    {"@type":"Question","name":"Kya AI use karne ke liye coding zaroori hai?","acceptedAnswer":{"@type":"Answer","text":"Nahi. Aam istemal ke liye aap seedhe Hindi ya English me pooch sakte hain. Coding tab chahiye jab aap khud naya AI model banana chahein."}},
-    {"@type":"Question","name":"AI, ML, Deep Learning aur AI Agent me kya farak hai?","acceptedAnswer":{"@type":"Answer","text":"AI poora kshetra hai; ML usme data se seekhne ka tarika hai; Deep Learning multi-layer neural networks use karta hai; AI Agent LLM aur tools se plan bana kar multi-step kaam poora karta hai."}}
+    {"@type":"Question","name":"AI Agent aur chatbot me kya difference hai?",
+      "acceptedAnswer":{"@type":"Answer","text":"Chatbot jawab deta hai; AI Agent khud plan bana kar tools ka use karke kaam poora karta hai."}},
+    {"@type":"Question","name":"AI Agent kaise seekhta hai?",
+      "acceptedAnswer":{"@type":"Answer","text":"Ye usually ek pre-trained LLM par based hota hai; agent us knowledge se plan banata hai aur tools chalata hai."}},
+    {"@type":"Question","name":"Kya AI Agent khatarnak ho sakta hai?",
+      "acceptedAnswer":{"@type":"Answer","text":"Haan, agar zaroorat se zyada permissions di jaayein. Isliye human-in-the-loop aur limited permissions zaroori hain."}},
+    {"@type":"Question","name":"AI Agent kaise banayein?",
+      "acceptedAnswer":{"@type":"Answer","text":"LLM (jaise ChatGPT API) + tools + memory + planning framework (LangChain, LangGraph, LlamaIndex) se."}}
   ]
 }
 </script>
-<!-- MAIN SCRIPT -->
+
+<!-- ==================== JS ==================== -->
 <script>
-function setLang(lang) {
-  document.body.classList.remove('show-hi', 'show-en');
-  document.body.classList.add('show-' + lang);
-  document.documentElement.lang = lang;
-  var bh = document.getElementById('btn-hi'), be = document.getElementById('btn-en');
-  if (bh) bh.classList.toggle('active', lang === 'hi');
-  if (be) be.classList.toggle('active', lang === 'en');
-  try { localStorage.setItem('preferredLang', lang); } catch(e) {}
-}
-function toggleTheme() {
-  var dark = document.body.classList.toggle('dark');
-  var tb = document.getElementById('themeBtn');
-  if (tb) tb.textContent = dark ? '☀️' : '🌙';
-  try { localStorage.setItem('aiTheme', dark ? 'dark' : 'light'); } catch(e) {}
+/* ---------- Language ---------- */
+function setLang(l){
+  document.body.classList.remove('show-hi','show-en');
+  document.body.classList.add('show-'+l);
+  document.documentElement.lang = l;
+  document.getElementById('btn-hi').classList.toggle('active', l==='hi');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  try{ localStorage.setItem('preferredLang', l); }catch(e){}
 }
 
-window.addEventListener('DOMContentLoaded', function() {
-  try {
-    var fromLink = new URLSearchParams(location.search).get('lang');
-    var saved = fromLink || localStorage.getItem('preferredLang');
-    if (saved === 'en') setLang('en');
-  } catch(e) {}
+/* ---------- Theme ---------- */
+function toggleTheme(){
+  const dark = document.body.classList.toggle('dark');
+  document.getElementById('btnTheme').textContent = dark ? '☀️' : '🌙';
+  try{ localStorage.setItem('theme', dark ? 'dark' : 'light'); }catch(e){}
+}
 
-  try {
-    if (localStorage.getItem('aiTheme') === 'dark') {
-      document.body.classList.add('dark');
-      var tb = document.getElementById('themeBtn');
-      if (tb) tb.textContent = '☀️';
-    }
-  } catch(e) {}
-
-  // Reading time
-  var el = document.getElementById('readTime');
-  if (el) {
-    var words = (document.body.innerText || '').trim().split(/\s+/).length;
-    el.textContent = Math.max(1, Math.round(words / 180));
+/* ---------- Progress bar + scroll-top (FIXED) ---------- */
+(function(){
+  const pb = document.getElementById('progressBar');
+  const st = document.getElementById('scrollTop');
+  function onScroll(){
+    const s = window.scrollY || document.documentElement.scrollTop;
+    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if(pb) pb.style.width = (h > 0 ? (s/h)*100 : 0) + '%';
+    if(st) st.classList.toggle('visible', s > 400);
   }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
 
-  // Footer year
-  var y = document.getElementById('year');
-  if (y) y.textContent = new Date().getFullYear();
-});
+/* ---------- Reading time ---------- */
+(function(){
+  const el = document.getElementById('readTime');
+  if(!el) return;
+  const words = (document.body.innerText || '').trim().split(/\s+/).length;
+  el.textContent = Math.max(1, Math.round(words / 180));
+})();
 
-// Progress bar + scroll top
-window.addEventListener('scroll', function() {
-  var scrollTop = window.scrollY || document.documentElement.scrollTop;
-  var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-  var pb = document.getElementById('progressBar');
-  var st = document.getElementById('scrollTop');
-  if (pb) pb.style.width = progress + '%';
-  if (st) st.classList.toggle('visible', scrollTop > 400);
-}, {passive: true});
+/* ---------- Interactive architecture diagram ---------- */
+(function(){
+  const info = {
+    llm: {
+      hi: "🧠 LLM दिमाग़ है — यह पूरी बातचीत समझता है, plan बनाता है, और तय करता है कि कौन-सा टूल कब बुलाना है।",
+      en: "🧠 The LLM is the brain — it understands the task, makes the plan, and decides which tool to call."
+    },
+    planning: {
+      hi: "🧭 Planning बड़े काम को छोटे कदमों में बाँटता है। जैसे 'रिपोर्ट बनाओ' → search → read → summarize → write।",
+      en: "🧭 Planning breaks a big task into small steps. e.g. 'build a report' → search → read → summarize → write."
+    },
+    tools: {
+      hi: "🛠️ Tools बाहरी दुनिया से जोड़ते हैं — search, calculator, API, database, code interpreter।",
+      en: "🛠️ Tools connect to the outside world — search, calculator, API, database, code interpreter."
+    },
+    memory: {
+      hi: "💾 Memory पिछली बातें और तथ्य याद रखती है — context window (short-term) और vector DB (long-term)।",
+      en: "💾 Memory stores past chats and facts — context window (short-term) and vector DB (long-term)."
+    },
+    action: {
+      hi: "⚡ Action असली काम है — ईमेल भेजना, फ़ाइल बनाना, डेटा अपडेट करना, PR खोलना।",
+      en: "⚡ Action is the real work — sending email, creating files, updating data, opening a PR."
+    }
+  };
 
-// Quiz with score tracking
-(function() {
-  var correct = 0;
-  var answered = 0;
-  var correctOk = 0;
-  document.querySelectorAll('.quiz button').forEach(function(b) {
-    b.addEventListener('click', function() {
-      var parent = b.parentNode;
-      // Prevent double scoring same question
-      if (parent.dataset.done === '1') return;
-      parent.dataset.done = '1';
-      answered++;
-      parent.querySelectorAll('button').forEach(function(x) {
-        x.classList.remove('ok', 'no');
-        if (x.dataset.ok === '1') x.classList.add('ok');
-      });
-      if (b.dataset.ok === '1') {
-        correctOk++;
-      } else {
-        b.classList.add('no');
+  document.querySelectorAll('.node[data-node]').forEach(node => {
+    node.addEventListener('click', () => {
+      document.querySelectorAll('.node[data-node]').forEach(n => n.classList.remove('active'));
+      node.classList.add('active');
+      const key = node.dataset.node;
+      const d = info[key];
+      if(!d) return;
+      const lang = document.body.classList.contains('show-en') ? 'en' : 'hi';
+      let box = document.getElementById('svgInfoBox');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'svgInfoBox';
+        box.className = 'highlight-box';
+        box.style.marginTop = '14px';
+        node.closest('.chart-card').appendChild(box);
       }
-      // Update score display
-      var scoreBox = document.getElementById('quizScore');
-      if (scoreBox) scoreBox.classList.add('show');
-      var cc = document.getElementById('correctCount');
-      var cch = document.getElementById('correctCountHi');
-      if (cc) cc.textContent = correctOk;
-      if (cch) cch.textContent = correctOk;
+      box.textContent = d[lang];
     });
   });
 })();
+
+/* ---------- ReAct play animation ---------- */
+let reactTimer = null;
+function playReact(){
+  stopReact();
+  const order = ['rn-goal','rn-think','rn-act','rn-observe','rn-think','rn-act','rn-observe','rn-final'];
+  const status = document.getElementById('reactStatus');
+  const hi = document.body.classList.contains('show-hi');
+  const labels = {
+    'rn-goal':    hi ? '🎯 लक्ष्य मिला'          : '🎯 Goal received',
+    'rn-think':   hi ? '🧠 सोच रहा है…'           : '🧠 Reasoning…',
+    'rn-act':     hi ? '🛠️ टूल चला रहा है…'       : '🛠️ Calling tool…',
+    'rn-observe': hi ? '👁️ परिणाम देख रहा है…'    : '👁️ Observing result…',
+    'rn-final':   hi ? '✅ काम पूरा!'              : '✅ Task complete!'
+  };
+  let i = 0;
+  function tick(){
+    document.querySelectorAll('.react-node').forEach(n => n.classList.remove('active'));
+    if(i >= order.length){
+      status.textContent = hi ? '🔁 लूप खत्म — काम पूरा' : '🔁 Loop finished — task done';
+      reactTimer = null;
+      return;
+    }
+    const id = order[i];
+    const el = document.getElementById(id);
+    if(el) el.classList.add('active');
+    status.textContent = labels[id] || '';
+    i++;
+    reactTimer = setTimeout(tick, 900);
+  }
+  tick();
+}
+function stopReact(){
+  if(reactTimer){ clearTimeout(reactTimer); reactTimer = null; }
+  document.querySelectorAll('.react-node').forEach(n => n.classList.remove('active'));
+  const s = document.getElementById('reactStatus');
+  if(s) s.textContent = '';
+}
+
+/* ---------- Quiz ---------- */
+function checkQuiz(){
+  const quiz = document.getElementById('quiz');
+  const questions = quiz.querySelectorAll('.q');
+  let score = 0;
+  questions.forEach(q => {
+    const answer = q.dataset.answer;
+    q.querySelectorAll('.opt').forEach(opt => {
+      opt.classList.remove('correct','wrong');
+      if(opt.dataset.opt === answer) opt.classList.add('correct');
+      if(opt.classList.contains('selected') && opt.dataset.opt !== answer)
+        opt.classList.add('wrong');
+    });
+    const sel = q.querySelector('.opt.selected');
+    if(sel && sel.dataset.opt === answer) score++;
+  });
+  const res = document.getElementById('quizResult');
+  const hi = document.body.classList.contains('show-hi');
+  const total = questions.length;
+  let msg;
+  if(score === total)      msg = hi ? `🎉 शानदार! ${score}/${total} — आपको पूरा समझ आ गया!` : `🎉 Perfect! ${score}/${total} — you nailed it!`;
+  else if(score >= total*0.6) msg = hi ? `👍 अच्छा! ${score}/${total} — थोड़ा और पढ़ें।` : `👍 Good! ${score}/${total} — read a bit more.`;
+  else                     msg = hi ? `📚 ${score}/${total} — ऊपर के सेक्शन दोबारा पढ़ें।` : `📚 ${score}/${total} — re-read the sections above.`;
+  res.textContent = msg;
+  res.classList.add('show');
+}
+function resetQuiz(){
+  document.querySelectorAll('#quiz .opt').forEach(o => o.classList.remove('selected','correct','wrong'));
+  const res = document.getElementById('quizResult');
+  res.classList.remove('show');
+  res.textContent = '';
+}
+document.querySelectorAll('#quiz .opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const q = opt.closest('.q');
+    q.querySelectorAll('.opt').forEach(o => o.classList.remove('selected','correct','wrong'));
+    opt.classList.add('selected');
+  });
+});
+
+/* ---------- Init ---------- */
+window.addEventListener('DOMContentLoaded', function(){
+  // lang from URL or localStorage
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  let saved = null;
+  try{ saved = localStorage.getItem('preferredLang'); }catch(e){}
+  if(urlLang === 'en' || saved === 'en') setLang('en');
+  else setLang('hi');
+
+  // theme
+  try{
+    if(localStorage.getItem('theme') === 'dark'){
+      document.body.classList.add('dark');
+      document.getElementById('btnTheme').textContent = '☀️';
+    }
+  }catch(e){}
+
+  // year
+  const y = document.getElementById('year');
+  if(y) y.textContent = new Date().getFullYear();
+});
 </script>
+
 <div id="footer-placeholder"></div>
 <script src="/js/main.js"></script>
-</body>
+<script>
+(function(){var h=document.querySelector('.hero');if(h){var m=document.createElement('div');m.className='mach';h.appendChild(m);['🎯 लक्ष्य','🧠 सोचो','🛠️ करो','👀 देखो','✅ पूरा'].forEach(function(w,i){var t=document.createElement('span');t.className='tk';t.style.animationDelay=i*.45+'s';t.textContent=w;m.appendChild(t)})}
+var S=['🧠 सोच / Think: मौसम की जानकारी चाहिए (I need the forecast)','🛠️ काम / Act: weather tool चलाओ (call the tool)','👀 देखा / Observe: बारिश 80% (rain 80%, sample)','✅ जवाब / Answer: हाँ, छाता ले जाएँ (yes, carry it)'],n=0,l=document.getElementById('lg');
+document.getElementById('nx').onclick=function(){if(n===S.length){n=0;l.textContent='';return}var d=document.createElement('div');d.className='out';d.textContent=S[n++];l.appendChild(d)}})();
+</script></body>
 </html>
