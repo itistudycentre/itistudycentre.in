@@ -76,9 +76,8 @@ body{background:linear-gradient(180deg,#fff4e6,#eef6ff 40%,#f3f0ff)}
 </style>
 </head>
 <body>
-<div id="header-placeholder"></div>
 
-
+<div id="header"></div>
 <script src="header-loader.js"></script>
 
 <main class="container" id="main">
@@ -220,7 +219,10 @@ body{background:linear-gradient(180deg,#fff4e6,#eef6ff 40%,#f3f0ff)}
   <div class="suggest" id="suggest"><strong>💡 सुझाव (Suggestions):</strong> यदि कोई त्रुटि दिखे या सुधार का सुझाव हो, तो अपने प्रशिक्षक को सूचित करें।</div>
 </main>
 
-
+<footer class="page-foot">
+  <p>© <span id="year">2027</span> ITI Study Centre • मैकेनिक डीजल (NSQF स्तर 3)</p>
+  <p>आधार: NIMI, चेन्नई द्वारा प्रकाशित व्यवसाय सिद्धान्त (संशोधित 2022)</p>
+</footer>
 <button type="button" id="topBtn" title="ऊपर जाएँ" aria-label="ऊपर जाएँ">↑</button>
 
 <script>
@@ -249,7 +251,5 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && ['c','x','u','s'].includes(e.key.toLowerCase())) e.preventDefault();
 });
 </script>
-<div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
 </body>
 </html>
