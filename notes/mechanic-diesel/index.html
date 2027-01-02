@@ -3,280 +3,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="मैकेनिक डीजल ITI व्यवसाय सिद्धान्त – 14 मॉड्यूल, परीक्षा पैटर्न (हिंदी)">
 <title>मैकेनिक डीजल | Mechanic Diesel – ITI Study Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+#main{--ink:#14283d;--blue:#0f4c81;--amber:#f2a900;--bg:#f3f6f9;--line:#d8e1ea;max-width:1100px;margin:0 auto;padding:16px;font-family:'Noto Sans Devanagari',system-ui,sans-serif;color:var(--ink);line-height:1.7}
+#main *{box-sizing:border-box}
+body{margin:0;background:#f3f6f9}
+#main .hero{background:var(--blue);color:#fff;padding:28px 22px;border-radius:14px;border-bottom:8px solid var(--amber)}
+#main h1{font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.35;margin:10px 0}
+#main .sub{font-weight:400}
+#main .badge{display:inline-block;background:var(--amber);color:#1b1b1b;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:4px;margin-right:6px}
+#main .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+#main .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+#main .stat b{display:block;font-size:1.7rem;color:var(--blue)}
+#main h2{line-height:1.4}
+#main h2 small{display:block;font-size:.85rem;font-weight:400;color:#5b6b7c}
+#main .sec-title{border-left:6px solid var(--amber);padding-left:12px;margin:32px 0 14px;scroll-margin-top:90px}
+#main .section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;overflow-x:auto}
+#main .bilingual span{display:block;margin-bottom:8px}
+#main .eng{color:#4a5a6a}
+#main .search-box{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--blue);border-radius:10px;padding:0 12px}
+#main #moduleSearch{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;padding:12px 0;outline:0}
+#main .search-box:focus-within{box-shadow:0 0 0 4px #f2a90066}
+#main .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
+#main .card{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:12px;padding:16px;margin:0}
+#main .card h3{margin:10px 0 0;line-height:1.45}
+#main .card .en{color:#5b6b7c;font-size:.9rem}
+#main .card ul{padding-left:20px;flex:1}
+#main .btn{align-self:stretch;text-align:center;background:var(--blue);color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:700}
+#main .btn:hover,#main .btn:focus-visible{background:var(--ink)}
+#main table{width:100%;border-collapse:collapse}
+#main th,#main td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+#main th{background:var(--blue);color:#fff}
+#main .exam-focus,#main .disclaimer,#main .suggest{background:#fff6dc;border-left:5px solid var(--amber);padding:12px 14px;border-radius:8px;margin-top:16px}
+#main .no-result{display:none;text-align:center;padding:24px}
+.page-foot{background:#14283d;color:#fff;text-align:center;padding:18px 12px;margin-top:28px}
+#topBtn{display:none;position:fixed;right:16px;bottom:16px;width:46px;height:46px;border:0;border-radius:50%;background:#f2a900;color:#111;font-size:1.3rem;cursor:pointer;z-index:99}
+
+/* रंगीन थीम */
+body{background:linear-gradient(180deg,#fff4e6,#eef6ff 40%,#f3f0ff)}
+#main .hero{background:linear-gradient(120deg,#5f3dc4,#c2255c 55%,#d9480f)}
+#main .search-box{border-color:#6741d9}
+#main th{background:#5f3dc4}
+#main tr:nth-child(even) td{background:#f3f0ff}
+#main .sec-title{color:#5f3dc4;border-color:#e8590c}
+.page-foot{background:linear-gradient(90deg,#5f3dc4,#c2255c)}
+#main .card:nth-child(1){--c:#d6336c}
+#main .card:nth-child(2){--c:#e8590c}
+#main .card:nth-child(3){--c:#a66300}
+#main .card:nth-child(4){--c:#2b8a3e}
+#main .card:nth-child(5){--c:#087f5b}
+#main .card:nth-child(6){--c:#0b7285}
+#main .card:nth-child(7){--c:#1971c2}
+#main .card:nth-child(8){--c:#3b5bdb}
+#main .card:nth-child(9){--c:#6741d9}
+#main .card:nth-child(10){--c:#9c36b5}
+#main .card:nth-child(11){--c:#c2255c}
+#main .card:nth-child(12){--c:#c92a2a}
+#main .card:nth-child(13){--c:#5f3dc4}
+#main .card:nth-child(14){--c:#1864ab}
+#main .card{border-color:var(--c);border-top-width:8px;background:color-mix(in srgb,var(--c) 8%,#fff)}
+#main .card h3{color:var(--c)}
+#main .card .badge,#main .card .btn{background:var(--c);color:#fff}
+#main .card .btn:hover,#main .card .btn:focus-visible{filter:brightness(.8)}
+#main .stat{color:#fff;border:0;background:#1971c2}
+#main .stat b{color:#fff}
+#main .stat:nth-child(2){background:#c2255c}
+#main .stat:nth-child(3){background:#2b8a3e}
+#main .stat:nth-child(4){background:#c94f0c}
+</style>
 </head>
 <body>
-<div id="header-placeholder"></div>
 
-<!-- ✅ COMMON HEADER (आपका पुराना सारे फीचर्स वाला हेडर यहीं लोड होगा) -->
-
+<div id="header"></div>
 <script src="header-loader.js"></script>
 
-<main class="container">
-
-  <!-- HERO -->
+<main class="container" id="main">
   <section class="hero">
-    <div class="hero-tags">
-      <span class="badge">Automotive Sector</span>
-      <span class="badge">NSQF Level – 3</span>
-      <span class="badge">Revised 2022</span>
-    </div>
+    <div><span class="badge">Automotive Sector</span><span class="badge">NSQF Level – 3</span><span class="badge">Revised 2022</span></div>
     <h1>मैकेनिक डीजल <span class="sub">| Mechanic Diesel</span></h1>
     <p><strong>व्यवसाय सिद्धान्त (Trade Theory)</strong> • संशोधित पाठ्यक्रम जुलाई 2022 • 1200 घंटे</p>
     <p><strong>हिंदी:</strong> यह अध्ययन केंद्र मैकेनिक डीजल व्यवसाय के प्रशिक्षुओं के लिए NIMI, चेन्नई द्वारा विकसित व्यवसाय सिद्धान्त पाठ्यक्रम पर आधारित है। इसमें 14 मॉड्यूल शामिल हैं।</p>
-    <p><strong>English:</strong> This study centre is based on the NIMI, Chennai Trade Theory curriculum for Mechanic Diesel trainees, covering 14 modules.</p>
+    <p lang="en"><strong>English:</strong> This study centre is based on the NIMI, Chennai Trade Theory curriculum for Mechanic Diesel trainees, covering 14 modules.</p>
   </section>
 
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat"><b>14</b><span>मॉड्यूल / Modules</span></div>
-    <div class="stat"><b>1200</b><span>घंटे / Hours</span></div>
-    <div class="stat"><b>2022</b><span>संशोधित पाठ्यक्रम</span></div>
-    <div class="stat"><b>71+</b><span>अभ्यास / Practicals</span></div>
-  </div>
+  <div class="stats"><div class="stat"><b>14</b><span>मॉड्यूल / Modules</span></div><div class="stat"><b>1200</b><span>घंटे / Hours</span></div><div class="stat"><b>2022</b><span>संशोधित पाठ्यक्रम</span></div><div class="stat"><b>71+</b><span>अभ्यास / Practicals</span></div></div>
 
-  <!-- ABOUT -->
   <h2 class="sec-title" id="about">व्यवसाय का परिचय | About the Trade</h2>
   <section class="section">
     <h2>मैकेनिक डीजल व्यवसाय क्या है?<small>What is Mechanic Diesel Trade?</small></h2>
     <div class="bilingual">
       <span class="hi">मैकेनिक डीजल एक ऑटोमोटिव क्षेत्र का व्यवसाय है जिसमें डीजल इंजन की सर्विसिंग, मरम्मत, निदान, ओवरहॉलिंग और रखरखाव शामिल है।</span>
-      <span class="eng">Mechanic Diesel is an automotive trade covering servicing, repair, diagnosis, overhauling and maintenance of diesel engines.</span>
+      <span class="eng" lang="en">Mechanic Diesel is an automotive trade covering servicing, repair, diagnosis, overhauling and maintenance of diesel engines.</span>
     </div>
     <h3>रोजगार के अवसर | Career Opportunities</h3>
-    <ul>
-      <li>ऑटोमोबाइल सर्विस सेंटर एवं वर्कशॉप</li>
-      <li>ट्रांसपोर्ट कंपनियाँ एवं फ्लीट मैनेजमेंट</li>
-      <li>निर्माण उपकरण सर्विसिंग</li>
-      <li>कृषि मशीनरी सर्विसिंग</li>
-      <li>रेलवे, डिफेंस, बिजली विभाग</li>
-      <li>स्वरोजगार – अपनी वर्कशॉप</li>
-    </ul>
+    <ul><li>ऑटोमोबाइल सर्विस सेंटर एवं वर्कशॉप</li><li>ट्रांसपोर्ट कंपनियाँ एवं फ्लीट मैनेजमेंट</li><li>निर्माण उपकरण सर्विसिंग</li><li>कृषि मशीनरी सर्विसिंग</li><li>रेलवे, डिफेंस, बिजली विभाग</li><li>स्वरोजगार – अपनी वर्कशॉप</li></ul>
   </section>
 
-  <!-- MODULES -->
   <h2 class="sec-title" id="modules">मॉड्यूल सूची | Module List</h2>
-  <div class="search-box">
-    <span class="ico">🔍</span>
-    <input type="text" id="moduleSearch" placeholder="मॉड्यूल खोजें… (जैसे: इंजन, बैटरी, सुरक्षा, fuse)">
+  <div class="search-box"><span aria-hidden="true">🔍</span>
+    <input type="search" id="moduleSearch" aria-label="मॉड्यूल खोजें" placeholder="मॉड्यूल खोजें… (जैसे: इंजन, बैटरी, सुरक्षा)">
   </div>
-
   <div class="grid" id="moduleGrid">
-
-    <div class="card">
+    <article class="card">
       <span class="badge">मॉड्यूल 1</span>
       <h3>सुरक्षा कार्यशाला अभ्यास</h3>
-      <div class="en">Safety Workshop Practice</div>
-      <ul>
-        <li>ITI संगठन एवं व्यवसाय का दायरा</li>
-        <li>व्यक्तिगत सुरक्षा एवं PPE</li>
-        <li>हाउसकीपिंग एवं 5-S पद्धति</li>
-        <li>उठाने वाले उपकरणों का सुरक्षित संचालन</li>
-        <li>प्रारंभिक प्राथमिक उपचार</li>
-      </ul>
-      <a class="btn" href="trade1.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Safety Workshop Practice</div>
+      <ul><li>ITI संगठन एवं व्यवसाय का दायरा</li><li>व्यक्तिगत सुरक्षा एवं PPE</li><li>हाउसकीपिंग एवं 5-S पद्धति</li><li>उठाने वाले उपकरणों का सुरक्षित संचालन</li><li>प्रारंभिक प्राथमिक उपचार</li></ul>
+      <a class="btn" href="trade1.html" aria-label="मॉड्यूल 1 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 2</span>
       <h3>मापने और अंकन अभ्यास</h3>
-      <div class="en">Measuring and Marking Practice</div>
-      <ul>
-        <li>मार्किंग सामग्री एवं औजार</li>
-        <li>लंबाई मापन</li>
-        <li>माइक्रोमीटर – अल्पतममान, देखभाल, उपयोग</li>
-        <li>टेलीस्कोपिक गेज</li>
-      </ul>
-      <a class="btn" href="trade2.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Measuring and Marking Practice</div>
+      <ul><li>मार्किंग सामग्री एवं औजार</li><li>लंबाई मापन</li><li>माइक्रोमीटर – अल्पतममान, देखभाल, उपयोग</li><li>टेलीस्कोपिक गेज</li></ul>
+      <a class="btn" href="trade2.html" aria-label="मॉड्यूल 2 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 3</span>
       <h3>बन्धन और फिटिंग</h3>
-      <div class="en">Fastening and Fitting</div>
-      <ul>
-        <li>बोल्ट, स्टड और नट</li>
-        <li>थ्रेड के प्रकार</li>
-        <li>टॉर्क एवं टाइटनिंग क्रम</li>
-        <li>ड्रिलिंग मशीन (पोर्टेबल)</li>
-      </ul>
-      <a class="btn" href="trade3.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Fastening and Fitting</div>
+      <ul><li>बोल्ट, स्टड और नट</li><li>थ्रेड के प्रकार</li><li>टॉर्क एवं टाइटनिंग क्रम</li><li>ड्रिलिंग मशीन (पोर्टेबल)</li></ul>
+      <a class="btn" href="trade3.html" aria-label="मॉड्यूल 3 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 4</span>
       <h3>इलेक्ट्रिकल और इलेक्ट्रॉनिक्स</h3>
-      <div class="en">Electrical &amp; Electronics</div>
-      <ul>
-        <li>विद्युत सिद्धांत एवं ओम का नियम</li>
-        <li>बुनियादी विद्युत मीटर</li>
-        <li>फ्यूज एवं सर्किट ब्रेकर</li>
-        <li>प्रतिरोध के नियम</li>
-        <li>बैटरी (Lead-Acid)</li>
-        <li>सोलनॉइड एवं रिले</li>
-      </ul>
-      <a class="btn" href="trade4.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Electrical &amp; Electronics</div>
+      <ul><li>विद्युत सिद्धांत एवं ओम का नियम</li><li>बुनियादी विद्युत मीटर</li><li>फ्यूज एवं सर्किट ब्रेकर</li><li>प्रतिरोध के नियम</li><li>बैटरी (Lead-Acid)</li><li>सोलनॉइड एवं रिले</li></ul>
+      <a class="btn" href="trade4.html" aria-label="मॉड्यूल 4 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 5</span>
       <h3>हाइड्रोलिक्स और न्यूमेटिक्स</h3>
-      <div class="en">Hydraulics and Pneumatics</div>
-      <ul>
-        <li>हाइड्रोलिक्स का परिचय</li>
-        <li>न्यूमेटिक्स का परिचय</li>
-        <li>पंप, वाल्व एवं सिलेंडर</li>
-      </ul>
-      <a class="btn" href="trade5.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Hydraulics and Pneumatics</div>
+      <ul><li>हाइड्रोलिक्स का परिचय</li><li>न्यूमेटिक्स का परिचय</li><li>पंप, वाल्व एवं सिलेंडर</li></ul>
+      <a class="btn" href="trade5.html" aria-label="मॉड्यूल 5 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 6</span>
-      <h3>एयर कंप्रेसर और रिफाइनिंग सामग्र</h3>
-      <div class="en">Air Compressor &amp; Refining Material</div>
-      <ul>
-        <li>विनिर्देश एवं सर्विस उपकरण</li>
-        <li>कंप्रेसर के प्रकार</li>
-        <li>रिफाइनिंग सामग्र</li>
-      </ul>
-      <a class="btn" href="trade6.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <h3>एयर कंप्रेसर और रिफाइनिंग सामग्री</h3>
+      <div class="en" lang="en">Air Compressor &amp; Refining Material</div>
+      <ul><li>विनिर्देश एवं सर्विस उपकरण</li><li>कंप्रेसर के प्रकार</li><li>रिफाइनिंग सामग्री</li></ul>
+      <a class="btn" href="trade6.html" aria-label="मॉड्यूल 6 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 7</span>
       <h3>डीजल इंजन अवलोकन</h3>
-      <div class="en">Diesel Engine Overview</div>
-      <ul>
-        <li>वाहनों का वर्गीकरण</li>
-        <li>होइस्ट, जैक और स्टैंड</li>
-        <li>सिलेंडर हेड एवं वाल्व</li>
-        <li>कैम शाफ्ट, पिस्टन, क्रैंकशाफ्ट</li>
-        <li>फ्लाईव्हील एवं टाइमिंग गियर</li>
-      </ul>
-      <a class="btn" href="trade7.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Diesel Engine Overview</div>
+      <ul><li>वाहनों का वर्गीकरण</li><li>होइस्ट, जैक और स्टैंड</li><li>सिलेंडर हेड एवं वाल्व</li><li>कैम शाफ्ट, पिस्टन, क्रैंकशाफ्ट</li><li>फ्लाईव्हील एवं टाइमिंग गियर</li></ul>
+      <a class="btn" href="trade7.html" aria-label="मॉड्यूल 7 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 8</span>
       <h3>डीजल इंजन घटक</h3>
-      <div class="en">Diesel Engine Components</div>
-      <ul>
-        <li>इंजन ब्लॉक एवं क्रैंक केस</li>
-        <li>कनेक्टिंग रॉड एवं बेयरिंग</li>
-        <li>गैस्केट एवं सील</li>
-      </ul>
-      <a class="btn" href="trade8.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Diesel Engine Components</div>
+      <ul><li>इंजन ब्लॉक एवं क्रैंक केस</li><li>कनेक्टिंग रॉड एवं बेयरिंग</li><li>गैस्केट एवं सील</li></ul>
+      <a class="btn" href="trade8.html" aria-label="मॉड्यूल 8 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 9</span>
       <h3>शीतलन और स्नेहन प्रणाली</h3>
-      <div class="en">Cooling and Lubricating System</div>
-      <ul>
-        <li>इंजन शीतलन प्रणाली</li>
-        <li>रेडिएटर, पंप, थर्मोस्टेट</li>
-        <li>स्नेहन प्रणाली एवं ऑयल पंप</li>
-        <li>ऑयल फिल्टर एवं ग्रेड</li>
-      </ul>
-      <a class="btn" href="trade9.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Cooling and Lubricating System</div>
+      <ul><li>इंजन शीतलन प्रणाली</li><li>रेडिएटर, पंप, थर्मोस्टेट</li><li>स्नेहन प्रणाली एवं ऑयल पंप</li><li>ऑयल फिल्टर एवं ग्रेड</li></ul>
+      <a class="btn" href="trade9.html" aria-label="मॉड्यूल 9 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 10</span>
       <h3>सेवन और निकास प्रणाली</h3>
-      <div class="en">Intake and Exhaust System</div>
-      <ul>
-        <li>डीजल प्रेरण प्रणाली</li>
-        <li>टर्बोचार्जर</li>
-        <li>निकास प्रणाली</li>
-      </ul>
-      <a class="btn" href="trade10.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Intake and Exhaust System</div>
+      <ul><li>डीजल प्रेरण प्रणाली</li><li>टर्बोचार्जर</li><li>निकास प्रणाली</li></ul>
+      <a class="btn" href="trade10.html" aria-label="मॉड्यूल 10 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 11</span>
       <h3>डीजल ईंधन प्रणाली</h3>
-      <div class="en">Diesel Fuel System</div>
-      <ul>
-        <li>ईंधन टैंक एवं फिल्टर</li>
-        <li>इंजेक्शन पंप एवं इंजेक्टर</li>
-        <li>कॉमन रेल डायरेक्ट इंजेक्शन</li>
-      </ul>
-      <a class="btn" href="trade11.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Diesel Fuel System</div>
+      <ul><li>ईंधन टैंक एवं फिल्टर</li><li>इंजेक्शन पंप एवं इंजेक्टर</li><li>कॉमन रेल डायरेक्ट इंजेक्शन</li></ul>
+      <a class="btn" href="trade11.html" aria-label="मॉड्यूल 11 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 12</span>
       <h3>उत्सर्जन नियंत्रण प्रणाली</h3>
-      <div class="en">Emission Control System</div>
-      <ul>
-        <li>उत्सर्जन मानक (BS-IV/BS-VI)</li>
-        <li>EGR एवं SCR</li>
-        <li>DPF</li>
-      </ul>
-      <a class="btn" href="trade12.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Emission Control System</div>
+      <ul><li>उत्सर्जन मानक (BS-IV/BS-VI)</li><li>EGR एवं SCR</li><li>DPF</li></ul>
+      <a class="btn" href="trade12.html" aria-label="मॉड्यूल 12 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 13</span>
       <h3>उत्सर्जन नियंत्रण प्रणाली (उन्नत)</h3>
-      <div class="en">Emission Control System (Advanced)</div>
-      <ul>
-        <li>डायग्नोस्टिक टूल्स</li>
-        <li>सेंसर एवं एक्चुएटर</li>
-        <li>ऑन-बोर्ड डायग्नोस्टिक्स (OBD)</li>
-      </ul>
-      <a class="btn" href="trade13.html">मॉड्यूल खोलें →</a>
-    </div>
-
-    <div class="card">
+      <div class="en" lang="en">Emission Control System (Advanced)</div>
+      <ul><li>डायग्नोस्टिक टूल्स</li><li>सेंसर एवं एक्चुएटर</li><li>ऑन-बोर्ड डायग्नोस्टिक्स (OBD)</li></ul>
+      <a class="btn" href="trade13.html" aria-label="मॉड्यूल 13 खोलें">मॉड्यूल खोलें →</a>
+    </article>
+    <article class="card">
       <span class="badge">मॉड्यूल 14</span>
       <h3>समस्या निवारण</h3>
-      <div class="en">Troubleshooting</div>
-      <ul>
-        <li>इंजन प्रारंभ न होना</li>
-        <li>असामान्य धुआँ एवं आवाज़</li>
-        <li>ईंधन एवं विद्युत दोष</li>
-      </ul>
-      <a class="btn" href="trade14.html">मॉड्यूल खोलें →</a>
-    </div>
-
+      <div class="en" lang="en">Troubleshooting</div>
+      <ul><li>इंजन प्रारंभ न होना</li><li>असामान्य धुआँ एवं आवाज़</li><li>ईंधन एवं विद्युत दोष</li></ul>
+      <a class="btn" href="trade14.html" aria-label="मॉड्यूल 14 खोलें">मॉड्यूल खोलें →</a>
+    </article>
   </div>
-  <div class="no-result" id="noResult">कोई मॉड्यूल नहीं मिला। कृपया दूसरा शब्द खोजें।</div>
+  <div class="no-result" id="noResult" role="status">कोई मॉड्यूल नहीं मिला। कृपया दूसरा शब्द खोजें।</div>
 
-  <!-- EXAM -->
   <h2 class="sec-title" id="exam">परीक्षा पैटर्न एवं मूल्यांकन | Exam Pattern &amp; Assessment</h2>
   <section class="section">
     <h2>NCVT परीक्षा प्रारूप<small>NCVT Examination Pattern</small></h2>
-    <table>
-      <tr><th>विषय / Subject</th><th>अंक / Marks</th><th>अवधि / Duration</th></tr>
-      <tr><td>व्यवसाय सिद्धान्त (Trade Theory)</td><td>100</td><td>2 घंटे</td></tr>
-      <tr><td>व्यवसाय अभ्यास (Trade Practical)</td><td>100</td><td>प्रैक्टिकल</td></tr>
-      <tr><td>कार्यशाला गणना एवं विज्ञान</td><td>50</td><td>1.5 घंटे</td></tr>
-      <tr><td>इंजीनियरिंग ड्रॉइंग</td><td>50</td><td>1.5 घंटे</td></tr>
-      <tr><td>सामान्य जागरूकता एवं उद्यमिता</td><td>50</td><td>1 घंटे</td></tr>
-    </table>
+    <table><tr><th>विषय / Subject</th><th>अंक / Marks</th><th>अवधि / Duration</th></tr><tr><td>व्यवसाय सिद्धान्त (Trade Theory)</td><td>100</td><td>2 घंटे</td></tr><tr><td>व्यवसाय अभ्यास (Trade Practical)</td><td>100</td><td>प्रैक्टिकल</td></tr><tr><td>कार्यशाला गणना एवं विज्ञान</td><td>50</td><td>1.5 घंटे</td></tr><tr><td>इंजीनियरिंग ड्रॉइंग</td><td>50</td><td>1.5 घंटे</td></tr><tr><td>सामान्य जागरूकता एवं उद्यमिता</td><td>50</td><td>1 घंटा</td></tr></table>
     <div class="exam-focus">📌 <strong>परीक्षा फोकस:</strong> व्यवसाय सिद्धान्त में MCQ एवं लघु उत्तरीय प्रश्न पूछे जाते हैं। सभी मॉड्यूल समान रूप से पढ़ें।</div>
   </section>
 
-  <!-- DISCLAIMER -->
-  <div class="disclaimer" id="disclaimer">
-    <strong>⚠️ अस्वीकरण (Disclaimer):</strong> यह वेबसाइट केवल शैक्षिक उद्देश्य के लिए है। सामग्री NIMI पाठ्यक्रम पर आधारित है; परीक्षा से पूर्व आधिकारिक NIMI पुस्तक एवं अपने संस्थान के निर्देशों का पालन करें।
-  </div>
-
-  <!-- SUGGEST -->
-  <div class="suggest" id="suggest">
-    <strong>💡 सुझाव (Suggestions):</strong> यदि कोई त्रुटि दिखे या सुधार का सुझाव हो, तो अपने प्रशिक्षक को सूचित करें।
-  </div>
-
+  <div class="disclaimer" id="disclaimer"><strong>⚠️ अस्वीकरण (Disclaimer):</strong> यह वेबसाइट केवल शैक्षिक उद्देश्य के लिए है। सामग्री NIMI पाठ्यक्रम पर आधारित है; परीक्षा से पूर्व आधिकारिक NIMI पुस्तक एवं अपने संस्थान के निर्देशों का पालन करें।</div>
+  <div class="suggest" id="suggest"><strong>💡 सुझाव (Suggestions):</strong> यदि कोई त्रुटि दिखे या सुधार का सुझाव हो, तो अपने प्रशिक्षक को सूचित करें।</div>
 </main>
 
-
-
-<button id="topBtn" title="ऊपर जाएँ">↑</button>
+<footer class="page-foot">
+  <p>© <span id="year">2027</span> ITI Study Centre • मैकेनिक डीजल (NSQF स्तर 3)</p>
+  <p>आधार: NIMI, चेन्नई द्वारा प्रकाशित व्यवसाय सिद्धान्त (संशोधित 2022)</p>
+</footer>
+<button type="button" id="topBtn" title="ऊपर जाएँ" aria-label="ऊपर जाएँ">↑</button>
 
 <script>
+document.getElementById('year').textContent = new Date().getFullYear();
 const searchInput = document.getElementById('moduleSearch');
 const cards = document.querySelectorAll('#moduleGrid .card');
 const noResult = document.getElementById('noResult');
@@ -284,27 +234,22 @@ searchInput.addEventListener('input', () => {
   const q = searchInput.value.toLowerCase().trim();
   let visible = 0;
   cards.forEach(c => {
-    const match = c.innerText.toLowerCase().includes(q);
+    const match = c.textContent.toLowerCase().includes(q);
     c.style.display = match ? '' : 'none';
     if (match) visible++;
   });
-  noResult.style.display = visible === 0 ? 'block' : 'none';
+  noResult.style.display = visible ? 'none' : 'block';
 });
-
 const topBtn = document.getElementById('topBtn');
 window.addEventListener('scroll', () => {
   topBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
-});
-topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
-
-document.addEventListener('contextmenu', e => e.preventDefault());
+}, { passive: true });
+topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+document.addEventListener('contextmenu', e => { if (!e.target.closest('input')) e.preventDefault(); });
 document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && ['c','x','u','s'].includes(e.key.toLowerCase())) {
-    e.preventDefault();
-  }
+  if (e.target.closest('input')) return;
+  if ((e.ctrlKey || e.metaKey) && ['c','x','u','s'].includes(e.key.toLowerCase())) e.preventDefault();
 });
 </script>
-<div id="footer-placeholder"></div>
-<script src="/js/main.js"></script>
 </body>
 </html>
