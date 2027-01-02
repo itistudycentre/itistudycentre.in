@@ -1,0 +1,247 @@
+<!-- trade2.html -->
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>मॉड्यूल 2 – मापने और अंकन अभ्यास | Mechanic Diesel</title>
+<style>
+:root{--blue:#003366;--blue2:#004080;--yellow:#ffcc00;--bg:#f5f7fb;--card:#fff;--text:#1a1a2e;--muted:#5a6a85;--border:#dde3ef;--green:#0b7a3b;--red:#c0392b;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header.site-header{position:sticky;top:0;z-index:1000;background:var(--blue);color:#fff;border-bottom:4px solid var(--yellow)}
+.header-inner{max-width:1100px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand .logo{width:40px;height:40px;border-radius:50%;background:var(--yellow);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800}
+.brand small{display:block;font-weight:400;font-size:.7rem;opacity:.85}
+.top-nav a{color:#fff;text-decoration:none;margin-left:12px;font-size:.88rem;padding:6px 9px;border-radius:6px}
+.top-nav a:hover{background:rgba(255,255,255,.14)}
+.container{max-width:1100px;margin:0 auto;padding:18px}
+.breadcrumb{font-size:.82rem;color:var(--muted);margin:10px 0}
+.breadcrumb a{color:var(--blue);text-decoration:none}
+.module-head{background:linear-gradient(135deg,var(--blue),#00509e);color:#fff;border-radius:14px;padding:22px;margin:10px 0 16px;position:relative;overflow:hidden}
+.module-head:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(255,204,0,.35),transparent 70%)}
+.module-head .badge{background:var(--yellow);color:var(--blue);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-block}
+.module-head h1{margin:8px 0 2px;font-size:1.45rem}
+.module-head .en{color:var(--yellow);font-size:.95rem;font-weight:600}
+.module-head p{margin:8px 0 0;font-size:.85rem;opacity:.92}
+.search-box{position:relative;margin:12px 0}
+.search-box input{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--border);border-radius:10px;font-size:.92rem;background:var(--card);outline:none}
+.search-box .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.toc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:14px 0}
+.toc h2{margin:0 0 8px;font-size:1rem;color:var(--blue)}
+.toc ol{margin:0;padding-left:20px;font-size:.88rem}
+.toc a{color:var(--blue);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.section h2{font-size:1.12rem;color:var(--blue);margin:0 0 4px;border-bottom:2px solid var(--yellow);padding-bottom:6px}
+.section h2 small{display:block;font-size:.78rem;color:var(--muted);font-weight:400;margin-top:2px}
+.section h3{font-size:.98rem;color:var(--blue2);margin:16px 0 6px}
+.bilingual{padding:6px 0}
+.bilingual .hi{font-weight:600}
+.bilingual .eng{color:var(--muted);font-size:.86rem}
+ul,ol{padding-left:20px;font-size:.9rem}
+li{margin-bottom:5px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85rem}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+th{background:var(--blue);color:#fff;font-weight:600}
+tr:nth-child(even) td{background:#f7f9fd}
+.exam-focus{background:#fff8e1;border-left:5px solid var(--yellow);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:.88rem}
+.note{background:#e8f4ff;border-left:5px solid var(--blue);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:.88rem}
+.warning{background:#fdecea;border-left:5px solid var(--red);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:.88rem}
+.example{background:#e8f7ee;border-left:5px solid var(--green);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:.88rem}
+.tool-figure{border:2px dashed var(--border);border-radius:10px;padding:22px;text-align:center;color:var(--muted);background:#fafcff;margin:12px 0;font-size:.86rem}
+.tool-figure span{display:block;margin-top:6px;font-style:italic;font-size:.8rem}
+.share-bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.share-bar button{border:none;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;color:#fff}
+.sh-wa{background:#25D366}.sh-fb{background:#1877F2}.sh-tw{background:#1DA1F2}.sh-cp{background:#555}
+.nav-buttons{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0}
+.nav-buttons a{flex:1;min-width:140px;text-align:center;background:var(--blue);color:#fff;text-decoration:none;padding:11px;border-radius:9px;font-size:.86rem;font-weight:600}
+.nav-buttons a:hover{background:var(--blue2)}
+.nav-buttons a.mcq{background:var(--yellow);color:var(--blue)}
+footer{background:var(--blue);color:#cfe0f5;text-align:center;padding:20px;margin-top:26px;font-size:.82rem}
+#topBtn{position:fixed;bottom:22px;right:22px;width:46px;height:46px;border-radius:50%;background:var(--blue);color:var(--yellow);border:none;font-size:1.2rem;cursor:pointer;display:none;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:999}
+@media(max-width:600px){.module-head h1{font-size:1.2rem}.top-nav a{margin-left:6px;font-size:.8rem;padding:5px 6px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">MD</div>
+      <div>ITI Study Centre<small>मैकेनिक डीजल – NSQF स्तर 3</small></div>
+    </div>
+    <nav class="top-nav">
+      <a href="index.html">होम</a>
+      <a href="index.html#modules">मॉड्यूल</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="index.html">होम</a> › मॉड्यूल 2 › मापने और अंकन अभ्यास</div>
+
+  <section class="module-head">
+    <span class="badge">मॉड्यूल 2</span>
+    <h1>मापने और अंकन अभ्यास</h1>
+    <div class="en">Measuring and Marking Practice</div>
+    <p>अभ्यास सं.: 1.2.08 – 1.2.18 • NSQF स्तर 3</p>
+  </section>
+
+  <div class="search-box">
+    <span class="ico">🔍</span>
+    <input type="text" id="secSearch" placeholder="इस मॉड्यूल में खोजें… (जैसे: माइक्रोमीटर, vernier, least count)">
+  </div>
+
+  <div class="toc">
+    <h2>विषय-सूची | Table of Contents</h2>
+    <ol>
+      <li><a href="#s1">मार्किंग सामग्री (Marking Materials)</a></li>
+      <li><a href="#s2">लंबाई मापन (Length Measurement)</a></li>
+      <li><a href="#s3">माइक्रोमीटर – अल्पतममान, देखभाल एवं उपयोग</a></li>
+      <li><a href="#s4">टेलीस्कोपिक गेज (Telescopic Gauge)</a></li>
+    </ol>
+  </div>
+
+  <!-- Section 1 -->
+  <section class="section" id="s1">
+    <h2>1.2.08 मार्किंग सामग्री<small>Marking Materials</small></h2>
+
+    <div class="bilingual"><span class="hi">अंकन (Marking) का अर्थ धातु या किसी वस्तु पर माप के अनुसार रेखाएँ खींचना है, जिससे काटने, ड्रिलिंग या फिटिंग का कार्य सही हो सके।</span><span class="eng">Marking means drawing lines on metal or an object according to measurements so that cutting, drilling or fitting can be done accurately.</span></div>
+
+    <h3>प्रमुख अंकन औजार | Marking Tools</h3>
+    <table>
+      <tr><th>औजार</th><th>कार्य | Use</th></tr>
+      <tr><td>स्क्राइबर (Scriber)</td><td>धातु पर रेखा खींचना</td></tr>
+      <tr><td>सरफेस प्लेट (Surface Plate)</td><td>समतल संदर्भ सतह</td></tr>
+      <tr><td>ट्राई स्क्वेयर (Try Square)</td><td>90° कोण एवं सीधी रेखा</td></tr>
+      <tr><td>डिवाइडर (Divider)</td><td>दूरी मापना एवं चिह्न लगाना</td></tr>
+      <tr><td>पंच (Punch)</td><td>केंद्र चिह्न (Center punch) लगाना</td></tr>
+      <tr><td>चॉक / मार्किंग पेंसिल</td><td>मोटी वस्तुओं पर चिह्न</td></tr>
+      <tr><td>मार्किंग ऑफ प्लेट (Marking-off Plate)</td><td>कोणीय अंकन</td></tr>
+      <tr><td>वर्नियर हैमर (Vernier Height Gauge)</td><td>ऊँचाई अंकन</td></tr>
+    </table>
+
+    <div class="note">📝 <strong>नोट:</strong> अंकन से पहले सतह को साफ और चिकना करना आवश्यक है, तभी रेखाएँ स्पष्ट दिखती हैं।</div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section" id="s2">
+    <h2>1.2.09–11 लंबाई मापन<small>Length Measurement</small></h2>
+
+    <h3>मापन औजारों का वर्गीकरण</h3>
+    <table>
+      <tr><th>औजार</th><th>अल्पतममान (Least Count)</th><th>उपयोग</th></tr>
+      <tr><td>स्टील रूल (Steel Rule)</td><td>0.5 mm / 1 mm</td><td>सामान्य लंबाई मापन</td></tr>
+      <tr><td>वर्नियर कैलिपर (Vernier Caliper)</td><td>0.02 mm / 0.05 mm</td><td>आंतरिक, बाह्य एवं गहराई मापन</td></tr>
+      <tr><td>माइक्रोमीटर (Micrometer)</td><td>0.01 mm</td><td>सूक्ष्म बाह्य मापन</td></tr>
+      <tr><td>टेलीस्कोपिक गेज</td><td>माइक्रोमीटर पर निर्भर</td><td>आंतरिक व्यास मापन</td></tr>
+      <tr><td>वर्नियर हाइट गेज</td><td>0.02 mm</td><td>ऊँचाई मापन</td></tr>
+    </table>
+
+    <h3>वर्नियर कैलिपर का अल्पतममान</h3>
+    <div class="example">
+      सूत्र: <strong>Least Count = मुख्य स्केल का 1 सबसे छोटा विभाजन ÷ वर्नियर स्केल के कुल विभाजन</strong><br>
+      उदाहरण: मुख्य स्केल 1 mm, वर्नियर 50 विभाजन → LC = 1/50 = <strong>0.02 mm</strong>
+    </div>
+
+    <div class="tool-figure">📷 चित्र: वर्नियर कैलिपर के भाग – मुख्य स्केल, वर्नियर स्केल, जॉ, डेप्थ रॉड<span>Figure: Parts of Vernier Caliper</span></div>
+
+    <div class="exam-focus">📌 <strong>परीक्षा फोकस:</strong> वर्नियर कैलिपर का अल्पतममान 0.02 mm कैसे निकलता है – सूत्र एवं उदाहरण याद रखें।</div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section" id="s3">
+    <h2>1.2.12–14 माइक्रोमीटर की अल्पतममान गणना, देखभाल और उपयोग<small>Least Count Calculation, Care and Use of Micrometer</small></h2>
+
+    <h3>माइक्रोमीटर के भाग | Parts of Micrometer</h3>
+    <ul>
+      <li>फ्रेम (Frame)</li>
+      <li>एनविल (Anvil) एवं स्पिंडल (Spindle)</li>
+      <li>स्लीव (Sleeve) – मुख्य स्केल</li>
+      <li>थिम्बल (Thimble) – घूमने वाला स्केल</li>
+      <li>रैचेट स्टॉप (Ratchet Stop)</li>
+      <li>लॉक नट (Lock Nut)</li>
+    </ul>
+
+    <h3>अल्पतममान गणना | Least Count Calculation</h3>
+    <div class="example">
+      पिच (Pitch) = 0.5 mm, थिम्बल पर विभाजन = 50<br>
+      <strong>LC = पिच ÷ थिम्बल विभाजन = 0.5 ÷ 50 = 0.01 mm</strong>
+    </div>
+
+    <h3>मापन पढ़ना | Reading the Micrometer</h3>
+    <ol>
+      <li>स्लीव पर मुख्य स्केल रीडिंग पढ़ें (mm में)।</li>
+      <li>थिम्बल रीडिंग × LC जोड़ें।</li>
+      <li>उदाहरण: स्लीव 12.5 mm + थिम्बल 24 × 0.01 = 12.5 + 0.24 = <strong>12.74 mm</strong></li>
+    </ol>
+
+    <h3>देखभाल | Care</h3>
+    <ul>
+      <li>प्रयोग से पहले एनविल एवं स्पिंडल साफ करें।</li>
+      <li>शून्य त्रुटि (Zero Error) जाँचें।</li>
+      <li>रैचेट का उपयोग करके हल्का दबाव दें – अधिक कसें नहीं।</li>
+      <li>प्रयोग के बाद तेल लगाकर बॉक्स में रखें।</li>
+    </ul>
+
+    <div class="warning">⚠️ <strong>चेतावनी:</strong> माइक्रोमीटर को गिराने या अत्यधिक बल लगाने से बचें; इससे स्पिंडल एवं थ्रेड क्षतिग्रस्त हो सकते हैं।</div>
+
+    <div class="tool-figure">📷 चित्र: माइक्रोमीटर – स्लीव, थिम्बल, रैचेट स्टॉप<span>Figure: Micrometer Parts</span></div>
+  </section>
+
+  <!-- Section 4 -->
+  <section class="section" id="s4">
+    <h2>1.2.15–18 टेलीस्कोपिक गेज<small>Telescopic Gauge</small></h2>
+
+    <div class="bilingual"><span class="hi">टेलीस्कोपिक गेज का उपयोग आंतरिक व्यास (Internal Diameter) मापने के लिए किया जाता है। इसमें दो वसंत-भारित (Spring-loaded) पिन होते हैं जो छेद की दीवारों से संपर्क करते हैं।</span><span class="eng">A telescopic gauge is used to measure internal diameter. It has two spring-loaded pins that contact the hole walls.</span></div>
+
+    <h3>उपयोग की विधि | Procedure</h3>
+    <ol>
+      <li>गेज को छेद के व्यास से थोड़ा छोटा सेट करें।</li>
+      <li>गेज को छेद में डालें और पिन को दीवारों से संपर्क कराएँ।</li>
+      <li>लॉकिंग स्क्रू कस दें।</li>
+      <li>गेज को बाहर निकालें और माइक्रोमीटर से इसकी लंबाई मापें।</li>
+    </ol>
+
+    <div class="note">📝 <strong>नोट:</strong> टेलीस्कोपिक गेज स्वयं कोई रीडिंग नहीं देता; इसकी माप को माइक्रोमीटर से लिया जाता है।</div>
+
+    <div class="exam-focus">📌 <strong>परीक्षा फोकस:</strong> टेलीस्कोपिक गेज का उपयोग आंतरिक व्यास मापने में होता है – यह प्रश्न बार-बार आता है।</div>
+  </section>
+
+  <div class="share-bar">
+    <button class="sh-wa" onclick="shareWA()">WhatsApp</button>
+    <button class="sh-fb" onclick="shareFB()">Facebook</button>
+    <button class="sh-tw" onclick="shareTW()">Twitter</button>
+    <button class="sh-cp" onclick="copyLink()">लिंक कॉपी करें</button>
+  </div>
+
+  <div class="nav-buttons">
+    <a href="trade1.html">← पिछला मॉड्यूल</a>
+    <a class="mcq" href="/question-bank/mechanic-diesel/index.html?mod=2">MCQ अभ्यास</a>
+    <a href="trade3.html">अगला मॉड्यूल →</a>
+  </div>
+</main>
+
+<footer>© 2024 ITI Study Centre • मॉड्यूल 2 – मापने और अंकन अभ्यास</footer>
+
+<button id="topBtn">↑</button>
+
+<script>
+const secSearch=document.getElementById('secSearch');
+const sections=document.querySelectorAll('.section');
+secSearch.addEventListener('input',()=>{const q=secSearch.value.toLowerCase().trim();sections.forEach(s=>{s.style.display=s.innerText.toLowerCase().includes(q)?'':'none';});});
+function shareWA(){window.open('https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href),'_blank');}
+function shareFB(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank');}
+function shareTW(){window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(document.title)+'&url='+encodeURIComponent(location.href),'_blank');}
+function copyLink(){navigator.clipboard.writeText(location.href).then(()=>alert('लिंक कॉपी हो गया!'));}
+const topBtn=document.getElementById('topBtn');
+window.addEventListener('scroll',()=>{topBtn.style.display=window.scrollY>400?'block':'none';});
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','x','u','s'].includes(e.key.toLowerCase()))e.preventDefault();});
+</script>
+</body>
+</html>
